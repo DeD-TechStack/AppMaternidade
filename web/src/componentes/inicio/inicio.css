@@ -4,12 +4,12 @@
    As regras da casa:
    - Duas paredes: o dia é papel com tinta de cacau; a noite é cacau com tinta de papel. A emenda
      (`--costura`) é onde a parede da noite começa, e é a mesma na abertura e na troca de turno.
-   - Uma regra de tinta só: a letra e o traço levam a tinta da parede em que estão. O h1 atravessa a emenda e
-     parte ao meio nela.
+   - Uma regra de tinta só: a letra e o traço levam a tinta da parede em que estão. O h1 atravessa a emenda,
+     que passa onde a frase vira.
    - O chão é uma linha de tinta sob as figuras (`cs-chao`), ou a borda de baixo da faixa. Nunca uma laje de cor.
    - O mel é ação (o botão cheio) e, uma vez só na página, luz: o abajur da madrugada. Dentro da luz o traço
      é de cacau.
-   - Sem sombra, sem degradê, sem itálico, sem cartão.
+   - Cada desenho aparece uma vez. Sem sombra, sem degradê, sem itálico, sem cartão.
    - O movimento só existe em `prefers-reduced-motion: no-preference`; parado, tudo está no lugar e aceso. */
 
 .in-pagina {
@@ -18,8 +18,6 @@
   --borda: max(var(--quadro-calha), (100% - var(--quadro-largura)) / 2);
   /* O h1 é a maior letra da página, em toda largura. No celular: três linhas (43 px em 390). */
   --h1: clamp(2.2rem, 11vw, 4rem);
-  /* A unidade do desenho de 1440: as medidas das cenas crescem com a janela. */
-  --u: clamp(0.71px, 100vw / 1440, 1.1px);
   background-color: var(--color-papel);
   color: var(--color-cacau);
 }
@@ -40,7 +38,7 @@ html:has(.in-pagina) .cm-cab-criar {
   transition: background-color 160ms ease-out, color 160ms ease-out;
 }
 
-/* O rodapé encosta na última faixa: a borda de baixo dela é o chão da família. */
+/* O rodapé encosta na última faixa: a borda de baixo dela é o chão da bebê. */
 .in-pagina ~ .cm-rodape {
   margin-top: 0;
 }
@@ -136,10 +134,6 @@ html:has(.in-pagina) .cm-cab-criar {
   color: var(--color-cacau);
 }
 
-.cs-cena {
-  position: relative;
-}
-
 /* As paredes ------------------------------------------------------------------------------------ */
 .cs-comodo,
 .cs-palco-fixo {
@@ -171,29 +165,19 @@ html:has(.in-pagina) .cm-cab-criar {
 }
 
 /* 1. O cômodo (abertura), no celular ---------------------------------------------------------------
-   A parede do dia é a faixa do topo, com a primeira linha do h1, e a porta do cômodo aceso no canto de baixo,
-   com a babá e a bebê lá dentro. Todo o resto é noite: o pai, de pé, do lado de fora. A camada da noite é
-   recortada nesse desenho; uma linha de chão passa sob as duas figuras. */
+   A parede do dia é a faixa do topo, com a primeira linha do h1; o corte passa onde a frase vira. Daí para
+   baixo é noite: o resto da frase, o texto, o botão e as duas figuras em traço de papel, de pé na mesma linha
+   de chão (a avó com o carrinho e o pai com a bebê). */
 .cs-comodo {
   --topo: 24px;
   --linha: calc(var(--h1) * 1.09);
   /* O corte fica no vão de 20 px entre as duas linhas do h1, abaixo da vírgula da primeira. */
   --corte: calc(var(--topo) + var(--linha) + 11px);
-  --baba: min(52vw, 300px);
-  --folha: calc(var(--baba) + 24px);
-  --porta: calc(var(--baba) * 0.977 + 44px);
-  --pai: clamp(300px, 85vw, 420px);
+  --fig: clamp(280px, 80vw, 400px);
 }
 
 .cs-comodo .cs-noite {
-  clip-path: polygon(
-    0 var(--corte),
-    100% var(--corte),
-    100% 100%,
-    var(--folha) 100%,
-    var(--folha) calc(100% - var(--porta)),
-    0 calc(100% - var(--porta))
-  );
+  clip-path: inset(var(--corte) 0 0 0);
 }
 
 .cs-comodo .cs-h1 {
@@ -203,11 +187,16 @@ html:has(.in-pagina) .cm-cab-criar {
   left: var(--borda);
 }
 
-.cs-h1-linha {
+.cs-h1-a,
+.cs-h1-b {
   display: block;
 }
 
-.cs-h1-linha + .cs-h1-linha {
+.cs-h1-a {
+  white-space: nowrap;
+}
+
+.cs-h1-b {
   margin-top: 20px;
 }
 
@@ -215,7 +204,7 @@ html:has(.in-pagina) .cm-cab-criar {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: calc(var(--topo) + 3 * var(--linha) + 44px) var(--borda) calc(var(--pai) + 40px);
+  padding: calc(var(--topo) + 3 * var(--linha) + 44px) var(--borda) calc(var(--fig) + 44px);
 }
 
 .cs-acoes {
@@ -229,48 +218,44 @@ html:has(.in-pagina) .cm-cab-criar {
   display: inline-flex;
 }
 
-.cs-baba {
+.cs-avo {
   position: absolute;
   bottom: 3px;
-  left: 12px;
-  width: var(--baba);
+  left: var(--borda);
+  width: calc(var(--fig) * 0.5703);
 }
 
 .cs-pai {
   position: absolute;
+  right: calc(var(--borda) + 20px);
   bottom: 3px;
-  left: calc(var(--folha) + (100% - var(--folha) - var(--pai) * 0.3194) / 2);
-  height: var(--pai);
-  /* O pai olha para o cômodo aceso. */
+  height: var(--fig);
+  /* O pai olha para quem chega. */
   transform: scaleX(-1);
 }
 
-/* 2. O palco (a troca de turno), no celular: tudo noite, uma coluna. O aparelho vem primeiro. */
+/* 2. O palco (a troca de turno), no celular: tudo noite, uma coluna. O aparelho vem primeiro, com a tela
+   clara dentro do corpo da noite: é o objeto mais claro da dobra. */
 .cs-palco-fixo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 48px;
-  padding-top: 64px;
+  gap: 56px;
+  padding-block: 64px 56px;
   background-color: var(--color-cacau);
   color: var(--color-papel);
 }
 
-.cs-palco .cs-dia,
+.cs-palco .cs-noite,
 .cs-palco .cs-chao {
   display: none;
 }
 
-.cs-palco .cs-noite {
+.cs-palco .cs-dia {
   display: contents;
 }
 
-.cs-palco .cs-ap {
-  order: 1;
-}
-
 .cs-palco-texto {
-  order: 2;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -279,10 +264,40 @@ html:has(.in-pagina) .cm-cab-criar {
   padding-inline: var(--borda);
 }
 
-.cs-maos {
-  order: 3;
-  /* O braço de quem entrega sai da borda esquerda; o de quem recebe sai pela direita. */
-  width: 100%;
+/* A nota da avó: letra de título, um fio de papel à esquerda e a assinatura em corpo, na mesma tinta. */
+.cs-nota {
+  max-width: 34rem;
+  margin: 24px 0 0;
+  padding-left: 24px;
+  border-left: 3px solid currentColor;
+}
+
+.cs-nota blockquote {
+  margin: 0;
+}
+
+.cs-nota p {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-titulo-3-tamanho);
+  font-weight: 500;
+  line-height: var(--texto-titulo-3-entrelinha);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.cs-nota p::before {
+  content: '“';
+}
+
+.cs-nota p::after {
+  content: '”';
+}
+
+.cs-nota figcaption {
+  margin-top: 12px;
+  font-size: var(--texto-corpo-tamanho);
+  line-height: var(--texto-corpo-entrelinha);
 }
 
 /* O aparelho -------------------------------------------------------------------------------------- */
@@ -298,16 +313,23 @@ html:has(.in-pagina) .cm-cab-criar {
   background-color: var(--color-cacau);
 }
 
+/* Sobre o cacau, o corpo é o cinza-quente e leva um contorno de papel, como os desenhos: a borda se vê. */
 .ap[data-corpo='noite'] {
   border-color: var(--color-texto-2);
   background-color: var(--color-texto-2);
+  outline: 2px solid var(--color-papel);
 }
 
 .ap-tela {
-  height: calc(var(--ap-tela) * 2.1625);
+  height: calc(var(--ap-tela) * 2);
   overflow: hidden;
   border-radius: calc((var(--ap-tela) + 2 * var(--ap-moldura)) * 0.11 - var(--ap-moldura));
   background-color: var(--cor-fundo);
+}
+
+/* A tela termina onde a lista termina: sem sobra embaixo da última linha. */
+.ap[data-altura='conteudo'] .ap-tela {
+  height: auto;
 }
 
 /* A tela do app dentro do aparelho: os componentes do app, na escala de tipo do celular (390). */
@@ -359,6 +381,7 @@ html:has(.in-pagina) .cm-cab-criar {
   color: var(--cor-texto-2);
   font-size: 1.0625rem;
   line-height: 1.5rem;
+  text-wrap: balance;
 }
 
 .tl-bloco {
@@ -375,14 +398,26 @@ html:has(.in-pagina) .cm-cab-criar {
   margin: 0;
 }
 
+/* Os títulos do app quebram em linhas parelhas: a hora não fica sozinha na linha de baixo. */
+.tl h2 {
+  text-wrap: balance;
+}
+
 .tl ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-/* 3. A madrugada, no celular ------------------------------------------------------------------------
-   As figuras ficam de pé na borda de baixo da faixa: é ela o chão. */
+/* O palco no celular: a tela clara do dia dentro do corpo da noite. */
+.cs-palco .cs-dia .ap {
+  border-color: var(--color-texto-2);
+  background-color: var(--color-texto-2);
+  outline: 2px solid var(--color-papel);
+}
+
+/* 3. A madrugada, no celular: a frase, a cena (a mãe, o abajur e a luz, sobre uma linha de chão que vai de
+   borda a borda) e o aparelho. ------------------------------------------------------------------------ */
 .cs-madrugada,
 .cs-fechamento {
   background-color: var(--color-cacau);
@@ -391,57 +426,62 @@ html:has(.in-pagina) .cm-cab-criar {
 }
 
 .cs-madrugada {
+  position: relative;
   overflow: clip;
-  padding-top: 88px;
-}
-
-.cs-mad-quadro,
-.cs-mad-coluna {
-  display: flex;
-  flex-direction: column;
+  padding-block: 88px 80px;
 }
 
 .cs-mad-quadro {
-  gap: 64px;
-}
-
-.cs-mad-coluna {
-  gap: 40px;
+  --m: min(80vw, 360px);
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
 }
 
 .cs-mad-texto {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
 }
 
-/* A cena é mais larga que o desenho (que ocupa os 80% da esquerda): sobra parede para o cone do abajur abrir
-   por igual dos dois lados, sem corte. No celular a cena sangra até a borda direita da tela. */
 .cs-mad-cena {
-  width: calc(100% + var(--quadro-calha));
-  aspect-ratio: 690 / 599;
+  position: relative;
+  height: calc(var(--m) * 1.0851);
+  margin-inline: calc(-1 * var(--quadro-calha));
+  border-bottom: 3px solid var(--color-papel);
 }
 
 .cs-mad-traco {
   position: absolute;
   bottom: 0;
-  left: 0;
-  width: 80%;
+  left: var(--quadro-calha);
+  width: var(--m);
 }
 
-/* O cone do abajur: da boca da cúpula até o chão, simétrico. */
+/* O cone do abajur: da boca da cúpula até a linha do chão, simétrico. À direita ele sai pela borda da tela. */
 .cs-luz-abajur {
-  clip-path: polygon(59.2% 50%, 74.4% 50%, 95% 100%, 38.6% 100%);
+  clip-path: polygon(
+    calc(var(--quadro-calha) + 0.74 * var(--m)) calc(100% - 0.5426 * var(--m)),
+    calc(var(--quadro-calha) + 0.93 * var(--m)) calc(100% - 0.5426 * var(--m)),
+    calc(var(--quadro-calha) + 1.355 * var(--m)) 100%,
+    calc(var(--quadro-calha) + 0.315 * var(--m)) 100%
+  );
 }
 
 .cs-mad-ap {
   align-self: center;
+  margin-top: 8px;
 }
 
-/* 4. O caderno, no celular ---------------------------------------------------------------------------- */
+.cs-mad-chao {
+  display: none;
+}
+
+/* 4. O caderno, no celular: a letra é a imagem. ---------------------------------------------------------- */
 .cs-caderno {
-  position: relative;
   overflow: clip;
   background-color: var(--color-areia);
   color: var(--color-cacau);
@@ -451,11 +491,11 @@ html:has(.in-pagina) .cm-cab-criar {
 .cs-cad-grade {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 48px;
 }
 
 .cs-cad-lista {
-  margin: 0;
+  margin: 40px 0 0;
   padding: 0;
   border-top: 1.5px solid var(--color-cacau);
   list-style: none;
@@ -465,57 +505,29 @@ html:has(.in-pagina) .cm-cab-criar {
   padding-block: 18px;
   border-bottom: 1px solid var(--cor-fio-suave);
   font-family: var(--fonte-titulo);
-  font-size: var(--texto-titulo-4-tamanho);
+  font-size: 1.5rem;
   font-weight: 500;
-  line-height: var(--texto-titulo-4-entrelinha);
-}
-
-.cs-cad-nota {
-  margin: 0;
-}
-
-.cs-cad-nota blockquote {
-  margin: 0;
-}
-
-.cs-cad-nota p {
-  margin: 0;
-  font-family: var(--fonte-titulo);
-  font-size: var(--texto-titulo-2-tamanho);
-  font-weight: 500;
-  line-height: var(--texto-titulo-2-entrelinha);
+  line-height: 2rem;
   letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
-.cs-cad-nota figcaption {
-  margin-top: 16px;
-  font-size: var(--texto-corpo-tamanho);
-  line-height: var(--texto-corpo-entrelinha);
-}
-
-.cs-cad-avo {
+.cs-cad-baba {
   align-self: center;
-  width: min(64%, 250px);
-  margin-top: 8px;
+  width: min(84%, 330px);
 }
 
 /* 5. As perguntas -------------------------------------------------------------------------------------- */
 .cs-perguntas {
   background-color: var(--color-papel);
   color: var(--color-cacau);
-  padding-block: 80px;
+  padding-block: 72px;
 }
 
 .cs-per-grade {
   display: flex;
   flex-direction: column;
-  gap: 40px;
-}
-
-.cs-per-traco {
-  width: min(72%, 260px);
-  margin-top: 32px;
+  gap: 32px;
 }
 
 .cs-faq {
@@ -531,7 +543,7 @@ html:has(.in-pagina) .cm-cab-criar {
   border-radius: 999px;
 }
 
-/* 6. O fechamento, no celular: a família em duas prateleiras, cada par na sua linha de chão. ----------- */
+/* 6. O fechamento, no celular: a frase, o botão e a bebê, grande, na borda de baixo da faixa. ----------- */
 .cs-fechamento {
   overflow: clip;
   padding-top: 88px;
@@ -540,7 +552,7 @@ html:has(.in-pagina) .cm-cab-criar {
 .cs-fec-quadro {
   display: flex;
   flex-direction: column;
-  gap: 64px;
+  gap: 72px;
 }
 
 .cs-fec-texto {
@@ -550,65 +562,35 @@ html:has(.in-pagina) .cm-cab-criar {
   gap: 28px;
 }
 
-.cs-fec-familia {
-  --f: calc(100vw / 390);
-  display: grid;
-  grid-template-columns: auto auto;
-  row-gap: 48px;
-}
-
-.cs-fec-celula {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border-bottom: 3px solid var(--color-papel);
-}
-
-.cs-fec-celula:nth-child(n + 3) {
-  border-bottom: 0;
-}
-
-.cs-fec-pessoa[data-pessoa='avo-carrinho'] {
-  width: calc(118 * var(--f));
-}
-
-.cs-fec-pessoa[data-pessoa='baba-tapete'] {
-  width: calc(178 * var(--f));
-}
-
-.cs-fec-pessoa[data-pessoa='pai-colo'] {
-  width: calc(72 * var(--f));
-}
-
-.cs-fec-pessoa[data-pessoa='mae-noite'] {
-  width: calc(206 * var(--f));
+.cs-fec-bebe {
+  align-self: center;
+  width: min(100%, 360px);
+  /* A bebê olha para a frase. */
+  transform: scaleX(-1);
 }
 
 /* De 1024 para cima: o cômodo de lado a lado ------------------------------------------------------------- */
 @media (min-width: 1024px) {
   .in-pagina {
-    /* A emenda: 39% dia, 61% noite. */
-    --costura: 39%;
-    --h1: clamp(4.25rem, 7.4vw, 7.25rem);
+    /* O h1 numa linha só, de lado a lado: o maior tamanho que cabe (71 px em 1440). */
+    --h1: clamp(2.9rem, 4.95vw, 5.4rem);
+    /* A emenda fica onde a frase vira: a margem (3,9 vw) mais a largura de "A rotina do bebê," (7,93 em) e
+       meio espaço. Em 1440: 44% dia, 56% noite. */
+    --costura: calc(3.9vw + 8.09 * var(--h1));
   }
 
-  .cs-h1 {
-    line-height: 1.04;
-  }
-
-  /* Os dois títulos das faixas de cacau, um degrau acima dos outros h2 e bem abaixo do h1. */
+  /* Os títulos das faixas grandes: um degrau acima dos outros h2 e abaixo do h1. */
   .cs-h2-grande {
-    font-size: 4rem;
-    line-height: 4.25rem;
+    font-size: 3.5rem;
+    line-height: 3.75rem;
     letter-spacing: -0.025em;
   }
 
   /* 1. O cômodo: da altura da janela, com as figuras de pé na linha do chão, na borda de baixo. */
   .cs-comodo {
-    --alt: clamp(600px, calc(100svh - var(--cm-cabecalho, 88px)), 860px);
-    --topo: 28px;
-    --pai: calc(var(--alt) - 2 * var(--h1) * 1.04 - 70px);
-    --baba: min(calc(var(--costura) - 72px), calc((var(--alt) - 2 * var(--h1) * 1.04 - 110px) * 1.0238));
+    --alt: clamp(600px, calc(100svh - var(--cm-cabecalho, 88px)), 880px);
+    --topo: 40px;
+    --fig: min(calc(var(--alt) - var(--topo) - var(--linha) - 56px), 660px);
     height: var(--alt);
   }
 
@@ -616,66 +598,67 @@ html:has(.in-pagina) .cm-cab-criar {
     clip-path: inset(0 0 0 var(--costura));
   }
 
+  /* O h1 parte na emenda: "A rotina do bebê," termina nela e "dividida com carinho." começa nela. */
   .cs-comodo .cs-h1 {
     right: 0;
     left: 0;
-  }
-
-  /* Cada linha do h1 parte na emenda: a metade da esquerda termina nela, a da direita começa nela. */
-  .cs-h1-linha {
     display: grid;
     grid-template-columns: var(--costura) 1fr;
   }
 
-  .cs-h1-linha + .cs-h1-linha {
-    margin-top: 0;
-  }
-
-  .cs-h1-e,
-  .cs-h1-d {
+  .cs-h1-a,
+  .cs-h1-b {
     white-space: nowrap;
   }
 
-  .cs-h1-e {
-    padding-right: 0.13em;
+  .cs-h1-a {
+    padding-right: 0.16em;
     text-align: right;
   }
 
-  .cs-h1-d {
-    padding-left: 0.13em;
+  .cs-h1-b {
+    margin-top: 0;
+    padding-left: 0.16em;
   }
 
-  .cs-baba {
-    right: calc(100% - var(--costura) + 36px);
+  .cs-avo {
+    right: calc(100% - var(--costura) + 48px);
     left: auto;
   }
 
   .cs-pai {
-    left: calc(var(--costura) + 60px);
+    right: 5vw;
   }
 
-  /* O texto e o botão ficam ao lado do pai, no meio da altura dele. */
+  /* O texto e o botão ficam no meio da cena, entre a emenda e o pai, no meio da altura da parede. */
   .cs-comodo .cs-frente {
     position: absolute;
-    top: calc(var(--topo) + 2 * var(--h1) * 1.04);
-    right: var(--borda);
+    top: calc(var(--topo) + var(--linha));
+    right: calc(5vw + var(--fig) * 0.3194 + 48px);
     bottom: 0;
-    left: calc(var(--costura) + 60px + var(--pai) * 0.3194 + 72px);
+    left: calc(var(--costura) + 56px);
     justify-content: center;
-    gap: 32px;
-    max-width: 30rem;
+    gap: 36px;
     padding: 0 0 24px;
   }
 
   .cs-comodo .cs-lide {
-    font-size: 1.5rem;
-    line-height: 2.125rem;
+    max-width: 30rem;
+    font-size: clamp(1.25rem, 1.95vw, 1.75rem);
+    line-height: 1.36;
   }
 
-  /* 2. O palco: as duas paredes de novo, com a emenda no mesmo lugar e a linha do chão na borda de baixo. */
+  .in-pagina .cs-comodo .cm-botao-mel {
+    min-height: 64px;
+    padding-inline: 36px;
+    font-size: 1.25rem;
+  }
+
+  /* 2. O palco: as duas paredes de novo, com a emenda no mesmo lugar e a linha do chão na borda de baixo.
+     O aparelho fica no meio da parede do dia; a parede da noite é só letra. */
   .cs-palco-fixo {
     display: block;
-    height: 812px;
+    height: 720px;
     padding: 0;
     background-color: transparent;
   }
@@ -692,25 +675,25 @@ html:has(.in-pagina) .cm-cab-criar {
 
   .cs-palco .cs-ap {
     position: absolute;
-    right: calc(100% - var(--costura) + 44px);
     bottom: 3px;
+    left: calc((var(--costura) - 340px) / 2);
   }
 
-  .cs-maos {
-    position: absolute;
-    top: 40px;
-    right: 0;
-    left: var(--costura);
-    width: auto;
-    max-width: 900px;
+  /* De 1024 para cima o aparelho do dia volta ao corpo de cacau, sobre o papel. */
+  .cs-palco .cs-dia .ap {
+    border-color: var(--color-cacau);
+    background-color: var(--color-cacau);
+    outline: 0;
   }
 
   .cs-palco-texto {
     position: absolute;
+    top: 0;
     right: var(--borda);
-    bottom: 60px;
+    bottom: 0;
     left: calc(var(--costura) + 72px);
-    gap: 12px;
+    justify-content: center;
+    gap: 20px;
     width: auto;
     padding: 0;
   }
@@ -719,143 +702,127 @@ html:has(.in-pagina) .cm-cab-criar {
     max-width: 30rem;
   }
 
-  /* 3. A madrugada: duas colunas com folga. À esquerda a frase e a mãe sob o abajur; à direita o aparelho.
-     As duas figuras de pé na borda de baixo da faixa. */
+  .cs-nota {
+    margin-top: 40px;
+  }
+
+  /* 3. A madrugada: uma cena só numa linha de chão de borda a borda. A frase no alto, à esquerda; a mãe e o
+     abajur no meio; o aparelho à direita, com o pé dentro do cone de luz. */
   .cs-madrugada {
-    padding-top: 120px;
+    padding-block: 120px 88px;
   }
 
   .cs-mad-quadro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 96px;
-    align-items: end;
-  }
-
-  .cs-mad-coluna {
-    gap: 56px;
+    --m: clamp(340px, 33.3vw, 480px);
+    position: relative;
+    display: block;
+    height: 760px;
   }
 
   .cs-mad-texto {
     gap: 20px;
-  }
-
-  .cs-mad-texto .cs-lide {
-    max-width: 31rem;
+    width: min(30rem, 100%);
   }
 
   .cs-mad-cena {
-    width: min(100%, 620px);
+    position: absolute;
+    inset: 0;
+    height: auto;
+    margin: 0;
+    border-bottom: 0;
+  }
+
+  .cs-mad-traco {
+    right: 348px;
+    left: auto;
+  }
+
+  .cs-luz-abajur {
+    clip-path: polygon(
+      calc(100% - 348px - 0.26 * var(--m)) calc(100% - 0.5426 * var(--m)),
+      calc(100% - 348px - 0.07 * var(--m)) calc(100% - 0.5426 * var(--m)),
+      calc(100% - 348px + 0.355 * var(--m)) 100%,
+      calc(100% - 348px - 0.685 * var(--m)) 100%
+    );
   }
 
   .cs-mad-ap {
-    align-self: end;
+    position: absolute;
+    right: 2px;
+    bottom: 0;
+    z-index: 2;
+    margin: 0;
   }
 
-  /* 4. O caderno: a avó grande à esquerda, de pé na borda da faixa; o título e a lista em cima, e a nota das
-     22:40, grande, atravessando as duas colunas. */
+  .cs-mad-chao {
+    bottom: 85px;
+    display: block;
+  }
+
+  /* 4. O caderno: quatro linhas grandes à esquerda; a babá e a bebê à direita, na borda de baixo da faixa. */
   .cs-caderno {
-    padding-top: 120px;
+    padding-top: 112px;
   }
 
   .cs-cad-grade {
     display: grid;
-    grid-template-columns: 300px minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-areas:
-      'avo titulo lista'
-      'avo nota nota';
-    column-gap: 64px;
-    row-gap: 72px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) min(34%, 400px);
+    column-gap: 72px;
+    align-items: end;
   }
 
-  .cs-cad-titulo {
-    grid-area: titulo;
-  }
-
-  .cs-cad-lista {
-    grid-area: lista;
-    margin-top: 12px;
-  }
-
-  .cs-cad-lista > li {
-    padding-block: 22px;
-  }
-
-  .cs-cad-nota {
-    grid-area: nota;
+  .cs-cad-texto {
     padding-bottom: 112px;
   }
 
-  .cs-cad-nota p {
-    font-size: 2.5rem;
-    line-height: 3rem;
+  .cs-cad-lista {
+    margin-top: 48px;
+  }
+
+  .cs-cad-lista > li {
+    padding-block: 24px;
+    font-size: 2.25rem;
+    line-height: 2.75rem;
     letter-spacing: -0.02em;
   }
 
-  .cs-cad-avo {
-    grid-area: avo;
-    align-self: end;
-    width: 300px;
-    margin: 0;
+  .cs-cad-baba {
+    width: 100%;
   }
 
   /* 5. As perguntas. */
   .cs-perguntas {
-    padding-block: 120px;
+    padding-block: 104px;
   }
 
   .cs-per-grade {
     display: grid;
-    grid-template-columns: 5fr 6fr;
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
     column-gap: 96px;
     align-items: start;
   }
 
-  .cs-per-traco {
-    width: 340px;
-    margin-top: 64px;
-  }
-
-  /* 6. O fechamento: a família inteira numa linha só, de pé na borda de baixo da faixa. */
+  /* 6. O fechamento: a frase e o botão à esquerda; a bebê, grande, à direita, na borda de baixo da faixa. */
   .cs-fechamento {
     padding-top: 120px;
   }
 
   .cs-fec-quadro {
-    gap: 88px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
   }
 
   .cs-fec-texto {
     gap: 36px;
+    padding-bottom: 128px;
   }
 
-  .cs-fec-familia {
-    --f: var(--u);
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    padding-inline: 2%;
-  }
-
-  .cs-fec-celula {
-    border-bottom: 0;
-  }
-
-  .cs-fec-pessoa[data-pessoa='avo-carrinho'] {
-    width: calc(200 * var(--f));
-  }
-
-  .cs-fec-pessoa[data-pessoa='baba-tapete'] {
-    width: calc(300 * var(--f));
-  }
-
-  .cs-fec-pessoa[data-pessoa='pai-colo'] {
-    width: calc(122 * var(--f));
-  }
-
-  .cs-fec-pessoa[data-pessoa='mae-noite'] {
-    width: calc(340 * var(--f));
+  .cs-fec-bebe {
+    flex: none;
+    align-self: flex-end;
+    width: min(48%, 580px);
   }
 }
 
@@ -889,27 +856,20 @@ html:has(.in-pagina) .cm-cab-criar {
     }
   }
 
-  /* A casa acende: a página abre toda de noite e o cômodo do dia aparece (a parede de papel entra pela
-     esquerda até a emenda; no celular, a faixa do topo desce e a porta abre). O texto e o botão ficam na
-     parede da noite, sempre à vista. */
+  /* A casa acende: a página abre toda de noite e a parede do dia aparece (no celular, a faixa do topo desce;
+     de 1024 para cima, o papel entra pela esquerda até a emenda). O texto e o botão ficam na parede da
+     noite, sempre à vista. */
   .cs-noite-da-abertura {
     animation: cs-acender-a-casa-celular 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 120ms both;
   }
 
   @keyframes cs-acender-a-casa-celular {
     from {
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 100%, 0 100%);
+      clip-path: inset(0 0 0 0);
     }
 
     to {
-      clip-path: polygon(
-        0 var(--corte),
-        100% var(--corte),
-        100% 100%,
-        var(--folha) 100%,
-        var(--folha) calc(100% - var(--porta)),
-        0 calc(100% - var(--porta))
-      );
+      clip-path: inset(var(--corte) 0 0 0);
     }
   }
 }

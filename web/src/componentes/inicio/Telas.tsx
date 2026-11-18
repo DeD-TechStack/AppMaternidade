@@ -50,18 +50,18 @@ function registro(
 }
 
 // O dia da Helo até a troca: a Ju e a avó Carla de dia, o Ícaro das 17:30 em diante. Do mais novo ao mais antigo.
+// Cada resumo cabe numa linha da tela de 320 px (sem o lado da mamada nem o conteúdo da mamadeira).
 const DO_DIA: readonly RegistroDaFigura[] = [
   registro('r7', 'fralda', [17, 30], null, { conteudo: 'coco' }, 'Ícaro'),
-  registro('r6', 'mamada', [16, 0], 15, { lado: 'direito' }, 'Ju'),
+  registro('r6', 'mamada', [16, 0], 15, {}, 'Ju'),
   registro('r5', 'sono', [13, 20], 50, {}, 'Carla'),
-  registro('r4', 'mamadeira', [11, 45], null, { ml: 120, conteudo: 'leite_materno' }, 'Carla'),
+  registro('r4', 'mamadeira', [11, 45], null, { ml: 120 }, 'Carla'),
   registro('r3', 'sono', [9, 30], 70, {}, 'Carla'),
 ]
 
 // A noite: o que os outros anotaram desde as 19:00, para quem abre o app às 23:10.
 const DA_NOITE: readonly RegistroDaFigura[] = [
   registro('n2', 'fralda', [19, 50], null, { conteudo: 'xixi' }, 'Ícaro'),
-  registro('n1', 'mamada', [19, 20], 20, { lado: 'esquerdo' }, 'Ju'),
 ]
 
 const nada = () => {}
@@ -82,7 +82,8 @@ function TituloDaFigura({ titulo, linha }: { titulo: string; linha: string }) {
   return (
     <div className="tl-titulo">
       <p className="text-titulo-1 font-titulo font-semibold">{titulo}</p>
-      <p className="tl-linha font-titulo font-medium">{linha}</p>
+      {/* O hífen de "quarta-feira" não quebra a linha (o app faz o mesmo no título das telas). */}
+      <p className="tl-linha font-titulo font-medium">{linha.replace(/-/g, '‑')}</p>
     </div>
   )
 }
