@@ -78,10 +78,11 @@ html:has(.in-pagina) .cm-cab-criar {
   text-wrap: pretty;
 }
 
+/* O corpo das seções é o mesmo da abertura das outras faixas (19 px em 390, 22 px em 1440). */
 .cs-corpo {
   margin: 0;
-  font-size: var(--texto-corpo-tamanho);
-  line-height: var(--texto-corpo-entrelinha);
+  font-size: var(--texto-abertura-tamanho);
+  line-height: var(--texto-abertura-entrelinha);
   text-wrap: pretty;
 }
 
@@ -174,6 +175,12 @@ html:has(.in-pagina) .cm-cab-criar {
   /* O corte fica no vão de 20 px entre as duas linhas do h1, abaixo da vírgula da primeira. */
   --corte: calc(var(--topo) + var(--linha) + 11px);
   --fig: clamp(280px, 80vw, 400px);
+  /* A linha do chão fica acima da borda da dobra: as figuras pisam nela e a parede continua embaixo. */
+  --rodape-da-cena: 28px;
+}
+
+.cs-comodo .cs-chao {
+  bottom: var(--rodape-da-cena);
 }
 
 .cs-comodo .cs-noite {
@@ -204,7 +211,7 @@ html:has(.in-pagina) .cm-cab-criar {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: calc(var(--topo) + 3 * var(--linha) + 44px) var(--borda) calc(var(--fig) + 44px);
+  padding: calc(var(--topo) + 3 * var(--linha) + 44px) var(--borda) calc(var(--fig) + var(--rodape-da-cena) + 40px);
 }
 
 .cs-acoes {
@@ -220,7 +227,7 @@ html:has(.in-pagina) .cm-cab-criar {
 
 .cs-avo {
   position: absolute;
-  bottom: 3px;
+  bottom: calc(var(--rodape-da-cena) + 3px);
   left: var(--borda);
   width: calc(var(--fig) * 0.5703);
 }
@@ -228,7 +235,7 @@ html:has(.in-pagina) .cm-cab-criar {
 .cs-pai {
   position: absolute;
   right: calc(var(--borda) + 20px);
-  bottom: 3px;
+  bottom: calc(var(--rodape-da-cena) + 3px);
   height: var(--fig);
   /* O pai olha para quem chega. */
   transform: scaleX(-1);
@@ -256,6 +263,8 @@ html:has(.in-pagina) .cm-cab-criar {
 }
 
 .cs-palco-texto {
+  /* No celular a frase vem antes do aparelho. */
+  order: -1;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -428,7 +437,7 @@ html:has(.in-pagina) .cm-cab-criar {
 .cs-madrugada {
   position: relative;
   overflow: clip;
-  padding-block: 88px 80px;
+  padding-block: 80px 72px;
 }
 
 .cs-mad-quadro {
@@ -474,6 +483,15 @@ html:has(.in-pagina) .cm-cab-criar {
 .cs-mad-ap {
   align-self: center;
   margin-top: 8px;
+}
+
+/* No celular a tela do Hoje é mais curta e mostra só o título e o botão de mel: é ele o assunto. */
+.cs-mad-ap .ap-tela {
+  height: calc(var(--ap-tela) * 1.7);
+}
+
+.cs-mad-ap [data-desde] {
+  display: none;
 }
 
 .cs-mad-chao {
@@ -534,6 +552,16 @@ html:has(.in-pagina) .cm-cab-criar {
   border-top: 1.5px solid var(--color-cacau);
 }
 
+.cs-faq .cm-acordeao-gatilho {
+  font-size: 1.3125rem;
+  line-height: 1.75rem;
+}
+
+.cs-faq .cm-acordeao-resposta {
+  font-size: var(--texto-abertura-tamanho);
+  line-height: var(--texto-abertura-entrelinha);
+}
+
 .cs-faq .cm-acordeao-icone {
   box-sizing: border-box;
   width: 36px;
@@ -573,10 +601,10 @@ html:has(.in-pagina) .cm-cab-criar {
 @media (min-width: 1024px) {
   .in-pagina {
     /* O h1 numa linha só, de lado a lado: o maior tamanho que cabe (71 px em 1440). */
-    --h1: clamp(2.9rem, 4.95vw, 5.4rem);
-    /* A emenda fica onde a frase vira: a margem (3,9 vw) mais a largura de "A rotina do bebê," (7,93 em) e
-       meio espaço. Em 1440: 44% dia, 56% noite. */
-    --costura: calc(3.9vw + 8.09 * var(--h1));
+    --h1: clamp(2.9rem, 4.9vw, 5.4rem);
+    /* A emenda fica onde a frase vira: a margem (3,9 vw), a largura de "A rotina do bebê," (7,93 em) e a
+       folga de 0,28 em (20 px em 1440) que cada metade guarda da emenda. Em 1440: 44% dia, 56% noite. */
+    --costura: calc(3.9vw + 8.21 * var(--h1));
   }
 
   /* Os títulos das faixas grandes: um degrau acima dos outros h2 e abaixo do h1. */
@@ -590,7 +618,8 @@ html:has(.in-pagina) .cm-cab-criar {
   .cs-comodo {
     --alt: clamp(600px, calc(100svh - var(--cm-cabecalho, 88px)), 880px);
     --topo: 40px;
-    --fig: min(calc(var(--alt) - var(--topo) - var(--linha) - 56px), 660px);
+    --rodape-da-cena: 44px;
+    --fig: min(calc(var(--alt) - var(--topo) - var(--linha) - var(--rodape-da-cena) - 52px), 660px);
     height: var(--alt);
   }
 
@@ -612,13 +641,13 @@ html:has(.in-pagina) .cm-cab-criar {
   }
 
   .cs-h1-a {
-    padding-right: 0.16em;
+    padding-right: 0.28em;
     text-align: right;
   }
 
   .cs-h1-b {
     margin-top: 0;
-    padding-left: 0.16em;
+    padding-left: 0.28em;
   }
 
   .cs-avo {
@@ -634,38 +663,41 @@ html:has(.in-pagina) .cm-cab-criar {
   .cs-comodo .cs-frente {
     position: absolute;
     top: calc(var(--topo) + var(--linha));
-    right: calc(5vw + var(--fig) * 0.3194 + 48px);
-    bottom: 0;
-    left: calc(var(--costura) + 56px);
+    right: calc(5vw + var(--fig) * 0.3194 + 32px);
+    bottom: var(--rodape-da-cena);
+    left: calc(var(--costura) + 48px);
     justify-content: center;
     gap: 36px;
-    padding: 0 0 24px;
+    padding: 0 0 16px;
   }
 
   .cs-comodo .cs-lide {
-    max-width: 30rem;
-    font-size: clamp(1.25rem, 1.95vw, 1.75rem);
-    line-height: 1.36;
+    max-width: 32rem;
+    font-size: clamp(1.3rem, 2.1vw, 2rem);
+    line-height: 1.34;
   }
 
   .in-pagina .cs-comodo .cm-botao-mel {
-    min-height: 64px;
-    padding-inline: 36px;
+    min-height: 68px;
+    padding-inline: 40px;
+    font-size: 1.375rem;
+  }
+
+  .cs-comodo .cs-link {
     font-size: 1.25rem;
   }
 
-  /* 2. O palco: as duas paredes de novo, com a emenda no mesmo lugar e a linha do chão na borda de baixo.
-     O aparelho fica no meio da parede do dia; a parede da noite é só letra. */
+  /* 2. O palco: as duas paredes de novo, com a emenda no mesmo lugar. O aparelho fica no meio da parede do
+     dia; a parede da noite é só letra. Sem fio embaixo: a troca de cor já divide. */
   .cs-palco-fixo {
     display: block;
-    height: 720px;
+    height: 736px;
     padding: 0;
     background-color: transparent;
   }
 
   .cs-palco .cs-dia,
-  .cs-palco .cs-noite,
-  .cs-palco .cs-chao {
+  .cs-palco .cs-noite {
     display: block;
   }
 
@@ -673,10 +705,14 @@ html:has(.in-pagina) .cm-cab-criar {
     clip-path: inset(0 0 0 calc(var(--costura) * (1 - var(--avanco, 0))));
   }
 
+  /* O aparelho inteiro, no meio da parede do dia, com folga em cima e embaixo. */
   .cs-palco .cs-ap {
     position: absolute;
-    bottom: 3px;
+    top: 0;
+    bottom: 0;
     left: calc((var(--costura) - 340px) / 2);
+    height: fit-content;
+    margin-block: auto;
   }
 
   /* De 1024 para cima o aparelho do dia volta ao corpo de cacau, sobre o papel. */
@@ -688,6 +724,7 @@ html:has(.in-pagina) .cm-cab-criar {
 
   .cs-palco-texto {
     position: absolute;
+    order: 0;
     top: 0;
     right: var(--borda);
     bottom: 0;
@@ -699,7 +736,7 @@ html:has(.in-pagina) .cm-cab-criar {
   }
 
   .cs-palco-texto .cs-corpo {
-    max-width: 30rem;
+    max-width: 32rem;
   }
 
   .cs-nota {
@@ -708,20 +745,27 @@ html:has(.in-pagina) .cm-cab-criar {
 
   /* 3. A madrugada: uma cena só numa linha de chão de borda a borda. A frase no alto, à esquerda; a mãe e o
      abajur no meio; o aparelho à direita, com o pé dentro do cone de luz. */
+  /* A faixa termina na linha do chão da cena: nada embaixo dela. */
   .cs-madrugada {
-    padding-block: 120px 88px;
+    padding-block: 96px 3px;
   }
 
   .cs-mad-quadro {
     --m: clamp(340px, 33.3vw, 480px);
+    /* A distância da cena até a borda direita do quadro: o aparelho (340) e a folga até o abajur. */
+    --recuo: 428px;
     position: relative;
     display: block;
-    height: 760px;
+    height: 704px;
   }
 
   .cs-mad-texto {
     gap: 20px;
     width: min(30rem, 100%);
+  }
+
+  .cs-mad-texto .cs-lide {
+    max-width: 21rem;
   }
 
   .cs-mad-cena {
@@ -733,16 +777,16 @@ html:has(.in-pagina) .cm-cab-criar {
   }
 
   .cs-mad-traco {
-    right: 348px;
+    right: var(--recuo);
     left: auto;
   }
 
   .cs-luz-abajur {
     clip-path: polygon(
-      calc(100% - 348px - 0.26 * var(--m)) calc(100% - 0.5426 * var(--m)),
-      calc(100% - 348px - 0.07 * var(--m)) calc(100% - 0.5426 * var(--m)),
-      calc(100% - 348px + 0.355 * var(--m)) 100%,
-      calc(100% - 348px - 0.685 * var(--m)) 100%
+      calc(100% - var(--recuo) - 0.26 * var(--m)) calc(100% - 0.5426 * var(--m)),
+      calc(100% - var(--recuo) - 0.07 * var(--m)) calc(100% - 0.5426 * var(--m)),
+      calc(100% - var(--recuo) + 0.355 * var(--m)) 100%,
+      calc(100% - var(--recuo) - 0.685 * var(--m)) 100%
     );
   }
 
@@ -754,8 +798,16 @@ html:has(.in-pagina) .cm-cab-criar {
     margin: 0;
   }
 
+  .cs-mad-ap .ap-tela {
+    height: calc(var(--ap-tela) * 2);
+  }
+
+  .cs-mad-ap [data-desde] {
+    display: flex;
+  }
+
   .cs-mad-chao {
-    bottom: 85px;
+    bottom: 0;
     display: block;
   }
 
@@ -792,7 +844,13 @@ html:has(.in-pagina) .cm-cab-criar {
 
   /* 5. As perguntas. */
   .cs-perguntas {
-    padding-block: 104px;
+    padding-block: 96px 88px;
+  }
+
+  .cs-faq .cm-acordeao-gatilho {
+    min-height: 84px;
+    font-size: 1.625rem;
+    line-height: 2.125rem;
   }
 
   .cs-per-grade {
