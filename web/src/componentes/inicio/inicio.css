@@ -1,933 +1,887 @@
-/* Início (MAT-49c): a composição F1 "Campo de mel" sobre as peças da base (componentes/campo).
-   H-3b: todo espaço entre blocos e entre seções vem dos papéis do web/DESIGN.md (`## Layout`) pelas primitivas
-   (Secao, QuadroLayout, Pilha, Colunas) e pelas variáveis `--espaco-*` e `--texto-*`; nenhuma seção tem margem e
-   as caixas de seções vizinhas se tocam. Só tokens: cores, sombras e gradientes vêm de styles/tokens.css e
-   styles/tema.css. Classes `in-*`. As variáveis `--in-*` abaixo são só contas com os tokens (metade, negativo). */
-:root {
-  /* A babá do fechamento: 150 em 390, 220 em 1440. */
-  --in-arte-fechamento: clamp(150px, 6.667vw + 124px, 220px);
+/* Início, "a casa acesa". Classes `cs-*` (a casa), `tr` (o desenho de traço), `ap` e `tl` (o aparelho e a
+   tela do app dentro dele). Só tokens: as cores vêm de styles/tokens.css.
+
+   As regras da casa:
+   - Dois chãos de parede: o dia é papel com tinta de cacau; a noite é cacau com tinta de papel. O piso do dia
+     é areia e o da noite é o cinza-quente (`texto-2`).
+   - A emenda (`--costura`) é onde a parede da noite começa. Ela sai da largura da primeira metade do h1: a
+     frase atravessa a emenda e cada metade leva a tinta da sua parede.
+   - O mel é luz e ação, nunca chão nem painel: o recorte de luz (porta, abajur, facho) e o botão cheio.
+     Dentro da luz o traço é de cacau.
+   - Sem sombra, sem degradê suave, sem itálico, sem cartão. Os dois tons de um recorte de luz (parede e piso)
+     são duas faixas chapadas.
+   - O movimento só existe em `prefers-reduced-motion: no-preference`; parado, tudo está no lugar e aceso. */
+
+.in-pagina {
+  /* A borda do texto: a mesma do quadro do cabeçalho (1200 no máximo, calha nas janelas estreitas). Em %, para
+     valer a largura da página sem a barra de rolagem; só é usada em caixas da largura da seção. */
+  --borda: max(var(--quadro-calha), (100% - var(--quadro-largura)) / 2);
+  --piso-noite: var(--color-texto-2);
+  /* O h1 da abertura: duas linhas no celular; uma linha só, atravessando a emenda, de 1024 para cima. */
+  --h1: min(2.5rem, 10.6vw);
+  /* A largura de "A rotina do bebê," em Literata 600 com -0,02 em de espaçamento, em em. */
+  --h1-meia: 8.02;
+  /* A unidade do desenho de 1440: as medidas da cena crescem com a janela. */
+  --u: clamp(0.71px, 100vw / 1440, 1.1px);
+  background-color: var(--color-papel);
+  color: var(--color-cacau);
 }
 
-/* Botões do site com 56 px de altura (DESIGN.md 4). O `.alvo-toque` de index.css (44 px) vem depois
-   do `.cm-botao` na mesma camada `components` e o vencia; esta folha não tem camada, então a regra
-   abaixo vence qualquer uma das duas. O link de texto (`cm-botao-texto`, também a pausa dos selos)
-   fica com o alvo de 44 px da base. Fica redundante, e inofensiva, quando a MAT-49e corrigir o
-   `.alvo-toque` em index.css. */
+/* Botões do site com 56 px de altura (DESIGN.md 4); o `.alvo-toque` (44 px) viria depois na mesma camada. */
 .in-pagina .cm-botao:not(.cm-botao-texto, [data-tamanho='app']) {
   min-height: 56px;
 }
 
-/* 1. Abertura -------------------------------------------------------------------------------- */
-/* A seção, o quadro, as colunas 7fr/5fr (vão `midia`) e as pilhas vêm das primitivas (HeroiInicio.tsx). */
-.in-heroi-lide {
-  max-width: 34rem;
+/* Uma ação cheia por dobra: enquanto o botão da abertura está na janela, o "Criar conta" do cabeçalho fica no
+   contorno. É o estado padrão da página (sem script também); a classe `in-acao-fora` devolve o cheio. */
+html:has(.in-pagina):not(.in-acao-fora) .cm-cab-criar {
+  background-color: transparent;
+  color: var(--color-cacau);
 }
 
-.in-heroi-acoes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--espaco-junto) var(--espaco-grupo);
+html:has(.in-pagina) .cm-cab-criar {
+  transition: background-color 160ms ease-out, color 160ms ease-out;
 }
 
-/* O link secundário: sempre sublinhado, para parecer o que é. */
-.in-link-secundario.cm-botao-texto {
-  text-decoration-color: currentColor;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 7px;
-}
-
-.in-link-secundario.cm-botao-texto:hover {
-  text-decoration-thickness: 3px;
-}
-
-/* A cena ocupa a coluna dela (CenaEstudio é um painel de largura cheia). No celular ganha altura
-   num recorte 9:8 centrado (os três aparelhos ficam inteiros) e a primeira dobra de 390 × 844
-   termina nela, inteira, sem meia linha dos números embaixo.
-   Nitidez (POL:RF-02): o @2x tem 1536 × 1024, então a imagem nunca é desenhada com mais de 768 px
-   CSS de largura. Com `object-fit: cover`, a largura desenhada é a maior entre a da caixa e 1,5 × a
-   altura dela: a caixa fica com no máximo 768 de largura e 512 de altura. */
-.in-heroi-cena {
-  max-width: 768px;
-}
-
-.in-heroi-cena .cm-painel {
-  width: auto;
-  margin-inline: 0;
-}
-
-.in-heroi-cena .cm-cena-midia img {
-  aspect-ratio: 9 / 8;
-  object-fit: cover;
-}
-
-@media (min-width: 768px) {
-  .in-heroi-cena .cm-cena-midia img {
-    aspect-ratio: 3 / 2;
-  }
-}
-
-/* No largo, a cena é a coluna de 5fr; o recorte 10:9 mantém os três aparelhos inteiros e a tela de cada um
-   nítida. O h1 segue a escala da base; a segunda linha, inteira em itálico, pode quebrar em duas nas 7fr. */
-@media (min-width: 1100px) {
-  .in-heroi-cena .cm-cena-midia img {
-    aspect-ratio: 10 / 9;
-  }
-}
-
-/* 2 e 3. Números e selos ---------------------------------------------------------------------- */
-/* Uma seção só (`.in-faixa-numeros`): os dois blocos ficam numa pilha com o vão `bloco` (Inicio.tsx). */
-
-/* Números (DESIGN.md 4, `Numeros`): o número lidera, em Literata 64 em 1440 e 40 em 390, e a legenda
-   em Outfit vem embaixo dele. Os fios são de cacau a 20 %. Em toda largura os três formam um bloco só,
-   que abre a faixa dos números e dos selos (POL, devolução 6), com fios em cima e embaixo. No celular
-   (abaixo de 768) os três ficam empilhados, numa coluna, separados por fios horizontais, como pede o
-   DESIGN.md 4; cada item é compacto (`pilha` em cima e embaixo) e a legenda vai no tamanho pequeno.
-   De 768 em diante é a fileira de três presa à grade, cada número na borda esquerda da sua coluna (o
-   primeiro na borda do h1), com os fios verticais ligados aos de cima e de baixo. */
-.in-numeros-lista {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+/* Tipo ------------------------------------------------------------------------------------------ */
+.cs-h1,
+.cs-h2,
+.cs-exibicao {
   margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--cor-fio-suave);
-  border-bottom: 1px solid var(--cor-fio-suave);
-}
-
-.in-numeros-item {
-  padding: var(--espaco-pilha) 0;
-}
-
-.in-numeros-item + .in-numeros-item {
-  border-top: 1px solid var(--cor-fio-suave);
-}
-
-.in-numeros-linha {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--espaco-junto);
-}
-
-/* Número grande: fora da escala (`numero`, web/DESIGN.md; exceção em harmonia-excecoes.json). */
-.in-numeros-valor {
   font-family: var(--fonte-titulo);
-  font-size: clamp(40px, 2.286vw + 31.086px, 64px);
-  line-height: 1;
   font-weight: 600;
-  letter-spacing: -0.01em;
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-.in-numeros-legenda {
-  font-family: var(--fonte-texto);
-  font-size: var(--texto-pequeno-tamanho);
-  line-height: var(--texto-pequeno-entrelinha);
+  font-style: normal;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
-@media (min-width: 768px) {
-  .in-numeros-lista {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .in-numeros-item {
-    padding: var(--espaco-grupo);
-  }
-
-  .in-numeros-item + .in-numeros-item {
-    border-top: 0;
-    border-left: 1px solid var(--cor-fio-suave);
-  }
-
-  .in-numeros-item:first-child {
-    padding-left: 0;
-  }
-
-  .in-numeros-item:last-child {
-    padding-right: var(--espaco-grupo);
-  }
-
-  .in-numeros-legenda {
-    font-size: var(--texto-abertura-tamanho);
-    line-height: var(--texto-abertura-entrelinha);
-  }
+.cs-h1 {
+  font-size: var(--h1);
+  line-height: 1.09;
 }
 
-/* Selos (DESIGN.md 4 e 5). Com movimento, em toda largura, o letreiro da base (60 s, pausa no hover,
-   no foco e pelo botão). Com movimento reduzido a base mostra uma fileira parada que quebra linha e
-   deixava sobra à direita (e, no celular, um selo sozinho): aqui a fileira única ocupa a largura do
-   conteúdo, com os cinco selos esticados por igual e o texto centrado. */
-@media (prefers-reduced-motion: reduce) {
-  /* A lista é um item flex do trilho: sem crescer, ela ficava do tamanho dos selos. */
-  .in-selos .cm-selos-lista {
-    flex: 1 1 auto;
-    flex-wrap: nowrap;
-  }
-
-  .in-selos .cm-selos-lista > li {
-    display: flex;
-    flex: 1 1 auto;
-  }
-
-  .in-selos .cm-selo {
-    box-sizing: border-box;
-    justify-content: center;
-    width: 100%;
-  }
+.cs-h2 {
+  font-size: var(--texto-titulo-1-tamanho);
+  line-height: var(--texto-titulo-1-entrelinha);
 }
 
-/* No celular, com movimento reduzido, a fileira não cabe, e cortada na borda ela não mostra que rola
-   (POL, devolução 6): os selos viram uma grade de 2 colunas de largura igual, com o ícone e o texto
-   à esquerda (o texto quebra em duas linhas quando precisa). Cinco selos deixariam um sozinho na última linha: a grade
-   mostra quatro, e "Sem comparações" sai, porque o bloco dos números logo acima já diz "0 metas ou
-   comparações" (um subconjunto da lista, sem texto novo). */
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-  /* Só a lista lida: a cópia do letreiro continua escondida pela base. */
-  .in-selos .cm-selos-lista:not([aria-hidden='true']) {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--espaco-junto);
-  }
-
-  .in-selos .cm-selos-lista > li:nth-child(2) {
-    display: none;
-  }
-
-  /* Um alinhamento só nos quatro selos: o ícone na borda esquerda e o texto alinhado à esquerda logo
-     ao lado dele, quebre ou não em duas linhas. */
-  .in-selos .cm-selo {
-    justify-content: flex-start;
-    gap: var(--espaco-junto);
-    min-height: 56px;
-    padding: var(--espaco-junto) var(--espaco-pilha);
-    font-size: var(--texto-pequeno-tamanho);
-    line-height: var(--texto-pequeno-entrelinha);
-    text-align: left;
-    white-space: normal;
-    text-wrap: balance;
-  }
-
-  .in-selos .cm-selo svg {
-    width: 20px;
-    height: 20px;
-  }
+.cs-exibicao {
+  font-size: var(--texto-exibicao-tamanho);
+  line-height: var(--texto-exibicao-entrelinha);
 }
 
-/* 4. Troca de turno --------------------------------------------------------------------------- */
-/* O painel de mel (Secao variante `painel`): a caixa externa guarda meio `bloco` e a caixa de cor, `secao` em
-   cima e embaixo e `painel` dos lados. O cartão do turno sobra da borda de baixo da caixa de cor por meio
-   `bloco` (a caixa externa dá esse espaço), então nada cobre a seção seguinte. */
-.in-turno-caixa {
-  --in-sobra: calc(var(--espaco-bloco) / 2);
-  --in-puxa: calc(-1 * (var(--espaco-secao) + var(--in-sobra)));
-  --in-meia-painel: calc(var(--espaco-painel) / -2);
-  /* `cm-com-flutuante` (campo.css) guarda 48 a 96 px de margem embaixo para a sobra do cartão: aqui quem guarda
-     é a caixa externa da Secao, e as seções se tocam. A classe fica pelas regras do cartão no celular. */
-  margin-bottom: 0;
-}
-
-/* As duas metades são a Colunas (SecaoTurno.tsx): 6fr/6fr, vão `midia`, alinhadas ao centro. A primitiva só tem o
-   ponto de quebra 992 e o de hoje é 960: no 960 a mesma variável da primitiva põe as duas metades. */
-@media (min-width: 960px) {
-  .in-turno-grade[data-h~='colunas'] {
-    grid-template-columns: var(--h-colunas);
-  }
-}
-
-/* A coluna da arte empilha o desenho e o cartão, sem que um cubra o outro (POL, devolução 2): o
-   desenho no alto, encostado à direita; o cartão embaixo dele, encostado à esquerda, e a diagonal
-   entre os dois ocupa o meio do painel. O cartão sobra da borda de baixo da caixa pela margem
-   negativa (o respiro da caixa mais a sobra): ele é do fluxo da coluna, não fica solto por cima. */
-.in-turno-texto .cm-lide {
-  max-width: 32rem;
-}
-
-.in-turno-arte .in-revela {
-  align-self: flex-end;
-  width: min(100%, 464px);
-}
-
-.in-turno-arte .cm-ilustracao {
-  width: 100%;
-}
-
-/* O recipiente da M3 (RevelaNaRolagem, DESIGN.md 5) em volta do desenho do turno e da foto da tabela:
-   ocupa a caixa que a mídia ocupava, para a composição não mudar. */
-.in-revela {
+.cs-h2 > span,
+.cs-exibicao > span {
   display: block;
-  width: 100%;
 }
 
-/* O cartão "Desde que você saiu": a lista inteira cabe sem quebrar a hora. A sombra é só a do token
-   (`--sombra-flutuante`, na base). */
-.in-turno-caixa .cm-flutuante {
-  position: relative;
-  inset: auto;
-  align-self: flex-start;
-  width: min(384px, 100%);
-  max-width: none;
-  margin-bottom: var(--in-puxa);
-}
-
-/* No celular o cartão ganha meio `painel` de cada lado da caixa (342 de largura em 390) e a linha do avatar
-   fica mais justa: "Mamada, lado esquerdo" cabe numa linha só (POL, devolução 7). */
-@media (max-width: 767px) {
-  .in-turno-caixa .cm-flutuante {
-    align-self: stretch;
-    width: auto;
-    margin-inline: var(--in-meia-painel);
-  }
-
-  .in-turno .in-cartao-item {
-    grid-template-columns: 36px minmax(0, 1fr) auto;
-  }
-
-  .in-turno .in-avatar {
-    width: 36px;
-    height: 36px;
-  }
-}
-
-/* No largo, duas metades: o texto centrado na altura da arte, e a arte (desenho mais cartão) presa
-   ao pé da caixa, para o cartão sempre sobrar da borda de baixo. As duas colunas ficam de altura
-   parecida (POL:RF-07 b, o texto com pelo menos 58 % da arte): a arte fica mais compacta (o desenho
-   com 320 de largura). A 390 nada disso muda. */
-@media (min-width: 960px) {
-  .in-turno-arte {
-    align-self: end;
-  }
-
-  .in-turno-arte .in-revela {
-    width: min(100%, 320px);
-  }
-}
-
-.in-cartao-titulo {
+.cs-lide {
   margin: 0;
-  font-family: var(--fonte-titulo);
-  font-size: var(--texto-titulo-4-tamanho);
-  line-height: var(--texto-titulo-4-entrelinha);
-  font-weight: 600;
+  font-size: var(--texto-abertura-tamanho);
+  line-height: var(--texto-abertura-entrelinha);
 }
 
-.in-cartao-lista {
-  margin: var(--espaco-junto) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.in-cartao-item {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--espaco-junto);
-  padding: var(--espaco-junto) 0;
-  border-top: 1px solid var(--cor-fio-suave);
-}
-
-.in-cartao-item:first-child {
-  border-top: 0;
-}
-
-.in-cartao-item:last-child {
-  padding-bottom: 0;
-}
-
-.in-avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-pilula);
-  background-color: var(--color-mel);
-  color: var(--color-cacau);
-  font-family: var(--fonte-titulo);
+.cs-corpo {
+  margin: 0;
   font-size: var(--texto-corpo-tamanho);
-  font-weight: 600;
   line-height: var(--texto-corpo-entrelinha);
 }
 
-.in-avatar[data-tom='oliva'] {
-  background-color: var(--color-oliva);
-  color: var(--color-papel);
-}
-
-.in-avatar[data-tom='areia'] {
-  background-color: var(--color-areia);
-  color: var(--color-cacau);
-}
-
-.in-cartao-evento {
-  display: block;
-  font-size: var(--texto-corpo-tamanho);
-  line-height: var(--texto-pequeno-entrelinha);
-  font-weight: 500;
-}
-
-.in-cartao-quem {
-  display: block;
-  color: var(--color-texto-2);
-  font-size: var(--texto-pequeno-tamanho);
-  line-height: var(--texto-pequeno-entrelinha);
-}
-
-.in-cartao-hora {
-  font-size: var(--texto-corpo-tamanho);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums lining-nums;
-}
-
-/* 5. Faixa de cacau --------------------------------------------------------------------------- */
-/* A faixa é um painel (Secao variante `painel`, cor cacau); a caixa de cor guarda o brilho de mel e o
-   recipiente da revelação (M6), como a FaixaCacau da base. */
-.in-faixa-caixa {
-  --in-neg-secao: calc(-1 * var(--espaco-secao));
-  --in-neg-painel: calc(-1 * var(--espaco-painel));
-  position: relative;
-}
-
-/* Texto (5fr) e cena (7fr) são a Colunas (FaixaMadrugada.tsx): vão `midia`, alinhadas ao centro. A primitiva só tem o
-   ponto de quebra 992 e o de hoje é 960: no 960 a mesma variável da primitiva põe as duas colunas. */
-@media (min-width: 960px) {
-  .in-faixa-grade[data-h~='colunas'] {
-    grid-template-columns: var(--h-colunas);
-  }
-}
-
-.in-faixa-texto {
-  max-width: 30rem;
-}
-
-.in-faixa-texto > .cm-botao {
-  align-self: flex-start;
-}
-
-/* No largo (>= 960) a cena é a metade direita da própria faixa: vai até as bordas de cima, da direita
-   e de baixo, e a troca de tom vira a divisão da faixa em duas metades. O recipiente da revelação
-   passa a cobrir a caixa de cor inteira (o padding da caixa vira padding dele), e o raio e o overflow da
-   caixa cortam os cantos. Abaixo de 960 a foto fica na coluna do texto (POL:RF-05: começa no x do título),
-   dentro do padding da caixa, com o raio das fotos da página; embaixo sobra o mesmo espaço de cima. */
-.in-faixa-caixa .cm-faixa-conteudo {
-  margin: var(--in-neg-secao) var(--in-neg-painel);
-  padding: var(--espaco-secao) var(--espaco-painel);
-}
-
-.in-faixa-foto .in-foto {
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  object-position: 50% 45%;
-}
-
-@media (max-width: 959px) {
-  .in-faixa-foto .in-foto {
-    border-radius: var(--radius-painel);
-  }
-
-  /* Empilhado, o brilho de mel da base caía atrás do texto, não de um aparelho, e sujava o cacau
-     (POL, devolução 7): até 960 o painel escuro fica liso. No largo ele fica atrás da cena. */
-  .in-faixa .cm-faixa-brilho {
-    display: none;
-  }
-}
-
-@media (min-width: 960px) {
-  .in-faixa-foto {
-    align-self: stretch;
-    /* A faixa tem pelo menos 480 px de altura: a cena inteira dos tablets cabe no recorte. */
-    min-height: 480px;
-    margin: var(--in-neg-secao) var(--in-neg-painel) var(--in-neg-secao) 0;
-  }
-
-  .in-faixa-foto .in-foto {
-    height: 100%;
-    aspect-ratio: auto;
-  }
-}
-
-/* Foto de cena escrita aqui (sem o painel de mel da CenaEstudio). */
-.in-foto-quadro {
-  display: block;
-}
-
-.in-foto {
-  display: block;
-  width: 100%;
-  height: auto;
-  color: transparent;
-}
-
-/* 6. Tabela ----------------------------------------------------------------------------------- */
-/* A tabela (oliva) e a foto (areia) são dois Cartao na mesma Colunas (SecaoTabela.tsx): o vão `bloco` e o padding
-   `painel` dos dois cartões vêm das primitivas. A tabela fica dentro do cartão de oliva sem painel próprio
-   (`semPainel`), senão o respiro dela (64 a 24) dobraria o padding. */
-
-/* A foto sangra o cartão de areia (o padding do cartão fica, e a foto o cobre pela margem negativa), e o raio do
-   cartão corta os cantos. */
-.in-tabela-foto {
-  --in-neg-painel: calc(-1 * var(--espaco-painel));
-  overflow: hidden;
-}
-
-@media (max-width: 1279px) {
-  .in-tabela-foto .in-revela {
-    width: auto;
-    margin: var(--in-neg-painel);
-  }
-}
-
-/* As três colunas cabem sem rolar de lado em toda largura: o nome do app (uma palavra só, ~8,3em em
-   Literata 600) dita a largura da segunda; "Caderno e mensagens" quebra em duas linhas ("mensagens"
-   ~5,4em); a necessidade fica com o resto. A largura é a do texto, em em pelo tamanho do cabeçalho,
-   mais o respiro dos dois lados: o Tailwind põe `box-sizing: border-box` em tudo, e o respiro entra
-   na largura. */
-.in-tabela-grade {
-  --in-tabela-respiro: 16px;
-}
-
-.in-tabela-grade .cm-tabela {
-  table-layout: fixed;
-}
-
-.in-tabela-grade .cm-tabela td,
-.in-tabela-grade .cm-tabela thead th + th {
-  padding-inline: var(--in-tabela-respiro);
-}
-
-.in-tabela-grade .cm-tabela thead th:nth-child(2) {
-  width: calc(8.8em + 2 * var(--in-tabela-respiro));
-}
-
-.in-tabela-grade .cm-tabela thead th:nth-child(3) {
-  width: calc(5.9em + 2 * var(--in-tabela-respiro));
-}
-
-@media (max-width: 767px) {
-  .in-tabela-grade {
-    --in-tabela-respiro: 10px;
-  }
-}
-
-/* No celular a primeira coluna precisa caber "Sem metas nem" numa linha (senão o "nem" fica sozinho):
-   as duas colunas de marca ficam justas no texto delas e o respiro entre as colunas some. O cartão de oliva
-   mantém o padding `painel` (24 em 390): só o respiro de dentro da tabela cede. A quebra é equilibrada. */
-@media (max-width: 479px) {
-  .in-tabela-grade {
-    --in-tabela-respiro: 0px;
-  }
-
-  /* O cabeçalho desce para `pequeno` (15 px, o menor nível) para "AppMaternidade" caber na coluna justa; as
-     larguras abaixo são em em e acompanham o tamanho. */
-  .in-tabela-grade .cm-tabela thead th {
-    font-size: var(--texto-pequeno-tamanho);
-    line-height: var(--texto-pequeno-entrelinha);
-  }
-
-  .in-tabela-grade .cm-tabela thead th:nth-child(2) {
-    width: calc(8.6em + 2 * var(--in-tabela-respiro));
-  }
-
-  .in-tabela-grade .cm-tabela thead th:nth-child(3) {
-    width: calc(5.6em + 2 * var(--in-tabela-respiro));
-  }
-
-  .in-tabela-grade .cm-tabela tbody th {
-    padding-right: var(--in-tabela-respiro);
-    font-size: var(--texto-pequeno-tamanho);
-    text-wrap: balance;
-  }
-}
-
-/* A marca do produto na tabela: a coluna do AppMaternidade é uma faixa de mel dentro do painel de
-   oliva, do cabeçalho à última linha (cacau sobre mel, 9,17:1; o visto segue a cor do texto). Para a
-   faixa ter os cantos arredondados, a tabela passa ao modelo de bordas separadas, sem espaço entre as
-   células (as bordas da base são só a de baixo e a da esquerda: nada dobra). Os fios dentro do mel são
-   de cacau a 20 %, e os dois fios verticais junto da faixa somem: o mel já separa as colunas. */
-.in-tabela-grade .cm-tabela {
-  border-collapse: separate;
-  border-spacing: 0;
-}
-
-.in-tabela-grade .cm-tabela thead th {
-  padding-top: var(--espaco-pilha);
-}
-
-.in-tabela-grade .cm-tabela tr > :nth-child(2) {
-  border-left-color: transparent;
-  border-bottom-color: var(--cor-fio-suave);
-  background-color: var(--color-mel);
-  color: var(--color-cacau);
-}
-
-.in-tabela-grade .cm-tabela tr > :nth-child(3) {
-  border-left-color: transparent;
-}
-
-.in-tabela-grade .cm-tabela thead th:nth-child(2) {
-  border-start-start-radius: var(--radius-campo);
-  border-start-end-radius: var(--radius-campo);
-}
-
-.in-tabela-grade .cm-tabela tbody tr:last-child > :nth-child(2) {
-  border-end-start-radius: var(--radius-campo);
-  border-end-end-radius: var(--radius-campo);
-}
-
-/* A Colunas (8fr/4fr, vão `bloco`, alinhada ao início) só tem o ponto de quebra 1200, e o de hoje é 1280: de 1200 a
-   1279 a mesma variável da primitiva é trocada por uma coluna só. */
-@media (max-width: 1279px) {
-  .in-tabela-grade[data-h~='colunas'] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* Lado a lado só a partir de 1280: abaixo disso a tabela espremeria a necessidade. A tabela é a coluna
-   larga (8) e cada necessidade cabe numa linha; o linho fica na estreita (4). As duas colunas terminam
-   juntas (POL:RF-07 b, devolução 3): o linho fica preso ao pé da célula e começa na altura do topo da
-   faixa de mel da tabela (o padding do painel de oliva mais a legenda e a margem dela), então a legenda
-   fica sozinha em cima, e o resto da tabela e a foto formam um bloco só. Nitidez (POL:RF-02): a foto é
-   desenhada com 1,5 × a altura do quadro, e o quadro tem no máximo 512 px de altura, então a imagem
-   sai com no máximo 768 px CSS, os 768 do @2x. */
-@media (min-width: 1280px) {
-  .in-tabela-foto {
-    position: relative;
-    align-self: end;
-    height: calc(100% - var(--espaco-painel) - clamp(26px, 0.381vw + 24.514px, 30px) - 24px);
-    max-height: 512px;
-  }
-
-  /* O recipiente da M3 cobre o painel (com a escala ele é o bloco de referência da foto). */
-  .in-tabela-foto .in-revela,
-  .in-tabela-foto .in-foto-quadro {
-    position: absolute;
-    inset: 0;
-  }
-
-  .in-tabela-foto .in-foto {
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 50%;
-  }
-}
-
-/* Títulos ------------------------------------------------------------------------------------- */
-/* A segunda linha de um título é um bloco só dela: numa coluna estreita as duas linhas nunca se juntam nem
-   trocam palavras (o text-wrap: balance age dentro de cada linha). O itálico é só o do h1 (site.css). */
-.in-pagina .cm-segunda-linha {
-  display: block;
-}
-
-/* 7. Citação e depoimentos -------------------------------------------------------------------- */
-/* A citação domina: fica no centro do quadro, sozinha no papel, e a oliva vira só a assinatura dela: uma
-   peça da largura da linha do autor mais o respiro, com o raio de painel (24) como todo o sistema
-   (POL, devolução 3), e alta o bastante (64) para não virar pílula de selo. Papel sobre oliva, 4,68:1. */
-.in-citacao .cm-citacao {
-  display: flex;
-  flex-direction: column;
+.cs-link {
+  display: inline-flex;
   align-items: center;
-  max-width: 56rem;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.in-citacao .cm-citacao-autor {
-  box-sizing: border-box;
-  display: grid;
-  align-content: center;
-  min-height: 64px;
-  max-width: 100%;
-  margin-top: var(--espaco-grupo);
-  padding: var(--espaco-pilha) var(--espaco-grupo);
-  border-radius: var(--radius-painel);
-  background-color: var(--color-oliva);
-  color: var(--color-papel);
+  min-height: 44px;
+  color: inherit;
+  font-size: var(--texto-corpo-tamanho);
   font-weight: 500;
-  text-wrap: balance;
-}
-
-/* Relatos: um grande num cartão de areia, dois menores ao lado (>= 1100) ou embaixo, no papel. A grade é a Colunas
-   7fr/5fr com vão `bloco` nas duas direções (DepoimentosInicio.tsx), e cada relato é um Cartao `li` (o padding
-   `painel` é o da primitiva). Como a Colunas é uma `div` com `role="list"`, o marcador da lista sai aqui. A abertura e a
-   grade ficam em quadros irmãos (o `medio` da abertura e o quadro da grade) numa pilha. */
-.in-relatos-grade {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.in-relato-grande {
-  --in-puxa-arte: calc(var(--espaco-junto) - var(--espaco-painel));
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: var(--espaco-grupo);
-  height: 100%;
-  margin: 0;
-}
-
-/* O relato menor é o cartão sem fundo: o fio de cacau em cima é a borda dele. */
-.in-relatos-menor {
-  border-top: 1px solid var(--color-cacau);
-}
-
-.in-relato-grande blockquote,
-.in-relato blockquote {
-  margin: 0;
-}
-
-.in-relato-grande-texto {
-  margin: 0;
-  font-family: var(--fonte-titulo);
-  font-size: var(--texto-titulo-2-tamanho);
-  line-height: var(--texto-titulo-2-entrelinha);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
-}
-
-.in-relato-grande-pe {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--espaco-pilha);
-}
-
-.in-relato-grande-arte.cm-ilustracao {
-  flex: none;
-  width: clamp(132px, 7.619vw + 102.286px, 212px);
-  margin-bottom: var(--in-puxa-arte);
-}
-
-.in-relato-autor {
-  display: flex;
-  flex-direction: column;
-  font-family: var(--fonte-texto);
-  font-size: var(--texto-pequeno-tamanho);
-  line-height: var(--texto-pequeno-entrelinha);
-}
-
-.in-relato-nome {
-  font-weight: 600;
-}
-
-.in-relato {
-  display: grid;
-  grid-template-columns: 84px minmax(0, 1fr);
-  gap: var(--espaco-grupo);
-  align-items: start;
-  margin: 0;
-}
-
-/* Os desenhos dos relatos menores viram retratos redondos de areia, do mesmo tamanho: o recorte
-   mostra a pessoa com o bebê (o desenho do pai é alto, o do tapete é largo). O padding de 6 px deixa o
-   recorte do desenho concêntrico ao círculo (exceção a listar). */
-.in-relato-arte.cm-ilustracao {
-  box-sizing: border-box;
-  width: 100%;
-  aspect-ratio: 1;
-  padding: 6px;
-  border-radius: 50%;
-  background-color: var(--color-areia);
-  object-fit: cover;
-}
-
-.in-relato-arte[data-ilustracao='pai-colo'] {
-  object-position: 50% 6%;
-}
-
-.in-relato-arte[data-ilustracao='baba-tapete'] {
-  object-position: 30% 50%;
-}
-
-.in-relato-corpo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espaco-pilha);
-}
-
-.in-relato-texto {
-  margin: 0;
-  font-family: var(--fonte-titulo);
-  font-size: var(--texto-abertura-tamanho);
-  line-height: var(--texto-abertura-entrelinha);
-  font-style: italic;
-  font-weight: 500;
-  text-wrap: pretty;
-}
-
-@media (min-width: 1100px) {
-  .in-relatos-grade {
-    grid-template-rows: auto auto;
-  }
-
-  .in-relatos-principal {
-    grid-row: 1 / span 2;
-  }
-
-  .in-relato {
-    grid-template-columns: 112px minmax(0, 1fr);
-  }
-}
-
-/* 8. Perguntas -------------------------------------------------------------------------------- */
-/* A mesma grade dos relatos: no largo (>= 1100) o título fica nas 7fr e a lista nas 5fr (Colunas, em
-   PerguntasInicio.tsx), e a lista começa na mesma borda que a coluna dos relatos menores (os dois com o fio
-   de cacau em cima). */
-
-/* O desenho da avó é a ilustração pequena da seção: o retrato redondo de areia dos relatos, do mesmo
-   tamanho (84 no celular, 112 no largo). Ele abre a cabeça da seção, em cima do título e na mesma
-   borda esquerda (POL, devolução 4: não fica mais solto embaixo); no largo, o alto dele é o alto do
-   fio de cacau da lista. O recorte mostra a avó e o carrinho com o bebê; o padding deixa o recorte do
-   desenho concêntrico ao círculo (exceção a listar). */
-.in-perguntas-arte.cm-ilustracao {
-  box-sizing: border-box;
-  width: 84px;
-  aspect-ratio: 1;
-  padding: 6px;
-  border-radius: 50%;
-  background-color: var(--color-areia);
-  object-fit: cover;
-  object-position: 50% 42%;
-}
-
-@media (min-width: 1100px) {
-  .in-perguntas-arte.cm-ilustracao {
-    width: 112px;
-  }
-}
-
-/* O `Acordeao` da base com as marcas da página: o fio de cacau em cima e embaixo da lista (o mesmo dos
-   relatos menores), o fio fino (cacau a 20 %) entre as linhas, a pergunta sublinhada no hover e o
-   sinal de mais num círculo de 44 px, com traço de 2 px como o peso 600 da pergunta. O giro de 45° da
-   base (150 ms, só de `rotate`) leva o mais ao x; aberta, o círculo fica cacau. */
-.in-faq.cm-acordeao {
-  --in-faq-icone: 44px;
-  --in-faq-sangria: calc(var(--in-faq-icone) + var(--espaco-pilha));
-  border-top: 1px solid var(--color-cacau);
-}
-
-.in-faq .cm-acordeao-item {
-  border-bottom: 1px solid var(--cor-fio-suave);
-}
-
-.in-faq .cm-acordeao-item:last-child {
-  border-bottom-color: var(--color-cacau);
-}
-
-.in-faq .cm-acordeao-gatilho {
-  gap: var(--espaco-pilha);
-  min-height: 80px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-.in-faq .cm-acordeao-gatilho > span {
-  text-wrap: balance;
-}
-
-.in-faq .cm-acordeao-gatilho:focus-visible {
-  outline: 2px solid var(--cor-foco);
-  outline-offset: 2px;
-}
-
-.in-faq .cm-acordeao-gatilho:hover > span {
   text-decoration: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 6px;
 }
 
-/* O círculo de 44 px: 20 de ícone, 1,5 de traço e 10,5 de padding de cada lado (exceção a listar). */
-.in-faq .cm-acordeao-icone {
-  box-sizing: content-box;
-  width: 20px;
-  height: 20px;
-  padding: 10.5px;
-  border: 1.5px solid var(--color-cacau);
-  border-radius: var(--radius-pilula);
-  stroke-width: 2;
+.cs-link:hover {
+  text-decoration-thickness: 3px;
 }
 
-/* Hover: o círculo ganha a areia, na hora (sem transição: o estado muda a cada clique). */
-.in-faq .cm-acordeao-gatilho:hover .cm-acordeao-icone {
+.cs-quadro {
+  box-sizing: border-box;
+  width: min(var(--quadro-largura), 100% - 2 * var(--quadro-calha));
+  margin-inline: auto;
+}
+
+/* O desenho de traço ------------------------------------------------------------------------------ */
+.tr {
+  display: block;
+  aspect-ratio: var(--tr-prop);
+  background-color: currentColor;
+  -webkit-mask: var(--tr-img) center / 100% 100% no-repeat;
+  mask: var(--tr-img) center / 100% 100% no-repeat;
+}
+
+/* A luz: um recorte de mel do tamanho da cena; o que está dentro é redesenhado em cacau. */
+.cs-luz {
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-mel);
+  color: var(--color-cacau);
+}
+
+.cs-cena {
+  position: relative;
+}
+
+.cs-cena-traco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+}
+
+/* As paredes ------------------------------------------------------------------------------------ */
+.cs-comodo,
+.cs-palco-fixo {
+  position: relative;
+  overflow: clip;
+}
+
+.cs-parede {
+  position: absolute;
+  inset: 0;
+}
+
+.cs-dia {
+  background-color: var(--color-papel);
+  color: var(--color-cacau);
+}
+
+.cs-noite {
+  background-color: var(--color-cacau);
+  color: var(--color-papel);
+  --cor-foco: var(--color-mel);
+}
+
+.cs-piso {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  top: var(--chao);
+}
+
+.cs-dia .cs-piso {
   background-color: var(--color-areia);
 }
 
-.in-faq .cm-acordeao-gatilho[aria-expanded='true'] .cm-acordeao-icone {
+.cs-noite .cs-piso {
+  background-color: var(--piso-noite);
+}
+
+.cs-frente {
+  position: relative;
+  z-index: 2;
+  color: var(--color-papel);
+  --cor-foco: var(--color-mel);
+}
+
+/* 1. O cômodo (abertura), no celular ---------------------------------------------------------------
+   A parede do dia é a faixa do topo, com a primeira linha do h1, e uma folha de papel no canto de baixo da
+   cena, com a babá. Todo o resto é noite. A camada da noite é recortada nesse desenho. */
+.cs-comodo {
+  --topo: 28px;
+  --linha: calc(var(--h1) * 1.09);
+  /* O corte fica no vão de 20 px entre as duas linhas do h1, abaixo da vírgula da primeira. */
+  --corte: calc(var(--topo) + var(--linha) + 11px);
+  --cena: 348px;
+  --piso: 64px;
+  --folha: 45%;
+  --chao: calc(100% - var(--piso));
+}
+
+.cs-comodo .cs-noite {
+  clip-path: polygon(
+    0 var(--corte),
+    100% var(--corte),
+    100% 100%,
+    var(--folha) 100%,
+    var(--folha) calc(100% - var(--cena)),
+    0 calc(100% - var(--cena))
+  );
+}
+
+.cs-comodo .cs-h1 {
+  position: absolute;
+  top: var(--topo);
+  right: var(--borda);
+  left: var(--borda);
+}
+
+.cs-h1-a,
+.cs-h1-b {
+  display: block;
+  white-space: nowrap;
+}
+
+.cs-h1-b {
+  margin-top: 20px;
+  /* No celular a segunda metade quebra em duas linhas, as duas já na noite. */
+  white-space: normal;
+}
+
+.cs-comodo .cs-frente {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: calc(var(--topo) + 3 * var(--linha) + 44px) var(--borda) calc(var(--cena) + 36px);
+}
+
+.cs-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
+
+.cs-acao {
+  display: inline-flex;
+}
+
+.cs-baba {
+  position: absolute;
+  bottom: var(--piso);
+  left: 4%;
+  width: calc(var(--folha) - 8%);
+}
+
+.cs-pai {
+  position: absolute;
+  bottom: var(--piso);
+  left: calc(var(--folha) + 13%);
+  height: calc(var(--cena) - var(--piso) - 78px);
+  /* O pai olha para o cômodo aceso, de onde vem a luz. */
+  transform: scaleX(-1);
+}
+
+/* A luz da porta: sai da emenda, sobe pela parede e deita no piso. Dois tons chapados (parede e piso). */
+.cs-luz-porta {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-mel) 0 var(--chao),
+    var(--color-mel-claro) var(--chao) 100%
+  );
+  clip-path: polygon(
+    var(--folha) calc(100% - var(--cena) + 24px),
+    calc(var(--folha) + 42%) calc(100% - var(--cena) + 66px),
+    calc(var(--folha) + 42%) var(--chao),
+    100% 100%,
+    var(--folha) 100%
+  );
+}
+
+/* 2. O palco (a troca de turno), no celular: tudo noite, uma coluna. O aparelho vem primeiro. */
+.cs-palco-fixo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+  padding-top: 56px;
   background-color: var(--color-cacau);
   color: var(--color-papel);
 }
 
-.in-faq .cm-acordeao-resposta {
-  max-width: 40rem;
-  padding: 0 var(--in-faq-sangria) var(--espaco-grupo) 0;
+.cs-palco .cs-dia {
+  display: none;
 }
 
-.in-faq .cm-acordeao-resposta > p {
+.cs-palco .cs-noite {
+  display: contents;
+}
+
+.cs-palco .cs-ap {
+  order: 1;
+}
+
+.cs-palco-texto {
+  order: 2;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  padding-inline: var(--borda);
+}
+
+.cs-maos {
+  order: 3;
+  /* O braço de quem entrega sai da borda esquerda; o de quem recebe sai pela direita. */
+  width: 100%;
+}
+
+.cs-palco .cs-piso {
+  position: static;
+  order: 4;
+  align-self: stretch;
+  height: 56px;
+}
+
+/* O aparelho -------------------------------------------------------------------------------------- */
+.ap {
+  --ap-tela: 320px;
+  --ap-moldura: 10px;
+  box-sizing: content-box;
+  flex: none;
+  width: var(--ap-tela);
+  border: var(--ap-moldura) solid var(--color-cacau);
+  /* 11% da largura de fora; a tela é concêntrica. */
+  border-radius: calc((var(--ap-tela) + 2 * var(--ap-moldura)) * 0.11);
+  background-color: var(--color-cacau);
+}
+
+.ap[data-corpo='noite'] {
+  border-color: var(--piso-noite);
+  background-color: var(--piso-noite);
+}
+
+.ap-tela {
+  height: calc(var(--ap-tela) * 2.1625);
+  overflow: hidden;
+  border-radius: calc((var(--ap-tela) + 2 * var(--ap-moldura)) * 0.11 - var(--ap-moldura));
+  background-color: var(--cor-fundo);
+}
+
+/* A tela do app dentro do aparelho: os componentes do app, na escala de tipo do celular (390). */
+.tl {
+  --text-titulo-1: 2.125rem;
+  --text-titulo-1--line-height: 2.5rem;
+  --text-titulo-3: 1.375rem;
+  --text-titulo-3--line-height: 1.75rem;
+  --text-titulo-4: 1.1875rem;
+  --text-titulo-4--line-height: 1.5625rem;
+  --text-corpo: 1.0625rem;
+  --text-corpo--line-height: 1.625rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 100%;
+  padding: 0 16px 20px;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
   font-family: var(--fonte-texto);
-  font-size: var(--texto-corpo-tamanho);
-  line-height: var(--texto-corpo-entrelinha);
-  text-wrap: pretty;
-}
-
-@media (min-width: 768px) {
-  .in-faq .cm-acordeao-gatilho {
-    min-height: 88px;
-  }
-}
-
-/* 9. Fechamento ------------------------------------------------------------------------------- */
-/* Painel de cacau (Secao variante `painel`), para não se fundir com o rodapé de mel; o primário do cacau é a
-   pílula de mel (cacau sobre mel 9,17:1; no hover inverte). A altura é a do conteúdo mais `secao` em cima e
-   embaixo: o título e o botão ficam na borda esquerda do padding, como o rodapé logo abaixo, e o disco de mel
-   morde a borda de cima do lado direito. O disco sobra da borda de cima da caixa por `secao` (o vão da seção
-   anterior, que tem `secao` de padding embaixo, o guarda); o resto dele entra na caixa (`--in-mordida`). No
-   celular o título começa depois da mordida; do tablet largo em diante o disco ocupa uma coluna própria à
-   direita do título (o título nunca passa por baixo dele). */
-.in-fechamento-caixa {
-  --cor-primario-fundo: var(--color-mel);
-  --cor-primario-texto: var(--color-cacau);
-  --in-mordida: calc(var(--in-arte-fechamento) - var(--espaco-secao));
-  --in-recuo: calc(var(--in-mordida) - var(--espaco-secao) + var(--espaco-grupo));
-  --in-reserva-arte: calc(2 * var(--espaco-painel) + var(--in-arte-fechamento));
-  --in-reserva-conteudo: calc(var(--espaco-painel) + var(--in-arte-fechamento));
-  position: relative;
+  font-size: 1.0625rem;
+  line-height: 1.625rem;
   text-align: left;
 }
 
-.in-fechamento-conteudo {
-  padding-top: var(--in-recuo);
+.tl-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  margin-bottom: -8px;
 }
 
-.in-fechamento-conteudo > .cm-botao {
-  align-self: flex-start;
+.tl-marca {
+  font-family: var(--fonte-titulo);
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-@media (min-width: 960px) {
-  /* A caixa de cor guarda o padding da primitiva (espaco-painel dos lados); a coluna do disco é reservada aqui,
-     no conteúdo, pelo que falta para `--in-reserva-arte` (`--in-reserva-conteudo`). */
-  .in-fechamento-conteudo {
-    padding-top: 0;
-    padding-right: var(--in-reserva-conteudo);
+.tl-titulo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tl-linha {
+  color: var(--cor-texto-2);
+  font-size: 1.0625rem;
+  line-height: 1.5rem;
+}
+
+.tl-bloco {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tl-mamada {
+  margin-top: auto;
+}
+
+.tl p {
+  margin: 0;
+}
+
+.tl ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 3. A madrugada, no celular ------------------------------------------------------------------------ */
+.cs-madrugada,
+.cs-fechamento {
+  background-color: var(--color-cacau);
+  color: var(--color-papel);
+  --cor-foco: var(--color-mel);
+}
+
+.cs-madrugada {
+  padding-block: 72px 80px;
+}
+
+.cs-mad-quadro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.cs-mad-texto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cs-mad-cena {
+  width: min(100%, 340px);
+  margin: 24px auto 0;
+  aspect-ratio: 552 / 599;
+}
+
+/* A luz do abajur: sai da cúpula (à direita do desenho) e abre até o chão. */
+.cs-luz-abajur {
+  clip-path: polygon(74% 50%, 93% 50%, 100% 100%, 6% 100%);
+}
+
+.cs-mad-ap {
+  align-self: center;
+  margin-top: 24px;
+}
+
+/* 4. O caderno, no celular ---------------------------------------------------------------------------- */
+.cs-caderno {
+  position: relative;
+  overflow: clip;
+  background-color: var(--color-areia);
+  color: var(--color-cacau);
+  padding-top: 72px;
+}
+
+.cs-cad-grade {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cs-cad-lista {
+  margin: 0;
+  padding: 0;
+  border-top: 1.5px solid var(--color-cacau);
+  list-style: none;
+}
+
+.cs-cad-lista > li {
+  padding-block: 18px;
+  border-bottom: 1px solid var(--cor-fio-suave);
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-titulo-4-tamanho);
+  font-weight: 500;
+  line-height: var(--texto-titulo-4-entrelinha);
+}
+
+.cs-cad-nota {
+  margin: 0;
+}
+
+.cs-cad-nota blockquote {
+  margin: 0;
+}
+
+.cs-cad-nota p {
+  margin: 0;
+  font-family: var(--fonte-titulo);
+  font-size: var(--texto-titulo-2-tamanho);
+  font-weight: 500;
+  line-height: var(--texto-titulo-2-entrelinha);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.cs-cad-nota figcaption {
+  margin-top: 16px;
+  font-size: var(--texto-corpo-tamanho);
+  line-height: var(--texto-corpo-entrelinha);
+}
+
+.cs-cad-meio {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cs-cad-avo {
+  order: 3;
+  width: 150px;
+  margin-top: 8px;
+}
+
+/* 5. As perguntas -------------------------------------------------------------------------------------- */
+.cs-perguntas {
+  background-color: var(--color-papel);
+  color: var(--color-cacau);
+  padding-block: 72px;
+}
+
+.cs-per-grade {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.cs-faq {
+  border-top: 1.5px solid var(--color-cacau);
+}
+
+.cs-faq .cm-acordeao-icone {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+}
+
+/* 6. O fechamento, no celular -------------------------------------------------------------------------- */
+.cs-fechamento {
+  overflow: clip;
+  padding-top: 72px;
+}
+
+.cs-fec-quadro {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cs-fec-texto {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.cs-fec-cena {
+  align-self: center;
+  width: min(100%, 320px);
+  margin-top: 128px;
+  aspect-ratio: 603 / 399;
+}
+
+/* O facho: vem de cima, de fora da cena, e abre até o tapete. */
+.cs-luz-facho {
+  inset: -45% -12% 0;
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+}
+
+.cs-luz-facho > .cs-cena-traco {
+  /* A cópia em cacau fica na caixa do desenho, e não na do facho (que é maior). */
+  inset: auto 9.68% 0;
+  width: auto;
+}
+
+/* De 1024 para cima: o cômodo de lado a lado ------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .in-pagina {
+    --h1: clamp(2.5rem, 4.3vw, 4.5rem);
+    --costura: calc(var(--borda) + var(--h1-meia) * var(--h1) + 12px);
+  }
+
+  /* 1. O cômodo. */
+  .cs-comodo {
+    --chao: calc(612 * var(--u));
+    height: calc(742 * var(--u));
+  }
+
+  .cs-comodo .cs-noite {
+    clip-path: inset(0 0 0 var(--costura));
+  }
+
+  .cs-comodo .cs-h1 {
+    top: calc(38 * var(--u));
+    right: 0;
+    left: 0;
+    height: calc(var(--h1) * 1.09);
+  }
+
+  .cs-h1-a,
+  .cs-h1-b {
+    position: absolute;
+    top: 0;
+  }
+
+  /* A primeira metade termina 12 px antes da emenda; a segunda começa 12 px depois. */
+  .cs-h1-a {
+    right: calc(100% - var(--costura) + 12px);
+  }
+
+  .cs-h1-b {
+    left: calc(var(--costura) + 12px);
+    margin-top: 0;
+    white-space: nowrap;
+  }
+
+  .cs-baba {
+    bottom: calc(100% - var(--chao));
+    right: calc(100% - var(--costura) + 64 * var(--u));
+    left: auto;
+    width: calc(420 * var(--u));
+  }
+
+  .cs-pai {
+    bottom: calc(100% - var(--chao));
+    left: calc(var(--costura) + 92 * var(--u));
+    height: calc(430 * var(--u));
+  }
+
+  .cs-luz-porta {
+    clip-path: polygon(
+      var(--costura) calc(128 * var(--u)),
+      calc(var(--costura) + 300 * var(--u)) calc(186 * var(--u)),
+      calc(var(--costura) + 300 * var(--u)) var(--chao),
+      calc(var(--costura) + 452 * var(--u)) 100%,
+      var(--costura) 100%
+    );
+  }
+
+  .cs-comodo .cs-frente {
+    position: absolute;
+    right: var(--borda);
+    bottom: calc(100% - var(--chao) + 32 * var(--u));
+    left: calc(var(--costura) + 340 * var(--u));
+    gap: 28px;
+    padding: 0;
+  }
+
+  /* 2. O palco: as duas paredes de novo, com a emenda no mesmo lugar. */
+  .cs-palco-fixo {
+    --chao: 740px;
+    display: block;
+    height: 812px;
+    padding: 0;
+    background-color: transparent;
+  }
+
+  .cs-palco .cs-dia,
+  .cs-palco .cs-noite {
+    display: block;
+  }
+
+  .cs-palco .cs-noite {
+    clip-path: inset(0 0 0 calc(var(--costura) * (1 - var(--avanco, 0))));
+  }
+
+  .cs-palco .cs-piso {
+    position: absolute;
+    height: auto;
+  }
+
+  .cs-palco .cs-ap {
+    position: absolute;
+    right: calc(100% - var(--costura) + 40px);
+    bottom: calc(100% - var(--chao));
+  }
+
+  .cs-maos {
+    position: absolute;
+    top: 36px;
+    right: 0;
+    left: var(--costura);
+    width: auto;
+  }
+
+  .cs-palco-texto {
+    position: absolute;
+    right: var(--borda);
+    bottom: calc(100% - var(--chao) + 36px);
+    left: calc(var(--costura) + 64px);
+    gap: 12px;
+    width: auto;
+    padding: 0;
+  }
+
+  .cs-palco-texto .cs-corpo {
+    max-width: 30rem;
+  }
+
+  /* 3. A madrugada. */
+  .cs-madrugada {
+    padding-block: 104px 112px;
+  }
+
+  .cs-mad-quadro {
+    position: relative;
+    display: block;
+    min-height: 712px;
+  }
+
+  .cs-mad-texto {
+    width: 27%;
+    margin-top: 36px;
+    gap: 16px;
+  }
+
+  .cs-mad-cena {
+    position: absolute;
+    bottom: 0;
+    left: 29.5%;
+    width: 38%;
+    margin: 0;
+  }
+
+  .cs-mad-ap {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    margin: 0;
+  }
+
+  /* 4. O caderno. */
+  .cs-caderno {
+    padding-top: 120px;
+  }
+
+  .cs-cad-grade {
+    display: grid;
+    grid-template-columns: 250px 1.12fr 1fr;
+    column-gap: 64px;
+    align-items: start;
+  }
+
+  .cs-cad-meio {
+    gap: 56px;
+    padding-bottom: 112px;
+  }
+
+  .cs-cad-lista {
+    margin-top: 12px;
+  }
+
+  .cs-cad-lista > li {
+    padding-block: 22px;
+  }
+
+  .cs-cad-avo {
+    order: 0;
+    align-self: end;
+    width: 250px;
+    margin: 0;
+  }
+
+  /* 5. As perguntas. */
+  .cs-perguntas {
+    padding-block: 128px;
+  }
+
+  .cs-per-grade {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    column-gap: 96px;
+    align-items: start;
+  }
+
+  /* 6. O fechamento. */
+  .cs-fechamento {
+    padding-top: 128px;
+  }
+
+  .cs-fec-quadro {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .cs-fec-texto {
+    gap: 40px;
+    padding-bottom: 128px;
+  }
+
+  .cs-fec-cena {
+    flex: none;
+    align-self: flex-end;
+    width: 380px;
+    margin: 0 24px 0 0;
+  }
+
+  /* Em janela larga o facho vem do alto da faixa (o corte é a borda de cima da seção). */
+  .cs-luz-facho {
+    inset: -180% -12% 0;
+    clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
   }
 }
 
-/* O desenho vai num disco de mel: o traço preto nunca fica sobre o cacau. */
-.in-fechamento-disco {
-  position: absolute;
-  z-index: 1;
-  right: var(--espaco-painel);
-  bottom: calc(100% - var(--in-mordida));
-  display: grid;
-  place-items: center;
-  width: var(--in-arte-fechamento);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background-color: var(--color-mel);
+/* Movimento ------------------------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* A luz acende quando a cena entra na janela: um piscar, como interruptor. Até lá, apagada. */
+  .cs-luz[data-interruptor]:not([data-acesa]) {
+    opacity: 0;
+  }
+
+  .cs-luz[data-acesa],
+  .cs-luz-porta {
+    animation: cs-acender 560ms steps(1, end) both;
+  }
+
+  .cs-luz-porta {
+    animation-delay: 900ms;
+  }
+
+  @keyframes cs-acender {
+    0% {
+      opacity: 0;
+    }
+
+    34% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0;
+    }
+
+    66%,
+    100% {
+      opacity: 1;
+    }
+  }
 }
 
-.in-fechamento-arte.cm-ilustracao {
-  width: 76%;
+@media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
+  /* A noite chega: a parede de cacau entra pela direita até a emenda. */
+  .cs-noite-entra {
+    animation: cs-anoitecer 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @keyframes cs-anoitecer {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+
+    to {
+      clip-path: inset(0 0 0 var(--costura));
+    }
+  }
+
+  /* O palco preso: a seção ganha 600 px de rolagem e o palco fica na janela enquanto a noite avança. */
+  .cs-palco[data-preso] {
+    height: calc(812px + 600px);
+  }
+
+  .cs-palco[data-preso] .cs-palco-fixo {
+    position: sticky;
+    top: var(--cm-cabecalho, 88px);
+  }
 }

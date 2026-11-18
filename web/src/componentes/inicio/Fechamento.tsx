@@ -1,38 +1,35 @@
 import { useId } from 'react'
 import { Botao } from '../base/Botao.tsx'
-import { Pilha } from '../base/layout/Pilha.tsx'
-import { Secao } from '../base/layout/Secao.tsx'
-import { Ilustracao } from '../campo/Ilustracao.tsx'
-import { Titulo } from '../campo/Titulo.tsx'
 import { INICIO } from '../../conteudo/textos.ts'
+import { Traco } from './Traco.tsx'
+import { Luz } from './movimentoDaCasa.tsx'
 import './inicio.css'
 
 /**
- * O fechamento: um painel de cacau da altura do conteúdo, com uma frase em papel e um só primário (que
- * no cacau vira a pílula de mel) na borda esquerda, para não se fundir com o rodapé de mel logo abaixo.
- * O bebê no tapete fica num disco de mel que morde a borda de cima do painel, à direita, longe do
- * título e do botão: o traço preto nunca vai sobre o cacau. (A babá no tapete está nos relatos; aqui vai o desenho que sobra, para
- * nenhum se repetir na página.)
+ * O fechamento: a noite de novo, a frase grande em papel e o botão de mel (a ação cheia desta dobra). A bebê
+ * de bruços no tapete fica dentro de um facho de luz: o mesmo desenho, em papel no escuro e em cacau na luz.
  */
 export function Fechamento() {
   const id = useId()
   const { titulo, primario } = INICIO.fechamento
-
   return (
-    <Secao
-      variante="painel"
-      painel="cacau"
-      aria-labelledby={id}
-      className="in-fechamento"
-      classeCaixa="in-fechamento-caixa"
-    >
-      <span className="in-fechamento-disco">
-        <Ilustracao nome="tummy-time" className="in-fechamento-arte" carregamento="eager" />
-      </span>
-      <Pilha vao="grupo" className="in-fechamento-conteudo">
-        <Titulo nivel="h2" id={id} linhas={titulo} />
-        <Botao to={primario.destino}>{primario.rotulo}</Botao>
-      </Pilha>
-    </Secao>
+    <section className="cs-fechamento" aria-labelledby={id} data-h="secao">
+      <div className="cs-quadro cs-fec-quadro">
+        <div className="cs-fec-texto">
+          <h2 id={id} className="cs-exibicao">
+            <span>{titulo[0]}</span> <span>{titulo[1]}</span>
+          </h2>
+          <Botao variante="mel" to={primario.destino}>
+            {primario.rotulo}
+          </Botao>
+        </div>
+        <div className="cs-cena cs-fec-cena">
+          <Traco nome="tummy-time" className="cs-cena-traco" />
+          <Luz className="cs-luz-facho">
+            <Traco nome="tummy-time" decorativo className="cs-cena-traco" />
+          </Luz>
+        </div>
+      </div>
+    </section>
   )
 }
