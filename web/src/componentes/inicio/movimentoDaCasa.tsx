@@ -1,4 +1,4 @@
-import { useRef, useSyncExternalStore, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { useInView } from 'motion/react'
 
 /** Acompanha uma consulta de mídia (largura e altura da janela). Sem `matchMedia`, vale `false`. */
@@ -27,7 +27,13 @@ interface LuzProps {
  */
 export function Luz({ className, children }: LuzProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const emVista = useInView(ref, { amount: 0.35, once: true })
+  // Quem é observada é a cena (o pai do recorte), e não o recorte: o navegador desconta o `clip-path` do
+  // próprio alvo ao medir a interseção, e o cone, que é uma fatia pequena da cena, nunca passaria do limiar.
+  const cena = useRef<HTMLElement | null>(null)
+  useLayoutEffect(() => {
+    cena.current = ref.current?.parentElement ?? null
+  }, [])
+  const emVista = useInView(cena, { amount: 0.5, once: true })
   return (
     <div
       ref={ref}

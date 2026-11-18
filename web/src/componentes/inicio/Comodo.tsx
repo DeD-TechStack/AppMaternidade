@@ -5,13 +5,22 @@ import { INICIO } from '../../conteudo/textos.ts'
 import { Traco } from './Traco.tsx'
 import './inicio.css'
 
+// O h1 parte ao meio na emenda, nas duas linhas: a metade da esquerda fica na parede do dia e a da direita na
+// parede da noite. Lido inteiro, é a promessa de textos.ts ("A rotina do bebê, dividida com carinho.").
+function partir(linha: string, palavras: number): [string, string] {
+  const todas = linha.split(' ')
+  return [todas.slice(0, palavras).join(' '), todas.slice(palavras).join(' ')]
+}
+
 /**
- * A abertura, "a casa acesa": um cômodo com a parede do dia (papel) e a parede da noite (cacau). A emenda
- * entre as duas passa pelo meio do h1: cada metade da frase leva a tinta da parede em que está. De dia, a babá
- * no tapete; do outro lado da emenda, o pai chega e pega a bebê na luz que vem do cômodo aceso.
+ * A abertura, "a casa acesa": um cômodo só, com a parede do dia (papel) e a parede da noite (cacau), e uma
+ * linha de chão que atravessa as duas. A emenda passa pelo meio do h1 e separa as duas figuras: de dia, a babá
+ * no tapete com a bebê; de noite, o pai que chega e pega a bebê no colo. Uma regra de tinta só: o traço e a
+ * letra levam a tinta da parede em que estão (cacau no papel, papel no cacau). O único mel da dobra é o botão.
  *
- * As duas paredes são duas camadas do mesmo tamanho; a da noite é recortada na emenda (`--costura`). O h1 é
- * um só: a cópia da camada da noite é um parágrafo fora da árvore de acessibilidade.
+ * As duas paredes são duas camadas do mesmo tamanho, cada uma com a cena inteira na sua tinta; a da noite é
+ * recortada na emenda (`--costura`). O h1 é um só: a cópia da camada da noite fica fora da árvore de
+ * acessibilidade.
  */
 export function Comodo() {
   const id = useId()
@@ -35,31 +44,31 @@ export function Comodo() {
     }
   }, [])
 
-  const frase = (
-    <>
-      <span className="cs-h1-a">{titulo[0]}</span> <span className="cs-h1-b">{titulo[1]}</span>
-    </>
-  )
+  const linhas = [partir(titulo[0], 2), partir(titulo[1], 1)]
+  const frase = linhas.map(([esquerda, direita], indice) => (
+    <span key={esquerda} className="cs-h1-linha">
+      {indice > 0 ? ' ' : null}
+      <span className="cs-h1-e">{esquerda}</span> <span className="cs-h1-d">{direita}</span>
+    </span>
+  ))
 
   return (
     <section className="cs-comodo" aria-labelledby={id} data-comodo="">
       <div className="cs-parede cs-dia">
-        <div className="cs-piso" />
         <h1 id={id} className="cs-h1">
           {frase}
         </h1>
         <Traco nome="baba-tapete" className="cs-baba" />
+        <span className="cs-chao" />
       </div>
 
-      <div className="cs-parede cs-noite cs-noite-entra">
-        <div className="cs-piso" />
+      <div className="cs-parede cs-noite cs-noite-da-abertura">
         <p className="cs-h1" aria-hidden="true">
           {frase}
         </p>
+        <Traco nome="baba-tapete" decorativo className="cs-baba" />
         <Traco nome="pai-colo" className="cs-pai" />
-        <div className="cs-luz cs-luz-porta" aria-hidden="true">
-          <Traco nome="pai-colo" decorativo className="cs-pai" />
-        </div>
+        <span className="cs-chao" />
       </div>
 
       <div className="cs-frente">

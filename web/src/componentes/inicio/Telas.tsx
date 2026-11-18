@@ -1,12 +1,11 @@
 import { Menu, Moon } from 'lucide-react'
 import { BotaoIniciarMamada } from '../app/BotaoIniciarMamada.tsx'
 import { NOME_SITE } from '../casca/textos.ts'
-import { ParaVoceSaber } from '../rotina/BlocosDoHoje.tsx'
+import { DesdeUltimoRegistro } from '../rotina/BlocosDoHoje.tsx'
 import { diaPorExtenso } from '../rotina/diasDoHistorico.ts'
 import { LinhaDoDia } from '../rotina/LinhaDoDia.tsx'
 import { HISTORICO, HOJE, TITULOS } from '../../conteudo/rotina.ts'
-import { INICIO } from '../../conteudo/textos.ts'
-import type { DetalhesRegistro, Nota, Registro, TipoRegistro } from '../../dados/rotina.tipos.ts'
+import type { DetalhesRegistro, Registro, TipoRegistro } from '../../dados/rotina.tipos.ts'
 
 // O dia das telas do Início: quarta-feira, 18/11/2026, na hora local de quem vê (a tela mostra a hora local,
 // como o app). Os nomes são os da família das linhas do dia a dia (Ju, Ícaro e a avó Carla; a bebê é a Helo).
@@ -59,19 +58,11 @@ const DO_DIA: readonly RegistroDaFigura[] = [
   registro('r3', 'sono', [9, 30], 70, {}, 'Carla'),
 ]
 
-const NOTA_DA_AVO: Nota = {
-  id: 'nota',
-  familiaId: 'familia',
-  bebeId: 'helo',
-  texto: INICIO.citacao.texto,
-  destaqueAte: as(23, 59),
-  criadoPor: 'Carla',
-  criadaEm: as(22, 40),
-  versao: 1,
-  atualizadoEm: as(22, 40),
-  excluidaEm: null,
-  excluidaPor: null,
-}
+// A noite: o que os outros anotaram desde as 19:00, para quem abre o app às 23:10.
+const DA_NOITE: readonly RegistroDaFigura[] = [
+  registro('n2', 'fralda', [19, 50], null, { conteudo: 'xixi' }, 'Ícaro'),
+  registro('n1', 'mamada', [19, 20], 20, { lado: 'esquerdo' }, 'Ju'),
+]
 
 const nada = () => {}
 
@@ -121,7 +112,7 @@ export function TelaHistorico({ noite = false }: { noite?: boolean }) {
 }
 
 /**
- * O Hoje às 23:10, no tema madrugada: a nota da avó em "Para você saber" e, na metade de baixo da tela, o
+ * O Hoje às 23:10, no tema madrugada: o que os outros anotaram desde as 19:00 e, na metade de baixo da tela, o
  * botão de mel de iniciar mamada do app, com a hora da última.
  */
 export function TelaHojeNoite() {
@@ -130,7 +121,13 @@ export function TelaHojeNoite() {
     <div className="tl" data-tela-figura="hoje" data-tema-local="madrugada">
       <BarraDoApp />
       <TituloDaFigura titulo={TITULOS.hoje} linha={HOJE.linhaDoBebe(BEBE, '3 meses')} />
-      <ParaVoceSaber notas={[NOTA_DA_AVO]} autorDe={() => 'Carla'} agora={agora} />
+      <DesdeUltimoRegistro
+        marcoEm={Date.parse(as(19, 0))}
+        registros={DA_NOITE}
+        fuso={FUSO}
+        autorDe={(item) => item.criadoPor ?? ''}
+        agora={agora}
+      />
       <BotaoIniciarMamada aoIniciar={nada} ultima={HOJE.ultimaMamada('19:20', 'Ju')} className="tl-mamada" />
     </div>
   )

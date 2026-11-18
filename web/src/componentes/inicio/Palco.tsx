@@ -13,8 +13,8 @@ const ROTULO_DA_TELA =
 
 /**
  * A troca de turno: o mesmo cômodo, uma dobra abaixo. O aparelho, com o Histórico de verdade, fica de pé na
- * parede do dia, encostado na emenda; do outro lado, na noite, as duas mãos passam o celular (o braço sai da
- * emenda) e a frase fica junto delas.
+ * linha do chão, na parede do dia, encostado na emenda; do outro lado, na noite, as duas mãos passam o celular
+ * (o braço sai da emenda) e a frase fica junto delas.
  *
  * Com movimento, em janela larga e alta, o palco fica preso e a parede da noite avança sobre a do dia conforme
  * a página rola (`--avanco`, de 0 a 1): ao passar pelo aparelho, a tela muda para o tema madrugada do app. Sem
@@ -35,18 +35,18 @@ export function Palco() {
     <section ref={secao} className="cs-palco" aria-labelledby={id} data-preso={preso ? '' : undefined}>
       <motion.div className="cs-palco-fixo" style={estilo}>
         <div className="cs-parede cs-dia" aria-hidden="true">
-          <div className="cs-piso" />
           <Aparelho corpo="dia" className="cs-ap">
             <TelaHistorico />
           </Aparelho>
+          <span className="cs-chao" />
         </div>
 
         <div className="cs-parede cs-noite">
-          <div className="cs-piso" />
           <Aparelho corpo="noite" className="cs-ap" rotulo={ROTULO_DA_TELA}>
             <TelaHistorico noite />
           </Aparelho>
           <Traco nome="maos-celular" className="cs-maos" />
+          <span className="cs-chao" />
         </div>
 
         <div className="cs-frente cs-palco-texto">
