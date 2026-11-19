@@ -7,6 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, wri
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, test } from 'node:test'
+import sharp from 'sharp'
 import { fileURLToPath } from 'node:url'
 import { deflateSync, inflateSync } from 'node:zlib'
 
@@ -630,4 +631,54 @@ test('AST1-I-10 provenance: every served file has a PROVENANCE.md line with name
   checarProveniencia(PASTAS.cenas, camadasServidas(PASTAS.cenas, PASTAS.placas), PASTAS.placas)
   checarProveniencia(PASTAS.molduras, ATIVOS.molduras)
   checarProveniencia(PASTAS.telas, Object.keys(ATIVOS.capturas))
+})
+
+// IMG-RES: physical file dimensions, not density-adjusted HTMLImageElement.naturalWidth.
+// The original capture metadata describes the untouched small files; new tiers name their DPR3 source.
+test('IMG-RES phone tiers retain capture lineage, hash, dimensions and byte budgets without upscaling', async () => {
+  for (const folder of ['casa', 't1i']) {
+    const pasta = PASTA(`telas/${folder}`)
+    const capturas = lerManifesto(join(pasta, 'MANIFESTO.json')).capturas.filter((c) => c.captura_dpr3)
+    assert.equal(capturas.length, folder === 'casa' ? 2 : 3)
+    for (const captura of capturas) {
+      const fonte = captura.captura_dpr3
+      assert.match(fonte.fonte_sha, /^[0-9a-f]{40}$/)
+      assert.equal(fonte.dpr, 3)
+      assert.equal(fonte.toque, true)
+      assert.equal(fonte.png.largura, 1170)
+      assert.equal(fonte.png.altura, Number(fonte.viewport.split('x')[1]) * 3)
+      const novos = captura.servidos.filter((s) => s.fonte === 'captura_dpr3')
+      assert.deepEqual(novos.map((s) => s.largura), [780, 1170])
+      for (const servido of novos) {
+        const arquivo = fileURLToPath(new URL(`../public${servido.arquivo}`, import.meta.url))
+        const bytes = readFileSync(arquivo)
+        const meta = await sharp(bytes).metadata()
+        assert.equal(sha256(bytes), servido.sha256)
+        assert.equal(bytes.length, servido.bytes)
+        assert.deepEqual([meta.width, meta.height], [servido.largura, servido.altura])
+        assert.ok(meta.width <= fonte.png.largura && meta.height <= fonte.png.altura)
+        assert.ok(Math.abs(meta.height - fonte.png.altura * meta.width / fonte.png.largura) <= 0.5)
+        const teto = captura.id === 'Y_ALTA' ? 140000 : captura.id === 'N' ? 100000 : 95000
+        checarTetoCaptura(pasta, servido.arquivo.split('/').at(-1), teto)
+      }
+      checarProveniencia(pasta, novos.map((s) => s.arquivo.split('/').at(-1)))
+    }
+  }
+})
+
+test('IMG-RES vector frames preserve the transparent hole and body colors at the native larger tier', async () => {
+  for (const [tema, cor] of [['dia', [43, 35, 32]], ['noite', [110, 101, 96]]]) {
+    const nome = `moldura-${tema}-1356w.png`
+    const arquivo = join(PASTAS.molduras, nome)
+    const meta = await sharp(arquivo).metadata()
+    assert.deepEqual([meta.width, meta.height], [1356, 2846])
+    assert.equal(meta.hasAlpha, true)
+    const { data, info } = await sharp(arquivo).ensureAlpha().raw().toBuffer({ resolveWithObject: true })
+    const pixel = (x, y) => [...data.subarray((y * info.width + x) * 4, (y * info.width + x) * 4 + 4)]
+    assert.equal(pixel(678, 1423)[3], 0)
+    assert.equal(pixel(0, 0)[3], 0)
+    assert.deepEqual(pixel(18, 1423), [...cor, 255])
+    assert.ok(statSync(arquivo).size <= 26000)
+    checarProveniencia(PASTAS.molduras, [nome])
+  }
 })

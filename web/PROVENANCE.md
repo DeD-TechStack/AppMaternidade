@@ -65,6 +65,20 @@ As ilustrações e as cenas do site são imagens geradas pelo Codex CLI 0.167.0 
 
 ## Capturas de tela do Início
 
+### IMG-RES native-resolution exports (2026-11-19)
+
+No new art or upscaling. Larger scene files use genuine pixels inside the same approved crop. New phone tiers are exports of real 390 CSS px DPR3 demo captures, with the original route, theme, content and viewport crop; their per-file hashes and source PNG dimensions are in `public/telas/{casa,t1i}/PROVENANCE.md` and `MANIFESTO.json`. The small files remain unchanged. Frames are re-rasterized from the original analytic rounded rectangles; see `public/molduras/PROVENANCE.md`.
+
+The following Início candidates are recorded here during Phase A to avoid overwriting HOME-SEAMS's concurrent local provenance update. Phase B consumes its landed provenance and adds these records there before serving them. HOME-SEAMS owns the exact existing M05 1672w and mobile 780w light tiers; their bytes are preserved.
+
+| File (relative to web/) | SHA256 | Bytes | Dimensions | Genuine source and operation |
+|---|---|---|---|---|
+| src/assets/cenas/inicio/m05-sol-390c-1170w.webp | d3cc58f8824972121a1e2fbc066a1dcbd759f684105ab187ee310fcc85fa177f | 43340 | 1170x918 | Approved 1672x941 m05-sol-1672w.webp (0064240ca917e3fda6afebde71d7c59dbd7fae8cd5839e17ae60a2ef73859a65), crop (473,0,1672,941), LANCZOS downscale, WebP q92 method6 |
+| src/assets/cenas/inicio/m06-apagada-900w.webp | 360519d67d98375f0469cdee54c7ae399d75d58e4649af3db1d3a6a9e0c95635 | 31876 | 900x1470 | IMG_DEFECT/out/v5/M06_base_apagada.png (cec1c8bcb515a3379517fb613ece9f93d429845ac0700f3ecd1c49277b57b2f2), native 981x1602, LANCZOS downscale, WebP q92 method6 |
+| public/cenas/inicio/m05-luz-390c-1170w.png | c56fad73e81880a72ca5db67511b6f6b684192e2fdac8ef7ebf430a939d3b834 | 29835 | 1170x918 | Approved m05-luz-1672w.png (d483426564d4ba812fe3e30c2bbb9ceb17e84f07287b74c771d89dedd8d6d89c), crop (473,0,1672,941), alpha-only LANCZOS downscale, original flat honey RGB |
+| public/cenas/inicio/m06-luz-600w.png | 2c4aec41e25f6f23709e19b52556df05b59c10c3289452474a21d39c6743c86a | 12678 | 600x980 | Byte-identical INTQ/HOME-ART-FINISH/entrega/2x/m06-luz-600w.png |
+| public/cenas/inicio/m06-luz-792w.png | 4ebc768240bf9d3776ff715b4723eeb0e0e45239bb83256cdbdcbd8739f15337 | 17499 | 792x1293 | Byte-identical INTQ/HOME-ART-FINISH/entrega/2x/m06-luz-792w.png |
+
 As telas dos celulares do Início são capturas reais do próprio site, não imagens geradas. O registro de cada arquivo (sha256, bytes, tamanho, PNG de origem e linha `CAPTURA_OK`) está em `web/public/telas/casa/PROVENANCE.md`, e o das capturas em `web/public/telas/casa/MANIFESTO.json`.
 
 | Arquivo | Registro |
