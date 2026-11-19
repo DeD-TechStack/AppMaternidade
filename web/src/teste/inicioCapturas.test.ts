@@ -133,7 +133,7 @@ describe('REPH-I-06 real captures: the manifest, the hashes of the served files,
     expect(texto(n)).toContain('21:42')
   })
 
-  it('REPH-I-06 the page uses the entry Y for the Histórico frame and the entry N for the Hoje frame', () => {
+  it('REPH-I-06 the page uses the entry Y_ALTA for the Histórico frame and the entry N for the Hoje frame', () => {
     expect(existsSync(MANIFESTO)).toBe(true)
     const manifesto = JSON.parse(readFileSync(MANIFESTO, 'utf8')) as { capturas: Captura[] }
     const fontes = [join(SRC, 'paginas', 'Inicio.tsx'), ...arquivosDe(join(SRC, 'componentes', 'inicio-casa')), join(SRC, 'conteudo', 'inicio.ts')]
@@ -144,15 +144,17 @@ describe('REPH-I-06 real captures: the manifest, the hashes of the served files,
     const caminhos = (estado: string) =>
       (entrada(manifesto.capturas, estado)?.servidos as Servido[] | undefined)?.map(caminhoDe).filter((c): c is string => c !== null) ?? []
     const usa = (estado: string) => caminhos(estado).some((caminho) => fontes.includes(caminho) || fontes.includes(caminho.replace(/@[12]x(?=\.)/, '')))
-    expect(usa('Y')).toBe(true)
+    // HOME-FINAL: the Histórico frame serves Y_ALTA (same route, theme and rows as Y, taller window).
+    expect(usa('Y_ALTA')).toBe(true)
     expect(usa('N')).toBe(true)
   })
 
   it('REPH-I-06 midia.ts names each capture by the manifest: same src, srcSet files, widths and heights (no guessed size)', async () => {
-    const { CAPTURA_Y, CAPTURA_N } = await import('../componentes/inicio-casa/midia.ts')
+    const { CAPTURA_Y_ALTA, CAPTURA_N } = await import('../componentes/inicio-casa/midia.ts')
     const manifesto = JSON.parse(readFileSync(MANIFESTO, 'utf8')) as { capturas: Captura[] }
+    // HOME-FINAL: the Histórico phone reads Y_ALTA (the original Y capture is no longer served by the page).
     const casos = [
-      { id: 'Y', imagem: CAPTURA_Y },
+      { id: 'Y_ALTA', imagem: CAPTURA_Y_ALTA },
       { id: 'N', imagem: CAPTURA_N },
     ]
     for (const { id, imagem } of casos) {
@@ -175,7 +177,7 @@ describe('REPH-I-06 real captures: the manifest, the hashes of the served files,
     }
   })
 
-  it('REPH-I-06 every file midia.ts serves from /cenas/inicio exists under web/public', async () => {
+  it('REPH-I-06 every file midia.ts serves from web/public exists there; the four scene plates are build-made, from a master', async () => {
     const midia = await import('../componentes/inicio-casa/midia.ts')
     const caminhos = new Set<string>()
     for (const valor of Object.values(midia)) {
@@ -184,8 +186,38 @@ describe('REPH-I-06 real captures: the manifest, the hashes of the served files,
       caminhos.add(imagem.src)
       for (const parte of (imagem.srcSet ?? '').split(',')) if (parte.trim() !== '') caminhos.add(parte.trim().split(/\s+/)[0])
     }
-    expect(caminhos.size).toBeGreaterThan(10)
-    for (const caminho of caminhos) expect(existsSync(join(PUBLICO, caminho.replace(/^\/+/, ''))), caminho).toBe(true)
+    // The plates (M05, M05_390, M06, M04) are vite-imagetools URLs (`/@imagetools/<hash>` in the test run, a hashed
+    // file under /assets in the build): everything else is a file of web/public.
+    const servidos = [...caminhos].filter((caminho) => !caminho.startsWith('/@imagetools/'))
+    expect(servidos.length).toBeGreaterThan(10)
+    for (const caminho of servidos) expect(existsSync(join(PUBLICO, caminho.replace(/^\/+/, ''))), caminho).toBe(true)
+    for (const caminho of servidos) expect(caminho, 'a plate must not be a /cenas/inicio WebP any more').not.toMatch(/\/cenas\/inicio\/.*\.webp$/)
+  })
+
+  it('REPH-I-06 the scene plates: one master each under src/assets, WebP srcSet plus AVIF srcSet of the same widths, the size of the master', async () => {
+    const { M05, M05_390, M06, M04 } = await import('../componentes/inicio-casa/midia.ts')
+    const placas = [
+      { nome: 'M05', imagem: M05, mestre: 'm05-sol-1672w.webp', larguras: [900, 1672], tamanho: [1672, 941], sizes: '(min-width: 1440px) 900px, 62.5vw', src: 900 },
+      { nome: 'M05_390', imagem: M05_390, mestre: 'm05-sol-390c-780w.webp', larguras: [390, 780], tamanho: [780, 612], sizes: '100vw', src: 390 },
+      { nome: 'M06', imagem: M06, mestre: 'm06-apagada-792w.webp', larguras: [300, 396, 600, 792], tamanho: [792, 1293], sizes: '(min-width: 1024px) 395.5px, 300px', src: 396 },
+      { nome: 'M04', imagem: M04, mestre: 'm04-recorte-1200w.webp', larguras: [350, 600, 700, 1200], tamanho: [1200, 870], sizes: '(min-width: 1024px) 600px, 100vw', src: 600 },
+    ]
+    const lista = (srcSet: string | undefined) =>
+      (srcSet ?? '').split(',').map((parte) => {
+        const [url, descritor] = parte.trim().split(/\s+/)
+        return { url, largura: Number(descritor.replace(/w$/, '')) }
+      })
+    for (const { nome, imagem, mestre, larguras, tamanho, sizes, src } of placas) {
+      expect(existsSync(join(SRC, 'assets', 'cenas', 'inicio', mestre)), `${nome}: master ${mestre}`).toBe(true)
+      const webp = lista(imagem.srcSet)
+      const avif = lista(imagem.avif)
+      expect(webp.map((item) => item.largura), `${nome}: webp widths`).toEqual(larguras)
+      expect(avif.map((item) => item.largura), `${nome}: avif widths`).toEqual(larguras)
+      expect(new Set([...webp, ...avif].map((item) => item.url)).size, `${nome}: one distinct URL per format and width`).toBe(larguras.length * 2)
+      expect(webp.find((item) => item.largura === src)?.url, `${nome}: src is the ${src}w file`).toBe(imagem.src)
+      expect([imagem.largura, imagem.altura], `${nome}: size of the master`).toEqual(tamanho)
+      expect(imagem.sizes, `${nome}: sizes`).toBe(sizes)
+    }
   })
 
   it('REPH-I-06 the frames are ASSET-1 PNG rasters under web/public/molduras with the size midia.ts states (678 x 1423)', async () => {

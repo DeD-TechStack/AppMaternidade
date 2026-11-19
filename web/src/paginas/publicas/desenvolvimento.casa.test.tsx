@@ -25,6 +25,12 @@ import '../../teste/setup.ts'
 
 const ROTA = '/desenvolvimento'
 
+// As placas de cena saem do vite-imagetools (um mestre por vaga em src/assets/cenas/desenvolvimento): no teste a URL é
+// `/@imagetools/<hash>`, no build é um arquivo com hash em /assets. Confere-se a forma, as larguras e as fontes AVIF.
+const URL_GERADA = /^\/@imagetools\/[\w-]+$/
+const larguras = (srcset: string | null) =>
+  (srcset ?? '').split(',').map((parte) => Number(parte.trim().split(/\s+/)[1]?.replace(/w$/, '')))
+
 function bandas(container: HTMLElement): HTMLElement[] {
   return [...container.querySelectorAll<HTMLElement>('main > [data-casa] > *')]
 }
@@ -167,6 +173,18 @@ describe('as seis fases e as fontes (todas a vista)', () => {
     }
   })
 
+  it('a faixa de idade é uma etiqueta plana (um p, nunca botão nem link), uma por item', () => {
+    const { container } = renderizarRota(ROTA)
+    for (const item of [TUMMY_TIME, MARCOS]) {
+      const raiz = container.querySelector<HTMLElement>(`[data-item="${item.id}"]`)!
+      const etiquetas = [...raiz.querySelectorAll('[data-etiqueta]')]
+      expect(etiquetas).toHaveLength(1)
+      expect(etiquetas[0].tagName).toBe('P')
+      expect(etiquetas[0].textContent).toBe(`${ROTULOS_FONTES.faixa} ${item.faixa}`)
+      expect(etiquetas[0].closest('a, button, .cm-botao')).toBeNull()
+    }
+  })
+
   it('a ordem de leitura do tummy time é a do deck 2.3: resumo, faixa, três partes, tabela, sem meta, quarta parte, fontes', () => {
     const { container } = renderizarRota(ROTA)
     const texto = container.querySelector('#tummy-time')!.textContent!
@@ -211,19 +229,31 @@ describe('DESENV-I-06 imagens (as três vagas fechadas)', () => {
     expect(container.querySelector('[data-cena-heroi]')).toBeNull()
     expect(cena.getAttribute('alt')).toBe(D.altCena1)
     expect(cena.getAttribute('src')).toBe(CENA_ABERTURA.src)
-    expect(cena.getAttribute('src')).toContain('/cenas/desenvolvimento/m04-heroi-1100w.webp')
-    expect(cena.getAttribute('srcset')).toContain('m04-heroi-1100w.webp 1100w')
-    expect(cena.getAttribute('srcset')).toContain('m04-heroi-1672w.webp 1672w')
+    expect(cena.getAttribute('src')).toMatch(URL_GERADA)
+    expect(larguras(cena.getAttribute('srcset'))).toEqual([1100, 1672])
+    expect(cena.getAttribute('srcset')).toContain(cena.getAttribute('src')!)
+    expect(cena.getAttribute('sizes')).toBe('(min-width: 1100px) min(1100px, 76.39vw), 100vw')
     expect(cena.getAttribute('width')).toBe('1672')
     expect(cena.getAttribute('height')).toBe('941')
     expect(cena.getAttribute('fetchpriority')).toBe('high')
     expect(cena.getAttribute('loading')).not.toBe('lazy')
-    const fonte = cena.parentElement!.querySelector('source')!
-    expect(fonte.getAttribute('media')).toBe('(max-width: 767px)')
-    expect(fonte.getAttribute('srcset')).toContain('m04-heroi-390c-390w.webp 390w')
-    expect(fonte.getAttribute('srcset')).toContain('m04-heroi-390c-780w.webp 780w')
-    expect(fonte.getAttribute('width')).toBe(String(CENA_ABERTURA_RECORTE.largura))
-    expect(fonte.getAttribute('height')).toBe(String(CENA_ABERTURA_RECORTE.altura))
+    // O AVIF vem antes do WebP de cada caso: o recorte (com `media`), depois a placa larga (sem `media`), e só então a <img>.
+    const fontes = [...cena.parentElement!.querySelectorAll('source')]
+    expect(fontes.map((f) => [f.getAttribute('type'), f.getAttribute('media')])).toEqual([
+      ['image/avif', '(max-width: 767px)'],
+      [null, '(max-width: 767px)'],
+      ['image/avif', null],
+    ])
+    for (const fonte of fontes.slice(0, 2)) {
+      expect(larguras(fonte.getAttribute('srcset'))).toEqual([390, 780])
+      expect(fonte.getAttribute('sizes')).toBe('100vw')
+      expect(fonte.getAttribute('width')).toBe(String(CENA_ABERTURA_RECORTE.largura))
+      expect(fonte.getAttribute('height')).toBe(String(CENA_ABERTURA_RECORTE.altura))
+    }
+    expect([CENA_ABERTURA_RECORTE.largura, CENA_ABERTURA_RECORTE.altura]).toEqual([780, 476])
+    expect(larguras(fontes[2].getAttribute('srcset'))).toEqual([1100, 1672])
+    expect(fontes[2].getAttribute('sizes')).toBe(cena.getAttribute('sizes'))
+    expect(fontes[2].nextElementSibling).toBe(cena)
   })
 
   it('DE-S2: a captura sob a moldura do dia, com o alt do deck e o tamanho do maior arquivo', () => {
@@ -247,11 +277,20 @@ describe('DESENV-I-06 imagens (as três vagas fechadas)', () => {
     const { container } = renderizarRota(ROTA)
     const familia = container.querySelector('#ideias img')!
     expect(familia.getAttribute('alt')).toBe(D.altCena2)
-    expect(familia.getAttribute('src')).toContain('/cenas/desenvolvimento/m12-familia-390w.webp')
-    expect(familia.getAttribute('srcset')).toContain('m12-familia-390w.webp 390w')
-    expect(familia.getAttribute('srcset')).toContain('m12-familia-585w.webp 585w')
+    expect(familia.getAttribute('src')).toMatch(URL_GERADA)
+    expect(larguras(familia.getAttribute('srcset'))).toEqual([390, 585])
+    expect(familia.getAttribute('srcset')).toContain(familia.getAttribute('src')!)
+    expect(familia.getAttribute('sizes')).toBe('(min-width: 960px) 390px, 350px')
     expect(familia.getAttribute('width')).toBe(String(CENA_FAMILIA.largura))
     expect(familia.getAttribute('height')).toBe(String(CENA_FAMILIA.altura))
+    expect([CENA_FAMILIA.largura, CENA_FAMILIA.altura]).toEqual([585, 632])
+    // O AVIF de 390 e 585 vai no DOM, numa <source> da <picture> que envolve a <img>.
+    const fonteAvif = container.querySelector('#ideias picture source[type="image/avif"]')!
+    expect(fonteAvif).not.toBeNull()
+    expect(larguras(fonteAvif.getAttribute('srcset'))).toEqual([390, 585])
+    expect(fonteAvif.getAttribute('sizes')).toBe(familia.getAttribute('sizes'))
+    expect(fonteAvif.nextElementSibling).toBe(familia)
+    expect(familia.parentElement?.tagName).toBe('PICTURE')
     expect(familia.getAttribute('loading')).toBe('lazy')
     expect(familia.getAttribute('decoding')).toBe('async')
   })
@@ -376,5 +415,41 @@ describe('DESENV-I-10 e I-12 o CSS da página: sem visual antigo e sem movimento
       const soltos = [...texto.matchAll(/>\s*([^<>{}\n]*[A-Za-zÀ-ÿ][^<>{}\n]*)\s*</g)].map((m) => m[1].trim()).filter(Boolean)
       expect(soltos, nome).toEqual([])
     }
+  })
+})
+
+// Janela baixa (adendo 2, linha 9): o jsdom não faz layout, então aqui só a ordem do DOM e a presença das regras.
+// Que o botão inteiro cabe na primeira tela (bottom <= innerHeight) só se vê nas capturas de 844x390, 667x375,
+// 500x300 e 1440x700.
+describe('janela baixa: h1, frase e botão na primeira tela', () => {
+  it('na abertura, o h1, a frase e o botão principal vêm antes da cena no DOM', () => {
+    const { container } = renderizarRota(ROTA)
+    const abertura = bandas(container)[0]
+    const cena = abertura.querySelector('picture')!
+    const antes = (no: Element) => (no.compareDocumentPosition(cena) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+    expect(antes(within(abertura).getByRole('heading', { level: 1 }))).toBe(true)
+    expect(antes(within(abertura).getByText(D.lede))).toBe(true)
+    expect(antes(within(abertura).getByRole('link', { name: D.cta1 }))).toBe(true)
+  })
+
+  it('o CSS traz a paisagem baixa (duas colunas, a placa pela altura) e a estreita baixa, medidas em svh', () => {
+    const texto = css.map((a) => a.texto).join('\n')
+    expect(texto).toMatch(/@media \(max-width: 899px\) and \(min-width: 521px\) and \(max-height: 520px\)/)
+    expect(texto).toMatch(/@media \(max-width: 520px\) and \(max-height: 520px\)/)
+    expect(texto).toMatch(/100svh/)
+  })
+
+  // Celular em pé (R1): o aparelho vem logo depois do botão, antes do link, do aviso e da legenda. A geometria real
+  // (a tela com 240 px ou mais acima da dobra em 390x844) só se mede no navegador (.oc/geo.mjs), não aqui.
+  it('estreita e não baixa: cena, h1, frase, botão, aparelho, e depois link, aviso e legenda (ordem da grade)', () => {
+    const texto = css.map((a) => a.texto).join('\n')
+    const bloco = texto.match(/@media \(max-width: 899px\) and \(min-height: 521px\) \{([\s\S]*?)\n\}/)
+    expect(bloco, 'bloco da estreita não baixa').not.toBeNull()
+    const linha = (seletor: string) => {
+      const achado = bloco![1].match(new RegExp(`${seletor.replace(/[.*+?^${}()|[\]\\>]/g, '\\$&')} \\{[^}]*?grid-row: (\\d+);`))
+      return achado === null ? -1 : Number(achado[1])
+    }
+    const ordem = ['.dc-cena', '.dc-h1', '.dc-lede', '.dc-acoes > .cm-botao', '.dc-moldura', '.dc-link', '.dc-aviso', '.dc-nota > [data-legenda]'].map(linha)
+    expect(ordem).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
   })
 })

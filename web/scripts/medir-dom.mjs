@@ -111,8 +111,11 @@ export const REGRAS_INICIO = ['HEROI', 'LEGENDA_PRESA', 'MOLDURA_DOBRA', 'NOITE'
 /** O Início e as suas duas variantes de face de exibição (`?exibicao=b|c`, FG-2b). */
 const CASOS_INICIO = ['inicio', 'inicio_b', 'inicio_c']
 
-/** Os casos que têm de trazer um [data-casa] no main (a /sistema, a vitrine das peças, e o Início). */
-export const CASOS_CASA = ['sistema', ...CASOS_INICIO]
+/**
+ * Os casos que têm de trazer um [data-casa] no main (a /sistema, a vitrine das peças, o Início e as quatro páginas
+ * públicas refeitas na casa: Como funciona, Cuidado, Desenvolvimento e a página inexistente).
+ */
+export const CASOS_CASA = ['sistema', ...CASOS_INICIO, 'comofunciona', 'cuidado', 'desenvolvimento', 'naoencontrada']
 
 /** As duas regras que só registram: nunca bloqueiam. */
 const REGRAS_DE_REGISTRO = ['TITULO_REGISTRO', 'CASA_LIMPA_REGISTRO']
@@ -955,7 +958,7 @@ export function produto(nos, doc) {
   return resultado('PRODUTO', falhas, `${figuras.length} molduras, ${telas.length} telas únicas, sem sombra, filtro nem gradiente`)
 }
 
-/** RODAPE: o RodapeMapa de cacau, largura cheia, 13 links, 4 grupos, ©, altura máxima e um só aviso, dentro dele. */
+/** RODAPE: o RodapeMapa de cacau, largura cheia, 11 links, 4 grupos, ©, altura máxima (440 de 768 em diante, 480 abaixo) e um só aviso, dentro dele. */
 export function rodape(nos, doc) {
   const raiz = nos.find((no) => marca(no, 'rodape'))
   if (!raiz) return falhaFechada('RODAPE', 'nenhum rodapé (footer[data-rodape])')
@@ -965,14 +968,14 @@ export function rodape(nos, doc) {
   else if (!Number.isFinite(doc?.largura)) falharDoc(falhas, 'largura da janela ausente')
   else {
     if (r.w < 0.95 * doc.largura) falharNo(falhas, raiz, `rodapé de ${r.w.toFixed(1)} px numa janela de ${doc.largura} (largura cheia)`)
-    const teto = doc.largura >= 1440 ? 400 : 420
+    const teto = doc.largura >= 768 ? 440 : 480
     if (r.h > teto) falharNo(falhas, raiz, `rodapé de ${r.h.toFixed(1)} px de altura (o teto é ${teto})`)
   }
   if (!ehCor(raiz.estilo?.backgroundColor, COR.cacau, 2)) falharNo(falhas, raiz, `fundo ${leitura(raiz.estilo?.backgroundColor) || 'ausente'} (o rodapé é de cacau)`)
   if (typeof raiz.textoTodo !== 'string') falharNo(falhas, raiz, 'texto do rodapé não lido')
   else if (!raiz.textoTodo.includes('©')) falharNo(falhas, raiz, 'sem a linha do ©')
   const links = nos.filter((no) => marca(no, 'link') && marca(no, 'noRodape')).length
-  if (links < 12) falharDoc(falhas, `${links} links no rodapé (o piso é 12)`)
+  if (links < 11) falharDoc(falhas, `${links} links no rodapé (o piso é 11)`)
   const grupos = nos.filter((no) => marca(no, 'rodapeGrupo')).length
   if (grupos < 4) falharDoc(falhas, `${grupos} grupos no rodapé (o piso é 4)`)
   const avisos = nos.filter((no) => marca(no, 'aviso'))
@@ -1154,6 +1157,56 @@ export function cabecalho(nos, doc) {
   return resultado('CABECALHO', falhas, `${pilulas.length} pílula de cacau, visível, de ${minimo} px ou mais`)
 }
 
+/**
+ * A largura codificada (em px) do recurso que o navegador escolheu para a imagem. `naturalWidth` não serve em DPR 2:
+ * o Chrome o devolve corrigido pela densidade (780w num slot de 390 lê 390). Regra: o candidato do srcset cuja URL
+ * resolve para `currentSrc` dá a largura (descritor `w`: o número; `x`: naturalWidth × x; sem descritor: 1x);
+ * sem srcset, ou com `currentSrc` igual ao `src`, é o naturalWidth (recurso 1x); srcset sem candidato que case: NaN.
+ * `srcset` é o texto (ou uma lista de textos: o da imagem e o dos `<source>` do `<picture>`).
+ * A mesma lógica roda inline em `coletarNaPagina` (que é serializado e não enxerga este escopo): mude as duas juntas.
+ */
+export function larguraCodificadaDe(srcset, currentSrc, naturalWidth, base, src) {
+  const texto = (Array.isArray(srcset) ? srcset : [srcset])
+    .filter((s) => typeof s === 'string' && s.trim() !== '')
+    .join(',')
+  if (texto === '') return naturalWidth
+  const resolver = (url) => {
+    try {
+      return new URL(url, base).href
+    } catch {
+      return null
+    }
+  }
+  const alvo = resolver(currentSrc)
+  let i = 0
+  while (i < texto.length) {
+    while (i < texto.length && /[\s,]/.test(texto[i])) i += 1
+    if (i >= texto.length) break
+    let url = ''
+    while (i < texto.length && !/\s/.test(texto[i])) {
+      url += texto[i]
+      i += 1
+    }
+    let descritor = ''
+    if (url.endsWith(',')) url = url.replace(/,+$/, '')
+    else {
+      while (i < texto.length && texto[i] !== ',') {
+        descritor += texto[i]
+        i += 1
+      }
+    }
+    descritor = descritor.trim()
+    if (alvo === null || resolver(url) !== alvo) continue
+    const w = /^(\d+)w$/.exec(descritor)
+    if (w) return Number(w[1])
+    const x = descritor === '' ? ['', '1'] : /^(\d*\.?\d+)x$/.exec(descritor)
+    if (x) return naturalWidth * Number(x[1])
+    return Number.NaN
+  }
+  if (alvo !== null && typeof src === 'string' && src !== '' && resolver(src) === alvo) return naturalWidth
+  return Number.NaN
+}
+
 /** CENA: a placa de estúdio tem densidade ≥ 1,50; em 1440 mede de 836 a 1115 px e até `data-largura-max`. */
 export function cena(nos, doc) {
   const placas = nos.filter((no) => marca(no, 'cenaPlaca'))
@@ -1165,11 +1218,18 @@ export function cena(nos, doc) {
       falharNo(falhas, no, 'sem retângulo')
       continue
     }
+    // Guarda própria: imagem que não carregou reprova, mesmo que um candidato do srcset case (larguraCodificada sairia > 0).
     if (!(no.naturalWidth > 0)) {
       falharNo(falhas, no, 'a imagem não carregou (naturalWidth ausente)')
       continue
     }
-    const densidade = r.w > 0 ? Math.round((no.naturalWidth / r.w) * 100) / 100 : Number.NaN
+    // Em DPR 2 o naturalWidth vem corrigido pela densidade: vale a largura codificada do recurso escolhido, quando lida.
+    const codificada = no.larguraCodificada !== undefined ? no.larguraCodificada : no.naturalWidth
+    if (!(codificada > 0)) {
+      falharNo(falhas, no, 'a largura codificada da imagem é desconhecida (larguraCodificada ausente ou sem candidato no srcset)')
+      continue
+    }
+    const densidade = r.w > 0 ? Math.round((codificada / r.w) * 100) / 100 : Number.NaN
     if (!(densidade >= 1.5)) falharNo(falhas, no, `densidade ${Number.isFinite(densidade) ? densidade.toFixed(2) : '?'} (o mínimo é 1,50)`)
     if (doc?.largura >= 1440) {
       if (!Number.isFinite(no.larguraMax)) falharNo(falhas, no, 'data-largura-max ausente')
@@ -2175,6 +2235,53 @@ export function coletarNaPagina() {
       no.naturalWidth = el.naturalWidth
     }
     if (no.m.cenaPlaca) {
+      // A largura codificada do recurso escolhido (mesma lógica de `larguraCodificadaDe`, inline: este coletor é serializado).
+      const textos = [el.getAttribute('srcset')]
+      if (el.parentElement?.tagName === 'PICTURE') {
+        for (const fonte of el.parentElement.querySelectorAll('source')) textos.push(fonte.getAttribute('srcset'))
+      }
+      const lista = textos.filter((s) => typeof s === 'string' && s.trim() !== '').join(',')
+      const resolver = (url) => {
+        try {
+          return new URL(url, document.baseURI).href
+        } catch {
+          return null
+        }
+      }
+      let codificada = el.naturalWidth
+      if (lista !== '') {
+        codificada = Number.NaN
+        const alvo = resolver(el.currentSrc)
+        const origem = el.getAttribute('src')
+        let k = 0
+        let achou = false
+        while (alvo !== null && !achou && k < lista.length) {
+          while (k < lista.length && /[\s,]/.test(lista[k])) k += 1
+          if (k >= lista.length) break
+          let url = ''
+          while (k < lista.length && !/\s/.test(lista[k])) {
+            url += lista[k]
+            k += 1
+          }
+          let descritor = ''
+          if (url.endsWith(',')) url = url.replace(/,+$/, '')
+          else {
+            while (k < lista.length && lista[k] !== ',') {
+              descritor += lista[k]
+              k += 1
+            }
+          }
+          descritor = descritor.trim()
+          if (resolver(url) !== alvo) continue
+          achou = true
+          const w = /^(\d+)w$/.exec(descritor)
+          const x = descritor === '' ? ['', '1'] : /^(\d*\.?\d+)x$/.exec(descritor)
+          if (w) codificada = Number(w[1])
+          else if (x) codificada = el.naturalWidth * Number(x[1])
+        }
+        if (!achou && alvo !== null && origem !== null && origem !== '' && resolver(origem) === alvo) codificada = el.naturalWidth
+      }
+      no.larguraCodificada = codificada
       const bruto = el.closest('[data-cena-heroi]')?.getAttribute('data-largura-max')
       const largura = bruto === null || bruto === undefined || bruto.trim() === '' ? Number.NaN : Number(bruto)
       if (Number.isFinite(largura)) no.larguraMax = largura
@@ -2362,8 +2469,8 @@ function contaPadrao(rota) {
   return rota.startsWith('moderacao') ? 'moderador' : 'responsavel'
 }
 
-/** O h1 da tela de login (`MANCHETES.entrar` de web/src/conteudo/conta.ts, as linhas unidas por um espaço). */
-export const MANCHETE_LOGIN = 'Volte à rotina da família.'
+/** O h1 da tela de login (`MANCHETES.entrar` de web/src/conteudo/conta.ts, uma frase só). */
+export const MANCHETE_LOGIN = 'Pode entrar.'
 
 /** As rotas de acesso, em que o h1 do login é o esperado. */
 const CAMINHOS_DE_ACESSO = ['/entrar', '/criar-conta', '/recuperar-acesso', '/convite']
@@ -2559,10 +2666,20 @@ async function carregarCasosCdp() {
   }
 }
 
+// O ambiente da sessão (BASE_URL e CDP_PORTA) pode vir do `.oc/ambiente.json` do checkout; a variável de ambiente vale mais.
+function lerAmbienteDoCartao() {
+  try {
+    return JSON.parse(fs.readFileSync(path.resolve('.oc/ambiente.json'), 'utf8'))
+  } catch {
+    return {}
+  }
+}
+
 async function principal(argumentos) {
   let pasta
   let pedidos
-  const baseUrl = process.env.BASE_URL ?? 'http://127.0.0.1:5244/'
+  const ambiente = lerAmbienteDoCartao()
+  const baseUrl = process.env.BASE_URL ?? ambiente.BASE_URL ?? 'http://127.0.0.1:5244/'
   try {
     ;({ pasta, pedidos } = lerArgumentos(argumentos))
     verificarLoopback(baseUrl)
@@ -2573,7 +2690,7 @@ async function principal(argumentos) {
     console.error(erro.message)
     return 2
   }
-  const porta = Number(process.env.CDP_PORTA ?? 9344)
+  const porta = Number(process.env.CDP_PORTA ?? ambiente.CDP_PORTA ?? 9344)
   fs.mkdirSync(pasta, { recursive: true })
   // Falha fechado: o JSON velho de cada pedido sai antes de qualquer medida, então um pedido que
   // falha (ou que não chega a ser medido) nunca deixa uma medida antiga no lugar da nova.

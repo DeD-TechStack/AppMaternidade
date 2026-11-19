@@ -2254,9 +2254,9 @@ describe('MED-AUTH:RF-04 caminhoEsperado e verificarPagina', () => {
     assert.throws(() => medir.rotasDosPedidos([{ caso: 'ruim', tema: 'claro', largura: 1, altura: 1 }], casos), /caminho inválido/)
   })
 
-  it('MANCHETE_LOGIN é MANCHETES.entrar de web/src/conteudo/conta.ts, unida por um espaço', async () => {
+  it('MANCHETE_LOGIN é MANCHETES.entrar de web/src/conteudo/conta.ts', async () => {
     const { MANCHETES } = await import('../src/conteudo/conta.ts')
-    assert.equal(medir.MANCHETE_LOGIN, MANCHETES.entrar.join(' '))
+    assert.equal(medir.MANCHETE_LOGIN, MANCHETES.entrar)
   })
 
   it('verificarPagina passa com o caminho certo e um h1 que não é o do login, e devolve o que viu', async () => {
@@ -2275,7 +2275,7 @@ describe('MED-AUTH:RF-04 caminhoEsperado e verificarPagina', () => {
     await assert.rejects(medir.verificarPagina(cdpFalso({ pagina: { caminho: '/entrar', h1_texto: null } }), '/entrar'), /sem h1/)
     await assert.rejects(medir.verificarPagina(cdpFalso({ pagina: { caminho: '/entrar', h1_texto: '   ' } }), '/entrar'), /sem h1/)
     // DS1:RF-15: o h1 do login só reprova onde a rota esperada NÃO é uma página de acesso pública (controle: /app/*).
-    for (const h1 of ['Volte à rotina da família.', 'Volte à rotinada família.', '\n Volte à rotina\n  da família. ']) {
+    for (const h1 of ['Pode entrar.', 'Podeentrar.', '\n Pode\n  entrar. ']) {
       const cdp = cdpFalso({ pagina: { caminho: '/app/hoje', h1_texto: h1 } })
       await assert.rejects(medir.verificarPagina(cdp, '/app/hoje'), /h1 do login/, JSON.stringify(h1))
     }
@@ -2283,11 +2283,11 @@ describe('MED-AUTH:RF-04 caminhoEsperado e verificarPagina', () => {
 
   it('DS1-I-15 verificarPagina aceita o h1 do login nas quatro páginas públicas de acesso e o reprova em /app/*', async () => {
     for (const caminho of ['/entrar', '/criar-conta', '/recuperar-acesso', '/convite']) {
-      const cdp = cdpFalso({ pagina: { caminho, h1_texto: 'Volte à rotina da família.' } })
-      assert.deepEqual(await medir.verificarPagina(cdp, caminho), { caminho, h1_texto: 'Volte à rotina da família.' }, caminho)
+      const cdp = cdpFalso({ pagina: { caminho, h1_texto: 'Pode entrar.' } })
+      assert.deepEqual(await medir.verificarPagina(cdp, caminho), { caminho, h1_texto: 'Pode entrar.' }, caminho)
     }
     for (const caminho of ['/app/hoje', '/app/historico', '/app/sessao']) {
-      const cdp = cdpFalso({ pagina: { caminho, h1_texto: 'Volte à rotina da família.' } })
+      const cdp = cdpFalso({ pagina: { caminho, h1_texto: 'Pode entrar.' } })
       await assert.rejects(medir.verificarPagina(cdp, caminho), /h1 do login/, caminho)
     }
   })
@@ -2320,14 +2320,14 @@ describe('MED-AUTH:RF-05 medirPedido falha fechado e não grava JSON', () => {
 
   it('o h1 do login numa rota do app (DS1:RF-15, antes era a rota entrar): lança e não grava', async () => {
     const pasta = pastaNova()
-    const cdp = cdpFalso({ pagina: { caminho: '/app/hoje', h1_texto: 'Volte à rotina da família.' }, leitura: leituraMinima() })
+    const cdp = cdpFalso({ pagina: { caminho: '/app/hoje', h1_texto: 'Pode entrar.' }, leitura: leituraMinima() })
     await assert.rejects(medir.medirPedido(cdp, BASE_MED, { caso: 'login', tema: 'claro', largura: 1440, altura: 900, rota: 'app/hoje', conta: 'responsavel' }, pasta), /login: .*h1 do login/)
     assert.deepEqual(fs.readdirSync(pasta), [])
   })
 
   it('o login que não sai de /entrar: lança com o caso e não grava', async () => {
     const pasta = pastaNova()
-    const cdp = cdpFalso({ entra: false, pagina: { caminho: '/entrar', h1_texto: 'Volte à rotina da família.' }, leitura: leituraMinima() })
+    const cdp = cdpFalso({ entra: false, pagina: { caminho: '/entrar', h1_texto: 'Pode entrar.' }, leitura: leituraMinima() })
     await assert.rejects(medir.medirPedido(cdp, BASE_MED, pedidoFila, pasta, { voltas: 3 }), /fila: .*não consegui entrar na demonstração/)
     assert.deepEqual(fs.readdirSync(pasta), [])
   })
@@ -2615,15 +2615,15 @@ const linksDoRodape = (n) =>
 const gruposDoRodape = (n) =>
   Array.from({ length: n }, (_, i) => no({ tag: 'div', texto: '', m: { rodapeGrupo: true, noRodape: true }, tituloId: `g${i}` }))
 const avisoNo = (extra = {}) => com(no({ tag: 'p', texto: 'Aviso', m: { aviso: true, noRodape: true } }), extra)
-const rodapeConforme = (extra = {}, links = 13, grupos = 4, avisos = [avisoNo()]) => [rodapeNo(extra), ...linksDoRodape(links), ...gruposDoRodape(grupos), ...avisos]
+const rodapeConforme = (extra = {}, links = 11, grupos = 4, avisos = [avisoNo()]) => [rodapeNo(extra), ...linksDoRodape(links), ...gruposDoRodape(grupos), ...avisos]
 
-describe('DS1-I-04 RODAPE: cacau, largura cheia, 13 links, 4 grupos, ©, altura máxima, um aviso dentro dele', () => {
+describe('DS1-I-04 RODAPE: cacau, largura cheia, 11 links, 4 grupos, ©, altura máxima, um aviso dentro dele', () => {
   it('DS1-I-04 RODAPE passa com o rodapé de cacau em 1440 e em 390, e o resultado tem a forma pura', () => {
     const r = medir.rodape(rodapeConforme(), docDs1(1440))
     assert.equal(r.ok, true, r.motivo)
     assert.equal(r.regra, 'RODAPE')
     assert.deepEqual(Object.keys(r).sort(), CHAVES_PURAS)
-    const celular = rodapeConforme({ rect: { x: 0, y: 2000, w: 390, h: 420 } })
+    const celular = rodapeConforme({ rect: { x: 0, y: 2000, w: 390, h: 480 } })
     assert.equal(medir.rodape(celular, docDs1(390)).ok, true)
   })
 
@@ -2631,25 +2631,25 @@ describe('DS1-I-04 RODAPE: cacau, largura cheia, 13 links, 4 grupos, ©, altura 
     assert.equal(medir.rodape(rodapeConforme({ estilo: { backgroundColor: PAPEL } }), docDs1(1440)).ok, false)
   })
 
-  it('DS1-I-04 RODAPE controle: 11 links falham, 12 passam (o piso é 12)', () => {
-    assert.equal(medir.rodape(rodapeConforme({}, 11), docDs1(1440)).ok, false)
-    assert.equal(medir.rodape(rodapeConforme({}, 12), docDs1(1440)).ok, true)
+  it('DS1-I-04 RODAPE controle: 10 links falham, 11 passam (o piso é 11)', () => {
+    assert.equal(medir.rodape(rodapeConforme({}, 10), docDs1(1440)).ok, false)
+    assert.equal(medir.rodape(rodapeConforme({}, 11), docDs1(1440)).ok, true)
   })
 
   it('DS1-I-04 RODAPE controle: 3 grupos falham', () => {
-    assert.equal(medir.rodape(rodapeConforme({}, 13, 3), docDs1(1440)).ok, false)
+    assert.equal(medir.rodape(rodapeConforme({}, 11, 3), docDs1(1440)).ok, false)
   })
 
   it('DS1-I-04 RODAPE controle: sem o © no texto falha', () => {
     assert.equal(medir.rodape(rodapeConforme({ textoTodo: 'AppMaternidade Produto Conta Ajuda Legal 2026' }), docDs1(1440)).ok, false)
   })
 
-  it('DS1-I-04 RODAPE controle: 430 px de altura em 390 falha (420 passa), 401 px em 1440 falha (400 passa)', () => {
+  it('DS1-I-04 RODAPE controle: 481 px de altura em 390 falha (480 passa), 441 px em 1440 falha (440 passa)', () => {
     const celular = (h) => rodapeConforme({ rect: { x: 0, y: 2000, w: 390, h } })
-    assert.equal(medir.rodape(celular(420), docDs1(390)).ok, true)
-    assert.equal(medir.rodape(celular(430), docDs1(390)).ok, false)
-    assert.equal(medir.rodape(rodapeConforme({ rect: { x: 0, y: 2000, w: 1440, h: 400 } }), docDs1(1440)).ok, true)
-    assert.equal(medir.rodape(rodapeConforme({ rect: { x: 0, y: 2000, w: 1440, h: 401 } }), docDs1(1440)).ok, false)
+    assert.equal(medir.rodape(celular(480), docDs1(390)).ok, true)
+    assert.equal(medir.rodape(celular(481), docDs1(390)).ok, false)
+    assert.equal(medir.rodape(rodapeConforme({ rect: { x: 0, y: 2000, w: 1440, h: 440 } }), docDs1(1440)).ok, true)
+    assert.equal(medir.rodape(rodapeConforme({ rect: { x: 0, y: 2000, w: 1440, h: 441 } }), docDs1(1440)).ok, false)
   })
 
   it('DS1-I-04 RODAPE controle: um rodapé estreito (menos de 0,95 da janela) falha', () => {
@@ -2658,16 +2658,16 @@ describe('DS1-I-04 RODAPE: cacau, largura cheia, 13 links, 4 grupos, ©, altura 
   })
 
   it('DS1-I-04 RODAPE controle: nenhum aviso, dois avisos, ou o aviso fora do rodapé falham', () => {
-    assert.equal(medir.rodape(rodapeConforme({}, 13, 4, []), docDs1(1440)).ok, false)
-    assert.equal(medir.rodape(rodapeConforme({}, 13, 4, [avisoNo(), avisoNo()]), docDs1(1440)).ok, false)
+    assert.equal(medir.rodape(rodapeConforme({}, 11, 4, []), docDs1(1440)).ok, false)
+    assert.equal(medir.rodape(rodapeConforme({}, 11, 4, [avisoNo(), avisoNo()]), docDs1(1440)).ok, false)
     const fora = avisoNo({ m: { noRodape: false } })
-    assert.equal(medir.rodape(rodapeConforme({}, 13, 4, [fora]), docDs1(1440)).ok, false)
+    assert.equal(medir.rodape(rodapeConforme({}, 11, 4, [fora]), docDs1(1440)).ok, false)
     // Um aviso dentro e outro fora também é "mais de um" no documento.
-    assert.equal(medir.rodape(rodapeConforme({}, 13, 4, [avisoNo(), fora]), docDs1(1440)).ok, false)
+    assert.equal(medir.rodape(rodapeConforme({}, 11, 4, [avisoNo(), fora]), docDs1(1440)).ok, false)
   })
 
   it('DS1-I-04 RODAPE falha fechado: sem rodapé, sem texto do rodapé, sem retângulo ou sem fundo legível', () => {
-    assert.equal(medir.rodape([no(), ...linksDoRodape(13)], docDs1(1440)).ok, false)
+    assert.equal(medir.rodape([no(), ...linksDoRodape(11)], docDs1(1440)).ok, false)
     assert.equal(medir.rodape(rodapeConforme({ textoTodo: undefined }), docDs1(1440)).ok, false)
     assert.equal(medir.rodape(rodapeConforme({ rect: undefined }), docDs1(1440)).ok, false)
     assert.equal(medir.rodape(rodapeConforme({ estilo: { backgroundColor: 'cor-estranha' } }), docDs1(1440)).ok, false)
@@ -3120,6 +3120,92 @@ describe('DS1-I-11 CENA: a chapa de 836 a 1115 px em 1440, até data-largura-max
     assert.equal(medir.cena([placa(900, 1672, 960, { rect: undefined })], docDs1(1440)).ok, false)
     assert.equal(medir.cena([placa(900, 1672, 960, { larguraMax: undefined })], docDs1(1440)).ok, false)
   })
+
+  it('DS1-I-11 CENA: em DPR 2 a densidade vem da largura codificada (780 w num slot de 390), não do naturalWidth (390)', () => {
+    const r = medir.cena([placa(390, 390, 960, { larguraCodificada: 780 })], docDs1(390))
+    assert.equal(r.ok, true, r.motivo)
+    assert.doesNotMatch(r.motivo, /densidade \d/)
+  })
+
+  it('DS1-I-11 CENA controle: imagem 1x ampliada em DPR 2 (codificada 390 num slot de 390) falha com densidade 1.00', () => {
+    const r = medir.cena([placa(390, 390, 960, { larguraCodificada: 390 })], docDs1(390))
+    assert.equal(r.ok, false)
+    assert.match(r.motivo, /densidade 1\.00/)
+    // A codificada manda mesmo que o naturalWidth seja grande.
+    assert.equal(medir.cena([placa(390, 1672, 960, { larguraCodificada: 390 })], docDs1(390)).ok, false)
+  })
+
+  it('DS1-I-11 CENA falha fechado: larguraCodificada NaN (srcset sem candidato) ou 0', () => {
+    const nan = medir.cena([placa(390, 780, 960, { larguraCodificada: Number.NaN })], docDs1(390))
+    assert.equal(nan.ok, false)
+    assert.match(nan.motivo, /larguraCodificada/)
+    assert.equal(medir.cena([placa(390, 780, 960, { larguraCodificada: 0 })], docDs1(390)).ok, false)
+  })
+})
+
+// R1-01: o coletor REAL (jsdom) alimenta a regra. O jsdom não carrega imagem: naturalWidth e currentSrc entram por defineProperty.
+describe('DS1-I-11 CENA R1-01: imagem que não carregou reprova mesmo com candidato de 780 w que casa', () => {
+  const CDN = 'https://127.0.0.1/img/'
+  const SRCSET = `${CDN}a-390.webp 390w, ${CDN}a-780.webp 780w`
+  const cenaDe = ({ naturalWidth, currentSrc, largura = 390, srcset = SRCSET }) => {
+    const preparar = (documento) => {
+      const janela = documento.defaultView
+      janela.Element.prototype.getBoundingClientRect = () => ({ ...RETANGULO, width: largura, height: largura * 0.7, right: largura, bottom: largura * 0.7 })
+      const img = documento.querySelector('img')
+      Object.defineProperty(img, 'naturalWidth', { value: naturalWidth, configurable: true })
+      Object.defineProperty(img, 'currentSrc', { value: currentSrc, configurable: true })
+    }
+    const lido = coletarDe(`<div data-cena-heroi data-largura-max="960"><img src="${CDN}a-390.webp" srcset="${srcset}" alt=""></div>`, preparar)
+    assert.equal(lido.nos.filter((n) => n.m?.cenaPlaca).length, 1)
+    return medir.cena(lido.nos, { ...lido.doc, largura: 390 })
+  }
+
+  it('naturalWidth 0 com o candidato de 780 w que casa: ok false (a imagem não carregou)', () => {
+    const r = cenaDe({ naturalWidth: 0, currentSrc: `${CDN}a-780.webp` })
+    assert.equal(r.ok, false)
+    assert.match(r.motivo, /não carregou|naturalWidth/)
+  })
+
+  it('controle: DPR 2 carregada (naturalWidth 390, 780 w num slot de 390) passa com densidade 2.00', () => {
+    const r = cenaDe({ naturalWidth: 390, currentSrc: `${CDN}a-780.webp` })
+    assert.equal(r.ok, true, r.motivo)
+  })
+
+  it('controle: 1x ampliada (codificada 390 num slot de 390) falha com densidade 1.00', () => {
+    const r = cenaDe({ naturalWidth: 390, currentSrc: `${CDN}a-390.webp` })
+    assert.equal(r.ok, false)
+    assert.match(r.motivo, /densidade 1\.00/)
+  })
+
+  it('controle: largura codificada desconhecida (currentSrc fora do srcset, NaN) falha fechado', () => {
+    const r = cenaDe({ naturalWidth: 390, currentSrc: `${CDN}outra.webp` })
+    assert.equal(r.ok, false)
+    assert.match(r.motivo, /larguraCodificada/)
+  })
+})
+
+describe('DS1-I-11 CENA: larguraCodificadaDe (a largura codificada do recurso que o Chrome escolheu)', () => {
+  const base = 'http://127.0.0.1:5254/pagina/'
+  const srcset = 'img/a-780.webp 780w, img/a-1560.webp 1560w'
+
+  it('descritor w: usa o número do candidato que casa com o currentSrc', () => {
+    assert.equal(medir.larguraCodificadaDe(srcset, `${base}img/a-780.webp`, 390, base), 780)
+    assert.equal(medir.larguraCodificadaDe(srcset, `${base}img/a-1560.webp`, 780, base), 1560)
+  })
+
+  it('descritor x: naturalWidth vezes o x do candidato', () => {
+    assert.equal(medir.larguraCodificadaDe('a-1x.webp 1x, a-2x.webp 2x', `${base}a-2x.webp`, 390, base), 780)
+    assert.equal(medir.larguraCodificadaDe('a-1x.webp, a-2x.webp 2x', `${base}a-1x.webp`, 390, base), 390)
+  })
+
+  it('sem srcset (ou currentSrc igual ao src): naturalWidth', () => {
+    assert.equal(medir.larguraCodificadaDe('', `${base}a.webp`, 1672, base), 1672)
+    assert.equal(medir.larguraCodificadaDe(null, `${base}a.webp`, 1672, base), 1672)
+  })
+
+  it('srcset sem candidato que case com o currentSrc: NaN (falha fechado)', () => {
+    assert.ok(Number.isNaN(medir.larguraCodificadaDe(srcset, `${base}img/outra.webp`, 390, base)))
+  })
 })
 
 // ---- DS1-I-13 CASA_LIMPA, CASA_LIMPA_REGISTRO, CASA_PRESENTE ----
@@ -3247,20 +3333,22 @@ describe('DS1-I-15 a lista de regras, o escopo por caso e o bloqueio (RF-15)', (
   // REP-HOME (REPH-I-18): the Início and its two display variants are casa cases too, so CASOS_CASA lists them and
   // they leave the "public page" groups below (they run the 22 rules and the 8 new ones, covered by REPH-I-18).
   const CASOS_DO_INICIO = ['inicio', 'inicio_b', 'inicio_c']
-  const PUBLICOS_SEM_INICIO = () => medir.CASOS_PUBLICOS.filter((caso) => !CASOS_DO_INICIO.includes(caso))
+  const CASOS_CASA_ESPERADOS = ['sistema', ...CASOS_DO_INICIO, 'comofunciona', 'cuidado', 'desenvolvimento', 'naoencontrada']
+  const PUBLICOS_SEM_INICIO = () => medir.CASOS_PUBLICOS.filter((caso) => !CASOS_CASA_ESPERADOS.includes(caso))
 
-  it('DS1-I-15 CASOS_PUBLICOS são os 15 casos do §0 e CASOS_CASA é o sistema e os três do Início', () => {
+  it('DS1-I-15 CASOS_PUBLICOS são os 15 casos do §0 e CASOS_CASA é o sistema, os três do Início e as quatro páginas na casa', () => {
     assert.deepEqual(medir.CASOS_PUBLICOS, CASOS_PUBLICOS_ESPERADOS)
-    assert.deepEqual(medir.CASOS_CASA, ['sistema', ...CASOS_DO_INICIO])
+    assert.deepEqual(medir.CASOS_CASA, CASOS_CASA_ESPERADOS)
     assert.equal(new Set(medir.CASOS_PUBLICOS).size, 15)
   })
 
-  it('DS1-I-15 regrasDoCaso: página pública roda 20 regras (sem CASA_PRESENTE) e o sistema e o Início rodam as 21 (o Início, mais as 8 dele)', () => {
+  it('DS1-I-15 regrasDoCaso: página pública roda 20 regras (sem CASA_PRESENTE) e o sistema, as páginas na casa e o Início rodam as 21 (o Início, mais as 8 dele)', () => {
     for (const caso of PUBLICOS_SEM_INICIO()) {
       const regras = medir.regrasDoCaso(caso, '')
       assert.deepEqual(regras, REGRAS_ESPERADAS.filter((r) => r !== 'CASA_PRESENTE'), caso)
     }
     assert.deepEqual(medir.regrasDoCaso('sistema', 'sistema'), REGRAS_ESPERADAS)
+    for (const caso of ['comofunciona', 'cuidado', 'desenvolvimento', 'naoencontrada']) assert.deepEqual(medir.regrasDoCaso(caso, ''), REGRAS_ESPERADAS, caso)
     for (const caso of CASOS_DO_INICIO) assert.deepEqual(medir.regrasDoCaso(caso, ''), [...REGRAS_ESPERADAS, ...NOVAS_REGRAS], caso)
   })
 
@@ -3279,6 +3367,7 @@ describe('DS1-I-15 a lista de regras, o escopo por caso e o bloqueio (RF-15)', (
       assert.deepEqual(bloqueantes, REGRAS_ESPERADAS.filter((r) => r !== 'CASA_PRESENTE' && !registro.includes(r)), caso)
     }
     assert.deepEqual(medir.bloqueantesDoCaso('sistema', 'sistema'), REGRAS_ESPERADAS.filter((r) => !registro.includes(r)))
+    for (const caso of ['comofunciona', 'cuidado', 'desenvolvimento', 'naoencontrada']) assert.deepEqual(medir.bloqueantesDoCaso(caso, ''), REGRAS_ESPERADAS.filter((r) => !registro.includes(r)), caso)
     assert.ok(medir.bloqueantesDoCaso('sistema', 'sistema').includes('CASA_PRESENTE'))
     // The Início is a casa now (REP-HOME): CASA_PRESENTE blocks there too, and so do its 8 rules.
     assert.deepEqual(medir.bloqueantesDoCaso('inicio', ''), [...REGRAS_ESPERADAS.filter((r) => !registro.includes(r)), ...NOVAS_REGRAS])
@@ -3850,8 +3939,8 @@ describe('REPH-I-09 TEMPO: hours never go back, ink follows the ground, one clos
 // ---- REPH-I-18 the meter itself ----
 
 describe('REPH-I-18 meter surface: cases, rules, fonts, MEDIDAS_REP_HOME, avaliarMovimento', () => {
-  it('REPH-I-18 CASOS_CASA lists sistema, inicio, inicio_b and inicio_c', () => {
-    assert.deepEqual(medir.CASOS_CASA, ['sistema', 'inicio', 'inicio_b', 'inicio_c'])
+  it('REPH-I-18 CASOS_CASA lists sistema, inicio, inicio_b, inicio_c and the four public pages in the casa', () => {
+    assert.deepEqual(medir.CASOS_CASA, ['sistema', 'inicio', 'inicio_b', 'inicio_c', 'comofunciona', 'cuidado', 'desenvolvimento', 'naoencontrada'])
   })
 
   it('REPH-I-18 the eight new rules are exported once, in order, and REGRAS keeps its 22 names', () => {

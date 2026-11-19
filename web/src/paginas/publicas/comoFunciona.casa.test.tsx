@@ -9,6 +9,12 @@ import { renderizarRota } from '../../teste/renderizarRota.tsx'
 // arquivo: aqui ficam a ordem das faixas, os chãos, a cópia, os nomes dos arquivos e os atributos das imagens. As
 // medidas (1440 e 390) saem das capturas.
 
+// As placas de cena saem do vite-imagetools (um mestre por vaga em src/assets/cenas): no teste a URL é `/@imagetools/<hash>`,
+// no build é um arquivo com hash em /assets. O que se confere é a forma, as larguras do srcset e as fontes AVIF.
+const URL_GERADA = /^\/@imagetools\/[\w-]+$/
+const larguras = (srcset: string | null) =>
+  (srcset ?? '').split(',').map((parte) => Number(parte.trim().split(/\s+/)[1]?.replace(/w$/, '')))
+
 // As 24 frases do deck COPY_como-funciona (sha256 84e6bf6d…) que a página desenha; `cf.aba` é o título da aba.
 const ABA = 'Como funciona | AppMaternidade' // cf.aba
 const H1 = 'Deixa que eu anoto.' // cf.h1
@@ -176,6 +182,16 @@ describe('/como-funciona: a casa acesa (COMO:RF-01, RF-02)', () => {
     expect(comecar.querySelectorAll('ol')).toHaveLength(1)
   })
 
+  it('COMO-I-13 cada faixa de 2 a 5 embrulha as duas colunas num conteiner .cf-banda', () => {
+    const { container } = renderizarRota('/como-funciona')
+    const faixas = [...casa(container).children].slice(1, 5)
+    for (const faixa of faixas) {
+      const bandas = faixa.querySelectorAll('.cf-banda')
+      expect(bandas).toHaveLength(1)
+      expect(bandas[0].querySelector(':scope > .cf-duas')).not.toBeNull()
+    }
+  })
+
   it('COMO-I-01 duas ações, as duas para /criar-conta, uma no heroi e outra no fecho', () => {
     const { container } = renderizarRota('/como-funciona')
     const links = [...principal(container).querySelectorAll('a')]
@@ -222,34 +238,54 @@ describe('/como-funciona: as imagens são os cinco slots e nada mais (COMO:RF-06
     const heroi = casa(container).firstElementChild!
     const img = heroi.querySelector<HTMLImageElement>('picture img')!
     expect(img.getAttribute('alt')).toBe(ALTS['cf.alt.cena1'])
-    expect(img.getAttribute('src')).toBe('/cenas/como-funciona/m01-heroi-977w.webp')
-    expect(img.getAttribute('srcset')).toBe(
-      '/cenas/como-funciona/m01-heroi-977w.webp 977w, /cenas/como-funciona/m01-heroi-1672w.webp 1672w',
-    )
+    expect(img.getAttribute('src')).toMatch(URL_GERADA)
+    expect(larguras(img.getAttribute('srcset'))).toEqual([977, 1672])
+    expect(img.getAttribute('srcset')).toContain(img.getAttribute('src')!)
+    expect(img.getAttribute('sizes')).toBe('(min-width: 1440px) 977px, 68vw')
     expect([img.getAttribute('width'), img.getAttribute('height')]).toEqual(['1672', '915'])
     expect(img.getAttribute('fetchpriority')).toBe('high')
     expect(img.getAttribute('loading')).not.toBe('lazy')
-    const fonte = heroi.querySelector('picture source')!
-    expect(fonte.getAttribute('media')).toBe('(max-width: 767px)')
-    expect(fonte.getAttribute('srcset')).toBe(
-      '/cenas/como-funciona/m01-heroi-390c-390w.webp 390w, /cenas/como-funciona/m01-heroi-390c-780w.webp 780w',
-    )
-    expect([fonte.getAttribute('width'), fonte.getAttribute('height')]).toEqual(['780', '458'])
+    // O AVIF vem antes do WebP de cada caso: recorte (com `media`) e depois a placa larga (sem `media`), e só então a <img>.
+    const fontes = [...heroi.querySelectorAll('picture source')]
+    expect(fontes.map((f) => [f.getAttribute('type'), f.getAttribute('media')])).toEqual([
+      ['image/avif', '(max-width: 767px)'],
+      [null, '(max-width: 767px)'],
+      ['image/avif', null],
+    ])
+    for (const fonte of fontes.slice(0, 2)) {
+      expect(larguras(fonte.getAttribute('srcset'))).toEqual([390, 780])
+      expect(fonte.getAttribute('sizes')).toBe('100vw')
+      expect([fonte.getAttribute('width'), fonte.getAttribute('height')]).toEqual(['780', '458'])
+    }
+    expect(larguras(fontes[2].getAttribute('srcset'))).toEqual([977, 1672])
+    expect(fontes[2].getAttribute('sizes')).toBe('(min-width: 1440px) 977px, 68vw')
+    expect(fontes[2].nextElementSibling).toBe(img)
   })
 
   it('COMO-I-06 M04 e M06: preguiçosas e assíncronas, com o tamanho do maior arquivo e os nomes de ASSET-2', () => {
     const { container } = renderizarRota('/como-funciona')
     const m04 = container.querySelector<HTMLImageElement>(`img[alt="${ALTS['cf.alt.cena2']}"]`)!
-    expect(m04.getAttribute('srcset')).toBe(
-      [350, 520, 700, 1040].map((l) => `/cenas/como-funciona/m04-${l}w.webp ${l}w`).join(', '),
-    )
+    expect(larguras(m04.getAttribute('srcset'))).toEqual([350, 520, 700, 1040])
+    expect(m04.getAttribute('src')).toMatch(URL_GERADA)
+    expect(m04.getAttribute('sizes')).toBe('(min-width: 768px) 520px, 350px')
     expect([m04.getAttribute('width'), m04.getAttribute('height')]).toEqual(['1040', '754'])
     const m06 = container.querySelector<HTMLImageElement>(`img[alt="${ALTS['cf.alt.cena3']}"]`)!
-    expect(m06.getAttribute('srcset')).toBe('/cenas/como-funciona/m06-300w.webp 300w, /cenas/como-funciona/m06-600w.webp 600w')
+    expect(larguras(m06.getAttribute('srcset'))).toEqual([300, 600])
+    expect(m06.getAttribute('src')).toMatch(URL_GERADA)
+    expect(m06.getAttribute('sizes')).toBe('300px')
     expect([m06.getAttribute('width'), m06.getAttribute('height')]).toEqual(['600', '980'])
-    for (const img of [m04, m06]) {
+    for (const [img, largurasAvif] of [
+      [m04, [350, 520, 700, 1040]],
+      [m06, [300, 600]],
+    ] as const) {
       expect(img.getAttribute('loading')).toBe('lazy')
       expect(img.getAttribute('decoding')).toBe('async')
+      // Uma <picture> com a fonte AVIF logo antes da <img>, com os mesmos `sizes` e as mesmas larguras.
+      const fonte = img.previousElementSibling!
+      expect(img.parentElement!.tagName).toBe('PICTURE')
+      expect(fonte.getAttribute('type')).toBe('image/avif')
+      expect(larguras(fonte.getAttribute('srcset'))).toEqual(largurasAvif)
+      expect(fonte.getAttribute('sizes')).toBe(img.getAttribute('sizes'))
     }
   })
 
@@ -285,7 +321,7 @@ describe('/como-funciona: as imagens são os cinco slots e nada mais (COMO:RF-06
     }
     // Imagem a imagem: cada uma é de um dos slots (cena/ , telas/t1i/ ou a moldura).
     for (const img of main.querySelectorAll('img')) {
-      expect(img.getAttribute('src')).toMatch(/^\/(cenas\/como-funciona\/|telas\/t1i\/|molduras\/moldura-dia\.png$)/)
+      expect(img.getAttribute('src')).toMatch(/^\/(@imagetools\/|telas\/t1i\/|molduras\/moldura-dia\.png$)/)
       expect(img.getAttribute('width')).toMatch(/^[1-9]\d*$/)
       expect(img.getAttribute('height')).toMatch(/^[1-9]\d*$/)
     }
@@ -326,9 +362,74 @@ describe('/como-funciona: o CSS da página é estático e só de token (COMO:RF-
     }
   })
 
+  it('as <source> da <picture> em display: contents ficam fora da caixa (não somam o gap do flex)', () => {
+    expect(css).toMatch(/\.cf-texto > picture,\s*\.cf-colo > picture \{[^}]*display: contents/)
+    const site = readFileSync(join(process.cwd(), 'src', 'styles', 'site.css'), 'utf8')
+    expect(site).toMatch(/\bpicture > source \{[^}]*display: none/)
+    expect(css).not.toMatch(/picture > source/)
+  })
+
   it('COMO-I-12 sem animação, quadros-chave, transição, will-change nem view-transition; nada nasce escondido', () => {
     expect(css).not.toMatch(/animation|@keyframes|transition|will-change|view-transition-name/)
     expect(css).not.toMatch(/opacity\s*:|visibility\s*:\s*hidden|transform\s*:/)
+  })
+
+  it('COMO-I-13 as faixas 2 a 5 são conteineres: as duas colunas vêm de @container, não da largura da janela', () => {
+    expect(css).toMatch(/\.cf-banda\s*\{[^}]*container:\s*cf-banda\s*\/\s*inline-size/)
+    expect(css).toMatch(/@container cf-banda \(min-width: \d+px\)/)
+    // Nenhuma regra de coluna (`.cf-duas`, `.cf-colo`) dentro de um @media de largura.
+    for (const [, corpo] of css.matchAll(/@media[^{]*\{([\s\S]*?)\n {2}\}/g)) expect(corpo).not.toMatch(/\.cf-(duas|colo|lado)/)
+  })
+
+  it('COMO-I-13 o heroi pesa mais que as regras globais do Início: todo seletor de [data-cena-heroi] tem peso (0,4,0)', () => {
+    const seletores = [...css.matchAll(/([^{}]+)\{/g)].map(([, s]) => s.trim()).filter((s) => s.includes('[data-cena-heroi]'))
+    expect(seletores.length).toBeGreaterThan(0)
+    for (const seletor of seletores) {
+      for (const parte of seletor.split(',')) expect(parte.trim(), parte).toMatch(/^\[data-casa\] \[data-cena-heroi\]\[data-lado\]:has\(\.cf-hero-texto\)/)
+    }
+    // O texto e a placa voltam ao fluxo (o Início os põe em `display: contents` e `position: absolute`).
+    expect(css).toMatch(/:has\(\.cf-hero-texto\) \.cm-cena-texto \{[^}]*display: block/)
+    expect(css).toMatch(/:has\(\.cf-hero-texto\) \.cm-cena-placa \{[^}]*position: relative/)
+  })
+
+  // R1 (janela baixa): o jsdom não faz layout; a geometria (h1, frase e o botão inteiro na primeira tela em 844x390,
+  // 667x375, 390x300 e 1440x700) sai das capturas. Aqui fica o contrato das regras.
+  const consultasBaixas = [...css.matchAll(/@media([^{]*max-height:\s*(\d+)px[^{]*)\{([\s\S]*?)\n {2}\}/g)].map(
+    ([, consulta, altura, corpo]) => ({ consulta, altura: Number(altura), corpo }),
+  )
+
+  it('COMO-I-14 janela baixa e estreita: o texto vem antes da placa (order) e o padding do texto aperta', () => {
+    const estreita = consultasBaixas.find(({ consulta }) => /max-width:\s*639px/.test(consulta))
+    expect(estreita, 'consulta de max-height abaixo de 640').toBeDefined()
+    expect(estreita!.corpo).toMatch(/\.cm-cena-texto \{[^}]*order: 0;/)
+    expect(estreita!.corpo).toMatch(/\.cm-cena-placa \{[^}]*order: 1;/)
+    expect(estreita!.corpo).toMatch(/\.cm-cena-texto \{[^}]*padding: var\(--espaco-pilha\)/)
+  })
+
+  it('COMO-I-14 janela baixa e larga (de 640 em diante): placa e texto lado a lado, com o padding do texto em pilha', () => {
+    const larga = consultasBaixas.find(({ consulta }) => /min-width:\s*640px/.test(consulta) && !/max-width/.test(consulta))
+    expect(larga, 'consulta de max-height de 640 em diante').toBeDefined()
+    expect(larga!.corpo).toMatch(/\.cm-cena-texto \{[^}]*padding-block: var\(--espaco-pilha\)/)
+    const entre = consultasBaixas.find(({ consulta }) => /min-width:\s*640px/.test(consulta) && /max-width:\s*767px/.test(consulta))
+    expect(entre, 'consulta de max-height entre 640 e 767').toBeDefined()
+    expect(entre!.corpo).toMatch(/:has\(\.cf-hero-texto\) \{[^}]*display: grid;[^}]*grid-template-columns/)
+    expect(entre!.corpo).toMatch(/\.cm-cena-placa \{[^}]*grid-column: 1;/)
+    expect(entre!.corpo).toMatch(/\.cm-cena-texto \{[^}]*grid-column: 2;/)
+    // O botão de cacau (texto no papel) não vale quando o texto está na parede de cacau: nada de cacau sobre cacau.
+    expect(css).toMatch(/@media \(max-width: 639px\), \(max-width: 767px\) and \(min-height: 761px\) \{\s*\.cf-hero-texto \.cm-botao-mel/)
+  })
+
+  it('COMO-I-14 janela muito baixa (até 480): o texto aperta de novo e o h1 desce um degrau da escala', () => {
+    const baixa = consultasBaixas.find(({ altura, consulta }) => altura === 480 && !/width/.test(consulta))
+    expect(baixa, 'consulta de max-height: 480px em toda largura').toBeDefined()
+    expect(baixa!.corpo).toMatch(/\.cm-cena-texto \{[^}]*padding-block: var\(--espaco-junto\)/)
+    expect(baixa!.corpo).toMatch(/\.cf-hero-texto \{[^}]*gap: var\(--espaco-pilha\)/)
+    expect(baixa!.corpo).toMatch(/--texto-exibicao-tamanho: var\(--texto-titulo-1-tamanho\)/)
+  })
+
+  it('COMO-I-14 nenhuma regra de janela baixa vale acima de 760 (390x844 e 1440x900 ficam como estão)', () => {
+    expect(consultasBaixas.length).toBeGreaterThanOrEqual(4)
+    for (const { altura, consulta } of consultasBaixas) expect(altura, consulta).toBeLessThanOrEqual(760)
   })
 
   it('COMO-I-12 a página não importa movimento/ nem motion', () => {
