@@ -178,8 +178,10 @@ function montarFallback(raizHtml, previaHtml) {
   const bootstrap = `const prefixo = ${JSON.stringify(basePrevia)};\n` +
     'const previa = location.pathname === prefixo.slice(0, -1) || location.pathname.startsWith(prefixo);\n' +
     `document.write(previa ? ${JSON.stringify(previaHtml)} : ${JSON.stringify(raizHtml)});\n`
+  // O charset precisa preceder o script clássico: sem cabeçalho HTTP, ele também
+  // define a decodificação dos documentos UTF-8 embutidos no bootstrap.
   return {
-    '404.html': `<!doctype html>\n<script src="${base}pages-fallback.js"></script>\n`,
+    '404.html': `<!doctype html>\n<meta charset="UTF-8">\n<script src="${base}pages-fallback.js"></script>\n`,
     'pages-fallback.js': bootstrap,
   }
 }

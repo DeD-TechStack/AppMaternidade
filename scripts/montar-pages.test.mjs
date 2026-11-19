@@ -123,7 +123,8 @@ function conta(texto, trecho) {
 
 // Realistic Vite entry documents: distinct bundles, basenames and CSP.
 function prepararEntradas(f, base = '/AppMaternidade/') {
-  const documento = (nome, prefixo) => '<!doctype html><html lang="pt-BR"><head>' +
+  const documento = (nome, prefixo) => '<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8">' +
+    `<meta name="description" content="${nome === 'raiz' ? 'Protótipo da raiz.' : 'Prévia para a família e o bebê.'}">` +
     '<meta http-equiv="Content-Security-Policy" content="default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;">' +
     `<script type="module" crossorigin src="${prefixo}assets/${nome}.js"></script>` +
     `<link rel="stylesheet" href="${prefixo}assets/${nome}.css"></head><body><div id="raiz"></div></body></html>`
@@ -163,6 +164,30 @@ test('R2-03 unknown preview paths select preview with their original route conte
   const esperado = readFileSync(join(f.saida, 'previa/404.html'), 'utf8')
   for (const caminho of ['review2-unknown-route', 'outra/pasta/ausente?origem=teste#secao']) {
     assert.equal(documentoServido(f, `/AppMaternidade/previa/${caminho}`), esperado, caminho)
+  }
+})
+
+test('REVIEW2-PAGES-R1 declares UTF-8 before the classic bootstrap can decode either document', (t) => {
+  const f = criarFixture(t)
+  const { raiz } = prepararEntradas(f)
+  const r = rodar(f)
+  assert.equal(r.status, 0, r.stderr)
+  const shell = readFileSync(join(f.saida, '404.html'), 'utf8')
+  const charset = /<meta\s+charset=["']utf-8["']\s*\/?\s*>/i.exec(shell)
+  assert.ok(charset, 'fallback must declare UTF-8 without relying on HTTP charset')
+  const fimCharset = charset.index + charset[0].length
+  assert.ok(Buffer.byteLength(shell.slice(0, fimCharset), 'utf8') <= 1024, 'charset is in the encoding prescan')
+  assert.ok(fimCharset <= shell.indexOf('<script'), 'charset precedes the classic bootstrap')
+
+  const previa = readFileSync(join(f.saida, 'previa/404.html'), 'utf8')
+  assert.ok(previa.includes(CRACHA), 'exact accented note and aria-label are preserved')
+  assert.ok(previa.includes('Prévia para a família e o bebê.'))
+  assert.ok(raiz.includes('Protótipo da raiz.'))
+  for (const rel of ['ausente', 'previa-limite/ausente', '']) {
+    assert.equal(documentoServido(f, '/AppMaternidade/' + rel), raiz)
+  }
+  for (const rel of ['previa/ausente', 'previa/outra/pasta?origem=ação#bebê', 'previa/sobre']) {
+    assert.equal(documentoServido(f, '/AppMaternidade/' + rel), previa)
   }
 })
 
