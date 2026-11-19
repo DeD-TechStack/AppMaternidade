@@ -11,6 +11,8 @@ on:
       - "web/**"
       - "web/package*.json"
       - ".github/workflows/pages.yml"
+      - "scripts/montar-pages.mjs"
+      - "scripts/montar-pages.test.mjs"
   workflow_run:
     workflows:
       - CI
