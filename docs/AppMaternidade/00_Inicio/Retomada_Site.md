@@ -12,6 +12,10 @@ This is the starting note for the next working session on the site. It records t
 
 **Published site (06/11/2026):** https://ded-techstack.github.io/AppMaternidade/ (MAT-48a, main 2beddee). It shows Início, Hoje and Sessão with the "Demonstração sem banco" notice. The database variables go into the build with MAT-37.
 
+## Current state 2026-11-24 (S1-only resume; prevails over the checkpoints below)
+
+Daniel GO 24/11, controlled resume with ONE card: REA S1 t_9f68d5be (successor of t_00971372, archived), running on base 8fa992ec (local int/refazer = origin 52d42b2a + conventions block appmat-566249), executor + OpenCode per the current contract. Every other card stays parked. No push, publish, deploy or /previa/ update; local ff integration only after review. GPT review and page judging pending after 26/11. Decisions and details: PENDENCIAS.md "RESUME 24/11 S1-only".
+
 ## GPT2 current checkpoint (2026-11-19)
 
 Routing checkpoint2026-11-20T11:23:09Z: reflow t_33c77f1e clean604c2b656fd0d7bc765c00288a4c5ccba5aaa453 released for first independent review hand-back after leader scope decision3031. Native161/162 verified source-equal, CRC/all111 payload hashes; original CTA overflow remains separate. New sole CTA owner t_a5a367ff actually running1774 on52d42b2; focus successor t_e7c27ac5 ready, old unclaimed triage t_712a1e5f archived as routed, preparation retained163/source-equal. No completed fix/review or whole-page acceptance claimed. Delayed Notas CI44709889374 and Lixeiraa36856f validation results reconfirmed green without rerunning them; original Pages failure/single retry preserved. Existing remote-delivery observers and cleanup remain pending. PENDENCIAS is canonical; no root/product rewrite or new gate.
