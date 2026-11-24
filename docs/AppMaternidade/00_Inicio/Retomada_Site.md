@@ -15,6 +15,7 @@ This is the starting note for the next working session on the site. It records t
 ## Current state 2026-11-24 (S1-only resume; prevails over the checkpoints below)
 
 Daniel GO 24/11, controlled resume with ONE card: REA S1 t_9f68d5be (successor of t_00971372, archived), running on base 8fa992ec (local int/refazer = origin 52d42b2a + conventions block appmat-566249), executor + OpenCode per the current contract. Every other card stays parked. No push, publish, deploy or /previa/ update; local ff integration only after review. GPT review and page judging pending after 26/11. Decisions and details: PENDENCIAS.md "RESUME 24/11 S1-only".
+S1 done 24/11: approved and integrated on LOCAL int/refazer = 38a4ef6aa412f202415aa7675a17cad6a2361004 (not pushed; origin/int/refazer still 52d42b2a). Waiting for Daniel's next objective.
 
 ## GPT2 current checkpoint (2026-11-19)
 

@@ -10,11 +10,13 @@ regra: kanban-leader-cycle, seção 0 "Lista durável de pendências"
 ## RESUME 24/11 S1-only (new leader session; prevails over the PAUSA and RETOMAR blocks below)
 
 ORDERS: ordens-vigentes rev 4 (0.4.1). Brief: C:/OrchestrationLab/exports/Implantacao_Base_20261124/BRIEF_LIDER_S1_20261124.md (Daniel GO 24/11, coordinator).
-ESTADO: ATIVO S1-only. One card runs: REA S1 t_9f68d5be (successor of t_00971372). Every other card stays parked as it is (scheduled/triage/blocked). After S1: stop and report; no next card until Daniel says so.
+S1 DONE 24/11: t_9f68d5be approved (run 1789, Opus fallback) and integrated ff on LOCAL int/refazer 8fa992ec -> 38a4ef6aa412f202415aa7675a17cad6a2361004 (RECIBO 3058; full check exit 0 on rerun). Not pushed. Report: C:/OrchestrationLab/exports/Implantacao_Base_20261124/S1_RESULTADO.md. Board: nothing running; next objective waits for Daniel (parallel plan in the report).
+ESTADO: ATIVO S1-only, S1 finished; stopped by order until Daniel authorizes the next objective. One card ran: REA S1 t_9f68d5be (successor of t_00971372). Every other card stays parked as it is (scheduled/triage/blocked). After S1: stop and report; no next card until Daniel says so.
 - Base: local int/refazer 8fa992ecbe2c118e7c0205e1408dc57b7fa29863 (= origin 52d42b2a + conventions block appmat-566249). origin/int/refazer 52d42b2a, origin/main 94cac8a0. NO push, publish, deploy, /previa/ update or CI trigger on this card; local ff integration only if every criterion passes.
 - Reviewer: GPT quota out until 26/11 23:53, so revisor-appmaternidade falls back to claude-opus-5-5; S1 is R1 (portoes.py --guarda-r2 must print INTEGRABLE=yes tier=R1).
 - [ ] S1: GPT independent review + page judging pending, after 26/11 (Fable 5.2 blind + gpt-6-astra at Início page level). A pending evaluation is not an approval.
 - Daniel decisions still open, not taken: P-74, P-75, P-76, P-16, P-19.
+- [ ] P-S1-F1 (should, reviewer t_9f68d5be comment 3056): on the pinned stage >=1024, after the night sheet crosses the day frame (1440 scrollY ~1261 on), the sheet floor `ic-folha-piso` paints over the "Explorar a tela" label + cue, so the still-operable control is unlabeled for the rest of the pin. Fix needs FolhaDaNoite / the night twin (label twin, or keep the row above the sheet). NOT dispatched (S1-only); natural owner: the Início chain (HOME-STAGE t_4401a4f4 or a small card after SEAMS-G2). Verify: 1440x900 and 1280x800 captures mid- and post-pin.
 
 ### DECIDED FOR DANIEL
 - DECIDED FOR DANIEL: 24/11 | S1 no longer waits on HOME-SECOND-HALF t_bb3048d4 (successor t_9f68d5be created with no parent) | the only link was the shared inicio-casa.css and the whole Home chain is frozen behind HOME-SEAMS-G2 t_5ae2cd17 in triage; the unstarted Home cards will start from the newer tip | undo: kanban_link t_bb3048d4 -> t_9f68d5be before it is claimed.
