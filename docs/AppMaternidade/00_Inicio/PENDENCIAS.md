@@ -7,6 +7,20 @@ regra: kanban-leader-cycle, seção 0 "Lista durável de pendências"
 
 # Pendências do AppMaternidade
 
+## RESUME 24/11 S1-only (new leader session; prevails over the PAUSA and RETOMAR blocks below)
+
+ORDERS: ordens-vigentes rev 4 (0.4.1). Brief: C:/OrchestrationLab/exports/Implantacao_Base_20261124/BRIEF_LIDER_S1_20261124.md (Daniel GO 24/11, coordinator).
+ESTADO: ATIVO S1-only. One card runs: REA S1 t_9f68d5be (successor of t_00971372). Every other card stays parked as it is (scheduled/triage/blocked). After S1: stop and report; no next card until Daniel says so.
+- Base: local int/refazer 8fa992ecbe2c118e7c0205e1408dc57b7fa29863 (= origin 52d42b2a + conventions block appmat-566249). origin/int/refazer 52d42b2a, origin/main 94cac8a0. NO push, publish, deploy, /previa/ update or CI trigger on this card; local ff integration only if every criterion passes.
+- Reviewer: GPT quota out until 26/11 23:53, so revisor-appmaternidade falls back to claude-opus-5-5; S1 is R1 (portoes.py --guarda-r2 must print INTEGRABLE=yes tier=R1).
+- [ ] S1: GPT independent review + page judging pending, after 26/11 (Fable 5.2 blind + gpt-6-astra at Início page level). A pending evaluation is not an approval.
+- Daniel decisions still open, not taken: P-74, P-75, P-76, P-16, P-19.
+
+### DECIDED FOR DANIEL
+- DECIDED FOR DANIEL: 24/11 | S1 no longer waits on HOME-SECOND-HALF t_bb3048d4 (successor t_9f68d5be created with no parent) | the only link was the shared inicio-casa.css and the whole Home chain is frozen behind HOME-SEAMS-G2 t_5ae2cd17 in triage; the unstarted Home cards will start from the newer tip | undo: kanban_link t_bb3048d4 -> t_9f68d5be before it is claimed.
+- DECIDED FOR DANIEL: 24/11 | t_00971372 replaced by successor t_9f68d5be (key rea-history-affordance:impl:g2, max_runtime 7200, current contract executor + OpenCode) and archived | the old body carried the void direct-GPT path and could not take max_runtime/skills changes | undo: unarchive t_00971372 and archive t_9f68d5be before claim.
+- DECIDED FOR DANIEL: 24/11 | no direcao (Fable) child for S1 | point fix inside the approved composition: the frozen spec already fixes the label text and placement (page interface outside the screenshot); trigger "new screen / composition change" does not fit; the reviewer render at 390/1440 checks it | undo: ask the Fable child at review if the reviewer flags placement.
+
 ## PAUSA 20/11 ~08h40 -0300 — Daniel shut down the PC mid-work (prevails over the ATIVO lines below)
 
 ESTADO: PAUSA (Daniel, PC shutdown; resume only on his explicit GO, new leader session, GPT-only for this project).
