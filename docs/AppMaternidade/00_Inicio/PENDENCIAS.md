@@ -55,6 +55,7 @@ RETOMAR-OK 25/11 D5 SWITCH
 - 25/11 STAGE e15f26c0: guarda-r2 says R2 "payments" only because of assinatura.tsx (the signature motion primitive) -> INTEGRABLE=no. False positive sent to the coordinator (t_2e2d5753). HELD: integrate it only on a coordinator fix/override or a GPT approval of e15f26c0 after 26/11 23:53. SECOND-HALF waits with it. WIDTH-2 t_083e9f7b stays blocked until STAGE integrates.
 - 25/11 SECOND-HALF t_bb3048d4 APPROVED at 04b3f291687f47a41625f4c4e8cc23f30544bcbb (R1, guard yes). HELD behind STAGE (its base has the STAGE commits). On the STAGE release: merge e15f26c0 onto int, then 04b3f291 on top (the e15f26c0 fix is disjoint from its files), byte-check against 04b3f291, full check, RECIBOs; then release IMG-RES (6.3) and WIDTH-2.
 - 25/11 F8-1 REVIEW RETURN 1 (F1: the index marker goes stale after a jump scroll; the IO root starts at the anchor line). Leader comment 3163: class fix, jump tests both ways, one mechanism, no scroll listener; round 2/2 is the LAST; a new commit on 490539d5.
+- 25/11 The coordinator fixed guarda-r2 (t_4165b320, equipe 007d442): STAGE e15f26c0 is now R1, INTEGRABLE=yes. Stack being built: M1 WIDTH 443d487e3343e12483c0f6e2fc6b029d0d3ea6ab (check running) -> M2 STAGE (.worktrees/_int_STAGE) -> M3 SECOND-HALF (.worktrees/_int_SH); full checks M2/M3 queued in proc_f206fcced8c1. ff int to M1, M2, M3 in order, each only when green.
 
 ## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
 
