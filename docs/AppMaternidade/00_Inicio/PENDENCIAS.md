@@ -52,6 +52,17 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - S1 decided: the cqi plate is 890.6 with a scrollbar; intended.
   - N1: keep the old assertion.
   - The evidence child deleg_5893abb8 keeps measuring 803c1230; re-bind its results to the new SHA.
+- 25/11 ~06h40: WIDTH round 2 IN REVIEW.
+  - Candidate: bfe132b023b45250c6f53c06d30118c3b8dd68b3 (on 803c1230, base 1946209a). F1: threshold below 72.5rem. F2: band spacing.
+  - Leader evidence on 803c1230, A-F PASS: INTQ/WIDTH/lider_verif_803c1230/REPORT.md, sha d8535f9c, comment posted.
+  - CLS 0.004 is equal to base (header font swap): new item P-CLS-FONT for the shell.
+- Fable sections, deleg_002207d9:
+  - SEC3.md sha 0b11be11 done: SECOND-HALF, 9 card amendments, 2 PEDIDO_DESIGN, wrong door alt, a third framed capture recorded.
+  - SEC4.md sha ebb21579 done: compact head + sticky index. The template lives in publicas-texto/** etc., not secoes/**. Two signed rules are superseded (REP-T2 400 px min, the no-sticky test publicasTexto.test.tsx:730). A-ids A40-A48 to reconcile with SEC5.
+  - SEC8.md sha 71540289 done: rulings stop 0.70 / 58.6 / M06 / no broken frame, with amendments; 17 questions for Opus.
+  - SEC5 (identity/art/assets) FAILED on the Max 5h limit (reset 06:30); re-dispatched 06:40 as deleg_3c6f601c/sa-0-cd0a2238.
+  - Sections 6-7 come after SEC5.
+- Preview :4790 was observed served by PID 328080 (earlier 321320). Re-check the SHA it serves before the next rebuild.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
