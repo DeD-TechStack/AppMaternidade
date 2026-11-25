@@ -28,20 +28,23 @@ const ATIVOS = {
   // of their fixed WebP ladders. IMG-RES (25/11/2026): the M05 phone ladder (390, 780, 1170) is fixed files too, its caps
   // are the measured bytes plus about 5 %, and the old 23600 cap of the lossy-from-lossy 780w file is gone.
   placas: {
-    'm05-sol-1672w.webp': 38600,
-    'm05-sol-390c-780w.webp': 18800,
-    'm05-sol-390c-1170w.webp': 29900,
-    'm06-apagada-792w.webp': 30700,
-    'm06-apagada-900w.webp': 33500,
-    'm04-recorte-1200w.webp': 27400,
+    // C5 (25/11/2026, t_d359f4c2): the paper grain (strength 0.70, web/scripts/ativos/texturizar.py) raised every plate; each cap
+    // is now the measured grained bytes plus 5 %, and each is inside 2.5x of its flat encode (the grain gate of ativosGrao.test.mjs).
+    'm05-sol-1672w.webp': 42425,
+    'm05-sol-390c-780w.webp': 19629,
+    'm05-sol-390c-1170w.webp': 31038,
+    'm06-apagada-792w.webp': 33493,
+    'm06-apagada-900w.webp': 39306,
+    'm04-recorte-1200w.webp': 29146,
   },
   // HOME-SEAMS-G3: the files the page SELECTS for M04 and M05 at the top tier (the AVIF 4:4:4 of the lossless master, ground
   // calibrated on the decoded output). The plate source caps apply to them, and the page total counts them. The last row
   // is the AVIF the page selects for M05 on a 390 phone at DPR 3 (IMG-RES).
   entrega: {
-    'm05-sol-1672w.avif': 38600,
-    'm04-recorte-1200w.avif': 27400,
-    'm05-sol-390c-1170w.avif': 31800,
+    // C5: grained bytes plus 5 % (see the plate caps above).
+    'm05-sol-1672w.avif': 40891,
+    'm04-recorte-1200w.avif': 33872,
+    'm05-sol-390c-1170w.avif': 35612,
   },
   // The rest of the fixed ladders: no byte cap of their own, but each needs its PROVENANCE.md row and its file type.
   escadas: [
@@ -103,7 +106,9 @@ const ATIVOS = {
     'hoje-n-780w.webp': 100000,
     'hoje-n-1170w.webp': 100000,
   },
-  tetoPagina1440Dpr2: 197000,
+  // C5 paper grain 0.70, leader decision 25/11 (t_d359f4c2): the first-fold total goes from 197000 to 208000 B. The grain
+  // measured 207239 B (m05-sol-1672w.avif, m06-apagada-792w.webp and m04-recorte-1200w.avif carry it); pixels were not lowered.
+  tetoPagina1440Dpr2: 208000,
 }
 const MANIFESTO = join(PASTAS.telas, 'MANIFESTO.json')
 
@@ -661,12 +666,13 @@ test('AST1-I-09b plates the page selects: the AVIF top tiers hold the plate caps
   // Negative 1: one byte over the M04 cap, and one over the M05 cap, fail by name.
   const gorda = pastaTmp()
   const avifVazio = (bytes) => Buffer.concat([Buffer.from([0, 0, 0, 0x1c]), Buffer.from('ftypavif', 'latin1'), Buffer.alloc(bytes - 12)])
-  writeFileSync(join(gorda, 'm04-recorte-1200w.avif'), avifVazio(27401))
-  writeFileSync(join(gorda, 'm05-sol-1672w.avif'), avifVazio(38600))
-  assert.throws(() => checarPlacasSelecionadas(gorda), /m04-recorte-1200w\.avif: 27401 bytes is over the 27400 cap/)
-  writeFileSync(join(gorda, 'm04-recorte-1200w.avif'), avifVazio(27400))
-  writeFileSync(join(gorda, 'm05-sol-1672w.avif'), avifVazio(38601))
-  assert.throws(() => checarPlacasSelecionadas(gorda), /m05-sol-1672w\.avif: 38601 bytes is over the 38600 cap/)
+  // (C5: the caps are the grained bytes plus 5 %: M04 33872, M05 40891.)
+  writeFileSync(join(gorda, 'm04-recorte-1200w.avif'), avifVazio(33873))
+  writeFileSync(join(gorda, 'm05-sol-1672w.avif'), avifVazio(40891))
+  assert.throws(() => checarPlacasSelecionadas(gorda), /m04-recorte-1200w\.avif: 33873 bytes is over the 33872 cap/)
+  writeFileSync(join(gorda, 'm04-recorte-1200w.avif'), avifVazio(33872))
+  writeFileSync(join(gorda, 'm05-sol-1672w.avif'), avifVazio(40892))
+  assert.throws(() => checarPlacasSelecionadas(gorda), /m05-sol-1672w\.avif: 40892 bytes is over the 40891 cap/)
   // Negative 2: a WebP renamed to .avif (and an AVIF renamed to .webp) is rejected by its first bytes.
   const webp = Buffer.concat([Buffer.from('RIFF', 'latin1'), Buffer.alloc(4), Buffer.from('WEBPVP8 ', 'latin1'), Buffer.alloc(16)])
   writeFileSync(join(gorda, 'x.avif'), webp)
@@ -713,16 +719,17 @@ const PASTAS_FAIXAS = {
 }
 const FAIXAS = {
   mestres: {
-    'm04-faixa-1200w.webp': 285194,
+    // C5 paper grain: measured grained bytes plus 5 % (inside 2.5x of the flat encode, 285194 B for the faixa).
+    'm04-faixa-1200w.webp': 342420,
     'm11-apagada-542w.webp': 17076,
   },
   servidos: {
     'm11-luz-326w.png': 12000,
     'm11-luz-542w.png': 12000,
-    'porta-noite-390w.webp': 17026,
-    'porta-noite-720w.webp': 46024,
-    'porta-noite-780w.webp': 52486,
-    'porta-noite-1254w.webp': 104118,
+    'porta-noite-390w.webp': 40037,
+    'porta-noite-720w.webp': 114669,
+    'porta-noite-780w.webp': 131320,
+    'porta-noite-1254w.webp': 266087,
   },
 }
 
