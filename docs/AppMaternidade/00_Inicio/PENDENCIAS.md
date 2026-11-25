@@ -7,16 +7,39 @@ regra: kanban-leader-cycle, seção 0 "Lista durável de pendências"
 
 # Pendências do AppMaternidade
 
+## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
+
+ORDERS: ordens-vigentes rev 5 (D10). Brief: C:/OrchestrationLab/exports/GO_AppMaternidade_20261124/GO_BRIEF.md; objective: C:/OrchestrationLab/exports/Preparacao_Final_20261124/I_OBJETIVO_APPMAT.md v2 (coordinator [resposta] t_60218433).
+MANDATO: *** Close the 200% text debt of the logged Hoje/Lixeira screens, remove the C5 flake with a confirmed root cause, then unblock the Início chain SEAMS-G2 -> WIDTH -> STAGE(+P-S1-F1) -> SECOND-HALF -> IMG-RES, carrying the REA S3 improvements | LIMITS: fronts F0, F1, F2, F3, F5a-f, F6 triage; F4 waits; P-74/75/76/16/19 stay Daniel's; LOCAL integration on int/refazer only, no push/CI/Pages/previa/main; up to 6 cards running; max 2 correction rounds per card; R2 only with another-family approval on the exact SHA | GO 24/11 via coordinator
+ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full checks green in a row with no rerun; F1 and F3 approved and integrated; F2 and F6 dispositions recorded; G2 disposed and at least WIDTH integrated, STAGE/SECOND-HALF/IMG-RES integrated or with the block explained; RECIBO on every card; final tip full check exit 0; LOCAL preview evaluated by Daniel.
+- [ ] F0 C5 flake (comunidade/telas.test.tsx:576-588): confirmed mechanism + deterministic repro + fix + proof under the same repro; first integration. Cast: impl + revisao.
+- [ ] F1 Hoje Últimos/bar at 200% (t_33c77f1e, candidate 604c2b6): first review, then merge onto the tip. Cast: revisao.
+- [ ] F2 Hoje CTA (t_a5a367ff): leader disposition, likely no-code supersession (0f26477 already contains the fix; 12 cases no overflow); retain .oc/HANDOFF.md + baseline ZIP as attachments. Cast: produto.
+- [ ] F3 Lixeira focus after restore retry (t_e7c27ac5, untracked RED test in its worktree): RED -> fix -> review. Cast: impl + revisao.
+- [ ] F5a SEAMS-G2 image format/size boundary: architecture child (Opus, architect route), read-only, disposition note. Cast: arquitetura.
+- [ ] F5b G2 successor of t_5ae2cd17 on the tip (WIP 1acba2cd, 6 files + 2 PNG) -> F5c WIDTH t_3e461a68 -> F5d STAGE t_4401a4f4 + P-S1-F1 (Fable direcao) -> F5e SECOND-HALF t_bb3048d4 (Fable direcao, dominio) -> F5f IMG-RES t_c64aa48c (phase A ada757d9). One writer at a time on inicio-casa.css. Released only after the REA inventory note.
+- [ ] F5-REA REA state inventory (research child, Sonnet, read-only) -> vault note 04_Pesquisa or 00_Inicio/REA_ESTADO.md, cited by every F5 card.
+- [ ] F6 header at 200% (t_95aa4b07): read-only triage against the tip (HEADER-200 t_35117e11 integrated, 58a803c5 ancestor of 38a4ef6a); any residual fix is R2 -> after GPT.
+- [ ] F4 RF-14 two modes (t_41d4c4b0): OUT of this objective, waits for its own authorization.
+- [ ] LOCAL preview: .worktrees/_local_int, build without BASE_SITE, vite preview 127.0.0.1:4790, Orca tab "AppMaternidade — LOCAL int/refazer <sha12> (NÃO publicado)" after each integration (no VITE_SUPABASE_*: not valid for Supabase flows).
+- Review mode while GPT is out: revisor-appmaternidade on its Claude fallback (toolsets off, deny rules, WRITE_SAFE_ROOT); the leader binds each review to the exact SHA (detached review checkout; after the verdict, branch head == SHA and clean tree, else the verdict is void).
+
+### OWED AFTER GPT (26/11 23:53)
+- S1 t_9f68d5be (38a4ef6a): GPT independent review (approved on the Opus fallback).
+- Every card approved on the Claude fallback in this objective (listed here as each one integrates).
+- Any R2 diff (F6 residual fix): GPT approval on the exact SHA before integration.
+- D4 Início page judges (Fable 5.2 blind + gpt-6-astra) at page-done.
+
 ## RESUME 24/11 S1-only (new leader session; prevails over the PAUSA and RETOMAR blocks below)
 
 ORDERS: ordens-vigentes rev 4 (0.4.1). Brief: C:/OrchestrationLab/exports/Implantacao_Base_20261124/BRIEF_LIDER_S1_20261124.md (Daniel GO 24/11, coordinator).
 S1 DONE 24/11: t_9f68d5be approved (run 1789, Opus fallback) and integrated ff on LOCAL int/refazer 8fa992ec -> 38a4ef6aa412f202415aa7675a17cad6a2361004 (RECIBO 3058; full check exit 0 on rerun). Not pushed. Report: C:/OrchestrationLab/exports/Implantacao_Base_20261124/S1_RESULTADO.md. Board: nothing running; next objective waits for Daniel (parallel plan in the report).
-ESTADO: PAUSA S1 done; Daniel's S1-only brief says stop and report after S1 (no next card until Daniel authorizes the next objective; GPT review/page judging cannot start before 26/11 23:53). One card ran: REA S1 t_9f68d5be (successor of t_00971372). Every other card stays parked as it is (scheduled/triage/blocked). After S1: stop and report; no next card until Daniel says so.
+S1 state (historical): PAUSA S1 done; Daniel's S1-only brief says stop and report after S1 (no next card until Daniel authorizes the next objective; GPT review/page judging cannot start before 26/11 23:53). One card ran: REA S1 t_9f68d5be (successor of t_00971372). Every other card stays parked as it is (scheduled/triage/blocked). After S1: stop and report; no next card until Daniel says so.
 - Base: local int/refazer 8fa992ecbe2c118e7c0205e1408dc57b7fa29863 (= origin 52d42b2a + conventions block appmat-566249). origin/int/refazer 52d42b2a, origin/main 94cac8a0. NO push, publish, deploy, /previa/ update or CI trigger on this card; local ff integration only if every criterion passes.
 - Reviewer: GPT quota out until 26/11 23:53, so revisor-appmaternidade falls back to claude-opus-5-5; S1 is R1 (portoes.py --guarda-r2 must print INTEGRABLE=yes tier=R1).
-- [D] S1: GPT independent review + page judging pending, after 26/11 (time-gated: GPT quota returns 26/11 23:53; then waits on Daniel's next objective) (Fable 5.2 blind + gpt-6-astra at Início page level). A pending evaluation is not an approval.
+- [D] S1 (see OWED AFTER GPT): GPT independent review + page judging pending, after 26/11 (time-gated: GPT quota returns 26/11 23:53; then waits on Daniel's next objective) (Fable 5.2 blind + gpt-6-astra at Início page level). A pending evaluation is not an approval.
 - Daniel decisions still open, not taken: P-74, P-75, P-76, P-16, P-19.
-- [D] P-S1-F1 (waits on Daniel's next objective: S1-only brief forbids a new card; should, reviewer t_9f68d5be comment 3056): on the pinned stage >=1024, after the night sheet crosses the day frame (1440 scrollY ~1261 on), the sheet floor `ic-folha-piso` paints over the "Explorar a tela" label + cue, so the still-operable control is unlabeled for the rest of the pin. Fix needs FolhaDaNoite / the night twin (label twin, or keep the row above the sheet). NOT dispatched (S1-only); natural owner: the Início chain (HOME-STAGE t_4401a4f4 or a small card after SEAMS-G2). Verify: 1440x900 and 1280x800 captures mid- and post-pin.
+- [~] P-S1-F1 (IN scope since the 24/11 objective GO: part of F5d STAGE; should, reviewer t_9f68d5be comment 3056): on the pinned stage >=1024, after the night sheet crosses the day frame (1440 scrollY ~1261 on), the sheet floor `ic-folha-piso` paints over the "Explorar a tela" label + cue, so the still-operable control is unlabeled for the rest of the pin. Fix needs FolhaDaNoite / the night twin (label twin, or keep the row above the sheet). NOT dispatched (S1-only); natural owner: the Início chain (HOME-STAGE t_4401a4f4 or a small card after SEAMS-G2). Verify: 1440x900 and 1280x800 captures mid- and post-pin.
 
 ### DECIDED FOR DANIEL
 - DECIDED FOR DANIEL: 24/11 | S1 no longer waits on HOME-SECOND-HALF t_bb3048d4 (successor t_9f68d5be created with no parent) | the only link was the shared inicio-casa.css and the whole Home chain is frozen behind HOME-SEAMS-G2 t_5ae2cd17 in triage; the unstarted Home cards will start from the newer tip | undo: kanban_link t_bb3048d4 -> t_9f68d5be before it is claimed.
