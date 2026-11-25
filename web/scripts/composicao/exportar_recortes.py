@@ -145,9 +145,11 @@ def recolorir(im: Image.Image, pares_fora, pares_perto=None, perto_de: Image.Ima
 PETROLEO_NOITE = hx('2A5B61')
 
 IDENT = [(c, c) for c in FIXAS]
+# O cartão da noite (3A302A) é também a cor do cabelo do Ícaro e da bolsa: nas placas com gente ele fica; só as placas
+# sem cabelo (rua, porta) pedem `cartao_noite=True` e trocam cartão por anil-2.
 # Dentro do desenho (longe de um fundo trocado) o cacau é `cafe` (traço e cabelo) e a areia é `cru` (calça, cúpula): ficam.
 DESENHO_B = [(OLIVA, PETROLEO), (hx('6D7352'), PETROLEO), (OLIVA_TINTA, PETROLEO_TINTA), (OLIVA_NOITE, PETROLEO_NOITE), (hx('565A40'), PETROLEO_NOITE),
-             (CARTAO, ANIL2), (CHAO, SERENO), (BREU, BREU_B), (CACAU, CACAU), (AREIA, AREIA), (PAPEL, PAPEL)] + IDENT
+             (CARTAO, CARTAO), (CHAO, SERENO), (BREU, BREU), (CACAU, CACAU), (AREIA, AREIA), (PAPEL, PAPEL)] + IDENT
 # A até 2 px de uma parede ou de um chão trocado, a mistura de borda leva a cor nova do fundo.
 BORDA_B = [(p if p[0] not in (CACAU, AREIA, PAPEL) else (p[0], {CACAU: ANIL, AREIA: LADRILHO, PAPEL: CAL}[p[0]])) for p in DESENHO_B]
 TELA_B = [(PAPEL, CAL), (AREIA, LADRILHO), (CACAU, ANIL), (CARTAO, ANIL2), (CHAO, SERENO), (OLIVA, PETROLEO), (OLIVA_TINTA, PETROLEO_TINTA),
@@ -169,7 +171,7 @@ def grao(im: Image.Image, desenho: Image.Image, semente: int) -> Image.Image:
     return fora
 
 
-def placa(nome, origem, fundos, *, chao_na_base=None, caixa_barro=None, areia_ligada=None, medidas=None, largura=None, manter_areia=False):
+def placa(nome, origem, fundos, *, caixa_barro=None, areia_ligada=None, medidas=None, largura=None, manter_areia=False, cartao_noite=False):
     """Exporta o recorte de uma placa nas duas paletas. `fundos`: tokens de parede/chão que viram transparência."""
     im = Image.open(os.path.join(RAIZ, origem)).convert('RGBA')
     if largura and largura != im.width:
@@ -183,14 +185,10 @@ def placa(nome, origem, fundos, *, chao_na_base=None, caixa_barro=None, areia_li
         obs, fracao = cor_observada(im, token)
         if obs is None:
             continue
-        m = mascara_exata(im, obs, 1)
-        if token == AREIA and chao_na_base is not None:
-            # A areia só é chão abaixo da linha do chão; acima dela é `cru` (calça, cúpula) e fica.
-            corte = Image.new('L', im.size, 0)
-            corte.paste(255, (0, round(chao_na_base * h), w, h))
-            m = ImageChops.darker(m, corte)
-        if token == AREIA and areia_ligada:
-            m = ligado_a_borda(m, areia_ligada)
+        # Só é fundo o chapado LIGADO a uma borda da placa: o cabelo (cacau), a cúpula (papel) e a calça (areia) têm a
+        # mesma cor de uma parede ou de um chão, mas ficam fechados dentro do desenho e continuam opacos.
+        m = mascara_exata(im, obs, 2)
+        m = ligado_a_borda(m, areia_ligada if (token == AREIA and areia_ligada) else 'tbed')
         trocado = ImageChops.lighter(trocado, m)
         if not (token == AREIA and manter_areia):
             transparente = ImageChops.lighter(transparente, m)
@@ -202,7 +200,8 @@ def placa(nome, origem, fundos, *, chao_na_base=None, caixa_barro=None, areia_li
     for paleta in ('a', 'b'):
         base = im
         if paleta == 'b':
-            base = recolorir(im, DESENHO_B, BORDA_B, perto_do_fundo, caixa_barro)
+            troca = (lambda ps: [((a_, ANIL2) if a_ == CARTAO else ((a_, BREU_B) if a_ == BREU else (a_, b_))) for a_, b_ in ps]) if cartao_noite else (lambda ps: ps)
+            base = recolorir(im, troca(DESENHO_B), troca(BORDA_B), perto_do_fundo, caixa_barro)
             # O fundo exato que ficou opaco (a borda de 1 px e o tapete) leva o token novo, exato.
             for token, novo in ((CACAU, ANIL), (PAPEL, CAL), (AREIA, LADRILHO), (CHAO, SERENO), (CARTAO, ANIL2)):
                 if token not in fundos:
@@ -210,7 +209,7 @@ def placa(nome, origem, fundos, *, chao_na_base=None, caixa_barro=None, areia_li
                 obs, _ = cor_observada(im, token)
                 if obs is None:
                     continue
-                m = ImageChops.darker(mascara_exata(im, obs, 1), trocado)
+                m = ImageChops.darker(mascara_exata(im, obs, 2), trocado)
                 base.paste(Image.new('RGBA', im.size, novo + (255,)), (0, 0), m)
         else:
             base = im.copy()
@@ -218,7 +217,7 @@ def placa(nome, origem, fundos, *, chao_na_base=None, caixa_barro=None, areia_li
                 obs, _ = cor_observada(im, token)
                 if obs is None:
                     continue
-                m = ImageChops.darker(mascara_exata(im, obs, 1), trocado)
+                m = ImageChops.darker(mascara_exata(im, obs, 2), trocado)
                 base.paste(Image.new('RGBA', im.size, token + (255,)), (0, 0), m)
         fora = grao(base, desenho, semente=7)
         a = ImageChops.darker(alfa0, ImageChops.invert(furo))
@@ -277,10 +276,10 @@ def main():
         return not so or nome in so
 
     if quer('m05'):
-        im = placa('m05', 'src/assets/cenas/inicio/m05-sol-1672w.webp', [PAPEL, CACAU, AREIA, CHAO], chao_na_base=0.78, caixa_barro=(0.0, 0.0, 0.47, 1.0), medidas=medidas)
+        im = placa('m05', 'src/assets/cenas/inicio/m05-sol-1672w.webp', [PAPEL, CACAU, AREIA, CHAO], caixa_barro=(0.0, 0.0, 0.47, 1.0), medidas=medidas)
         medidas['m05'].update(chao=linha_do_chao(im, 0.99, CHAO), costura=costura(im, 0.02))
     if quer('m05m'):
-        im = placa('m05m', 'src/assets/cenas/inicio/m05-sol-390c-1170w.webp', [PAPEL, CACAU, AREIA, CHAO], chao_na_base=0.78, caixa_barro=(0.0, 0.0, 0.36, 1.0), medidas=medidas)
+        im = placa('m05m', 'src/assets/cenas/inicio/m05-sol-390c-1170w.webp', [PAPEL, CACAU, AREIA, CHAO], caixa_barro=(0.0, 0.0, 0.36, 1.0), medidas=medidas)
         medidas['m05m'].update(chao=linha_do_chao(im, 0.99, CHAO), costura=costura(im, 0.02))
     if quer('m06'):
         im = placa('m06', 'src/assets/cenas/inicio/m06-apagada-900w.webp', [CACAU, CHAO], medidas=medidas)
@@ -288,9 +287,9 @@ def main():
     if quer('m04'):
         placa('m04', 'src/assets/cenas/inicio-faixas/m04-faixa-1200w.webp', [PAPEL, AREIA], areia_ligada='b', manter_areia=True, caixa_barro=(0.12, 0.0, 1.0, 1.0), medidas=medidas)
     if quer('rua'):
-        placa('rua', 'src/assets/cenas/inicio-faixas/a05-rua-fundo-1672w.webp', [], medidas=medidas)
+        placa('rua', 'src/assets/cenas/inicio-faixas/a05-rua-fundo-1672w.webp', [CACAU], cartao_noite=True, medidas=medidas)
     if quer('porta'):
-        placa('porta', 'public/cenas/inicio-faixas/porta-noite-1254w.webp', [CACAU], medidas=medidas)
+        placa('porta', 'public/cenas/inicio-faixas/porta-noite-1254w.webp', [CACAU], cartao_noite=True, medidas=medidas)
     for nome, origem in (('historico', 'public/telas/casa/historico-y-alta-1170w.webp'), ('hoje-n', 'public/telas/casa/hoje-n-1170w.webp'),
                          ('notas', 'public/telas/t1i/notas-1170w.webp'), ('familia', 'public/telas/t1i/familia-1170w.webp')):
         if quer(nome):
