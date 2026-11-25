@@ -12,7 +12,7 @@ regra: kanban-leader-cycle, seção 0 "Lista durável de pendências"
 ORDERS: ordens-vigentes rev 5 (D10). Brief: C:/OrchestrationLab/exports/GO_AppMaternidade_20261124/GO_BRIEF.md; objective: C:/OrchestrationLab/exports/Preparacao_Final_20261124/I_OBJETIVO_APPMAT.md v2 (coordinator [resposta] t_60218433).
 MANDATO: *** Close the 200% text debt of the logged Hoje/Lixeira screens, remove the C5 flake with a confirmed root cause, then unblock the Início chain SEAMS-G2 -> WIDTH -> STAGE(+P-S1-F1) -> SECOND-HALF -> IMG-RES, carrying the REA S3 improvements | LIMITS: fronts F0, F1, F2, F3, F5a-f, F6 triage; F4 waits; P-74/75/76/16/19 stay Daniel's; LOCAL integration on int/refazer only, no push/CI/Pages/previa/main; up to 6 cards running; max 2 correction rounds per card; R2 only with another-family approval on the exact SHA | GO 24/11 via coordinator
 ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full checks green in a row with no rerun; F1 and F3 approved and integrated; F2 and F6 dispositions recorded; G2 disposed and at least WIDTH integrated, STAGE/SECOND-HALF/IMG-RES integrated or with the block explained; RECIBO on every card; final tip full check exit 0; LOCAL preview evaluated by Daniel.
-- [~] F0 (t_eb9146db, in review on c4a34136, detached review checkout _rev_t_eb9146db) C5 flake (comunidade/telas.test.tsx:576-588): confirmed mechanism + deterministic repro + fix + proof under the same repro; first integration. Cast: impl + revisao.
+- [~] F0 (t_eb9146db APPROVED df26c2f4 run 1802 round 2/2; merge 2f96a3ed on 285f6ae0 in _int_F0; 3 full checks in a row running) C5 flake (comunidade/telas.test.tsx:576-588): confirmed mechanism + deterministic repro + fix + proof under the same repro; first integration. Cast: impl + revisao.
 - [~] F1 (t_33c77f1e in review on 604c2b65, detached review checkout _rev_t_33c77f1e) Hoje Últimos/bar at 200% (t_33c77f1e, candidate 604c2b6): first review, then merge onto the tip. Cast: revisao.
 - [x] F2 Hoje CTA (t_a5a367ff archived, disposition 3062): no-code supersession, fix 0f264779 in the tip, attachments 166/167; was: leader disposition, likely no-code supersession (0f26477 already contains the fix; 12 cases no overflow); retain .oc/HANDOFF.md + baseline ZIP as attachments. Cast: produto.
 - [x] F3 285f6ae038bb1953a20167ab8d642368018921e3 (t_e7c27ac5 approved 372bab33 run 1798, merge on 38a4ef6a, full check 0 first run, RECIBO 3080) Lixeira focus after restore retry (t_e7c27ac5, untracked RED test in its worktree): RED -> fix -> review. Cast: impl + revisao.
@@ -32,6 +32,7 @@ ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full
 - S1 t_9f68d5be (38a4ef6a): GPT independent review (approved on the Opus fallback).
 - Every card approved on the Claude fallback in this objective (listed here as each one integrates).
 - F3 t_e7c27ac5 372bab33 (Opus fallback run 1798).
+- F0 t_eb9146db df26c2f4 (Opus fallback run 1802).
 - Any R2 diff (F6 residual fix): GPT approval on the exact SHA before integration.
 - F6 residual (R2): open menu at 390/200% breaks "Desenvolvimento" mid-word; likely web/src/styles/site.css:74-76 overflow-wrap:anywhere on .cm-menu-link. Card only after GPT returns.
 - D4 Início page judges (Fable 5.2 blind + gpt-6-astra) at page-done.
