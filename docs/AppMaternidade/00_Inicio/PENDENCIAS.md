@@ -103,6 +103,12 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
 - 25/11 ~09h: [x] F7a-3 t_e14ba238 DONE (no commit). The reviewer approved R1 run 1880; the grao.tar sha 255b8183 matches. Leader disposition 3125 stands. Reviewer model for run 1880 not verified: WIDTH's review is still respawn_guarded blocker_auth at the same time, so it may have been the Opus fallback. Acceptable for a [doc] card with no code. Retained at _staging/appmaternidade/F7A3_GRAO/. Running 5/6: F7a-1, F8-1, F8-2, F8-4, STAGE.
 - 25/11 ~09h15: F8-4 t_9bfc99a0 IN REVIEW. Candidate 8f537f638e87b60481ea099142563a732ebedbe1 (base 1946209a, 2 commits, 5 files in acesso/ + tests). 1440 is byte-identical to base; the logged screens were captured via capturar.mjs (10/10). The pre_revisao scope warning is an artifact of re-running preparar_oc (comment if the reviewer asks).
   - Root cause of P-320-200 found: at 320 with root 32 px, the header skip-link A.cm-pular is 371 px wide and pushes the page to 379. It is a shell/header fix (casca/**, site.css R2), for its own card after GPT.
+- 25/11 ~09h30: three candidates wait on the GPT reviewer:
+  - F7a-1 t_bb5e9dfd: 9f99daceeba09c8248cd4b6c1f1bb0b645d9d4a5, base 1946209a, 19 files (adds only: A05/A43 layers, exportar_camadas.py, ativosCamadas.test.mjs, PROVENANCE).
+  - F8-2 t_d2e71b1d: d3b9d257, base 1946209a, 5 files in casca/ + site.css. Guard: INTEGRABLE=no tier=R2, so it integrates only after a GPT approval on the exact SHA.
+  - F8-4 t_9bfc99a0 (above).
+- P-320-200 card t_b15d884e created todo, parent F8-2 (it also edits site.css): the skip link .cm-pular at 320/32 px. It waits for my 'SHAs de base' comment after F8-2 integrates.
+- Running: F8-1 t_4d190740, STAGE t_4401a4f4. Opus pre-review of WIDTH: deleg_468238a7.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
