@@ -50,6 +50,7 @@ RETOMAR-OK 25/11 D5 SWITCH
 - 25/11 WIDTH t_3e461a68 was stuck in review 06:37-10:42 (respawn_guarded blocker_auth from a stale rate-limit error). Reset by assign away and back; stray executor run 1898 reclaimed after 33 s with no writes; reviewer run 1899 is live (comment 3155). Infra bug sent to the coordinator (t_be815144).
 - [ ] P-MEDIR-G11: medir-dom G11/TEMPO fail on the STAGE HEAD only in the meter (real pixels 5.25:1 and 11.47:1, per the reviewer of e15f26c0). Fix the meter after the Início chain integrates.
 - 25/11 F8-1 t_4d190740 requested review at 490539d504f26ceef294505842e0d50fe32714d0 (base 1946209a; legal guard holds: 0 + lines in publicas-texto.ts; casca.test.tsx one-line route swap accepted as ESCOPO_AMPLIADO, comment 3157; R1). On APPROVE: merge onto LOCAL int (5071d814), full check, RECIBO.
+- 25/11 SECOND-HALF round 2 (LAST) requested review at 04b3f291687f47a41625f4c4e8cc23f30544bcbb (one commit on 2c31bd5d; 4 files in scope; pre_revisao ok). Integrate after WIDTH and STAGE; prove its files byte-identical to 04b3f291.
 
 ## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
 
