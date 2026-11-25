@@ -98,6 +98,7 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - SECOND-HALF t_bb3048d4: release it stacked on the STAGE candidate as soon as STAGE requests review (block AVALIACAO 6.2, humanizer on C-2/C-4/C-5 first).
   - Opus ADVISORY pre-review of bfe132b0 (never approval): deleg_468238a7 -> INTQ/WIDTH/PRE_REVISAO_OPUS_bfe132b0.md.
   - Running: 6/6 (F7a-1, F7a-3, F8-1, F8-2, F8-4, STAGE).
+- 25/11 ~08h30: F8-4 t_9bfc99a0 blocked on polimento.test.tsx:42, which pins the square door. Comment 3121 put it in scope (conventions 6; assert both lg:aspect-square and the strip) and asks for the 16/20/32 root text at 320/390 plus the logged screens via capturar.mjs before review. Unblocked. Local commit f0d9b8c4 is kept.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
