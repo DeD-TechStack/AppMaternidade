@@ -15,7 +15,7 @@ ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full
 - [~] F0 (t_eb9146db, in review on c4a34136, detached review checkout _rev_t_eb9146db) C5 flake (comunidade/telas.test.tsx:576-588): confirmed mechanism + deterministic repro + fix + proof under the same repro; first integration. Cast: impl + revisao.
 - [~] F1 (t_33c77f1e in review on 604c2b65, detached review checkout _rev_t_33c77f1e) Hoje Últimos/bar at 200% (t_33c77f1e, candidate 604c2b6): first review, then merge onto the tip. Cast: revisao.
 - [x] F2 Hoje CTA (t_a5a367ff archived, disposition 3062): no-code supersession, fix 0f264779 in the tip, attachments 166/167; was: leader disposition, likely no-code supersession (0f26477 already contains the fix; 12 cases no overflow); retain .oc/HANDOFF.md + baseline ZIP as attachments. Cast: produto.
-- [~] F3 (t_e7c27ac5 released 3061, OC round 1) Lixeira focus after restore retry (t_e7c27ac5, untracked RED test in its worktree): RED -> fix -> review. Cast: impl + revisao.
+- [~] F3 (t_e7c27ac5 APPROVED 372bab33 run 1798, R1 guard yes; merge 285f6ae0 on 38a4ef6a in _int_F3, full check running) Lixeira focus after restore retry (t_e7c27ac5, untracked RED test in its worktree): RED -> fix -> review. Cast: impl + revisao.
 - [~] F5a (architect child sa-0-6feb43bd -> _staging/appmaternidade/F5A_SEAMS_G2/DISPOSICAO.md) SEAMS-G2 image format/size boundary: architecture child (Opus, architect route), read-only, disposition note. Cast: arquitetura.
 - [ ] F5b G2 successor of t_5ae2cd17 on the tip (WIP 1acba2cd, 6 files + 2 PNG) -> F5c WIDTH t_3e461a68 -> F5d STAGE t_4401a4f4 + P-S1-F1 (Fable direcao) -> F5e SECOND-HALF t_bb3048d4 (Fable direcao, dominio) -> F5f IMG-RES t_c64aa48c (phase A ada757d9). One writer at a time on inicio-casa.css. Released only after the REA inventory note.
 - [x] F5-REA note 00_Inicio/REA_ESTADO.md (sha 7f946d45, 106 lines) REA state inventory (research child, Sonnet, read-only) -> vault note 04_Pesquisa or 00_Inicio/REA_ESTADO.md, cited by every F5 card.
@@ -31,6 +31,7 @@ ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full
 ### OWED AFTER GPT (26/11 23:53)
 - S1 t_9f68d5be (38a4ef6a): GPT independent review (approved on the Opus fallback).
 - Every card approved on the Claude fallback in this objective (listed here as each one integrates).
+- F3 t_e7c27ac5 372bab33 (Opus fallback run 1798).
 - Any R2 diff (F6 residual fix): GPT approval on the exact SHA before integration.
 - F6 residual (R2): open menu at 390/200% breaks "Desenvolvimento" mid-word; likely web/src/styles/site.css:74-76 overflow-wrap:anywhere on .cm-menu-link. Card only after GPT returns.
 - D4 Início page judges (Fable 5.2 blind + gpt-6-astra) at page-done.
@@ -47,6 +48,7 @@ S1 state (historical): PAUSA S1 done; Daniel's S1-only brief says stop and repor
 - [~] P-S1-F1 (IN scope since the 24/11 objective GO: part of F5d STAGE; should, reviewer t_9f68d5be comment 3056): on the pinned stage >=1024, after the night sheet crosses the day frame (1440 scrollY ~1261 on), the sheet floor `ic-folha-piso` paints over the "Explorar a tela" label + cue, so the still-operable control is unlabeled for the rest of the pin. Fix needs FolhaDaNoite / the night twin (label twin, or keep the row above the sheet). NOT dispatched (S1-only); natural owner: the Início chain (HOME-STAGE t_4401a4f4 or a small card after SEAMS-G2). Verify: 1440x900 and 1280x800 captures mid- and post-pin.
 
 ### DECIDED FOR DANIEL
+- DECIDED FOR DANIEL: 24/11 | F3 integrates before F0 | F0 went back for a witness fix (round 1/2) and F3 was approved; the GO says F0 must not serialize independent fronts; order between fronts is the leader's under D10 | undo: none needed, F0 integrates on top next.
 - DECIDED FOR DANIEL: 24/11 | S1 no longer waits on HOME-SECOND-HALF t_bb3048d4 (successor t_9f68d5be created with no parent) | the only link was the shared inicio-casa.css and the whole Home chain is frozen behind HOME-SEAMS-G2 t_5ae2cd17 in triage; the unstarted Home cards will start from the newer tip | undo: kanban_link t_bb3048d4 -> t_9f68d5be before it is claimed.
 - DECIDED FOR DANIEL: 24/11 | t_00971372 replaced by successor t_9f68d5be (key rea-history-affordance:impl:g2, max_runtime 7200, current contract executor + OpenCode) and archived | the old body carried the void direct-GPT path and could not take max_runtime/skills changes | undo: unarchive t_00971372 and archive t_9f68d5be before claim.
 - DECIDED FOR DANIEL: 24/11 | no direcao (Fable) child for S1 | point fix inside the approved composition: the frozen spec already fixes the label text and placement (page interface outside the screenshot); trigger "new screen / composition change" does not fit; the reviewer render at 390/1440 checks it | undo: ask the Fable child at review if the reviewer flags placement.
