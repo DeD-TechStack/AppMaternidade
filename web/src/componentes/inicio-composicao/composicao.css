@@ -4,11 +4,12 @@
    Night enters from the right (where Ícaro arrives), day from the left (the window side).
    Sizes: no plate is shown above its master (natural width / (CSS width x 2) >= 0.9): M05 929 px, M06 500 px,
    M04 667 px, door 697 px, street 929 px, captures 650 px.
-   Type and space come from the harmonia tokens (web/DESIGN.md): the type levels, the space roles, and a few
-   token-derived multiples where the composition needs a size between two levels (the hour as type is 1.1 x exibicao,
-   the ghost hour 2.4 x exibicao, a display heading keeps its tight leading as a multiple of its own size). A px value
-   from 1 to 32 is the only literal. Container units appear only in custom properties and in percentages that resolve
-   against the full-width container. */
+   Type and space come from the harmonia tokens (web/DESIGN.md): the space roles, and the sizes of the composition as
+   multiples of the fixed 15 px token (--texto-pequeno-tamanho; 36 px = 2.4, 24 = 1.6, 17 = 1.1333, 60 = 4, ...).
+   The headings are fluid with the container, as in the reference: clamp(min, N cqw, max) lives in a custom property
+   named --texto-co-*, and font-size and its leading (a ratio of the same size) read it. A px value from 1 to 32 is the
+   only literal. Container units appear only in custom properties and in percentages that resolve against the
+   full-width container. */
 
 .co {
   --dia: var(--color-papel);
@@ -42,10 +43,11 @@
   text-wrap: balance;
 }
 
-/* Stacked: 1.1 x exibicao (48 px at 390), leading 1.02 of that size. */
+/* Stacked: 12.6 cqw between 44 and 60 px (49 px at 390), leading 1.02 of that size. */
 .co-h1 {
-  font-size: calc(var(--texto-exibicao-tamanho) * 1.1);
-  line-height: calc(var(--texto-exibicao-tamanho) * 1.122);
+  --texto-co-h1-tamanho: clamp(calc(var(--texto-pequeno-tamanho) * 2.9333), 12.6cqw, calc(var(--texto-pequeno-tamanho) * 4));
+  font-size: var(--texto-co-h1-tamanho);
+  line-height: calc(var(--texto-co-h1-tamanho) * 1.02);
 }
 
 .co-h1 span {
@@ -53,29 +55,33 @@
 }
 
 .co-h2 {
-  font-size: var(--texto-titulo-1-tamanho);
-  line-height: calc(var(--texto-titulo-1-tamanho) * 1.08);
+  --texto-co-h2-tamanho: clamp(calc(var(--texto-pequeno-tamanho) * 2.1333), 8.6cqw, calc(var(--texto-pequeno-tamanho) * 2.9333));
+  font-size: var(--texto-co-h2-tamanho);
+  line-height: calc(var(--texto-co-h2-tamanho) * 1.08);
 }
 
 .co-h2-hora {
-  font-size: calc(var(--texto-exibicao-tamanho) * 1.1);
-  line-height: calc(var(--texto-exibicao-tamanho) * 1.122);
+  --texto-co-hora-tamanho: clamp(calc(var(--texto-pequeno-tamanho) * 2.9333), 12.6cqw, calc(var(--texto-pequeno-tamanho) * 4));
+  font-size: var(--texto-co-hora-tamanho);
+  line-height: calc(var(--texto-co-hora-tamanho) * 1.02);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
+/* 18 px, leading 1.55 (the lede: 20 px, leading 1.45). */
 .co-lede,
 .co-p {
+  --texto-co-p-tamanho: calc(var(--texto-pequeno-tamanho) * 1.2);
   max-width: 36rem;
   margin: var(--espaco-pilha) 0 0;
   font-family: var(--font-texto);
-  font-size: var(--texto-corpo-tamanho);
-  line-height: var(--texto-corpo-entrelinha);
+  font-size: var(--texto-co-p-tamanho);
+  line-height: calc(var(--texto-co-p-tamanho) * 1.55);
   text-wrap: pretty;
 }
 
 .co-lede {
-  font-size: var(--texto-abertura-tamanho);
-  line-height: var(--texto-abertura-entrelinha);
+  --texto-co-p-tamanho: calc(var(--texto-pequeno-tamanho) * 1.3333);
+  line-height: calc(var(--texto-co-p-tamanho) * 1.45);
 }
 
 .co-texto {
@@ -106,9 +112,10 @@
 }
 
 .co-leg-hora {
-  font-size: var(--texto-titulo-1-tamanho);
+  --texto-co-leg-tamanho: calc(var(--texto-pequeno-tamanho) * 2.4);
+  font-size: var(--texto-co-leg-tamanho);
   font-weight: 800;
-  line-height: calc(var(--texto-titulo-1-tamanho) * 1);
+  line-height: var(--texto-co-leg-tamanho);
   letter-spacing: -0.01em;
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -369,8 +376,9 @@
   border-bottom: 1px solid color-mix(in srgb, var(--color-cacau) 28%, transparent);
   list-style: none;
   font-family: var(--font-texto);
-  font-size: var(--texto-corpo-tamanho);
-  line-height: var(--texto-corpo-entrelinha);
+  --texto-co-fatos-tamanho: calc(var(--texto-pequeno-tamanho) * 1.1333);
+  font-size: var(--texto-co-fatos-tamanho);
+  line-height: calc(var(--texto-co-fatos-tamanho) * 1.5);
 }
 
 .co-fatos li {
@@ -396,19 +404,21 @@
 }
 
 .co-perguntas dt {
+  --texto-co-dt-tamanho: calc(var(--texto-pequeno-tamanho) * 1.6);
   font-family: var(--font-titulo);
-  font-size: var(--texto-titulo-3-tamanho);
+  font-size: var(--texto-co-dt-tamanho);
   font-weight: 600;
-  line-height: var(--texto-titulo-3-entrelinha);
+  line-height: calc(var(--texto-co-dt-tamanho) * 1.2);
   color: var(--color-mel);
 }
 
 .co-perguntas dd {
+  --texto-co-dd-tamanho: calc(var(--texto-pequeno-tamanho) * 1.1333);
   max-width: 30rem;
   margin: var(--espaco-junto) 0 0;
   font-family: var(--font-texto);
-  font-size: var(--texto-corpo-tamanho);
-  line-height: var(--texto-corpo-entrelinha);
+  font-size: var(--texto-co-dd-tamanho);
+  line-height: calc(var(--texto-co-dd-tamanho) * 1.55);
 }
 
 .co-porta {
@@ -440,9 +450,25 @@
     --margem: max(2rem, 6cqw);
   }
 
+  /* Wide: the reference clamps, the same custom properties (size and leading follow). */
   .co-h1 {
-    font-size: var(--texto-exibicao-tamanho);
-    line-height: calc(var(--texto-exibicao-tamanho) * 1.02);
+    --texto-co-h1-tamanho: clamp(calc(var(--texto-pequeno-tamanho) * 3.7333), 5.4cqw, calc(var(--texto-pequeno-tamanho) * 5.8667));
+  }
+
+  .co-h2 {
+    --texto-co-h2-tamanho: clamp(calc(var(--texto-pequeno-tamanho) * 2.6667), 3.6cqw, calc(var(--texto-pequeno-tamanho) * 4));
+  }
+
+  .co-h2-hora {
+    --texto-co-hora-tamanho: clamp(calc(var(--texto-pequeno-tamanho) * 4), 6.1cqw, calc(var(--texto-pequeno-tamanho) * 6.6667));
+  }
+
+  .co-lede {
+    --texto-co-p-tamanho: calc(var(--texto-pequeno-tamanho) * 1.4);
+  }
+
+  .co-p {
+    --texto-co-p-tamanho: calc(var(--texto-pequeno-tamanho) * 1.2667);
   }
 
   .co-painel {
