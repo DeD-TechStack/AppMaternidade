@@ -582,7 +582,8 @@ describe('COMP-05 palette A only: nothing of palette B is left in the sources, t
   const achaPaletaB = (fonte: string) => fonte.match(/hora-azul|composicao\/b\b|data-paleta=["']hora|dataset\.paleta|searchParams[^)]*paleta|bytes_b/g) ?? []
 
   it('COMP-05 the detector sees palette B in a sample (negative control) and not in palette A\'s names', () => {
-    expect(achaPaletaB('html[data-paleta="hora-azul"] { --co-breu: #000 }')).toContain('hora-azul')
+    expect(achaPaletaB('html[data-paleta="hora-azul"] { --co-breu: #000 }')).toEqual(['data-paleta="hora'])
+    expect(achaPaletaB('--paleta: hora-azul')).toEqual(['hora-azul'])
     expect(achaPaletaB('const pasta = `${RAIZ}composicao/b`')).toEqual(['composicao/b'])
     expect(achaPaletaB('const ARTE = `${RAIZ}composicao/a`')).toEqual([])
     expect(achaPaletaB('{"bytes_b": 1}')).toEqual(['bytes_b'])
