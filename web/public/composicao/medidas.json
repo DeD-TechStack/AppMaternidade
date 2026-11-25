@@ -1,0 +1,23 @@
+{
+ "m05": {
+  "largura": 1672,
+  "altura": 941,
+  "fundo_F8F6EB": 0.1599,
+  "fundo_2B2320": 0.2624,
+  "fundo_EADDC5": 0.0947,
+  "fundo_6E6560": 0.0625,
+  "bytes_a": 174362,
+  "bytes_b": 176716,
+  "chao": 0.7991,
+  "costura": 0.5437
+ },
+ "m06": {
+  "largura": 900,
+  "altura": 1470,
+  "fundo_2B2320": 0.63,
+  "fundo_6E6560": 0.1252,
+  "bytes_a": 75826,
+  "bytes_b": 80320,
+  "chao": 0.8605
+ }
+}
