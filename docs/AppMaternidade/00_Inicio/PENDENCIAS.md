@@ -109,6 +109,10 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - F8-4 t_9bfc99a0 (above).
 - P-320-200 card t_b15d884e created todo, parent F8-2 (it also edits site.css): the skip link .cm-pular at 320/32 px. It waits for my 'SHAs de base' comment after F8-2 integrates.
 - Running: F8-1 t_4d190740, STAGE t_4401a4f4. Opus pre-review of WIDTH: deleg_468238a7.
+- 25/11 ~09h45 OWED GPT RE-REVIEW: the reviewer falls back to Opus (same family) while GPT is out.
+  - F8-4 t_9bfc99a0 run 1882 'approved' 8f537f63, but session_model_usage shows gpt 1 call/0 tokens and opus 18 calls. Not integrated, advisory only (comment 3128). After 26/11 23:53: `hermes kanban --board appmaternidade reopen-review t_9bfc99a0`; integrate only on a GPT verdict. Keep wt/t_9bfc99a0.
+  - Same check for every review completed during the GPT outage (F7a-3 run 1880 accepted as a [doc] with a leader disposition).
+  - Coordinator asked (t_d7082161) whether to disable the reviewer's Opus fallback.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
