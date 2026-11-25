@@ -46,6 +46,9 @@ RETOMAR-OK 25/11 D5 SWITCH
 - 25/11 F8-1 t_4d190740 was blocked on TS6133 (ACAO_CRIAR_CONTA unused after the 4 deletions). Leader decision 3149: deletion-only of the const, CAMINHO_CRIAR_CONTA and the ROTULO import if they are unused; zero + lines; legal tests untouched. Unblocked to ready.
 - 25/11 STAGE round 2 (LAST) requested review at e15f26c022a8e19f7a8b45b11888637681d85c9e (one commit on ab3e653b: troca.css + vez.test.tsx; pre_revisao ok). SECOND-HALF NOT rebased (comment 3150 overrides 3145): at integration, stack it on the integrated STAGE and prove its 12 files byte-identical to 2c31bd5d.
 - 25/11 SECOND-HALF REVIEW RETURN 1 (F1 the clip frames do not clip: min-height auto; F2 the band 5 rules never sign at 390 because the 1425 px band misses the 0.6 threshold). Leader comment 3152: class fixes plus height tests, M11 sizes fixed in this round, width vars accepted plus a PEDIDO for WIDTH-2; round 2/2 is the LAST; a new commit on 2c31bd5d, no rebase.
+- 25/11 STAGE t_4401a4f4 APPROVED (R1 round 2, Opus fallback) at e15f26c022a8e19f7a8b45b11888637681d85c9e. HELD for integration until WIDTH integrates (stacked; comment 3156). Order: WIDTH bfe132b0 -> STAGE e15f26c0 -> SECOND-HALF (after its round 2), each by merge onto LOCAL int with guard + full check.
+- 25/11 WIDTH t_3e461a68 was stuck in review 06:37-10:42 (respawn_guarded blocker_auth from a stale rate-limit error). Reset by assign away and back; stray executor run 1898 reclaimed after 33 s with no writes; reviewer run 1899 is live (comment 3155). Infra bug sent to the coordinator (t_be815144).
+- [ ] P-MEDIR-G11: medir-dom G11/TEMPO fail on the STAGE HEAD only in the meter (real pixels 5.25:1 and 11.47:1, per the reviewer of e15f26c0). Fix the meter after the Início chain integrates.
 
 ## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
 
