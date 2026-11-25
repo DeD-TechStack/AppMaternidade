@@ -63,6 +63,14 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - SEC5 (identity/art/assets) FAILED on the Max 5h limit (reset 06:30); re-dispatched 06:40 as deleg_3c6f601c/sa-0-cd0a2238.
   - Sections 6-7 come after SEC5.
 - Preview :4790 was observed served by PID 328080 (earlier 321320). Re-check the SHA it serves before the next rebuild.
+- 25/11 ~06h55: SEC5.md is done (sha 6676563f, 330 lines).
+  - 5.1: the 'blue hour' palette, 12 tokens role for role, AA pairs marked expected.
+  - 5.2: style v3 and the Helo canon.
+  - 5.3: assets A01-A07, A40-A48, S0/S1 and optional A49-A51 (A05/A41/A42/A43 are script-only, about 50 generation calls).
+  - 5.4: the production order.
+  - SEC67 (reference images per card + expectation) is running: deleg_19faef43/sa-0-bdd2f220.
+  - D5.4 (Helo, a real child: 2nd outfit + age variants) escalated to Daniel via coordinator t_2ae5dbad, with the recommendation: outfit yes, age variants no (fallback).
+  - Next: the leader evaluation table of all SEC files -> merge into DIRECAO.md -> release blocks (STAGE after WIDTH integrates; SECOND-HALF; F7 assets/scripts, starting with A05/A43 script work now; F8 other pages with PEDIDO amendments).
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
@@ -137,6 +145,8 @@ S1 DONE 24/11: t_9f68d5be approved (run 1789, Opus fallback) and integrated ff o
 - DECIDED FOR DANIEL: 24/11 | S1 no longer waits on HOME-SECOND-HALF t_bb3048d4 (successor t_9f68d5be created with no parent) | the only link was the shared inicio-casa.css and the whole Home chain is frozen behind HOME-SEAMS-G2 t_5ae2cd17 in triage; the unstarted Home cards will start from the newer tip | undo: kanban_link t_bb3048d4 -> t_9f68d5be before it is claimed.
 - DECIDED FOR DANIEL: 24/11 | t_00971372 replaced by successor t_9f68d5be (key rea-history-affordance:impl:g2, max_runtime 7200, current contract executor + OpenCode) and archived | the old body carried the void direct-GPT path and could not take max_runtime/skills changes | undo: unarchive t_00971372 and archive t_9f68d5be before claim.
 - DECIDED FOR DANIEL: 24/11 | no direcao (Fable) child for S1 | point fix inside the approved composition: the frozen spec already fixes the label text and placement (page interface outside the screenshot); trigger "new screen / composition change" does not fit; the reviewer render at 390/1440 checks it | undo: ask the Fable child at review if the reviewer flags placement.
+- DECIDED FOR DANIEL: 25/11 ~06h55 | Fable SEC5 D5.1 'blue hour' palette adopted as the candidate identity, shown to Daniel as a gallery A/B before it reaches /previa/ | Daniel 25/11 asked for an own identity (the palette is too close to Pato Jack) and approves by looking (V12) | undo: keep today's tokens (SEC5 fallback column).
+- DECIDED FOR DANIEL: 25/11 ~06h55 | D5.3 shirt colours (Juliana barro, Ícaro petroleo) and D5.5 Literata optical-size font file (+57.6 kB, OFL) adopted | art details on approved characters and a licensed font file are not Daniel's (D2) | undo: olive shirts and the weight-only font file.
 - DECIDED FOR DANIEL: 25/11 ~01h40 | Fable DIRECAO §1 adopted on WIDTH (W1 floor-anchored night column, W2 honest sizes incl. LUZ_M05, W3 no figure rescale; withdrawn: CTA on the h1 baseline) | measured lede/lamp 3 px collision and stretched light layer; same anchor as the stage; inside WIDTH's files | undo: comment on t_3e461a68 dropping W1/W2 before its review.
 - DECIDED FOR DANIEL: 25/11 ~00h | WIDTH t_3e461a68 keeps running while Fable directs (coordinator item 3 asked Fable before WIDTH code) | WIDTH implements the Fable-signed 19/11 width rule (one fluid system), a prerequisite for any hero rescale; stopping it idles the only code slot and burns its round; Fable's WIDTH addendum goes in as a bounded amendment before its review or as a follow-up card | undo: comment 'stop, commit WIP, HANDOFF' on t_3e461a68.
 - DECIDED FOR DANIEL: 24/11 ~22h40 | G3 t_e7af037d (candidate 78eada57) unblocked with comment 3093: baseDoSite.test.tsx in scope (GERADA also accepts /src/assets/, with a negative control); M05 900w k4 2 px at Δ2 accepted as seam-band edge rounding ([902,918)@1672 -> [485,496)@900); M04 700w k6-10 report-only (F5a §4 item 3) | the ceiling was reached and both misses are the ones F5a §46 predicted | undo: return the card with those two lines as gates
