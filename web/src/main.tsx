@@ -10,6 +10,18 @@ import { comLimiteDeErro } from './rotasComErro.tsx'
 const variante = new URLSearchParams(window.location.search).get('exibicao')
 if (variante === 'b' || variante === 'c') document.documentElement.dataset.exibicao = variante
 
+// Palette of the reference composition: `?paleta=hora-azul` picks the B block of tokens.css and is kept for the tab
+// (sessionStorage), so the links of the page keep it; `?paleta=casa` (or any other value) goes back to today's palette.
+const CHAVE_PALETA = 'co-paleta'
+let paleta = new URLSearchParams(window.location.search).get('paleta')
+try {
+  if (paleta) window.sessionStorage.setItem(CHAVE_PALETA, paleta)
+  else paleta = window.sessionStorage.getItem(CHAVE_PALETA)
+} catch {
+  // No storage (private mode): the palette holds for this load only.
+}
+if (paleta === 'hora-azul') document.documentElement.dataset.paleta = 'hora-azul'
+
 const roteador = createBrowserRouter(comLimiteDeErro(rotas), { basename: import.meta.env.BASE_URL })
 
 createRoot(document.getElementById('root')!).render(

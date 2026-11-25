@@ -69,3 +69,25 @@ html[data-exibicao="c"] {
   --texto-exibicao-tamanho: clamp(2.5rem, calc(2.5rem + (100vw - 390px) * 24 / 1050), 4rem);
   --texto-exibicao-entrelinha: clamp(2.75rem, calc(2.75rem + (100vw - 390px) * 24 / 1050), 4.25rem);
 }
+
+/* Composição de referência do Início (fable/home-composicao). O breu é a linha do chão da rua (A05). */
+:root {
+  --co-breu: #18110F;
+}
+
+/* Paleta B, "hora azul" (CARD_C1): escolhida no arranque por `?paleta=hora-azul` (main.tsx); `?paleta=casa` volta
+   para a paleta de hoje. É um bloco de tokens e mais nada: a página e a arte (/composicao/b/) leem os mesmos papéis. */
+html[data-paleta="hora-azul"] {
+  --color-papel: #F5F0E6;
+  --color-areia: #DDDAE4;
+  --color-cacau: #211E40;
+  --color-noite: #211E40;
+  --color-noite-cartao: #2F2B58;
+  --color-texto-2: #5B5884;
+  --color-noite-2: #C3C1DD;
+  --color-mel: #F5BA4D;
+  --color-mel-claro: #FECA65;
+  --color-oliva: #2D6268;
+  --color-oliva-tinta: #22494E;
+  --co-breu: #14122C;
+}
