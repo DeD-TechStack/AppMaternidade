@@ -30,6 +30,15 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
 - 25/11 ~01h57: Fable run 2 (deleg_159e483a) cut by a transient provider admission error after section 2 (STAGE beat table + P-S1-F1 written). Run 3 deleg_f1598546/sa-0-ea36ea09 writes sections 3-8. In parallel, Opus architecture child deleg_51219a70/sa-0-d6332afd -> DIRECAO_FABLE_F5_20261125/ARQUITETURA_STAGE.md (structure, CSS scroll-driven vs Motion, fallbacks, P-S1-F1 mechanism, file split vs WIDTH/SECOND-HALF, tests first). STAGE t_4401a4f4 is released only with both files + leader evaluation, after WIDTH integrates (one writer on inicio-casa.css unless the split says otherwise).
 - 25/11 ~01h58: Fable run 3 deleg_f1598546 failed on its 1st call (400 HERMES_MODEL_ADMISSION_CONSUMED, same as the end of run 2; not quota). [D coordenador] infra question sent (t_ef636c7b). Retry once on the next wake; DIRECAO sections 3-8 wait; Opus STAGE architecture and WIDTH keep running.
 - 25/11 ~02h25: coordinator t_21a0520d: no Fable block; the cause was an upstream stream drop + the DirectSDK one-request gate refusing the hidden re-send. Fable re-dispatched one section per run, in parallel to separate files: deleg_002207d9 -> SEC3.md (SECOND-HALF), SEC4.md (other pages), SEC5.md (identity, art, assets), SEC8.md (Opus questions). Sections 6 (reference images per card) and 7 (expectation) go after 3-5 return. The leader merges the SEC files into DIRECAO.md. Two failures in a row of the same kind -> tell the coordinator with the delegation ids.
+- 25/11 ~02h35: Opus STAGE architecture READY: DIRECAO_FABLE_F5_20261125/ARQUITETURA_STAGE.md, sha 5a300fba, 449 lines, probed at DPR 2.
+  - Mechanism: CSS scroll-driven inside @supports + a motion-allowed media query; Motion useScroll stays as the fallback; no polyfill.
+  - P-S1-F1: .ic-folha pointer-events:none + an aria-hidden night twin of the label.
+  - Tests first: U1-U11 and P1-P11.
+  - Split: STAGE owns movimento/troca, the 3 stage components, the new FaixaDaVez.tsx and LuzDaLampada.tsx. SECOND-HALF drops LuzDaLampada and gets a new test file. Integration order: WIDTH -> STAGE -> SECOND-HALF.
+  - Frozen-card corrections: the marker step is 58.6 px at 1440; M06 lights in one step until A02; the Page Down landing check becomes "never a broken frame".
+  - The Fable question (sheet end stop 0.70 vs 0.60) was sent to SEC8 sa-3-15771731 as a ruling. The split was sent to the SEC3 child.
+  - STAGE release block = DIRECAO §2 + ARQUITETURA + SEC8 rulings, after WIDTH integrates.
+  - WIDTH is in OpenCode round 4 (measuring W1/W2/item 11).
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
