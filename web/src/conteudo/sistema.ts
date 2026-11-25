@@ -11,18 +11,18 @@ interface Papel {
 }
 
 export const PALETA: readonly Papel[] = [
-  { token: 'papel', nome: 'Papel', hex: 'F8F6EB', uso: 'Fundo da página' },
-  { token: 'mel', nome: 'Mel', hex: 'F2C14E', uso: 'Painel de campo e destaque' },
-  { token: 'mel-claro', nome: 'Mel claro', hex: 'F7D684', uso: 'Só na luz de estúdio' },
-  { token: 'oliva', nome: 'Oliva', hex: '697255', uso: 'Pedestal, selo e tabela' },
-  { token: 'oliva-tinta', nome: 'Oliva tinta', hex: '4F5740', uso: 'Oliva como texto' },
-  { token: 'cacau', nome: 'Cacau', hex: '2B2320', uso: 'Tinta, primário e faixa' },
-  { token: 'areia', nome: 'Areia', hex: 'EADDC5', uso: 'Descanso entre painéis' },
-  { token: 'texto-2', nome: 'Texto 2', hex: '6E6560', uso: 'Texto secundário' },
+  { token: 'papel', nome: 'Papel', hex: 'F5F0E6', uso: 'Fundo da página' },
+  { token: 'mel', nome: 'Mel', hex: 'F5BA4D', uso: 'Painel de campo e destaque' },
+  { token: 'mel-claro', nome: 'Mel claro', hex: 'FECA65', uso: 'Só na luz de estúdio' },
+  { token: 'oliva', nome: 'Oliva', hex: '2D6268', uso: 'Pedestal, selo e tabela' },
+  { token: 'oliva-tinta', nome: 'Oliva tinta', hex: '22494E', uso: 'Oliva como texto' },
+  { token: 'cacau', nome: 'Cacau', hex: '211E40', uso: 'Tinta, primário e faixa' },
+  { token: 'areia', nome: 'Areia', hex: 'DDDAE4', uso: 'Descanso entre painéis' },
+  { token: 'texto-2', nome: 'Texto 2', hex: '5B5884', uso: 'Texto secundário' },
   { token: 'branco', nome: 'Branco', hex: 'FFFFFF', uso: 'Cartão do app' },
-  { token: 'noite', nome: 'Noite', hex: '2B2320', uso: 'Fundo da madrugada' },
-  { token: 'noite-cartao', nome: 'Noite cartão', hex: '3A302B', uso: 'Cartão da madrugada' },
-  { token: 'noite-2', nome: 'Noite 2', hex: 'B9C09F', uso: 'Texto 2 da madrugada' },
+  { token: 'noite', nome: 'Noite', hex: '211E40', uso: 'Fundo da madrugada' },
+  { token: 'noite-cartao', nome: 'Noite cartão', hex: '2F2B58', uso: 'Cartão da madrugada' },
+  { token: 'noite-2', nome: 'Noite 2', hex: 'C3C1DD', uso: 'Texto 2 da madrugada' },
 ]
 
 /** Os títulos de seção da página, na ordem (o teste confere que todos aparecem). */

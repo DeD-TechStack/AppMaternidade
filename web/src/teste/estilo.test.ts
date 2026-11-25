@@ -37,18 +37,18 @@ function declaracoes(texto: string): Array<{ propriedade: string; valor: string 
 
 // Os 12 papéis da seção 1, com o hexadecimal do contrato.
 const PAPEIS: Record<string, string> = {
-  papel: '#F8F6EB',
-  mel: '#F2C14E',
-  'mel-claro': '#F7D684',
-  oliva: '#697255',
-  'oliva-tinta': '#4F5740',
-  cacau: '#2B2320',
-  areia: '#EADDC5',
-  'texto-2': '#6E6560',
+  papel: '#F5F0E6',
+  mel: '#F5BA4D',
+  'mel-claro': '#FECA65',
+  oliva: '#2D6268',
+  'oliva-tinta': '#22494E',
+  cacau: '#211E40',
+  areia: '#DDDAE4',
+  'texto-2': '#5B5884',
   branco: '#FFFFFF',
-  noite: '#2B2320',
-  'noite-cartao': '#3A302B',
-  'noite-2': '#B9C09F',
+  noite: '#211E40',
+  'noite-cartao': '#2F2B58',
+  'noite-2': '#C3C1DD',
 }
 
 describe('tokens (DESIGN.md 1 a 3)', () => {
@@ -65,10 +65,10 @@ describe('tokens (DESIGN.md 1 a 3)', () => {
   })
 
   it('as duas sombras e os dois gradientes têm os valores do contrato, letra por letra', () => {
-    expect(tokensCss).toContain('--sombra-flutuante: 0 2px 4px rgb(43 35 32 / .08), 0 18px 40px rgb(43 35 32 / .16);')
-    expect(tokensCss).toContain('--sombra-cartao: 0 1px 2px rgb(43 35 32 / .06), 0 8px 24px rgb(43 35 32 / .06);')
-    expect(tokensCss).toContain('--luz-estudio: radial-gradient(120% 90% at 15% 10%, #F7D684 0%, #F2C14E 60%);')
-    expect(tokensCss).toContain('--brilho-mel: radial-gradient(closest-side, rgb(242 193 78 / .22), transparent);')
+    expect(tokensCss).toContain('--sombra-flutuante: 0 2px 4px rgb(33 30 64 / .08), 0 18px 40px rgb(33 30 64 / .16);')
+    expect(tokensCss).toContain('--sombra-cartao: 0 1px 2px rgb(33 30 64 / .06), 0 8px 24px rgb(33 30 64 / .06);')
+    expect(tokensCss).toContain('--luz-estudio: radial-gradient(120% 90% at 15% 10%, #FECA65 0%, #F5BA4D 60%);')
+    expect(tokensCss).toContain('--brilho-mel: radial-gradient(closest-side, rgb(245 186 77 / .22), transparent);')
   })
 
   it('os raios são os do contrato: painel 24, cartão 20, pílula 999, campo 14', () => {

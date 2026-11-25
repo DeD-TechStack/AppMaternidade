@@ -1034,7 +1034,7 @@ describe('abertura em noite e índice por largura (CSS)', () => {
         }
       }
     }
-    expect(css).not.toMatch(/areia|6E6560|texto-2/i)
+    expect(css).not.toMatch(/areia|5B5884|texto-2/i)
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
   })
 

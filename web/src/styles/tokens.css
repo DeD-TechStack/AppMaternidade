@@ -19,18 +19,18 @@
 
   /* 1. Paleta (papéis; nomes do tema do Tailwind) */
   --color-*: initial;
-  --color-papel: #F8F6EB;
-  --color-mel: #F2C14E;
-  --color-mel-claro: #F7D684;
-  --color-oliva: #697255;
-  --color-oliva-tinta: #4F5740;
-  --color-cacau: #2B2320;
-  --color-areia: #EADDC5;
-  --color-texto-2: #6E6560;
+  --color-papel: #F5F0E6;
+  --color-mel: #F5BA4D;
+  --color-mel-claro: #FECA65;
+  --color-oliva: #2D6268;
+  --color-oliva-tinta: #22494E;
+  --color-cacau: #211E40;
+  --color-areia: #DDDAE4;
+  --color-texto-2: #5B5884;
   --color-branco: #FFFFFF;
-  --color-noite: #2B2320;
-  --color-noite-cartao: #3A302B;
-  --color-noite-2: #B9C09F;
+  --color-noite: #211E40;
+  --color-noite-cartao: #2F2B58;
+  --color-noite-2: #C3C1DD;
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -43,10 +43,10 @@
 
 :root {
   /* 3. As duas sombras e os dois gradientes permitidos, com os valores do DESIGN.md. */
-  --sombra-flutuante: 0 2px 4px rgb(43 35 32 / .08), 0 18px 40px rgb(43 35 32 / .16);
-  --sombra-cartao: 0 1px 2px rgb(43 35 32 / .06), 0 8px 24px rgb(43 35 32 / .06);
-  --luz-estudio: radial-gradient(120% 90% at 15% 10%, #F7D684 0%, #F2C14E 60%);
-  --brilho-mel: radial-gradient(closest-side, rgb(242 193 78 / .22), transparent);
+  --sombra-flutuante: 0 2px 4px rgb(33 30 64 / .08), 0 18px 40px rgb(33 30 64 / .16);
+  --sombra-cartao: 0 1px 2px rgb(33 30 64 / .06), 0 8px 24px rgb(33 30 64 / .06);
+  --luz-estudio: radial-gradient(120% 90% at 15% 10%, #FECA65 0%, #F5BA4D 60%);
+  --brilho-mel: radial-gradient(closest-side, rgb(245 186 77 / .22), transparent);
   /* Abrir e fechar (menu, caixas de diálogo, acordeão; styles/abrir-fechar.css). Movimento reduzido zera as duas. */
   --mov-abrir: 220ms;
   --mov-fechar: 160ms;

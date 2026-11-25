@@ -37,7 +37,7 @@ type Tema = (typeof TEMAS)[number]
 // Guarda de regressão, não meta (FOOTER-3): abaixo de 768 os 11 links são duas colunas em seis fileiras, ~600 px em 320 na madrugada.
 const TETO_DA_ALTURA: Record<number, number> = { 390: 640, 768: 440, 1024: 440, 1440: 440 }
 const ALVO_MINIMO: Record<Tema, number> = { claro: 44, madrugada: 56 }
-const MEL = ['rgb(242, 193, 78)', 'rgb(247, 214, 132)']
+const MEL = ['rgb(245, 186, 77)', 'rgb(254, 202, 101)']
 const TOLERANCIA = 0.5
 const LINKS = COLUNAS_DO_RODAPE.flatMap((coluna) => coluna.links)
 
@@ -146,7 +146,7 @@ const SCRIPT_DE_MEDIDA = (nonce: string) => `
     if (rodape) {
       for (const el of [rodape, ...rodape.querySelectorAll('*')]) {
         const fundo = getComputedStyle(el).backgroundColor
-        if (fundo === 'rgb(242, 193, 78)' || fundo === 'rgb(247, 214, 132)') mel.push(el.tagName.toLowerCase() + '.' + el.className + ' ' + fundo)
+        if (fundo === 'rgb(245, 186, 77)' || fundo === 'rgb(254, 202, 101)') mel.push(el.tagName.toLowerCase() + '.' + el.className + ' ' + fundo)
       }
     }
 

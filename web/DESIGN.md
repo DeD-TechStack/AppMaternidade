@@ -1,20 +1,20 @@
 ---
 version: alpha
 name: AppMaternidade — A casa acesa
-description: "Papel quente, cacau, areia e o mel só como luz, em faixas de ponta a ponta nas páginas públicas (a área logada segue o Campo de mel até o DS-2). Literata nos títulos e Outfit no texto. Um quadro de 1200 px até 1440 (1600 px em 2560) com uma borda esquerda por página, e espaço e tipo de duas escalas curtas, medidas no Pato Jack e na Good Inside (MEDIDAS.md) e fluidas de 320 a 1920 px."
+description: "Cal, anil, ladrilho e o lume só como luz, em faixas de ponta a ponta nas páginas públicas (a área logada segue o Campo de mel até o DS-2). Literata nos títulos e Outfit no texto. Um quadro de 1200 px até 1440 (1600 px em 2560) com uma borda esquerda por página, e espaço e tipo de duas escalas curtas, medidas no Pato Jack e na Good Inside (MEDIDAS.md) e fluidas de 320 a 1920 px."
 colors:
-  papel: "#F8F6EB"
-  mel: "#F2C14E"
-  mel-claro: "#F7D684"
-  oliva: "#697255"
-  oliva-tinta: "#4F5740"
-  cacau: "#2B2320"
-  areia: "#EADDC5"
-  texto-2: "#6E6560"
+  papel: "#F5F0E6"
+  mel: "#F5BA4D"
+  mel-claro: "#FECA65"
+  oliva: "#2D6268"
+  oliva-tinta: "#22494E"
+  cacau: "#211E40"
+  areia: "#DDDAE4"
+  texto-2: "#5B5884"
   branco: "#FFFFFF"
-  noite: "#2B2320"
-  noite-cartao: "#3A302B"
-  noite-2: "#B9C09F"
+  noite: "#211E40"
+  noite-cartao: "#2F2B58"
+  noite-2: "#C3C1DD"
 typography:
   exibicao-390:
     fontFamily: Literata
@@ -194,16 +194,18 @@ Os números de espaço e de tipo saem de `MEDIDAS.md` (medida em navegador real,
 
 Doze papéis, todos em `tokens.css`. Nada de cor solta fora dele.
 
-- **Papel (`papel`, #F8F6EB):** fundo de toda página clara.
-- **Cacau (`cacau`, #2B2320):** texto, botão primário e painel escuro. Anel de foco no papel claro, 14:1.
-- **Mel (`mel`, #F2C14E) e mel claro (`mel-claro`, #F7D684):** painel de destaque, botão mel e a luz de estúdio. Na madrugada o mel é o destaque.
-- **Oliva (`oliva`, #697255) e oliva tinta (`oliva-tinta`, #4F5740):** painel oliva, com texto de papel (4,7:1).
-- **Areia (`areia`, #EADDC5):** painel claro e fundo de etiqueta.
-- **Texto 2 (`texto-2`, #6E6560):** legendas e ajuda.
-- **Branco (`branco`, #FFFFFF):** cartão e campo de entrada.
-- **Noite (`noite`, #2B2320), cartão da noite (`noite-cartao`, #3A302B) e texto 2 da noite (`noite-2`, #B9C09F):** o tema madrugada, só nas telas da Rotina (`/app/hoje`, `/app/sessao` e os formulários `/app/registro/*`).
+A paleta é a da hora azul (cal, ladrilho, anil, sereno e névoa, com o lume como única cor saturada e o petróleo no painel do app). Os nomes dos papéis não mudam; só os valores. Na ordem dos papéis: `papel` é o cal, `areia` é o ladrilho, `cacau` e `noite` são o anil, `noite-cartao` é o anil-2, `texto-2` é o sereno, `noite-2` é a névoa, `mel` e `mel-claro` são o lume e o lume claro, e `oliva` e `oliva-tinta` são o petróleo e o petróleo tinta.
 
-**Papéis de chão nas páginas públicas (A casa acesa).** Paredes e chãos são `papel`, `cacau`, `areia` e `chao-noite` (o `texto-2`, #6E6560, como chão). Texto de cacau sobre papel e areia; texto de papel sobre cacau e `chao-noite` (papel sobre `chao-noite` dá 5,25:1; cacau sobre ele dá 2,7:1 e é proibido). O mel não é chão: é luz e o botão primário da noite (texto de cacau). O oliva só existe dentro das capturas e das placas de estúdio.
+- **Papel (`papel`, #F5F0E6, cal):** fundo de toda página clara.
+- **Cacau (`cacau`, #211E40, anil):** texto, botão primário e painel escuro. Anel de foco no papel claro, 14:1.
+- **Mel (`mel`, #F5BA4D, lume) e mel claro (`mel-claro`, #FECA65, lume claro):** painel de destaque, botão mel e a luz de estúdio. Na madrugada o mel é o destaque.
+- **Oliva (`oliva`, #2D6268, petróleo) e oliva tinta (`oliva-tinta`, #22494E, petróleo tinta):** painel do app, com texto de papel (6,1:1 e 8,7:1).
+- **Areia (`areia`, #DDDAE4, ladrilho):** painel claro e fundo de etiqueta.
+- **Texto 2 (`texto-2`, #5B5884, sereno):** legendas e ajuda.
+- **Branco (`branco`, #FFFFFF):** cartão e campo de entrada.
+- **Noite (`noite`, #211E40, anil), cartão da noite (`noite-cartao`, #2F2B58, anil-2) e texto 2 da noite (`noite-2`, #C3C1DD, névoa):** o tema madrugada, só nas telas da Rotina (`/app/hoje`, `/app/sessao` e os formulários `/app/registro/*`).
+
+**Papéis de chão nas páginas públicas (A casa acesa).** Paredes e chãos são `papel`, `cacau`, `areia` e `chao-noite` (o `texto-2`, #5B5884, como chão). Texto de cacau sobre papel e areia; texto de papel sobre cacau e `chao-noite` (papel sobre `chao-noite` dá 5,83:1; cacau sobre ele dá 2,4:1 e é proibido, como a névoa e o lume, 3,8:1). O mel não é chão: é luz e o botão primário da noite (texto de cacau). O petróleo (`oliva`) só existe dentro das capturas e das placas de estúdio e no painel do app.
 
 A cor nunca é a única pista: erro, estado e seleção levam também ícone, texto ou contorno.
 
@@ -370,10 +372,10 @@ As páginas públicas não têm sombra nem gradiente: a profundidade vem do chã
 
 Plano, com duas sombras e dois gradientes permitidos, todos em `web/src/styles/tokens.css` e usados só pelas variáveis, nunca escritos de novo:
 
-- `--sombra-flutuante`: `0 2px 4px rgb(43 35 32 / .08), 0 18px 40px rgb(43 35 32 / .16)`.
-- `--sombra-cartao`: `0 1px 2px rgb(43 35 32 / .06), 0 8px 24px rgb(43 35 32 / .06)`.
-- `--luz-estudio`: `radial-gradient(120% 90% at 15% 10%, #F7D684 0%, #F2C14E 60%)`, só no painel de mel.
-- `--brilho-mel`: `radial-gradient(closest-side, rgb(242 193 78 / .22), transparent)`.
+- `--sombra-flutuante`: `0 2px 4px rgb(33 30 64 / .08), 0 18px 40px rgb(33 30 64 / .16)`.
+- `--sombra-cartao`: `0 1px 2px rgb(33 30 64 / .06), 0 8px 24px rgb(33 30 64 / .06)`.
+- `--luz-estudio`: `radial-gradient(120% 90% at 15% 10%, #FECA65 0%, #F5BA4D 60%)`, só no painel de mel.
+- `--brilho-mel`: `radial-gradient(closest-side, rgb(245 186 77 / .22), transparent)`.
 
 Sem desfoque: nenhum `filter: blur`, nenhum `backdrop-filter` e nenhum 3D. A profundidade vem de cor, painel e espaço.
 

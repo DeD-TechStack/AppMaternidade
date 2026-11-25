@@ -38,8 +38,8 @@
     "tiers": [
       {
         "file": "web/public/cenas/acesso/a43-porta-fundo-1254w.webp",
-        "sha256": "4d2275dd13801da6e895dbe5aebd9312893477785b954e81b32a71f3eba14b59",
-        "bytes": 11186,
+        "sha256": "02b2b1c2e2f8fa119dbf084877da6f236e1794f3e224ffee68c4db4baa70e92d",
+        "bytes": 12712,
         "width": 1254,
         "height": 1254,
         "scale": 1.0,
@@ -48,8 +48,8 @@
       },
       {
         "file": "web/public/cenas/acesso/a43-porta-fundo-780w.webp",
-        "sha256": "4fab68c80c6eec182d89a09c419f15988230f6ac5d57e4cabfac25dd6588e433",
-        "bytes": 6050,
+        "sha256": "e3305730f88c6767eaad9d29d020f23051e50c6945f83962d30e0f99b58206f6",
+        "bytes": 7480,
         "width": 780,
         "height": 780,
         "scale": 0.62201,
@@ -58,8 +58,8 @@
       },
       {
         "file": "web/public/cenas/acesso/a43-porta-fundo-720w.webp",
-        "sha256": "b46ffb1a20d2d59201ad8b01f9baa181a15a358b7d4ceb9f601353f47a69d37e",
-        "bytes": 5440,
+        "sha256": "865889b593b5c4001507d67b622aa079617598e2e0e7b2b5cea87354e9562bbe",
+        "bytes": 6194,
         "width": 720,
         "height": 720,
         "scale": 0.574163,
@@ -68,8 +68,8 @@
       },
       {
         "file": "web/public/cenas/acesso/a43-porta-fundo-390w.webp",
-        "sha256": "42cec9897bca7a621a84d524fa484efda344df73dc3759a28f2e938ed9e90e47",
-        "bytes": 2798,
+        "sha256": "bc27fcf0f77e71ddb753a515dc56fe58eed0eec7fd04a4b673199a4df415c32b",
+        "bytes": 3184,
         "width": 390,
         "height": 390,
         "scale": 0.311005,

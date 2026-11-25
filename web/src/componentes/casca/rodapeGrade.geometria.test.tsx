@@ -61,8 +61,8 @@ const LARGURAS_DE_CELULAR = LARGURAS.filter((largura) => largura < 768)
 const TEMAS = ['claro', 'madrugada'] as const
 type Tema = (typeof TEMAS)[number]
 
-const PAPEL = '#F8F6EB'
-const NOITE_2 = '#B9C09F'
+const PAPEL = '#F5F0E6'
+const NOITE_2 = '#C3C1DD'
 const RESPIRO = 64
 // Guarda de regressão, não meta: duas colunas em seis fileiras pedem ~600 px em 320, na madrugada (links de 56 px).
 const TETO_DA_ALTURA = (largura: number) => (largura >= 768 ? 440 : 640)
@@ -588,7 +588,7 @@ function violacoesDoFechoDeCacau(q: Quadro): string[] {
   const v: string[] = []
   const faixa = q.ultimaFaixa
   if (!faixa) return ['sem última faixa no main']
-  if (hex(faixa.fundo) !== '#2B2320') v.push(`a última faixa é ${hex(faixa.fundo)}, não cacau`)
+  if (hex(faixa.fundo) !== '#211E40') v.push(`a última faixa é ${hex(faixa.fundo)}, não cacau`)
   const vao = q.rodape.y - faixa.bottom
   if (Math.abs(vao) > 0.5) v.push(`${vao.toFixed(1)} px entre a base da faixa e o topo do rodapé (devia ser 0)`)
   if (q.rodape.bordaTopo !== 0 || faixa.bordaBaixo !== 0) v.push('há um fio na junção')
@@ -602,7 +602,7 @@ function violacoesDaJuncaoDePapel(q: Quadro): string[] {
   const v: string[] = []
   const faixa = q.ultimaFaixa
   if (!faixa || !q.main) return ['sem última faixa no main']
-  if (hex(faixa.fundo) === '#2B2320') v.push('a última faixa devia ser de papel nesta página')
+  if (hex(faixa.fundo) === '#211E40') v.push('a última faixa devia ser de papel nesta página')
   const esperado = q.main.ultimaEhSecao ? 0 : q.entreSecoes
   const vao = q.rodape.y - q.main.bottom
   if (Math.abs(vao - esperado) > 0.5) v.push(`${vao.toFixed(1)} px entre o main e o rodapé (a junção de hoje é ${esperado.toFixed(1)})`)
@@ -810,13 +810,13 @@ describe('a grade do rodapé público no Chrome (FOOTER-2)', () => {
     paraCadaCaso(PAGINAS, LARGURAS, (q, rotulo) => expect(violacoesDosTons(q), rotulo).toEqual([]))
     const base = quadro(PAGINA_DE_PAPEL, 'claro', 1440)
     const aviso = copiar(base)
-    aviso.base[0].cor = 'rgb(110, 101, 96)'
+    aviso.base[0].cor = 'rgb(91, 88, 132)'
     expect(violacoesDosTons(aviso), 'controle: aviso em outro tom').not.toEqual([])
     const link = copiar(base)
-    link.links[3].cor = 'rgb(185, 192, 159)'
+    link.links[3].cor = 'rgb(195, 193, 221)'
     expect(violacoesDosTons(link), 'controle: link em noite-2').not.toEqual([])
     const titulo = copiar(base)
-    titulo.titulos[0].cor = 'rgb(248, 246, 235)'
+    titulo.titulos[0].cor = 'rgb(245, 240, 230)'
     expect(violacoesDosTons(titulo), 'controle: título em papel').not.toEqual([])
   })
 
@@ -862,7 +862,7 @@ describe('a grade do rodapé público no Chrome (FOOTER-2)', () => {
     papelSemMargem.rodape.y = papelSemMargem.main!.bottom + 1
     expect(violacoesDaJuncaoDePapel(papelSemMargem), 'controle: a junção de papel mudou').not.toEqual([])
     const faixaDeCacau = copiar(quadro(PAGINA_DE_PAPEL, 'claro', 1440))
-    faixaDeCacau.ultimaFaixa!.fundo = 'rgb(43, 35, 32)'
+    faixaDeCacau.ultimaFaixa!.fundo = 'rgb(33, 30, 64)'
     expect(violacoesDaJuncaoDePapel(faixaDeCacau), 'controle: a faixa de papel virou cacau').not.toEqual([])
   })
 })
