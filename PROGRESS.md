@@ -1,33 +1,58 @@
 # PROGRESS: Início reference composition (fable/home-composicao)
 
-Stopped 25/11/2026 for the gateway restart, about 25 minutes into the work. Base b20c4a98.
-Nothing of the page itself is written yet: the work so far is reading, the design decisions below and the image pipeline.
+State on 25/11/2026, third run (the first two were cut by a gateway restart and by the Claude limit). Base b20c4a98.
+**The composition is built, captured in both palettes and documented.** What is left is polish and the two art slots.
 
-## Done
+## Delivered
 
-- `cd web && npm.cmd ci` ran in this worktree (own node_modules, 0 vulnerabilities).
-- Read once: ORDEM.md, VISUAL_GAP.md, REA_ESTADO.md, CARD_C1 colour map, Daniel's standing visual rules, `conteudo/inicio.ts`, `paginas/Inicio.tsx`, `inicio-casa/midia.ts`, tokens.css, tema.css.
-- Skills opened: frontend-design, claude-design, make-interfaces-feel-better, modern-web-guidance, omh-visual-qa.
-- modern-web-guidance: searched "scroll driven animation", retrieved guides `scrollytelling` and `scroll-entry-exit-effects` (saved in `.oc/composicao/trabalho/mwg.txt`).
-- Looked at the current site sheet (`SHEET_home_1440.png`) and at a contact sheet of every existing plate (`.oc/composicao/trabalho/ativos.png`).
-- Wrote `web/scripts/composicao/exportar_recortes.py` (Pillow only; this machine has no numpy).
-  - It exports each plate as a cut-out: the flat wall and floor become transparent, so the page CSS draws them with tokens and one composition serves both palettes with no seam.
-  - It adds paper grain inside the drawn shapes only.
-  - It recolours palette B by the CARD_C1 colour map (shirts: Juliana barro, Ícaro petroleo; skin and hair untouched).
-- Ran it for `m05` and `m06` only (29 s). Output is in `web/public/composicao/{a,b}/m05.webp` and `m06.webp`, plus `medidas.json`.
-  - **These four files have not been looked at yet.** The recolour and the grain are unverified.
+- Page: `web/src/paginas/Inicio.tsx` and `web/src/componentes/inicio-composicao/composicao.css` (seven scenes, one floor line).
+- Palette switch: `html[data-paleta="hora-azul"]` in `web/src/styles/tokens.css`, read from `?paleta=` in `web/src/main.tsx`.
+- Copy: `web/src/conteudo/inicio.ts` gained `INI_HORAS` and `INI_REF` only.
+- Art: `web/public/composicao/{a,b}/` (cut-outs and recoloured captures) from `web/scripts/composicao/exportar_recortes.py`.
+- `COMPOSICAO_README.md` (pt-BR, one page: what changed, sequence, REA techniques, motion, slots, palette, broken tests).
+- `.oc/composicao/GALERIA.html` and `.oc/composicao/capturas/` (41 PNGs, DPR 2; `.oc/` is git-excluded, so these are on disk only).
+- `web/dist` built from the last commit.
 
-## Remaining (nothing below is started)
+## Commits of this run
 
-1. Look at the m05 and m06 cut-outs in A and B at 100 %. Check the grain strength, the shirt colours, the edges and that the hair did not turn transparent. Fix the script if needed.
-2. Run the script for the rest: `m05m`, `m04`, `rua`, `porta`, `historico`, `hoje-n`, `notas`, `familia`. Read `medidas.json` for the floor-line and seam fractions.
-3. Palette switch:
-   - `html[data-paleta="hora-azul"]` block in `styles/tokens.css` overriding the `--color-*` values (papel→cal F5F0E6, areia→ladrilho DDDAE4, cacau/noite→anil 211E40, noite-cartao→anil-2 2F2B58, texto-2→sereno 5B5884, noite-2→nevoa C3C1DD, mel→lume F5BA4D, mel-claro→FECA65, oliva→petroleo 2D6268, oliva-tinta→22494E).
-   - `main.tsx` reads `?paleta=hora-azul` (keep it in sessionStorage).
-   - A small store or hook so the page picks `/composicao/a/` or `/composicao/b/`.
-4. Write the new `paginas/Inicio.tsx` and one new stylesheet (`componentes/inicio-composicao/`). Strings stay in `conteudo/inicio.ts`; add only the hour markers 16:00, 17:30 and 20:30, which are substrings of existing captions.
-5. Build, serve on 4795, capture 1440×900 and 390×844 at DPR 2 for both palettes, including frames during scroll. Look and iterate.
-6. `COMPOSICAO_README.md`, `.oc/composicao/GALERIA.html`, final commits, `web/dist` built, no server running.
+- `fc9e37ee` scenes 1 to 3 adjusted; scene 2 stacks on a phone.
+- `ace9db07` stacked scene 2 and the lone-carer band tuned.
+- The commit that carries this file and the README.
+
+## What this run changed in the page
+
+- The hour rail no longer covers the phone (the phone is shorter in scenes 2 and 3).
+- M05 ends at the panel edge, so no sliver of scene 1 shows in scene 2 at rest.
+- The Histórico is cropped at its last rows (16:00 by Juliana, 17:30 by Ícaro), which is what the alt text says; with motion it rolls there from the top.
+- At 390, scene 2 is phone first and then Ícaro under the lamp (before, the phone covered him).
+- `display: flow-root` on `.co-p3` and `.co-dentro`: a negative margin was collapsing out and the phones painted over the next band.
+- The street shows whole at 1440 (it was half off screen).
+
+## Checked
+
+- `npm.cmd run build` green; `tsc -b --noEmit` exit 0; `eslint` exit 0 on `Inicio.tsx`, `main.tsx`, `conteudo/inicio.ts`.
+- `scrollWidth = clientWidth` at 320, 390, 720 and 1440.
+- Every capture in the gallery was looked at, palettes A and B.
+
+## Not checked, or failing
+
+- `stylelint`: 70 `harmonia/valores-soltos` errors in `composicao.css`.
+- Full suite run once in this state (`vitest run`, 566 s): 8 files fail, 86 tests of 5274. `src/paginas/inicio.test.tsx` (55), `src/paginas/inicioFaixas.test.tsx` (13), `src/movimento/troca/vez.test.tsx` (12), `src/teste/estilo.test.ts` (2), `src/teste/rotasPublicas.test.tsx` (1), `src/teste/harmonia.test.ts` (1), `src/rotas.test.tsx` (1), `src/exportacoes.test.ts` (1). The suite was not run on the base, and the messages of the last five were not read, so they are not attributed.
+- Not checked: contrast by tool, screen reader, focus walked by hand, text-only zoom at 200 %, Safari, Firefox, a real device.
+- `capturas/a-720-zoom200-inteira.png` is a tiled capture artefact (page taller than the headless texture limit at DPR 2). It is not in the gallery.
+
+## Open
+
+- **Awaits art:** A03 crib (scene 3) and A06 full-height door (scene 6). Both show as dashed, labelled slots.
+- **Awaits a better master:** the street (A05/M11, soft at 1:1 per the audit) and the M06 light layer (`m06-luz-792w.png`, ratio 0.88 at 448 CSS px).
+- The palette B product screens are the real captures recoloured by the script, not captures of a product in palette B.
+- The "Explorar a tela" toggle is dropped; the Família screen has `alt=""` (no deck string for it).
+- Scene 3 at 1440 has a wide empty wall and an empty floor until the crib arrives.
+- "16:00" appears three times in the first screen (wall, rail, caption). Consider dropping the rail label or the wall hour.
+
+## Serve
+
+From `web/`: `node node_modules/vite/bin/vite.js preview --host 127.0.0.1 --port 4795 --strictPort`. Palette B: `?paleta=hora-azul`; back: `?paleta=casa`.
 
 ## Decisions taken (the composition)
 
@@ -57,23 +82,12 @@ Thread: **the light, by the hour**. Everything stands on one floor line: people,
   - Mosaic and Les Intranquilles: a product object beside the point.
   - Extrafazant and Later: differentiated bands, contrasting close.
   - Maxima: one coherent drawn world.
-- **Known limit**: the M05 master is 1672 px wide. At about 1040 CSS px and DPR 2 it is below 2×. List it in the README as "awaits a better master".
+- **As built, where it differs from the table above**: M05 is 903 px wide at 1440 and ends at the panel edge (it stays inside its master, ratio 0.93, so it is not on the "better master" list); the phones are about 300 px wide in scenes 2 and 3; the street is right-aligned at its master size, not full-bleed, and a dark ground line carries it edge to edge.
 
-## Files touched
+## Capture tooling (not committed, in `.oc/composicao/trabalho/`)
 
-- `web/scripts/composicao/exportar_recortes.py` (new)
-- `web/public/composicao/a/{m05,m06}.webp`, `web/public/composicao/b/{m05,m06}.webp`, `web/public/composicao/medidas.json` (new, generated)
-- `PROGRESS.md` (this file)
-- Not committed: `.oc/composicao/trabalho/` (contact sheet, probes, mwg.txt)
-
-## Captures so far
-
-None of the new composition. Only `.oc/composicao/trabalho/ativos.png`, the contact sheet of the existing plates.
-
-## Tests
-
-No source file of the site has changed, so no test is broken yet. The rewrite of `Inicio.tsx` will break `paginas/inicio.test.tsx`, `paginas/inicioFaixas.test.tsx` and probably `teste/inicioCapturas.test.ts`.
+`capturar.mjs <casos.json> <outDir>`: headless Chrome through CDP at DPR 2, walks the page to load lazy images, scrolls to a pixel, a selector or a fraction of the pinned strip. `final.json` is the case list of the gallery.
 
 ## Exact next step
 
-From `web/`: open `public/composicao/a/m05.webp` and `public/composicao/b/m05.webp` over a wall colour and look at them. Then run `python scripts/composicao/exportar_recortes.py m05m m04 rua porta historico hoje-n notas familia`. Then step 3 above.
+Nothing is half-done. If the work goes on: drop in A03 and A06 when the art exists (the slots are `.co-p3-vaga` and `.co-porta-vaga`), then decide the three "16:00" of the first screen.
