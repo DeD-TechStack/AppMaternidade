@@ -9,6 +9,20 @@ regra: kanban-leader-cycle, seção 0 "Lista durável de pendências"
 
 Live part only. History: PENDENCIAS_HISTORICO.md. Read down to the first `##` after DECIDED FOR DANIEL (current).
 
+## RETOMAR 25/11 ~15h GATEWAY RESTART (leader session local-05af8887cd2b192a84c9c16114193a8c2d4b5a6e37f75a0c29b321fdbb76e26b; prevails over the blocks below; same objective GO, no new GO needed)
+
+ORDERS: ordens-vigentes rev 5 (D10). Frame = C:/OrchestrationLab/exports/AppMat_Ordem_20261125/ORDEM.md (Daniel B, coordinator t_225cb01d). Detail lines: "25/11 ~14h40 NEW FRAME" and "C-cards" bullets in the block below.
+- Git: LOCAL int/refazer = b20c4a9846b908a7a1d8888f2d68a2ee7cdf56c7; preview :4790 serves b20c4a98 (rebuild_preview.sh after each integration). No push/main/publish.
+- Children interrupted by the restart (steered to save + PROGRESS.md and stop). Re-dispatch ONLY the remaining part:
+  - COMP Fable 5.2 (route deep-work, model claude-fable-5-2 high; was sa-0-9df5dbf0): navigable Início composition, two palettes. Work dir C:/Projetos/AppMaternidade/.worktrees/_fable_home, branch fable/home-composicao (base b20c4a98; WIP commit expected), progress .worktrees/_fable_home/PROGRESS.md; deliverables COMPOSICAO_README.md + .oc/composicao/GALERIA.html; preview port 4795 (leader starts it). On done: send the path to the coordinator. Max ONE Fable/Opus child at a time.
+  - IMG-CHECK Sonnet (model claude-sonnet-5-5 medium; was sa-0-353f21d9): read-only per-slot image audit on :4790. Partial: C:/OrchestrationLab/projetos/_staging/appmaternidade/INTQ/IMG-CHECK/{RELATORIO.md,slots.json,PROGRESS.md,crops/}.
+- Cards in flight (the board re-dispatches; do NOT recreate):
+  - C2 t_4de33080: unblocked after leader answer 3198 (ESCOPO_AMPLIADO inicioLargura.test.ts 104-108 to the new contract; acceptance 2 flanks owed). WIP uncommitted in .worktrees/t_4de33080 (6 files). On approve: merge onto b20c4a98, full check, RECIBO, rebuild :4790, then release C7 t_d2139797 (create wt/t_d2139797 at the new tip, "SHAs de base", unblock).
+  - C4C5 t_d359f4c2 and C6 t_ae477fd0 (C6 commit 7ce50410): running; leader skills/refs comments 3196, 3197. On R1 approve: merge, check, RECIBO, rebuild :4790.
+  - C1 t_4800d8a0: STOPPED (3192), WIP + HANDOFF, no review; colours feed the composition's variant B.
+  - P-MEDIR-G11 t_69c0b54b done, not integrated (keep branch).
+- Next after the restart: religar nothing (same session id unless the coordinator says otherwise); read the two PROGRESS.md; re-dispatch COMP for its remainder; IMG-CHECK remainder; then the /app + other-page fronts from the composition README.
+
 ## RETOMAR 25/11 ~13h D5 SWITCH (old leader session local-f3911d246b4ad1f21a115d6d0cdd74a1020145d61c828374f21df110387a790d; coordinator t_9a09c108; prevails over every RETOMAR below, which are now the dated log)
 
 ORDERS: ordens-vigentes rev 5 (D10). MANDATO, LIMITS and the standing visual rules: the "OBJECTIVE GO 24/11" block below. Current visual decisions: 02_Experiencia/Direcao_Visual.md section 0 (V1-V12; V11 gate on the Início = GPT astra alone). Read list on resume: kanban-leader-cycle "Retrieve before you decide".
