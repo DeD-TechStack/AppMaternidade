@@ -93,6 +93,11 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - DANIEL: D5.4 outfit/age (sent t_2ae5dbad), the S0 canon v3 look (likeness), legal text boundary.
   - Review queue: WIDTH waits on the GPT reviewer (blocker_auth), question t_eefaa85f.
 - 25/11 ~08h: coordinator t_0ec7100a: D5.4 asked to Daniel, no answer yet. Until he answers, Helo's canon stays unchanged (current outfit, three months only), and A47 is planned with the fallback (rows a-b at three months; c-f show only the mat and the object). Nothing waits before generation (26/11 23:53).
+- 25/11 ~08h15: coordinator t_c0550a5b: GPT verdicts wait (Opus is the executor's family). Build the Início chain stacked.
+  - STAGE t_4401a4f4 released stacked on the WIDTH candidate bfe132b0: release block AVALIACAO 6.1 + STACKED BUILD NOTE, branch wt/t_4401a4f4 at bfe132b0, SHAs de base 3120, running.
+  - SECOND-HALF t_bb3048d4: release it stacked on the STAGE candidate as soon as STAGE requests review (block AVALIACAO 6.2, humanizer on C-2/C-4/C-5 first).
+  - Opus ADVISORY pre-review of bfe132b0 (never approval): deleg_468238a7 -> INTQ/WIDTH/PRE_REVISAO_OPUS_bfe132b0.md.
+  - Running: 6/6 (F7a-1, F7a-3, F8-1, F8-2, F8-4, STAGE).
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
