@@ -9,6 +9,25 @@ regra: kanban-leader-cycle, seção 0 "Lista durável de pendências"
 
 Live part only. History: PENDENCIAS_HISTORICO.md. Read down to the first `##` after DECIDED FOR DANIEL (current).
 
+## RETOMAR 25/11 ~13h D5 SWITCH (old leader session local-f3911d246b4ad1f21a115d6d0cdd74a1020145d61c828374f21df110387a790d; coordinator t_9a09c108; prevails over every RETOMAR below, which are now the dated log)
+
+ORDERS: ordens-vigentes rev 5 (D10). MANDATO, LIMITS and the standing visual rules: the "OBJECTIVE GO 24/11" block below. Current visual decisions: 02_Experiencia/Direcao_Visual.md section 0 (V1-V12; V11 gate on the Início = GPT astra alone). Read list on resume: kanban-leader-cycle "Retrieve before you decide".
+- Git: LOCAL int/refazer = fe9cece5b012c24307f0dd86bad06aa69340131e. origin/int/refazer 52d42b2a and origin/main 94cac8a0 are untouched: NO push, CI, Pages, previa or main (LIMITS). Preview :4790 = .worktrees/_local_int at fe9cece5 (rebuild with cache/scratch/rebuild_preview.sh after each integration).
+- Integrated today, all LOCAL, each with a full check of 0 and a RECIBO: F8-4 8f537f63 (3140), F7a-1 merge 5071d814 (3142), WIDTH merge 443d487e (3166), STAGE merge f104005a (3167), SECOND-HALF merge 5a15ab9d (3168), IMG-RES ff da28944f (3181), WIDTH-2 merge fe9cece5 (3184). The Início front is fully integrated.
+- Coordinator rules in force: t_6ce37403 (an R1 APPROVE served by the Opus fallback, with guarda-r2 INTEGRABLE=yes, integrates locally; R2 waits for GPT); t_0fb33aa4 (Daniel items unanswered); guard fixed in equipe 007d442 ("assinatura" is no longer read as payments; reviewed_sha is read); respawn bug t_e8243d14: a review card with `respawn_guarded blocker_auth` is freed by `assign <id> none`, then `assign <id> revisor-appmaternidade` (never through another profile).
+- RUNNING:
+  - F8-1 t_4d190740, round 2/2 (LAST), in review at b02075a726947f3628e1433adb8ffc62fdf4eb84 (base 1946209a; leader notes 3149, 3157, 3163, 3172). On APPROVE: guard, then merge onto the int tip, full check, RECIBO. On a 3rd return: leader takeover, no round 3.
+  - P-MEDIR-G11 t_69c0b54b (meter-only, base da28944f). On APPROVE: merge onto the tip, full check, RECIBO.
+- OWED AFTER GPT (26/11 23:53):
+  - `hermes kanban --board appmaternidade reopen-review <id> --reason "GPT review owed: prior approval was the Opus fallback"` once each for t_9bfc99a0 8f537f63, t_bb5e9dfd 9f99dace, t_3e461a68 bfe132b0, t_4401a4f4 e15f26c0, t_bb3048d4 04b3f291, t_c64aa48c da28944f, t_083e9f7b cd2babbe. A defect found is a fix card, not a revert.
+  - F8-2 t_d2e71b1d d3b9d257 (R2 site.css, guard INTEGRABLE=no) integrates only on a GPT approval. Then release P-320-200 t_b15d884e (scheduled).
+  - Then the Início page judging on the tip (GPT astra alone at its median 6.08/6.12; Fable and Sonnet are advisory).
+- Kept for the GPT pass (do not clean): the card worktrees and wt/ branches of the 7 SHAs above, plus branch keep/t_c64aa48c-phaseA (ada757d9).
+- NEXT after these: F7a-2 waits for the A40 sprites (image_gen needs GPT); F8-L (AVALIACAO 6.10); A05 street wiring on band 7 (F7a-1 is on int, SECOND-HALF uses the "today" column); the PEDIDO_DESIGN of STAGE (M16 row, moment-1 trigger, 728 gate, REPH-I-21/22) and of SECOND-HALF (width vars to WIDTH-2/DESIGN) go to a DESIGN.md card; the SEM_FONTE rows of IMG-RES (INTQ/IMG-RES/SEM_FONTE.md) go to the asset fronts. Triage cards t_5ae2cd17 and t_cbcdf887 (old HOME-SEAMS WIP sources): archive them once their bytes are confirmed superseded by G3/SECOND-HALF.
+- F8-3/F8-5/F8-6: NOT released (Daniel). DANIEL open: D5.4 Helo variants, S0 canon v3 look, F8-3/5/6 scope, P-G3-SAFARI, P-74/75/76/16/19. Until he answers: current canon, Helo O1 at three months, faces wait, S0 v3 is only a draft proof after GPT returns.
+- Leader-owned open items: P-CLS-FONT (header font-swap CLS 0.004); the D5.1 palette gallery A/B for Daniel (a token card, now that the Início chain is in).
+- Direction files: C:/OrchestrationLab/projetos/_staging/appmaternidade/DIRECAO_FABLE_F5_20261125/ (DIRECAO.md 0a29f287, ARQUITETURA_STAGE.md 5a300fba, AVALIACAO_LIDER.md ace75c86, COPY_HUMANIZER_SECOND_HALF.md). Integration logs: _staging/appmaternidade/INTQ/<card>/.
+
 ## RETOMAR 25/11 ~10h20 D5 SWITCH (old leader session local-0afd008dc32587444829fbaf6718976129c355319a8553c7fc0cbeae8df4acaf; coordinator t_d871f077; prevails over the 24/11 RETOMAR below, which is now the dated log)
 
 ORDERS: ordens-vigentes rev 5 (D10). MANDATO, LIMITS and the standing visual rules: the "OBJECTIVE GO 24/11" block below. Current visual decisions: 02_Experiencia/Direcao_Visual.md section 0 (V1-V12; V11 gate = GPT astra alone on Fable-directed, Sonnet-built pages; Fable/Sonnet advisory). Read list on resume: kanban-leader-cycle "Retrieve before you decide".
