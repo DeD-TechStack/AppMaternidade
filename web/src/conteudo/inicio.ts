@@ -34,6 +34,8 @@ export const INI = {
 
   h2So: 'E quando sou só eu?',
   pSo: 'Um dia anotado por uma pessoa só é um dia inteiro. Quando chegar mais alguém para cuidar, você convida e escolhe o papel dessa pessoa: responsável, cuidador ou observador.',
+  altTela3:
+    'Tela Família do site num celular. Em Membros, Juliana, responsável, e Ícaro, cuidador, cada um com o botão de mudar o papel. Em Convites, um de observador que ainda vale e um de cuidador que já venceu.',
   altCena3: 'Heloísa de bruços no tapete, de cabeça erguida e sorrindo. Juliana está deitada ao lado dela, também de bruços, olhando para a bebê.',
 
   h2Prova: 'Ninguém dá nota para o seu dia.',

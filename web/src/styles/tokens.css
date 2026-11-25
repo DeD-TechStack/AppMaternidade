@@ -75,19 +75,3 @@ html[data-exibicao="c"] {
   --co-breu: #18110F;
 }
 
-/* Paleta B, "hora azul" (CARD_C1): escolhida no arranque por `?paleta=hora-azul` (main.tsx); `?paleta=casa` volta
-   para a paleta de hoje. É um bloco de tokens e mais nada: a página e a arte (/composicao/b/) leem os mesmos papéis. */
-html[data-paleta="hora-azul"] {
-  --color-papel: #F5F0E6;
-  --color-areia: #DDDAE4;
-  --color-cacau: #211E40;
-  --color-noite: #211E40;
-  --color-noite-cartao: #2F2B58;
-  --color-texto-2: #5B5884;
-  --color-noite-2: #C3C1DD;
-  --color-mel: #F5BA4D;
-  --color-mel-claro: #FECA65;
-  --color-oliva: #2D6268;
-  --color-oliva-tinta: #22494E;
-  --co-breu: #14122C;
-}

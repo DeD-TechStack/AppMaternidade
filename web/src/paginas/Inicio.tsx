@@ -11,13 +11,10 @@ import '../componentes/inicio-composicao/composicao.css'
 /** The wide composition (the room strip): the same query is written literally in composicao.css. */
 const LARGA = '(min-width: 69em) and (min-aspect-ratio: 1/1)'
 
-/** The folder of the cut-outs: `a` (today's palette) or `b` (hora azul), read once from the mark main.tsx leaves on <html>. */
-function pastaDaArte(): string {
-  const azul = typeof document !== 'undefined' && document.documentElement.dataset.paleta === 'hora-azul'
-  return `${import.meta.env.BASE_URL}composicao/${azul ? 'b' : 'a'}`
-}
-
 const RAIZ = import.meta.env.BASE_URL
+
+/** The folder of the cut-outs (palette A, the only one). */
+const ARTE = `${RAIZ}composicao/a`
 
 /** A caption in the hour voice: the hour stands alone, large; the rest ("mamada, anotada por Ju") sits beside it. */
 function Legenda({ texto, className }: { texto: string; className?: string }) {
@@ -63,13 +60,13 @@ function Vaga({ rotulo, className }: { rotulo: string; className?: string }) {
  * 1 16:00, the day room and the hand-over (M05); 2 17:30, the night room (M06, the lamp) and the Histórico; 3 20:30, the
  * hour as type and the Hoje screen at night; 4 the lone carer (M04) and the Família screen; 5 the statement on the mat's
  * colour and the Notas screen; 6 the questions and the door; 7 the street at dusk on the footer line.
- * Scenes 1 to 3 are one strip: on a wide landscape window with scroll timelines and no reduced-motion preference the
+ * Palette A only (the cut-outs live in public/composicao/a). Scenes 1 to 3 are one strip: on a wide landscape window with scroll timelines and no reduced-motion preference the
  * strip is pinned and the vertical scroll walks it sideways (composicao.css); everywhere else the three scenes stack.
  * Every string comes from conteudo/inicio.ts.
  */
 export function Inicio() {
   useGanchoDoCabecalho(false)
-  const arte = pastaDaArte()
+  const arte = ARTE
 
   return (
     <main>
@@ -84,7 +81,7 @@ export function Inicio() {
                   </span>
                   <div className="co-texto co-p1-texto">
                     <h1 id={ID_TITULO} className="co-h1">
-                      <span>{INI.h1Dia}</span> <span>{INI.h1Noite}</span>
+                      <span data-h1-dia="">{INI.h1Dia}</span> <span data-h1-noite="">{INI.h1Noite}</span>
                     </h1>
                     <p className="co-lede">{INI.lede}</p>
                     <div className="co-acoes">
@@ -158,7 +155,7 @@ export function Inicio() {
                 </h2>
                 <p className="co-p">{INI.pSo}</p>
               </div>
-              <Telefone arte={arte} nome="familia" alt="" sizes={`${LARGA} 290px, 64vw`} className="co-so-fone" />
+              <Telefone arte={arte} nome="familia" alt={INI.altTela3} sizes={`${LARGA} 290px, 64vw`} className="co-so-fone" />
               <figure className="co-placa co-m04">
                 <img src={`${arte}/m04.webp`} width={1200} height={870} alt={INI.altCena3} loading="lazy" decoding="async" />
               </figure>

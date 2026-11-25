@@ -7,7 +7,6 @@
   "fundo_EADDC5": 0.0947,
   "fundo_6E6560": 0.0625,
   "bytes_a": 185432,
-  "bytes_b": 187946,
   "chao": 0.7991,
   "costura": 0.5437
  },
@@ -17,7 +16,6 @@
   "fundo_2B2320": 0.63,
   "fundo_6E6560": 0.1252,
   "bytes_a": 78128,
-  "bytes_b": 81518,
   "chao": 0.8605
  },
  "m05m": {
@@ -28,7 +26,6 @@
   "fundo_EADDC5": 0.0585,
   "fundo_6E6560": 0.0855,
   "bytes_a": 124420,
-  "bytes_b": 134190,
   "chao": 0.8007,
   "costura": 0.3641
  },
@@ -37,22 +34,19 @@
   "altura": 870,
   "fundo_F8F6EB": 0.4095,
   "fundo_EADDC5": 0.0975,
-  "bytes_a": 141636,
-  "bytes_b": 141244
+  "bytes_a": 141636
  },
  "rua": {
   "largura": 1672,
   "altura": 642,
   "fundo_2B2320": 0.0105,
-  "bytes_a": 118650,
-  "bytes_b": 126846
+  "bytes_a": 118650
  },
  "porta": {
   "largura": 1254,
   "altura": 1070,
   "fundo_2B2320": 0.4888,
-  "bytes_a": 158976,
-  "bytes_b": 159616
+  "bytes_a": 158976
  },
  "historico": {
   "largura": 1170,

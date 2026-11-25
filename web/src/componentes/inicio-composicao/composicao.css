@@ -1,9 +1,14 @@
-/* The Início, reference composition "a luz, pela hora" (branch fable/home-composicao).
+/* The Início, composition "a luz, pela hora" (branch fable/home-composicao), palette A only.
    One floor line under everything: people, lamp, phone and headline stand on it. The walls and the floors are drawn here
-   from the tokens; the plates are cut-outs (public/composicao/a|b), so one composition serves the two palettes.
+   from the tokens; the plates are cut-outs (public/composicao/a).
    Night enters from the right (where Ícaro arrives), day from the left (the window side).
    Sizes: no plate is shown above its master (natural width / (CSS width x 2) >= 0.9): M05 929 px, M06 500 px,
-   M04 667 px, door 697 px, street 929 px, captures 650 px. */
+   M04 667 px, door 697 px, street 929 px, captures 650 px.
+   Type and space come from the harmonia tokens (web/DESIGN.md): the type levels, the space roles, and a few
+   token-derived multiples where the composition needs a size between two levels (the hour as type is 1.1 x exibicao,
+   the ghost hour 2.4 x exibicao, a display heading keeps its tight leading as a multiple of its own size). A px value
+   from 1 to 32 is the only literal. Container units appear only in custom properties and in percentages that resolve
+   against the full-width container. */
 
 .co {
   --dia: var(--color-papel);
@@ -37,9 +42,10 @@
   text-wrap: balance;
 }
 
+/* Stacked: 1.1 x exibicao (48 px at 390), leading 1.02 of that size. */
 .co-h1 {
-  font-size: clamp(2.75rem, 12.6cqw, 3.75rem);
-  line-height: 1.02;
+  font-size: calc(var(--texto-exibicao-tamanho) * 1.1);
+  line-height: calc(var(--texto-exibicao-tamanho) * 1.122);
 }
 
 .co-h1 span {
@@ -47,29 +53,29 @@
 }
 
 .co-h2 {
-  font-size: clamp(2rem, 8.6cqw, 2.75rem);
-  line-height: 1.08;
+  font-size: var(--texto-titulo-1-tamanho);
+  line-height: calc(var(--texto-titulo-1-tamanho) * 1.08);
 }
 
 .co-h2-hora {
-  font-size: clamp(2.75rem, 12.6cqw, 3.75rem);
-  line-height: 1.02;
+  font-size: calc(var(--texto-exibicao-tamanho) * 1.1);
+  line-height: calc(var(--texto-exibicao-tamanho) * 1.122);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
 .co-lede,
 .co-p {
   max-width: 36rem;
-  margin: 1rem 0 0;
+  margin: var(--espaco-pilha) 0 0;
   font-family: var(--font-texto);
-  font-size: 1.125rem;
-  line-height: 1.55;
+  font-size: var(--texto-corpo-tamanho);
+  line-height: var(--texto-corpo-entrelinha);
   text-wrap: pretty;
 }
 
 .co-lede {
-  font-size: 1.25rem;
-  line-height: 1.45;
+  font-size: var(--texto-abertura-tamanho);
+  line-height: var(--texto-abertura-entrelinha);
 }
 
 .co-texto {
@@ -82,8 +88,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.5rem;
-  margin-top: 1.5rem;
+  gap: var(--espaco-junto) var(--espaco-grupo);
+  margin-top: var(--espaco-grupo);
 }
 
 /* The mel pill on the day wall: the lamp colour, with the drawing's dark line so its edge reads on papel (1.4.11). */
@@ -100,18 +106,18 @@
 }
 
 .co-leg-hora {
-  font-size: 2.25rem;
+  font-size: var(--texto-titulo-1-tamanho);
   font-weight: 800;
-  line-height: 1;
+  line-height: calc(var(--texto-titulo-1-tamanho) * 1);
   letter-spacing: -0.01em;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
 .co-leg-resto {
-  margin-top: 0.3rem;
-  font-size: 1.0625rem;
+  margin-top: 4.8px;
+  font-size: var(--texto-corpo-tamanho);
   font-weight: 600;
-  line-height: 1.35;
+  line-height: calc(var(--texto-corpo-tamanho) * 1.35);
 }
 
 .co-fantasma,
@@ -185,13 +191,13 @@
   align-items: flex-end;
   box-sizing: border-box;
   margin: 0;
-  padding: 0.75rem 0.875rem;
+  padding: 12px 14px;
   border: 1.5px dashed color-mix(in srgb, currentColor 55%, transparent);
   border-radius: 14px;
   font-family: var(--font-texto);
-  font-size: 0.875rem;
+  font-size: var(--texto-pequeno-tamanho);
   font-weight: 500;
-  line-height: 1.3;
+  line-height: calc(var(--texto-pequeno-tamanho) * 1.3);
 }
 
 /* ---- Scene 1, 16:00: the day room ------------------------------------------------------------------------------ */
@@ -200,7 +206,7 @@
 }
 
 .co-p1 {
-  padding-top: 2rem;
+  padding-top: 32px;
   background: var(--dia);
 }
 
@@ -209,7 +215,7 @@
   --x: calc((100cqw - var(--w)) / 2);
   --costura: calc(var(--x) + var(--w) * 0.3641);
   position: relative;
-  margin-top: 2.25rem;
+  margin-top: calc(var(--espaco-grupo) * 1.5);
   background: linear-gradient(to right, transparent 0 var(--costura), var(--noite) var(--costura));
 }
 
@@ -229,7 +235,7 @@
   position: relative;
   z-index: 1;
   margin-left: var(--costura);
-  padding: 0.25rem var(--margem) 1.5rem 1rem;
+  padding: 4px var(--margem) 24px 16px;
   color: var(--tinta-noite);
 }
 
@@ -245,7 +251,7 @@
 }
 
 .co-p2 {
-  padding-top: 3.5rem;
+  padding-top: calc(var(--espaco-secao) * 1.1667);
 }
 
 /* Stacked: the Histórico first (what he reads), then Ícaro under the lamp. The plate's empty wall (its top edge,
@@ -255,16 +261,17 @@
   --h6: calc(var(--w6) * 1470 / 900);
   --fone-w: min(64cqw, 21rem);
   position: relative;
-  margin-top: 2rem;
+  margin-top: 32px;
 }
 
 .co-p2-fone {
   margin-left: var(--margem);
 }
 
+/* The right margin is a percentage of the full-width scene (4% of 100cqw). */
 .co-m06 {
   width: var(--w6);
-  margin: calc(var(--h6) * -0.05) -4cqw 0 auto;
+  margin: calc(var(--h6) * -0.05) -4% 0 auto;
 }
 
 /* The floor under the plate, edge to edge (the plate's own floor is its last 13.95%). */
@@ -280,7 +287,7 @@
 .co-p2-leg {
   position: relative;
   z-index: 1;
-  padding: 0.25rem var(--margem) 1.5rem;
+  padding: 4px var(--margem) 24px;
   background: var(--chao-noite);
 }
 
@@ -288,17 +295,17 @@
 .co-p3 {
   display: flow-root;
   overflow: clip;
-  padding-top: 4rem;
+  padding-top: calc(var(--espaco-midia) * 2);
 }
 
 .co-p3-cena {
   --fone-w: min(78cqw, 22.5rem);
-  margin-top: 2.5rem;
+  margin-top: calc(var(--espaco-midia) * 1.25);
 }
 
 .co-p3-vaga {
   min-height: 5.5rem;
-  margin: 0 var(--margem) 2rem;
+  margin: 0 var(--margem) 32px;
 }
 
 .co-p3-fone {
@@ -315,7 +322,7 @@
   display: flow-root;
   position: relative;
   overflow: clip;
-  padding-top: 4.5rem;
+  padding-top: var(--espaco-secao-ampla);
   background: var(--fundo);
   color: var(--tinta, var(--tinta-dia));
 }
@@ -345,35 +352,35 @@
 /* 4: the lone carer. The band line cuts the mat, and band 5 goes on in the mat's colour. */
 .co-so-fone {
   --fone-w: min(64cqw, 20rem);
-  margin: 2.5rem auto 0;
+  margin: calc(var(--espaco-midia) * 1.25) auto 0;
 }
 
 .co-m04 {
   --w4: min(100cqw, 41.6875rem);
   width: var(--w4);
-  margin: 1.5rem 0 calc(var(--w4) * 0.725 * -0.07);
+  margin: var(--espaco-grupo) 0 calc(var(--w4) * 0.725 * -0.07);
 }
 
 /* 5: the statement and the four facts. */
 .co-fatos {
   max-width: 38rem;
-  margin: 2rem 0 0;
+  margin: 32px 0 0;
   padding: 0;
   border-bottom: 1px solid color-mix(in srgb, var(--color-cacau) 28%, transparent);
   list-style: none;
   font-family: var(--font-texto);
-  font-size: 1.0625rem;
-  line-height: 1.5;
+  font-size: var(--texto-corpo-tamanho);
+  line-height: var(--texto-corpo-entrelinha);
 }
 
 .co-fatos li {
-  padding: 1rem 0;
+  padding: var(--espaco-pilha) 0;
   border-top: 1px solid color-mix(in srgb, var(--color-cacau) 28%, transparent);
 }
 
 .co-prova-fone {
   --fone-w: min(78cqw, 23.4375rem);
-  margin: 3rem auto calc(var(--fone-w) * -0.6);
+  margin: var(--espaco-secao) auto calc(var(--fone-w) * -0.6);
 }
 
 /* 6: the questions, open, and the door. */
@@ -384,30 +391,30 @@
 
 .co-perguntas {
   display: grid;
-  gap: 2rem 3rem;
-  margin: 2.25rem 0 0;
+  gap: 32px var(--espaco-bloco);
+  margin: calc(var(--espaco-grupo) * 1.5) 0 0;
 }
 
 .co-perguntas dt {
   font-family: var(--font-titulo);
-  font-size: 1.5rem;
+  font-size: var(--texto-titulo-3-tamanho);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: var(--texto-titulo-3-entrelinha);
   color: var(--color-mel);
 }
 
 .co-perguntas dd {
   max-width: 30rem;
-  margin: 0.5rem 0 0;
+  margin: var(--espaco-junto) 0 0;
   font-family: var(--font-texto);
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-size: var(--texto-corpo-tamanho);
+  line-height: var(--texto-corpo-entrelinha);
 }
 
 .co-porta {
   --wp: min(100cqw, 43.5625rem);
   width: var(--wp);
-  margin-top: 3rem;
+  margin-top: calc(var(--espaco-midia) * 1.5);
 }
 
 .co-porta-vaga {
@@ -419,7 +426,7 @@
 
 /* 7: the close, the street at dusk on the footer line. */
 .co-fecho-texto {
-  padding-bottom: 3rem;
+  padding-bottom: var(--espaco-secao);
 }
 
 .co-rua {
@@ -434,23 +441,8 @@
   }
 
   .co-h1 {
-    font-size: clamp(3.5rem, 5.4cqw, 5.5rem);
-  }
-
-  .co-h2 {
-    font-size: clamp(2.5rem, 3.6cqw, 3.75rem);
-  }
-
-  .co-h2-hora {
-    font-size: clamp(3.75rem, 6.1cqw, 6.25rem);
-  }
-
-  .co-lede {
-    font-size: 1.3125rem;
-  }
-
-  .co-p {
-    font-size: 1.1875rem;
+    font-size: var(--texto-exibicao-tamanho);
+    line-height: calc(var(--texto-exibicao-tamanho) * 1.02);
   }
 
   .co-painel {
@@ -482,16 +474,16 @@
     background: linear-gradient(to right, var(--chao-dia) 0 var(--costura), var(--chao-noite) var(--costura));
   }
 
-  /* The hour, written on the wall in the wall's own tone. */
+  /* The hour, written on the wall in the wall's own tone: 2.4 x exibicao (194 px at 1440). */
   .co-fantasma {
     display: block;
     position: absolute;
     top: 0.06em;
     left: calc(var(--margem) - 0.05em);
     font-family: var(--font-titulo);
-    font-size: clamp(8rem, 13.5cqw, 13.5rem);
+    font-size: calc(var(--texto-exibicao-tamanho) * 2.4);
     font-weight: 800;
-    line-height: 1;
+    line-height: calc(var(--texto-exibicao-tamanho) * 2.4);
     letter-spacing: -0.03em;
     font-variant-numeric: lining-nums tabular-nums;
     color: color-mix(in srgb, var(--chao-dia) 52%, var(--dia));
@@ -530,14 +522,14 @@
     z-index: 2;
     flex-direction: row;
     align-items: center;
-    gap: 0.875rem;
+    gap: 14px;
     height: var(--chao);
     margin: 0;
     padding: 0;
   }
 
   .co-painel .co-leg-resto {
-    margin-top: 0.35rem;
+    margin-top: 5.6px;
   }
 
   .co-p1-leg {
@@ -606,15 +598,15 @@
     --w4: min(46cqw, 41.6875rem);
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 3cqw;
+    column-gap: var(--espaco-bloco);
     align-items: end;
     min-height: 40rem;
-    padding: 4rem var(--margem) 0 calc(var(--w4) - 1cqw);
+    padding: var(--espaco-midia) var(--margem) 0 calc(var(--w4) - 1%);
   }
 
   .co-so-texto {
     align-self: center;
-    padding: 0 0 5rem;
+    padding: 0 0 var(--espaco-secao);
   }
 
   .co-so-fone {
@@ -633,15 +625,15 @@
   .co-prova .co-dentro {
     display: grid;
     grid-template-columns: auto minmax(0, 40rem);
-    column-gap: 8cqw;
+    column-gap: calc(var(--espaco-midia) * 1.8);
     align-items: start;
     justify-content: center;
-    padding: 6.5rem var(--margem) 0;
+    padding: calc(var(--espaco-secao) * 1.3) var(--margem) 0;
   }
 
   .co-prova-texto {
     grid-area: 1 / 2;
-    padding: 0 0 6rem;
+    padding: 0 0 calc(var(--espaco-secao) * 1.2);
   }
 
   .co-prova-fone {
@@ -654,7 +646,7 @@
   .co-perg .co-dentro {
     --wp: min(40cqw, 43.5625rem);
     min-height: calc(var(--wp) * 1070 / 1254 + 5rem);
-    padding: 6.5rem var(--margem) 6.5rem calc(var(--wp) + 5cqw);
+    padding: calc(var(--espaco-secao) * 1.3) var(--margem) calc(var(--espaco-secao) * 1.3) calc(var(--wp) + 5%);
   }
 
   .co-perg-texto {
@@ -675,12 +667,12 @@
   /* 7 */
   .co-fecho .co-dentro {
     min-height: 34rem;
-    padding: 6.5rem var(--margem) 0;
+    padding: calc(var(--espaco-secao) * 1.3) var(--margem) 0;
   }
 
   .co-fecho-texto {
     max-width: 44cqw;
-    padding: 0 0 7rem;
+    padding: 0 0 calc(var(--espaco-secao) * 1.4);
   }
 
   .co-rua {
@@ -845,18 +837,18 @@
       top: 1.125rem;
       right: var(--margem);
       z-index: 5;
-      gap: 3.25rem;
+      gap: var(--espaco-bloco);
       margin: 0;
-      padding: 0.45rem 1rem 0.7rem;
+      padding: 7.2px 16px 11.2px;
       border-radius: var(--radius-pilula);
       background: var(--color-cacau);
       box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-papel) 30%, transparent);
       color: var(--color-papel);
       list-style: none;
       font-family: var(--font-titulo);
-      font-size: 0.875rem;
+      font-size: var(--texto-pequeno-tamanho);
       font-weight: 700;
-      line-height: 1.2;
+      line-height: calc(var(--texto-pequeno-tamanho) * 1.2);
       font-variant-numeric: lining-nums tabular-nums;
     }
 
