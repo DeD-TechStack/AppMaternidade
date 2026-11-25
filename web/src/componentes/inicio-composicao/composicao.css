@@ -248,8 +248,8 @@
   padding-top: 3.5rem;
 }
 
-/* Stacked: the Histórico first (what he reads), then Ícaro under the lamp. The plate's empty wall (its top left)
-   slides under the phone's foot, so the two overlap in depth without the phone covering him. */
+/* Stacked: the Histórico first (what he reads), then Ícaro under the lamp. The plate's empty wall (its top edge,
+   above the window) slides under the phone's foot, so the two share one wall without the phone covering him. */
 .co-p2-cena {
   --w6: min(76cqw, 28rem);
   --h6: calc(var(--w6) * 1470 / 900);
@@ -264,7 +264,7 @@
 
 .co-m06 {
   width: var(--w6);
-  margin: calc(var(--h6) * -0.16) -4cqw 0 auto;
+  margin: calc(var(--h6) * -0.05) -4cqw 0 auto;
 }
 
 /* The floor under the plate, edge to edge (the plate's own floor is its last 13.95%). */
@@ -608,8 +608,8 @@
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: 3cqw;
     align-items: end;
-    min-height: 44rem;
-    padding: 5rem var(--margem) 0 calc(var(--w4) - 1cqw);
+    min-height: 40rem;
+    padding: 4rem var(--margem) 0 calc(var(--w4) - 1cqw);
   }
 
   .co-so-texto {
