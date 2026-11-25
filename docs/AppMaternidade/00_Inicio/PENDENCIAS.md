@@ -42,7 +42,7 @@ MANDATO: *** Close the 200% text debt of the logged Hoje/Lixeira screens, remove
 - Look at broader award references (REA corpus, REA_ESTADO.md section 1), not one site. Avoid the AI look: no generic gradients, blobs, glow, card soup or filler copy (unslop subtraction).
 - 24/11: card counts and integrations are not progress. Progress is what changed on the rendered page, judged by the two blind judges at page level (ordens-vigentes D4).
 - One fluid responsive design; never tuned per width (Daniel 19/11).
-- Fable 5.2 is the creative director; judges are Fable + gpt-6-astra; page gate: `02_Experiencia/Direcao_Visual.md` V11.
+- Fable 5.2 is the creative director. Page gate and judge independence: `02_Experiencia/Direcao_Visual.md` V11 (Daniel 25/11: each judge at its own CAL-AW median; a model that directed a page does not gate it).
 - Daniel's rule list lives in `02_Experiencia/Direcao_Visual.md` section 0; this block carries only what every card must restate.
 ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full checks green in a row with no rerun; F1 and F3 approved and integrated; F2 and F6 dispositions recorded; G2 disposed and at least WIDTH integrated, STAGE/SECOND-HALF/IMG-RES integrated or with the block explained; RECIBO on every card; final tip full check exit 0; LOCAL preview evaluated by Daniel.
 - [x] F0 2f96a3ed6ceb6099f5492c11d52e1d93ec74cce6 (t_eb9146db approved df26c2f4, 3 full checks in a row exit 0 no rerun, RECIBO 3089) C5 flake (comunidade/telas.test.tsx:576-588): confirmed mechanism + deterministic repro + fix + proof under the same repro; first integration. Cast: impl + revisao.
@@ -72,7 +72,7 @@ ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full
 - F1 t_33c77f1e 2c464356 (Opus fallback run 1804).
 - Any R2 diff (F6 residual fix): GPT approval on the exact SHA before integration.
 - F6 residual (R2): open menu at 390/200% breaks "Desenvolvimento" mid-word; likely web/src/styles/site.css:74-76 overflow-wrap:anywhere on .cm-menu-link. Card only after GPT returns.
-- D4 Início page judges (Fable 5.2 blind + gpt-6-astra) at page-done.
+- Início page judging at page-done under V11: Fable directed the Início, so its score guides refinement only; gate = astra + a second independent non-GPT judge (pending with Daniel, [D]).
 
 ## RESUME 24/11 S1-only (summary; the block moved to PENDENCIAS_HISTORICO.md)
 
