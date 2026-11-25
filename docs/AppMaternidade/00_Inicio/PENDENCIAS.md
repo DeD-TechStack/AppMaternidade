@@ -42,7 +42,7 @@ ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full
 
 - [D coordenador] 24/11 infra: executor SOUL.md:8 skips pre_revisao.py (contradicts I_OBJETIVO 1a); native kanban_attach stub (t_eb9146db att 168). Sent with avisar_sessao (avisar_coordenador.py exit 3: coordinator session not in abas.json).
 
-- [D coordenador] 24/11 infra: pre_revisao.py takes the Scope from the current round's opencode.json, so a correction round flags the earlier commits' files as out of scope (t_33c77f1e, pre_revisao_487c2175).
+- [x] (fixed by coordinator t_f59d6b4f: scope = opencode.json globs + card ## Scope) 24/11 infra: pre_revisao.py takes the Scope from the current round's opencode.json, so a correction round flags the earlier commits' files as out of scope (t_33c77f1e, pre_revisao_487c2175).
 
 ### OWED AFTER GPT (26/11 23:53)
 - S1 t_9f68d5be (38a4ef6a): GPT independent review (approved on the Opus fallback).
