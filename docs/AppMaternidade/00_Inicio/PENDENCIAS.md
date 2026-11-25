@@ -76,6 +76,22 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - The leader merged sections 1-8 into DIRECAO.md (sha 0a29f287, 150 kB; the pre-merge copy is DIRECAO_s12.md).
   - Opus child deleg_076d75ba/sa-0-6af23571 -> AVALIACAO_LIDER.md: the evaluation table of every proposal (ADOPT/CHANGE/REJECT/DANIEL), the STAGE and SECOND-HALF release blocks, an IMG-RES note, and new card drafts F7a (script-only assets A05/A41/A42/A43) and F8 (other pages per §4.9). The leader reviews it and creates the cards.
 - 25/11 ~07h35: the WIDTH round-2 review is not dispatched: respawn_guarded blocker_auth every minute (the GPT reviewer cannot authenticate, presumably the quota until 26/11 23:53). Asked the coordinator whether the Opus fallback may review R1. Default: wait for GPT and fill the queue with F7a/F8 implementation from AVALIACAO_LIDER.md.
+- 25/11 ~07h55: AVALIACAO_LIDER.md is done (sha ace75c86, 1222 lines; 184 rows: 133 ADOPT, 48 ADOPT-WITH-CHANGE, 0 REJECT, 3 DANIEL). The leader adopts it as written.
+  - The 5 NOW cards were created and released, branches at 1946209a, bodies equal and with no mojibake, all running:
+    - F7a-1 t_bb5e9dfd (A05 street + A43 door layers, script only);
+    - F7a-3 t_e14ba238 ([doc] grain study, no commit; attach the deliverables);
+    - F8-1 t_4d190740 (six reading pages: compact head + sticky index, layout only, legal text is Daniel's);
+    - F8-2 t_d2e71b1d (mobile menu + the F6 residual; R2 site.css, integrate only after GPT approves the exact SHA);
+    - F8-4 t_9bfc99a0 (auth: door strip first below 1024).
+  - Waiting drafts in AVALIACAO §6:
+    - STAGE 6.1 (after WIDTH integrates);
+    - SECOND-HALF 6.2 (after STAGE; copy drafts C-2/C-4/C-5 need a humanizer pass first);
+    - IMG-RES 6.3;
+    - F7a-2 6.5 (after the A40 sprites, i.e. GPT image_gen);
+    - F8-L 6.10;
+    - F8-3/5/6 6.11-6.13 (outside the GO fronts; confirm with the coordinator).
+  - DANIEL: D5.4 outfit/age (sent t_2ae5dbad), the S0 canon v3 look (likeness), legal text boundary.
+  - Review queue: WIDTH waits on the GPT reviewer (blocker_auth), question t_eefaa85f.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
