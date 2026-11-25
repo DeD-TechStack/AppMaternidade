@@ -51,6 +51,8 @@ RETOMAR-OK 25/11 D5 SWITCH
 - [ ] P-MEDIR-G11: medir-dom G11/TEMPO fail on the STAGE HEAD only in the meter (real pixels 5.25:1 and 11.47:1, per the reviewer of e15f26c0). Fix the meter after the Início chain integrates.
 - 25/11 F8-1 t_4d190740 requested review at 490539d504f26ceef294505842e0d50fe32714d0 (base 1946209a; legal guard holds: 0 + lines in publicas-texto.ts; casca.test.tsx one-line route swap accepted as ESCOPO_AMPLIADO, comment 3157; R1). On APPROVE: merge onto LOCAL int (5071d814), full check, RECIBO.
 - 25/11 SECOND-HALF round 2 (LAST) requested review at 04b3f291687f47a41625f4c4e8cc23f30544bcbb (one commit on 2c31bd5d; 4 files in scope; pre_revisao ok). Integrate after WIDTH and STAGE; prove its files byte-identical to 04b3f291.
+- 25/11 WIDTH t_3e461a68 APPROVED (run 1899, R1). Integrating by merge onto 5071d814 in .worktrees/_int_WIDTH; the full check is running (INTEGRANDO 3159).
+- 25/11 STAGE e15f26c0: guarda-r2 says R2 "payments" only because of assinatura.tsx (the signature motion primitive) -> INTEGRABLE=no. False positive sent to the coordinator (t_2e2d5753). HELD: integrate it only on a coordinator fix/override or a GPT approval of e15f26c0 after 26/11 23:53. SECOND-HALF waits with it. WIDTH-2 t_083e9f7b stays blocked until STAGE integrates.
 
 ## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
 
