@@ -60,6 +60,7 @@ RETOMAR-OK 25/11 D5 SWITCH
 - 25/11 STAGE t_4401a4f4 (merge f104005a, check 0, 5179 passed, RECIBO 3167) and SECOND-HALF t_bb3048d4 (merge 5a15ab9d, check 0, 5221 passed, RECIBO 3168) INTEGRATED. LOCAL int/refazer = 5a15ab9d0bd34e4d739d07cbbcb68eed0a8215cb. The Início chain WIDTH->STAGE->SECOND-HALF is done; still owed: the GPT pass after 26/11 23:53 on bfe132b0, e15f26c0 and 04b3f291 (plus 8f537f63, 9f99dace).
 - 25/11 RELEASED on 5a15ab9d, in parallel (disjoint files): IMG-RES t_c64aa48c (6.3 note as comment 3170; Phase A kept on branch keep/t_c64aa48c-phaseA = ada757d9) and WIDTH-2 t_083e9f7b (SHAs de base 3171). Preview :4790 rebuild at 5a15ab9d started.
 - NEXT after IMG-RES: F8-3/5/6 stay NOT released (Daniel). F7a-2 waits for the A40 sprites. The page-level judging of the Início (GPT astra alone, V11) runs after 26/11 23:53 on the integrated tip.
+- 25/11 F8-1 round 2 (LAST) requested review at b02075a726947f3628e1433adb8ffc62fdf4eb84 (one commit on 490539d5; IndiceDaPagina.tsx + test; legal guard 0 + lines; leader note 3172). On APPROVE: merge onto 5a15ab9d, full check, RECIBO.
 
 ## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
 
