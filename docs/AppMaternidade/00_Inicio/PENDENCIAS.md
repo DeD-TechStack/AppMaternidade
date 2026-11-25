@@ -121,6 +121,11 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - S1: the day frame shows in the 200% hand-over.
   - Both routed to the new card WIDTH-2 t_083e9f7b (blocked; release with SHAs de base after WIDTH+STAGE integrate; one writer on inicio-casa.css).
   - Reviewer notes: comments 3133 and 3134.
+- 25/11 ~10h10: coordinator t_0fb33aa4 (Daniel has not answered yet).
+  - Do NOT release F8-3/F8-5/F8-6: the 24/11 GO covers the logged screens, C5 and the Início chain, not new pages. The 5 released cards stay.
+  - Keep the current canon for every face: no v3 redraw of Juliana, Ícaro or Heloísa; Helo O1 at three months.
+  - The S0 v3 proof sheet is only a DRAFT for Daniel to look at, generated after 26/11 23:53 (Codex image_gen), never wired into the site.
+  - Assets with faces (A01-A04, A44-A51) wait for his answer. Script-only assets and code continue.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
