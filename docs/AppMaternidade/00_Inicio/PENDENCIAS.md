@@ -71,6 +71,10 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - SEC67 (reference images per card + expectation) is running: deleg_19faef43/sa-0-bdd2f220.
   - D5.4 (Helo, a real child: 2nd outfit + age variants) escalated to Daniel via coordinator t_2ae5dbad, with the recommendation: outfit yes, age variants no (fallback).
   - Next: the leader evaluation table of all SEC files -> merge into DIRECAO.md -> release blocks (STAGE after WIDTH integrates; SECOND-HALF; F7 assets/scripts, starting with A05/A43 script work now; F8 other pages with PEDIDO amendments).
+- 25/11 ~07h10: Fable direction COMPLETE.
+  - SEC67.md (sha 53018903): reference images for 24 cards (paths checked to exist) and the expectation: Início ~6.0-6.5@1440 / 5.5-6.0@390 on today's art, ~7.0-7.5 / 6.5-7.0 with the new assets.
+  - The leader merged sections 1-8 into DIRECAO.md (sha 0a29f287, 150 kB; the pre-merge copy is DIRECAO_s12.md).
+  - Opus child deleg_076d75ba/sa-0-6af23571 -> AVALIACAO_LIDER.md: the evaluation table of every proposal (ADOPT/CHANGE/REJECT/DANIEL), the STAGE and SECOND-HALF release blocks, an IMG-RES note, and new card drafts F7a (script-only assets A05/A41/A42/A43) and F8 (other pages per §4.9). The leader reviews it and creates the cards.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
