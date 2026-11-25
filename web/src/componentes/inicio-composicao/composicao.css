@@ -170,6 +170,10 @@
   object-position: top;
 }
 
+.co-p2-fone img {
+  object-position: bottom;
+}
+
 .co-p2 .co-fone,
 .co-p3 .co-fone {
   --bisel: var(--color-noite-cartao);
@@ -244,45 +248,45 @@
   padding-top: 3.5rem;
 }
 
+/* Stacked: the Histórico first (what he reads), then Ícaro under the lamp. The plate's empty wall (its top left)
+   slides under the phone's foot, so the two overlap in depth without the phone covering him. */
 .co-p2-cena {
-  --w6: min(64cqw, 28rem);
+  --w6: min(76cqw, 28rem);
   --h6: calc(var(--w6) * 1470 / 900);
-  --fone-w: min(60cqw, 21rem);
-  --chao: calc(var(--h6) * 0.1395);
-  --alt: calc(max(var(--h6), var(--fone-w) * 2.1 + var(--chao)) + 0.5rem);
+  --fone-w: min(64cqw, 21rem);
   position: relative;
   margin-top: 2rem;
-  padding-top: var(--alt);
-}
-
-.co-p2-cena::before {
-  content: '';
-  position: absolute;
-  inset: calc(var(--alt) - var(--chao)) 0 0;
-  background: var(--chao-noite);
-}
-
-.co-m06 {
-  position: absolute;
-  top: calc(var(--alt) - var(--h6));
-  right: -5cqw;
-  width: var(--w6);
 }
 
 .co-p2-fone {
+  margin-left: var(--margem);
+}
+
+.co-m06 {
+  width: var(--w6);
+  margin: calc(var(--h6) * -0.16) -4cqw 0 auto;
+}
+
+/* The floor under the plate, edge to edge (the plate's own floor is its last 13.95%). */
+.co-m06::before {
+  content: '';
   position: absolute;
-  top: calc(var(--alt) - var(--chao) - var(--fone-w) * 2.1);
-  left: 4cqw;
+  z-index: -1;
+  inset: auto -100cqw 0;
+  height: 13.95%;
+  background: var(--chao-noite);
 }
 
 .co-p2-leg {
   position: relative;
   z-index: 1;
   padding: 0.25rem var(--margem) 1.5rem;
+  background: var(--chao-noite);
 }
 
 /* ---- Scene 3, 20:30: the hour as type -------------------------------------------------------------------------- */
 .co-p3 {
+  display: flow-root;
   overflow: clip;
   padding-top: 4rem;
 }
@@ -308,6 +312,7 @@
 }
 
 .co-dentro {
+  display: flow-root;
   position: relative;
   overflow: clip;
   padding-top: 4.5rem;
@@ -453,7 +458,7 @@
     --w5: min(64cqw, 58.0625rem, (var(--palco) - 5rem) / 1.44 / 0.5628);
     --h5: calc(var(--w5) * 0.5628);
     --chao: calc(var(--h5) * 0.2009);
-    --x5: calc(100cqw - var(--w5) * 0.97);
+    --x5: calc(100cqw - var(--w5));
     --costura: calc(var(--x5) + var(--w5) * 0.5437);
     overflow: clip;
     height: var(--palco);
@@ -484,12 +489,12 @@
     top: 0.06em;
     left: calc(var(--margem) - 0.05em);
     font-family: var(--font-titulo);
-    font-size: clamp(9rem, 17cqw, 17rem);
+    font-size: clamp(8rem, 13.5cqw, 13.5rem);
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.03em;
     font-variant-numeric: lining-nums tabular-nums;
-    color: color-mix(in srgb, var(--chao-dia) 62%, var(--dia));
+    color: color-mix(in srgb, var(--chao-dia) 52%, var(--dia));
     user-select: none;
   }
 
@@ -556,16 +561,24 @@
   }
 
   .co-m06 {
-    top: auto;
-    right: auto;
+    position: absolute;
     bottom: 0;
-    left: 40cqw;
+    left: 41cqw;
     width: calc(var(--h5) * 1.44 * 900 / 1470);
+    margin: 0;
+  }
+
+  .co-m06::before {
+    content: none;
+  }
+
+  .co-p2-leg {
+    background: none;
   }
 
   .co-p2-fone,
   .co-p3-fone {
-    --fone-w: min(25cqw, 22.5rem, (var(--palco) - var(--chao) - 2.5rem) / 2.1);
+    --fone-w: min(25cqw, 22.5rem, (var(--palco) - var(--chao) - 4.75rem) / 2.1);
     position: absolute;
     top: auto;
     right: var(--margem);
@@ -581,9 +594,9 @@
   .co-p3-vaga {
     position: absolute;
     bottom: var(--chao);
-    left: 49cqw;
-    width: 17cqw;
-    height: 24%;
+    left: 46cqw;
+    width: 20cqw;
+    height: 34%;
     min-height: 0;
     margin: 0;
   }
@@ -673,7 +686,7 @@
   .co-rua {
     --wr: min(64cqw, 58.0625rem);
     position: absolute;
-    right: calc(var(--wr) * -0.5);
+    right: 0;
     bottom: 0;
   }
 
@@ -710,6 +723,12 @@
 @keyframes co-acende {
   from {
     opacity: 0;
+  }
+}
+
+@keyframes co-rolar {
+  from {
+    object-position: top;
   }
 }
 
@@ -763,6 +782,13 @@
     .co-rua .co-luz {
       animation-range: entry 70% entry 130%;
     }
+
+    /* The Histórico rolls from the morning down to the rows of 16:00 and 17:30. */
+    .co-p2-fone img {
+      animation: co-rolar linear both;
+      animation-timeline: view();
+      animation-range: entry 70% cover 55%;
+    }
   }
 }
 
@@ -803,6 +829,11 @@
     }
 
     .co-m06 .co-luz {
+      animation-timeline: --co-fita;
+      animation-range: contain 30% contain 47%;
+    }
+
+    .co-p2-fone img {
       animation-timeline: --co-fita;
       animation-range: contain 30% contain 47%;
     }
