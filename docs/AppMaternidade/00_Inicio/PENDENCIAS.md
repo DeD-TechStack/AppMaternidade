@@ -45,7 +45,7 @@ RETOMAR-OK 25/11 D5 SWITCH
 - 25/11 SECOND-HALF t_bb3048d4 requested review at 2c31bd5d8f34019cd31173ef4b4dedad7f4a76fb (one commit on STAGE ab3e653b; scope ok, alts verbatim, pre_revisao ok; leader note 3148). IMG-RES stays held until SECOND-HALF integrates (AVALIACAO 6.3).
 - 25/11 F8-1 t_4d190740 was blocked on TS6133 (ACAO_CRIAR_CONTA unused after the 4 deletions). Leader decision 3149: deletion-only of the const, CAMINHO_CRIAR_CONTA and the ROTULO import if they are unused; zero + lines; legal tests untouched. Unblocked to ready.
 - 25/11 STAGE round 2 (LAST) requested review at e15f26c022a8e19f7a8b45b11888637681d85c9e (one commit on ab3e653b: troca.css + vez.test.tsx; pre_revisao ok). SECOND-HALF NOT rebased (comment 3150 overrides 3145): at integration, stack it on the integrated STAGE and prove its 12 files byte-identical to 2c31bd5d.
-- 25/11 SECOND-HALF REVIEW RETURN 1 (F1 the clip frames do not clip: min-height auto; F2 the band 5 rules never sign at 390 because the 1425 px band misses the 0.6 threshold). Leader comment 3151: class fixes plus height tests, M11 sizes fixed in this round, width vars accepted plus a PEDIDO for WIDTH-2; round 2/2 is the LAST; a new commit on 2c31bd5d, no rebase.
+- 25/11 SECOND-HALF REVIEW RETURN 1 (F1 the clip frames do not clip: min-height auto; F2 the band 5 rules never sign at 390 because the 1425 px band misses the 0.6 threshold). Leader comment 3152: class fixes plus height tests, M11 sizes fixed in this round, width vars accepted plus a PEDIDO for WIDTH-2; round 2/2 is the LAST; a new commit on 2c31bd5d, no rebase.
 
 ## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
 
