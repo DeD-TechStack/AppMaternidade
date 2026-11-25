@@ -18,7 +18,7 @@ ORDERS: ordens-vigentes rev 5 (D10). Frame = C:/OrchestrationLab/exports/AppMat_
   - IMG-CHECK Sonnet (model claude-sonnet-5-5 medium; was sa-0-353f21d9): read-only per-slot image audit on :4790. Partial: C:/OrchestrationLab/projetos/_staging/appmaternidade/INTQ/IMG-CHECK/{RELATORIO.md,slots.json,PROGRESS.md,crops/}.
 - Cards in flight (the board re-dispatches; do NOT recreate):
   - C2 t_4de33080: unblocked after leader answer 3198 (ESCOPO_AMPLIADO inicioLargura.test.ts 104-108 to the new contract; acceptance 2 flanks owed). WIP uncommitted in .worktrees/t_4de33080 (6 files). On approve: merge onto b20c4a98, full check, RECIBO, rebuild :4790, then release C7 t_d2139797 (create wt/t_d2139797 at the new tip, "SHAs de base", unblock).
-  - C4C5 t_d359f4c2 and C6 t_ae477fd0 (C6 commit 7ce50410): running; leader skills/refs comments 3196, 3197. On R1 approve: merge, check, RECIBO, rebuild :4790.
+  - C6 t_ae477fd0 INTEGRATED (ff 7ce50410, RECIBO 3204). C4C5 t_d359f4c2 in review at 7a319f10 (base b20c4a98): on R1 approve merge onto the tip, check, RECIBO, rebuild :4790. COMP-PORT t_4d3466f9 running (see below). C2 t_4de33080 round 2/2 (LAST) after return 3209/3210.
   - C1 t_4800d8a0: STOPPED (3192), WIP + HANDOFF, no review; colours feed the composition's variant B.
   - P-MEDIR-G11 t_69c0b54b done, not integrated (keep branch).
 - 25/11 ~15h05 RESUMED after the restart (gateway 14:53): COMP re-dispatched for its remainder as Fable child sa-0-db25306a (deleg_0e00af07) from WIP 00d54b3c; IMG-CHECK remainder (/app static, crop inspection, provenance) as Sonnet child sa-0-39276919 (deleg_5d27deeb). C4C5 t_d359f4c2 decided and unblocked (comment 3201). C6 t_ae477fd0 in review again; C2 t_4de33080 running; C7 t_d2139797 blocked waiting C2.
