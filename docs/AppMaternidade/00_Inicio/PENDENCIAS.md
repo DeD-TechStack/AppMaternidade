@@ -39,6 +39,12 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - The Fable question (sheet end stop 0.70 vs 0.60) was sent to SEC8 sa-3-15771731 as a ruling. The split was sent to the SEC3 child.
   - STAGE release block = DIRECAO §2 + ARQUITETURA + SEC8 rulings, after WIDTH integrates.
   - WIDTH is in OpenCode round 4 (measuring W1/W2/item 11).
+- 25/11 ~02h50: WIDTH t_3e461a68 IN REVIEW.
+  - Candidate: 803c1230d44d564bda9453e59c980e9081a571db, base 1946209a, 1 commit with a Portuguese title. W1/W2/W3 applied.
+  - Test files outside the edit list (inicio.test.tsx, inicioCapturas.test.ts) are accepted as old-contract updates (conventions 6, comment 3112).
+  - Leader evidencia_pendente, child deleg_5893abb8/sa-0-d9124486 -> .worktrees/t_3e461a68/.oc/lider_verif/REPORT.md: W2 currentSrc, W1(c), table 1.1, scope proof on the 5 pages, CLS/LCP, overflow.
+  - New item: P-320-200, 320 px with 200% text has scrollWidth 378 on base and HEAD. Pre-existing; needs its own card after the Início chain.
+  - On APPROVE: ff/merge onto local int/refazer 1946209a (the base is the tip, so ff), full check, RECIBO, rebuild the :4790 preview, release STAGE t_4401a4f4 with DIRECAO §2 + ARQUITETURA_STAGE + SEC8 rulings.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
