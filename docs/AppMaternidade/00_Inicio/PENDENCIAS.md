@@ -62,6 +62,7 @@ RETOMAR-OK 25/11 D5 SWITCH
 - NEXT after IMG-RES: F8-3/5/6 stay NOT released (Daniel). F7a-2 waits for the A40 sprites. The page-level judging of the Início (GPT astra alone, V11) runs after 26/11 23:53 on the integrated tip.
 - 25/11 F8-1 round 2 (LAST) requested review at b02075a726947f3628e1433adb8ffc62fdf4eb84 (one commit on 490539d5; IndiceDaPagina.tsx + test; legal guard 0 + lines; leader note 3172). On APPROVE: merge onto 5a15ab9d, full check, RECIBO.
 - 25/11 IMG-RES t_c64aa48c blocked (commit bdf8a8be; 4 inicio.test.tsx image assertions pin the old contract; that file belongs to WIDTH-2). Leader decision 3175: IMG-RES may edit only :861-870 (F1 Hoje) and the HOME-SEAMS-G3 block :1132-1240, updated to the new contract with the negative controls kept; it also fixes the cuidado.ts familia sizes in the same round. WIDTH-2 told (3176) to stay out of those parts; the leader merges both cards' hunks at integration. Unblocked (block 1).
+- 25/11 WIDTH-2 t_083e9f7b requested review at cd2babbe88743fbc82a3d4dab0cd5cfece207322 (one commit on 5a15ab9d; 4 files in scope; its inicio.test.tsx hunk is appended at :1323, disjoint from the IMG-RES parts; leader note 3177).
 
 ## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
 
