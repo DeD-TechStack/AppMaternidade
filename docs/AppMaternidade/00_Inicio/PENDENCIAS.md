@@ -45,6 +45,13 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - Leader evidencia_pendente, child deleg_5893abb8/sa-0-d9124486 -> .worktrees/t_3e461a68/.oc/lider_verif/REPORT.md: W2 currentSrc, W1(c), table 1.1, scope proof on the 5 pages, CLS/LCP, overflow.
   - New item: P-320-200, 320 px with 200% text has scrollWidth 378 on base and HEAD. Pre-existing; needs its own card after the Início chain.
   - On APPROVE: ff/merge onto local int/refazer 1946209a (the base is the tip, so ff), full check, RECIBO, rebuild the :4790 preview, release STAGE t_4401a4f4 with DIRECAO §2 + ARQUITETURA_STAGE + SEC8 rulings.
+- 25/11 ~03h: WIDTH 803c1230 returned (run 1831, round 1/2).
+  - F1: the hand-over container threshold fires at 1180-1195 with a classic scrollbar.
+  - F2: a collapsing margin leaves an 80 px strip at 200%.
+  - Leader comment 3114: class fixes plus probes first.
+  - S1 decided: the cqi plate is 890.6 with a scrollbar; intended.
+  - N1: keep the old assertion.
+  - The evidence child deleg_5893abb8 keeps measuring 803c1230; re-bind its results to the new SHA.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
