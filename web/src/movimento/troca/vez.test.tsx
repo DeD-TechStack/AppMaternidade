@@ -502,12 +502,12 @@ describe('U10 H2: the signed captions have no script behind them, so no observer
   })
 })
 
-describe('the sources of the stage exist where the card says', () => {
-  it('FaixaDaVez.tsx exports FaixaDaVez and CaixaDaVez', () => {
-    const arquivo = join(TROCA, 'FaixaDaVez.tsx')
-    expect(existsSync(arquivo)).toBe(true)
-    const fonte = lerTexto(arquivo)
-    expect(fonte).toMatch(/export function FaixaDaVez\b/)
-    expect(fonte).toMatch(/export function CaixaDaVez\b/)
+describe('the sources of the retired stage are gone', () => {
+  it('FaixaDaVez.tsx, LegendaDaTroca.tsx and LuzDaLampada.tsx no longer exist in movimento/troca', () => {
+    for (const nome of ['FaixaDaVez.tsx', 'LegendaDaTroca.tsx', 'LuzDaLampada.tsx']) {
+      expect(existsSync(join(TROCA, nome)), nome).toBe(false)
+    }
+    // Control: the check sees a file that is there.
+    expect(existsSync(join(TROCA, 'vez.test.tsx'))).toBe(true)
   })
 })
