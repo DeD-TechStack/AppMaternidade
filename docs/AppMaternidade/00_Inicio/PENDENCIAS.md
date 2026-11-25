@@ -13,7 +13,7 @@ ORDERS: ordens-vigentes rev 5 (D10). Brief: C:/OrchestrationLab/exports/GO_AppMa
 MANDATO: *** Close the 200% text debt of the logged Hoje/Lixeira screens, remove the C5 flake with a confirmed root cause, then unblock the Início chain SEAMS-G2 -> WIDTH -> STAGE(+P-S1-F1) -> SECOND-HALF -> IMG-RES, carrying the REA S3 improvements | LIMITS: fronts F0, F1, F2, F3, F5a-f, F6 triage; F4 waits; P-74/75/76/16/19 stay Daniel's; LOCAL integration on int/refazer only, no push/CI/Pages/previa/main; up to 6 cards running; max 2 correction rounds per card; R2 only with another-family approval on the exact SHA | GO 24/11 via coordinator
 ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full checks green in a row with no rerun; F1 and F3 approved and integrated; F2 and F6 dispositions recorded; G2 disposed and at least WIDTH integrated, STAGE/SECOND-HALF/IMG-RES integrated or with the block explained; RECIBO on every card; final tip full check exit 0; LOCAL preview evaluated by Daniel.
 - [~] F0 (t_eb9146db APPROVED df26c2f4 run 1802 round 2/2; merge 2f96a3ed on 285f6ae0 in _int_F0; 3 full checks in a row running) C5 flake (comunidade/telas.test.tsx:576-588): confirmed mechanism + deterministic repro + fix + proof under the same repro; first integration. Cast: impl + revisao.
-- [~] F1 (t_33c77f1e in review on 604c2b65, detached review checkout _rev_t_33c77f1e) Hoje Últimos/bar at 200% (t_33c77f1e, candidate 604c2b6): first review, then merge onto the tip. Cast: revisao.
+- [~] F1 (t_33c77f1e round 2/2 in review on 2c464356, detached _rev_t_33c77f1e) Hoje Últimos/bar at 200% (t_33c77f1e, candidate 604c2b6): first review, then merge onto the tip. Cast: revisao.
 - [x] F2 Hoje CTA (t_a5a367ff archived, disposition 3062): no-code supersession, fix 0f264779 in the tip, attachments 166/167; was: leader disposition, likely no-code supersession (0f26477 already contains the fix; 12 cases no overflow); retain .oc/HANDOFF.md + baseline ZIP as attachments. Cast: produto.
 - [x] F3 285f6ae038bb1953a20167ab8d642368018921e3 (t_e7c27ac5 approved 372bab33 run 1798, merge on 38a4ef6a, full check 0 first run, RECIBO 3080) Lixeira focus after restore retry (t_e7c27ac5, untracked RED test in its worktree): RED -> fix -> review. Cast: impl + revisao.
 - [x] F5a disposition DISPOSICAO.md sha 1b18352a (Opus child, 37 min): AVIF 4:4:4 from masters meets every limit; no Daniel decision. SEAMS-G2 image format/size boundary: architecture child (Opus, architect route), read-only, disposition note. Cast: arquitetura.
@@ -27,6 +27,8 @@ ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full
 - 24/11 wave 1 dispatched: F0 t_eb9146db, F1 t_33c77f1e, F3 t_e7c27ac5, F2 closed, children F5a/F5-REA/F6. Void-GPT notes on t_3e461a68/t_4401a4f4/t_bb3048d4/t_c64aa48c (scheduled until F5a + REA).
 
 - [D coordenador] 24/11 infra: executor SOUL.md:8 skips pre_revisao.py (contradicts I_OBJETIVO 1a); native kanban_attach stub (t_eb9146db att 168). Sent with avisar_sessao (avisar_coordenador.py exit 3: coordinator session not in abas.json).
+
+- [D coordenador] 24/11 infra: pre_revisao.py takes the Scope from the current round's opencode.json, so a correction round flags the earlier commits' files as out of scope (t_33c77f1e, pre_revisao_487c2175).
 
 ### OWED AFTER GPT (26/11 23:53)
 - S1 t_9f68d5be (38a4ef6a): GPT independent review (approved on the Opus fallback).
