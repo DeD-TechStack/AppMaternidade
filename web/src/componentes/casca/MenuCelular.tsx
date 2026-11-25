@@ -41,7 +41,9 @@ interface Props {
 
 /**
  * O menu abaixo de 1100 px: um painel de papel de altura cheia logo abaixo do cabeçalho, com os links em
- * Literata e o espaço da conta (Entrar e "Criar conta" no site público; "Conta" e "Sair" com sessão). É uma
+ * Literata no alto (céu e rua) e o espaço da conta num bloco de cacau colado à borda de baixo do painel (o chão, na
+ * zona do polegar): "Criar conta" em mel e "Entrar" em contorno de papel no site público; Avisos, "Conta" e "Sair"
+ * com sessão. Enquanto o menu está aberto, o cabeçalho não mostra a pílula "Criar conta". É uma
  * divulgação (disclosure): o foco vai ao primeiro item ao abrir, o Tab segue do último item para a página
  * (sem prender o foco), o Esc fecha devolvendo o foco ao botão do menu e o menu fecha sozinho ao passar de 1100.
  */
@@ -102,19 +104,25 @@ export function MenuCelular({ id, aberto, contexto, situacao, saindo, aoSair, ao
   return (
     <div id={id} ref={painel} className="cm-menu-celular" data-menu-celular="" hidden={!aberto}>
       {aberto || fechando ? (
-        <div className="cm-area" inert={!aberto} aria-hidden={aberto ? undefined : true}>
-          <ul className="cm-menu-lista">
-            {ITENS_DO_CABECALHO[contexto].map((item) => (
-              <li key={item.para}>
-                <NavLink to={item.para} end className="cm-menu-link cm-h3" onClick={aoFechar}>
-                  {item.rotulo}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
+        <div className="cm-menu-corpo" inert={!aberto} aria-hidden={aberto ? undefined : true}>
+          {/* Céu e rua: os links, sobre o papel, no alto. */}
+          <div className="cm-area cm-menu-ruas">
+            <ul className="cm-menu-lista">
+              {ITENS_DO_CABECALHO[contexto].map((item) => (
+                <li key={item.para}>
+                  <NavLink to={item.para} end className="cm-menu-link cm-h3" onClick={aoFechar}>
+                    {item.rotulo}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* Chão: o espaço da conta, num bloco de cacau que acompanha a borda de baixo do painel. */}
           {situacao === 'visitante' && contexto === 'publico' ? (
             <div className="cm-menu-acoes">
-              <Botao to={DESTINO_CRIAR_CONTA}>{ROTULO_CRIAR_CONTA}</Botao>
+              <Botao variante="mel" to={DESTINO_CRIAR_CONTA}>
+                {ROTULO_CRIAR_CONTA}
+              </Botao>
               <Botao variante="contorno" to={DESTINO_ENTRAR}>
                 {ROTULO_ENTRAR}
               </Botao>

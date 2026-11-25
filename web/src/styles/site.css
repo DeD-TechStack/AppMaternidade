@@ -784,6 +784,9 @@
     overflow-y: auto;
     background-color: var(--cor-fundo);
     color: var(--cor-texto);
+    /* Coluna: o corpo cresce até a borda de baixo do painel e o bloco da conta fica no pé. */
+    display: flex;
+    flex-direction: column;
   }
 
   .cm-menu-celular[hidden] {
@@ -795,22 +798,57 @@
     outline-offset: -4px;
   }
 
+  /* Céu, rua e chão. O corpo ocupa a altura toda do painel (ou o conteúdo, quando ele é mais alto: aí o painel rola).
+     A rua dos links absorve a sobra: as linhas se repartem até o bloco de cacau, sem um vão de papel entre o último
+     link e o chão. Com pouca altura (paisagem, texto a 200 %) cada linha volta ao mínimo e o painel rola. */
+  .cm-menu-corpo {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
+  .cm-menu-ruas {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+  }
+
   .cm-menu-lista {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
     margin: 0;
     padding: 16px 0;
     list-style: none;
+  }
+
+  .cm-menu-lista > li {
+    display: flex;
+    flex: 1 0 auto;
   }
 
   .cm-menu-lista > li + li {
     border-top: 1px solid var(--cor-fio-suave);
   }
 
+  /* F6: o link quebra entre palavras ou não quebra; "Desenvolvimento" nunca parte no meio por causa do tamanho do
+     texto. (`anywhere`, herdado de `.cm-h3`, encolhia o mínimo do item e deixava a palavra partir.) */
+  /* Uma palavra não quebra, então o tamanho cede à largura: o teto é a largura do conteúdo (a janela menos as duas
+     margens da `.cm-area`) dividida por 9,4, que leva "Desenvolvimento" (a palavra mais larga, cerca de 8,6 vezes o
+     corpo da letra) inteira até a janela de 320, mesmo com a raiz a 200 %. O tamanho do título segue a raiz até esse
+     teto. */
   .cm-menu-link {
+    --texto-menu-link-tamanho: min(var(--texto-titulo-3-tamanho), calc((100vw - 2 * var(--cm-margem)) / 9.4));
     display: flex;
+    flex: 1 1 auto;
     align-items: center;
+    min-width: 0;
     min-height: 72px;
     color: inherit;
+    font-size: var(--texto-menu-link-tamanho);
     text-decoration: none;
+    overflow-wrap: break-word;
+    hyphens: none;
   }
 
   .cm-menu-link[aria-current='page'] {
@@ -818,14 +856,29 @@
     text-underline-offset: 8px;
   }
 
+  /* O chão: o bloco de cacau de borda a borda, colado à borda de baixo do painel. Dentro dele valem as cores do
+     cacau (texto e contorno de papel, foco de papel, o mel do "Criar conta"); a margem lateral é a da `.cm-area`. */
   .cm-menu-acoes {
+    --cor-texto: var(--color-papel);
+    --cor-fundo: var(--color-cacau);
+    --cor-foco: var(--color-papel);
     display: grid;
     gap: 12px;
-    padding: 16px 0 var(--espaco-bloco);
+    margin-top: auto;
+    padding: var(--espaco-grupo) var(--cm-margem) max(var(--espaco-bloco), env(safe-area-inset-bottom));
+    background-color: var(--color-cacau);
+    color: var(--color-papel);
   }
 
   .cm-menu-acoes .cm-botao {
     width: 100%;
+  }
+
+  /* No bloco o anel de foco é de papel e fica por fora do botão (sobre o cacau): para dentro de um botão de mel ele
+     quase não se veria. O bloco tem o recuo do `--espaco-grupo` para o anel não ser cortado pela rolagem. */
+  .cm-menu-acoes :focus-visible {
+    outline-color: var(--color-papel);
+    outline-offset: 3px;
   }
 
   /* Rodapé (RodapeMapa, DS1:RF-04): uma faixa de cacau de borda a borda, de links agrupados ------------------- */

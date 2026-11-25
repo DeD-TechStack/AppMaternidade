@@ -168,16 +168,20 @@ export function Cabecalho({ contexto, comLua, madrugada, aoAlternarMadrugada, to
                 <Link to={DESTINO_ENTRAR} className="cm-cab-link cm-cab-entrar">
                   {ROTULO_ENTRAR}
                 </Link>
-                {/* A pílula do CabecalhoCTA: na linha em toda largura; de noite ela vira contorno (sem botão de mel). */}
-                <Botao
-                  to={DESTINO_CRIAR_CONTA}
-                  variante={tom === 'noite' ? 'contorno' : 'primario'}
-                  className="cm-cab-criar"
-                  data-cabecalho-acao=""
-                  data-cabecalho-pilula=""
-                >
-                  {ROTULO_CRIAR_CONTA}
-                </Botao>
+                {/* A pílula do CabecalhoCTA: na linha em toda largura; de noite ela vira contorno (sem botão de mel).
+                    Com o menu aberto ela sai da árvore (sem foco, sem leitor de tela): o "Criar conta" do bloco de
+                    cacau do menu é a única ação, e a pílula volta ao fechar. */}
+                {menuAberto ? null : (
+                  <Botao
+                    to={DESTINO_CRIAR_CONTA}
+                    variante={tom === 'noite' ? 'contorno' : 'primario'}
+                    className="cm-cab-criar"
+                    data-cabecalho-acao=""
+                    data-cabecalho-pilula=""
+                  >
+                    {ROTULO_CRIAR_CONTA}
+                  </Botao>
+                )}
               </>
             ) : null}
 

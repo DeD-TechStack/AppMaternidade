@@ -143,7 +143,7 @@ describe('DS1-I-09 CabecalhoCTA: o rótulo e a marcação', () => {
     expect(posicao(pilula)).toBeLessThan(posicao(menu))
   })
 
-  it('DS1-I-09 o menu de 390 guarda os seus itens: a pílula também está no menu aberto, e a da linha não some', async () => {
+  it('DS1-I-09 o menu de 390 guarda os seus itens: o "Criar conta" do bloco do menu aberto é o único, a pílula da linha some e volta ao fechar', async () => {
     fixarLargura(390)
     renderizarRota('/', { sessao: null })
     await aguardarCarga()
@@ -152,6 +152,12 @@ describe('DS1-I-09 CabecalhoCTA: o rótulo e a marcação', () => {
     expect(painel.hidden).toBe(false)
     expect(within(painel).getByRole('link', { name: textos.ROTULO_CRIAR_CONTA }).getAttribute('href')).toBe('/criar-conta')
     expect(within(painel).getByRole('link', { name: textos.ROTULO_ENTRAR })).toBeTruthy()
+    // Aberto, a pílula do cabeçalho não existe (a ação aparece uma vez só).
+    expect(pilulas()).toHaveLength(0)
+
+    fireEvent.keyDown(document, { key: 'Escape' })
+
+    expect(painel.hidden).toBe(true)
     expect(pilulas()).toHaveLength(1)
   })
 })
