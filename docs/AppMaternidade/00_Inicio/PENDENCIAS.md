@@ -97,7 +97,7 @@ ESTADO: ATIVO (objective GO). Done when (I_OBJETIVO §1): F0 integrated + 3 full
 - F1 t_33c77f1e 2c464356 (Opus fallback run 1804).
 - Any R2 diff (F6 residual fix): GPT approval on the exact SHA before integration.
 - F6 residual (R2): open menu at 390/200% breaks "Desenvolvimento" mid-word; likely web/src/styles/site.css:74-76 overflow-wrap:anywhere on .cm-menu-link. Card only after GPT returns.
-- Início page judging at page-done under V11: Fable directed the Início, so its score guides refinement only; gate = astra (6.08/6.12) AND Sonnet 5.5 (5.38/5.38, mean of two blind sessions A/B), each on its own (t_52e809f4). Run the Sonnet half as soon as the Início page integrates; the astra half after 26/11 23:53.
+- Início page judging at page-done under V11: Fable directed the Início, so its score guides refinement only; independent gate = GPT astra alone at 6.08/6.12 after 26/11 23:53 (t_0f9dbce9); Fable and Sonnet scores advisory (Sonnet built it via the executor). Scores never replace looking at the render at 390/1440. [D] second non-Claude judge family (Daniel, account/cost).
 
 ## RESUME 24/11 S1-only (summary; the block moved to PENDENCIAS_HISTORICO.md)
 
