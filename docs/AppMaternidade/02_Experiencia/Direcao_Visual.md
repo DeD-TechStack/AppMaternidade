@@ -71,7 +71,7 @@ These apply to every task that changes the site (MAT-27). The roadmap and tasks 
 - **G11 Review:** APPROVED verdict from `revisor-appmaternidade` (another family) on the exact SHA; integration only with `git merge --ff-only` of that SHA.
 - **G12 Data:** only fictional test data; no real family data.
 
-Minimum award-bar score (G6): 8,0 weighted total, per screen, from MAT-44 onward (prototypes, slices and final gate). MAT-34 used 7,0.
+Single current score gate (D54-GATE as amended by ordens-vigentes D4, rev 18/11/2026; this replaces G6's number): it is scored per public page, after that page's cards integrate and again at the publish RC, at 390x844 and 1440x900. Both blind judges, Fable 5.2 and GPT gpt-6-astra, must score at or above their own median on the CAL-AW award anchors (`C:/OrchestrationLab/exports/Juizes_Calibracao_20261118/RESULTADO.md`), with 0 failing gates. The reviewer's approval and a green full check are also required. Procedure: skill `appmaternidade-delivery`, `references/visual-process.md`. History, no longer a gate: G6 8,0 from MAT-44 on and MAT-34's 7,0; Daniel's "at least 8/10" (19/11) is a page-level aspiration, not a threshold.
 
 The G10 commit policy is in [Commit policy](../00_Inicio/Politica_de_Commits.md).
 
