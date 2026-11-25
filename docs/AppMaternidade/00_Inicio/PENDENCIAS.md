@@ -21,6 +21,7 @@ ORDERS: ordens-vigentes rev 5 (D10). Frame = C:/OrchestrationLab/exports/AppMat_
   - C4C5 t_d359f4c2 and C6 t_ae477fd0 (C6 commit 7ce50410): running; leader skills/refs comments 3196, 3197. On R1 approve: merge, check, RECIBO, rebuild :4790.
   - C1 t_4800d8a0: STOPPED (3192), WIP + HANDOFF, no review; colours feed the composition's variant B.
   - P-MEDIR-G11 t_69c0b54b done, not integrated (keep branch).
+- 25/11 ~15h05 RESUMED after the restart (gateway 14:53): COMP re-dispatched for its remainder as Fable child sa-0-db25306a (deleg_0e00af07) from WIP 00d54b3c; IMG-CHECK remainder (/app static, crop inspection, provenance) as Sonnet child sa-0-39276919 (deleg_5d27deeb). C4C5 t_d359f4c2 decided and unblocked (comment 3201). C6 t_ae477fd0 in review again; C2 t_4de33080 running; C7 t_d2139797 blocked waiting C2.
 - Next after the restart: religar nothing (same session id unless the coordinator says otherwise); read the two PROGRESS.md; re-dispatch COMP for its remainder; IMG-CHECK remainder; then the /app + other-page fronts from the composition README.
 
 ## RETOMAR 25/11 ~13h D5 SWITCH (old leader session local-f3911d246b4ad1f21a115d6d0cdd74a1020145d61c828374f21df110387a790d; coordinator t_9a09c108; prevails over every RETOMAR below, which are now the dated log)
@@ -299,6 +300,7 @@ S1 DONE 24/11: t_9f68d5be approved (run 1789, Opus fallback) and integrated ff o
 - [~] P-S1-F1 (IN scope since the 24/11 objective GO: part of F5d STAGE; should, reviewer t_9f68d5be comment 3056): on the pinned stage >=1024, after the night sheet crosses the day frame (1440 scrollY ~1261 on), the sheet floor `ic-folha-piso` paints over the "Explorar a tela" label + cue, so the still-operable control is unlabeled for the rest of the pin. Fix needs FolhaDaNoite / the night twin (label twin, or keep the row above the sheet). NOT dispatched (S1-only); natural owner: the Início chain (HOME-STAGE t_4401a4f4 or a small card after SEAMS-G2). Verify: 1440x900 and 1280x800 captures mid- and post-pin.
 
 ## DECIDED FOR DANIEL (current)
+- DECIDED FOR DANIEL: 25/11 ~15h05 | C4C5 t_d359f4c2: paper grain 0.70 on every drawn Início layer and the first-fold byte cap raised 197000 -> 208000 B (+5.6%) | 0.55 grain is too faint to be seen, and the visible material is the point of C5 (VISUAL_GAP C5); per-file 2.5x-flat gate kept | undo: revert the C5 commit and the cap line in the byte-cap test.
 
 - DECIDED FOR DANIEL: 24/11 | Início plate art is judged against the lossless master (IMG-RES contract), not "identical to today's lossy WebP" (2857 strict reading); plates move to AVIF 4:4:4 + WebP fallback | F5a proves the strict reading incompatible with the 27400/38600/197000 B caps, and the master-referenced AVIF is sharper (45 vs 39-40 dB) with ground delta <= 1 | undo: keep the current WebP and raise the caps (that would be Daniel's sharpness/weight call).
 - NOTE F5e: Fable-signed SLOT_SHEET rule "M04 corner exactly #F8F6EB" is impossible in any 8-bit lossy format (F5a §2/§5); SECOND-HALF must take it back to the creative director (Fable) as delta <= 1 before its code card runs.
