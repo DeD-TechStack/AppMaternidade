@@ -65,6 +65,7 @@ RETOMAR-OK 25/11 D5 SWITCH
 - 25/11 WIDTH-2 t_083e9f7b requested review at cd2babbe88743fbc82a3d4dab0cd5cfece207322 (one commit on 5a15ab9d; 4 files in scope; its inicio.test.tsx hunk is appended at :1323, disjoint from the IMG-RES parts; leader note 3177).
 - 25/11 IMG-RES t_c64aa48c requested review at da28944f249e91a0c3f448bc11636ae95961052a (base 5a15ab9d; bdf8a8be + da28944f). Leader note 3179: test pins in inicioFaixas and the publicas/*.casa tests accepted as same-class ESCOPO_AMPLIADO; residual M05 phone AVIF ground delta 2. Integration: it and WIDTH-2 both edit inicio.test.tsx in disjoint hunks, so merge one after the other onto 5a15ab9d.
 - 25/11 IMG-RES t_c64aa48c INTEGRATED by ff: LOCAL int/refazer 5a15ab9d -> da28944f249e91a0c3f448bc11636ae95961052a (pre_revisao check 0 on the same tree; RECIBO 3181; evidence copied to INTQ/IMG-RES/). WIDTH-2 review was trapped by blocker_auth again; reset by assign none -> reviewer (run 1917 live, comment 3182). WIDTH-2 will integrate by merge onto da28944f.
+- 25/11 WIDTH-2 t_083e9f7b APPROVED (cd2babbe, R1). Merge onto da28944f in .worktrees/_int_WIDTH2; the full check is running (proc_9804700222cb; INTEGRANDO 3183). inicio.test.tsx is shared with IMG-RES: check merge == base + both hunks.
 
 ## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
 
