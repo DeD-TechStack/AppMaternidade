@@ -1,19 +1,56 @@
 ---
 tipo: design-doc
-status: under review
+status: current
 responsavel: lider-appmaternidade
-revisado_em: 2026-11-03
+revisado_em: 2026-11-25
 tarefa: MAT-32
 adr: ADR-009
 fontes_principais:
   - 02_Experiencia/Fluxos_e_Telas.md
   - 02_Experiencia/Site_Mapa_e_Paginas.md
   - 07_Roadmap/Decisoes_para_Daniel.md (D11)
+  - OMH records of the coordinator (ids in section 0)
+  - 00_Inicio/PENDENCIAS.md
 ---
 
 # Site visual direction
 
 How the complete site's visual design will be defined and which gates every site task must pass. The direction itself (palette, typography, components for each screen) comes from MAT-34; this note establishes the process and rules.
+
+## 0. Daniel's current visual decisions (25/11/2026)
+
+Single owner of the visual decisions. A line marked SUPERSEDED is kept only as trace. Source ids are the coordinator's OMH records (`mem_<8 hex>`); dates are Daniel's.
+
+### Current
+| # | Since | Decision | Source |
+|---|---|---|---|
+| V1 | 11/11 | Fuse the essence of Pato Jack (warm illustrated world, labelled choices with real feedback) and Good Inside (calm editorial clarity, early purpose). Replicate features with replica skills, never copy code, art, text, colour+type pairs or identity. | mem_8b2add6c |
+| V2 | 18/11 | The two references are a start, not a limit: look at more award-level sites (REA corpus, `REA_ESTADO.md` section 1), also sites of similar purpose with award-level visuals; extract material and behaviour with REA, not by eye. | mem_ff10dc9f, mem_aee6bd56, mem_76c121f2 |
+| V3 | 12/11, 18/11, 19/11 | Spacing and type harmony come from one system (tokens, clamp, container units), no per-page or per-width px polish. One fluid responsive design for any viewport; 390 and 1440 are only test and judging points. | mem_42800267, mem_6130f887, mem_b71b34ef |
+| V4 | 14/11, 24/11 | Look at the render while coding (390x844 and 1440x900, real DPR 2); use the design skills. A green build, tests or a11y run is not visual quality; card counts and integrations are not progress. | mem_54aac9c4, mem_fed21e1e, mem_429f494a |
+| V5 | 17/11 | No page may feel empty or basic: unique and beautiful, impressive at first sight, rich and sharp images and copy; the site must also work as the face of the app (port soon). The marketing pages read as a marketing site, not as the app. | mem_c4568880, mem_444ff2e2, mem_ba1189a5 |
+| V6 | 17/11 | Fable 5.2 is the creative director (concept, briefs, art direction, gallery), not the leader's Opus. Concept is free ("everything that adds"). The coordinator starts no solo-Fable build or direction change (18/11). Daniel gets a non-blocking gallery. | mem_06e79bf0, mem_840e89ed, mem_d195bb26 |
+| V7 | 17/11, 18/11 | Images: own illustration with a fixed character family in 8-12 real moments (Headspace style), agent-made; no human illustrator; quality through Fable defect passes. Generated and curated images are accepted on the published site. Canonical colours stay (e.g. Helo's tone). | mem_840e89ed, mem_3735e505, mem_7c1399fb, mem_a635e556 |
+| V8 | 19/11 | The site adapts to the visitor's local time of day as a real feature; cozy and beautiful at first entry. | mem_29b71299 |
+| V9 | 18/11, 19/11, 25/11 | Motion: fluid but never frantic; a reduced-motion still always; purposeful, not decorative loops. 25/11: proportional, calm, not none and not excessive. | mem_a635e556, mem_eb2fa6a6, mem_5186b471 |
+| V10 | 18/11 | Avoid the AI look: no generic gradients, blobs, glow, card soup or filler copy. Use modern libraries, Modern Web Guidance on every visual or motion card. | mem_58812c20, mem_c1b00f1f, mem_c4a82fef |
+| V11 | 18/11 | Page gate (replaces every earlier number): scored per public page, after its cards integrate and at the publish RC, at 390x844 and 1440x900, by two blind judges, Fable 5.2 and GPT gpt-6-astra, 0 failing gates, plus reviewer approval and a green full check. Each judge at or above its own median on the CAL-AW award anchors. The four marketing pages and 404 must reach the award bar. The calibrated floor (mean 6.6 at 1440, 6.7 at 390, Honorable Mention) is only the minimum: aim for Site of the Day (mean >= 7.2, reported, not a gate). Daniel's "at least 8" (19/11) is an aspiration whose scale comparability must be checked. Procedure: skill `appmaternidade-delivery`, `references/visual-process.md`. CAL-AW anchors: `C:/OrchestrationLab/exports/Juizes_Calibracao_20261118/RESULTADO.md`. Origin: D54-GATE as amended by ordens-vigentes D4 (rev 18/11/2026); it replaces G6's number (section 4). OPEN for Daniel: `rubrica_visual.md` section 4 states the floor as the mean of both judges, while this line says each judge at its own median; and Fable is also the creative director (astra veto, or Fable counts only when astra is within 0.5). | mem_eeb35e5d, mem_f55ee95f, mem_9182b38e, mem_d183b688, mem_e1e55022 |
+| V12 | 18/11 | Daniel approves the direction by looking at the pilot home or gallery; once approved it is the fixed target for the other pages. | mem_eeb35e5d |
+
+### Superseded (do not apply)
+| Since | Said | Replaced by |
+|---|---|---|
+| 06/11 | G6 "minimum 8,0 from MAT-44"; MAT-34 "7,0"; "both judges >= 7.5 at 390 and 1440" (17/11, 18/11 12h, D54-GATE) | V11 |
+| 17/11 | Judges GPT + Opus; Fable score alone as gate (mem_c2d5baa3) | V11 (Fable + astra, Opus out) |
+| 11/11 | The MAT-44d ban on images, shadows and gradients | V7, V10 (lifted by Daniel, mem_7c1399fb) |
+| 17/11 | Time-of-day idea conditional on proof | V8 (19/11 real feature) |
+| 18/11 | "Lots of animation" | V9 (25/11 calm, proportional) |
+| 11/11 | Fusion of only Pato Jack and Good Inside | V1 + V2 |
+| 06/11 | Google login with e-mail and password | 17/11 e-mail and password only, Google later (mem_a2333947) |
+| 18/11 | Fable solo one-pass pilot home (`pilot/fasthome`) as a candidate | rejected by Daniel 18/11 ~20h40 (mem_65f7c5bf): proved one-writer speed, not quality |
+
+### Daniel's rejections (calibration negatives and why)
+11/11 four screenshots rejected ("visual trash", unpolished UI, rough images; mem_568ece2f); 12/11 gallery: right base, missing the Pato Jack/Good Inside essence, spacing not pleasant; 17/11 empty, plain, basic; 18/11 Fable one-pass pilot basic, not award-level; 24/11 still visually weak, green tests are not quality. They are the negatives of the judges' calibration (`visual-process.md`).
 
 ## 1. Process
 
@@ -58,7 +95,7 @@ These apply to every task that changes the site (MAT-27). The roadmap and tasks 
   - `prefers-reduced-motion` respected.
 - **G4 No AI-generated look in code or on screen:** `omh-ai-slop-cleaner` has no open findings in the slice's diff.
 - **G5 Visual quality:** `omh-design-quality-gate` approved on the slice's screens.
-- **G6 Award bar:** `omh-award-bar-score` recorded per screen, with the minimum score defined in the visual direction (MAT-34).
+- **G6 Award bar:** `omh-award-bar-score` recorded per screen; the page score gate is section 0, V11.
 - **G7 Text:** all interface and page text goes through `humanizer` and `marketing-copy-editing`.
 - **G8 Components:** only from the `bibliotecas-ui-react-tailwind.md` list (`skill-scouting` skill), with an exact version, license read at the commit used and a record in `PROVENANCE.md`.
 - **G9 Clean room:** nothing copied from the visual reference (no code, image, brand or text), checked by searching the diff against the visual specification's prohibited list.
@@ -71,11 +108,37 @@ These apply to every task that changes the site (MAT-27). The roadmap and tasks 
 - **G11 Review:** APPROVED verdict from `revisor-appmaternidade` (another family) on the exact SHA; integration only with `git merge --ff-only` of that SHA.
 - **G12 Data:** only fictional test data; no real family data.
 
-Single current score gate (D54-GATE as amended by ordens-vigentes D4, rev 18/11/2026; this replaces G6's number): it is scored per public page, after that page's cards integrate and again at the publish RC, at 390x844 and 1440x900. Both blind judges, Fable 5.2 and GPT gpt-6-astra, must score at or above their own median on the CAL-AW award anchors (`C:/OrchestrationLab/exports/Juizes_Calibracao_20261118/RESULTADO.md`), with 0 failing gates. The reviewer's approval and a green full check are also required. Procedure: skill `appmaternidade-delivery`, `references/visual-process.md`. History, no longer a gate: G6 8,0 from MAT-44 on and MAT-34's 7,0; Daniel's "at least 8/10" (19/11) is a page-level aspiration, not a threshold.
+Page score gate (per public page, two blind judges, 0 failing gates): section 0, V11. This replaces the number of G6.
 
 The G10 commit policy is in [Commit policy](../00_Inicio/Politica_de_Commits.md).
 
 ## Open questions
 
+1. Gate form (OPEN for Daniel, section 0 V11): each judge at its own median on the CAL-AW anchors vs the mean-of-both-judges floor of `rubrica_visual.md` section 4, and the Fable/astra veto.
+
+## History
+
+Text replaced on 25/11/2026 by section 0, kept verbatim for trace; none of it is a current rule.
+
+Frontmatter of 03/11 (old values): `status: under review`, `revisado_em: 2026-11-03`.
+
+Old G6 line (06/11):
+
+```
+- **G6 Award bar:** `omh-award-bar-score` recorded per screen, with the minimum score defined in the visual direction (MAT-34).
+```
+
+Old paragraph after G12 (24/11, before it was folded into V11):
+
+```
+Single current score gate (D54-GATE as amended by ordens-vigentes D4, rev 18/11/2026; this replaces G6's number): it is scored per public page, after that page's cards integrate and again at the publish RC, at 390x844 and 1440x900. Both blind judges, Fable 5.2 and GPT gpt-6-astra, must score at or above their own median on the CAL-AW award anchors (`C:/OrchestrationLab/exports/Juizes_Calibracao_20261118/RESULTADO.md`), with 0 failing gates. The reviewer's approval and a green full check are also required. Procedure: skill `appmaternidade-delivery`, `references/visual-process.md`. History, no longer a gate: G6 8,0 from MAT-44 on and MAT-34's 7,0; Daniel's "at least 8/10" (19/11) is a page-level aspiration, not a threshold.
+```
+
+Old open questions (resolved in MAT-34):
+
+```
+## Open questions
+
 1. ~~G6 minimum score: comes from MAT-34.~~: resolved in MAT-34, see web/DESIGN.md
 2. ~~Palette, typography and late-night dark theme: come from MAT-34, with tokens in `web/DESIGN.md`.~~: resolved in MAT-34, see web/DESIGN.md
+```

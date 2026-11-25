@@ -2,7 +2,7 @@
 tipo: progress
 status: in progress
 responsavel: lider-appmaternidade
-revisado_em: 2026-11-20
+revisado_em: 2026-11-25
 fontes_principais: appmaternidade Kanban board; itsaplan MAT-27 to MAT-43; git main
 ---
 
@@ -12,12 +12,21 @@ This is the starting note for the next working session on the site. It records t
 
 **Published site (06/11/2026):** https://ded-techstack.github.io/AppMaternidade/ (MAT-48a, main 2beddee). It shows Início, Hoje and Sessão with the "Demonstração sem banco" notice. The database variables go into the build with MAT-37.
 
-## Current state 2026-11-24 (S1-only resume; prevails over the checkpoints below)
+## Current state 2026-11-25 (prevails over every section below)
+
+- **Git:** LOCAL `int/refazer` tip = `1946209a37c989975d1e860f500ebce578222486`, not pushed (origin/int/refazer `52d42b2a`, origin/main `94cac8a0`). No push, CI, Pages, /previa/ or main until Daniel says so. Integrated on 24/11: S1 38a4ef6a, F3 285f6ae0, F0 2f96a3ed, F1 810cfddf, F5b/G3 1946209a (RECIBOs 3058, 3080, 3089, 3091, 3101).
+- **Running:** WIDTH t_3e461a68 (released 24/11 ~23h25 on 1946209a; Fable amendment W1-W3 in comment 3105, before its review). STAGE t_4401a4f4, SECOND-HALF t_bb3048d4 and IMG-RES t_c64aa48c stay scheduled (one writer on `inicio-casa.css`) until the Fable direction lands and they are released with a leader block.
+- **Fable direction:** DIRECAO_FABLE_F5_20261125 in progress (`C:/OrchestrationLab/projetos/_staging/appmaternidade/DIRECAO_FABLE_F5_20261125/DIRECAO.md`). Next: the leader evaluates each proposal, then an Opus architecture pass for STAGE, then cards F7 ASSETS and F8 INFO-HEROES.
+- **Open for Daniel `[D]`:** P-74, P-75, P-76, P-16, P-19 (texts in the live part of PENDENCIAS.md).
+- **GPT quota** returns 26/11 23:53; until then reviews run on the Claude fallback and the owed GPT work is listed in PENDENCIAS.md (OWED AFTER GPT).
+- **Visual decisions:** `02_Experiencia/Direcao_Visual.md` section 0 (V1-V12, superseded and rejected items). Live work list: `00_Inicio/PENDENCIAS.md`; its history: `00_Inicio/PENDENCIAS_HISTORICO.md` (older sections below that name a block "of PENDENCIAS" mean that history file).
+
+## Earlier state 2026-11-24 (S1-only resume; history, superseded by the section above)
 
 Daniel GO 24/11, controlled resume with ONE card: REA S1 t_9f68d5be (successor of t_00971372, archived), running on base 8fa992ec (local int/refazer = origin 52d42b2a + conventions block appmat-566249), executor + OpenCode per the current contract. Every other card stays parked. No push, publish, deploy or /previa/ update; local ff integration only after review. GPT review and page judging pending after 26/11. Decisions and details: PENDENCIAS.md "RESUME 24/11 S1-only".
 S1 done 24/11: approved and integrated on LOCAL int/refazer = 38a4ef6aa412f202415aa7675a17cad6a2361004 (not pushed; origin/int/refazer still 52d42b2a). Waiting for Daniel's next objective.
 
-## GPT2 current checkpoint (2026-11-19)
+## GPT2 checkpoint (2026-11-19; history, superseded by the sections above)
 
 Routing checkpoint2026-11-20T11:23:09Z: reflow t_33c77f1e clean604c2b656fd0d7bc765c00288a4c5ccba5aaa453 released for first independent review hand-back after leader scope decision3031. Native161/162 verified source-equal, CRC/all111 payload hashes; original CTA overflow remains separate. New sole CTA owner t_a5a367ff actually running1774 on52d42b2; focus successor t_e7c27ac5 ready, old unclaimed triage t_712a1e5f archived as routed, preparation retained163/source-equal. No completed fix/review or whole-page acceptance claimed. Delayed Notas CI44709889374 and Lixeiraa36856f validation results reconfirmed green without rerunning them; original Pages failure/single retry preserved. Existing remote-delivery observers and cleanup remain pending. PENDENCIAS is canonical; no root/product rewrite or new gate.
 
@@ -169,9 +178,9 @@ Review #2 update: t_052aaa4f audits public route loading/clicks at 390/1440; lea
 
 The authoritative state is "RETOMAR 19/11 GPT FIRST TURN" at the top of [PENDENCIAS](PENDENCIAS.md). Last observed remote int/refazer is 98817ec62ff7cd6805131157092c7d4c43c67b33; CI 44593441265 and Pages 44595765040 successful; /previa/ HTTP 200. Coordinator confirmed relink exit 0 and GO. IMG-RES t_c64aa48c continues; HOME-SEAMS t_cbcdf887, COMO-P3 t_a9bc02f4 and CUIDADO-P3 t_6bbb1c96 resumed verification of successful existing OC deliveries, with no new Claude calls. AVISOS-200 t_c9bfb9e8, approved at f311434da60b898db94b0b8056ae9a0456e6ad1a, is being integrated by GPT child sa-0-507c16fe; push/CI/Pages are not yet observed for that candidate. Coordinator notification t_5eeda303 reports the plan and the remaining execution-contract mismatch. Priorities remain fluid navigation/scroll, time-of-day transformation, image sharpness and finishing, not a new concept or Pages-root publication.
 
-## PAUSE of 17/11/2026 ~21h15 (PAUSA-20261117; Daniel turned the PC off, coordinator t_9748a54d): CURRENT STATE
+## PAUSE of 17/11/2026 ~21h15 (PAUSA-20261117; Daniel turned the PC off, coordinator t_9748a54d): history, superseded by the current state at the top
 
-STATE: PAUSED. origin/int/refazer = 222a20d (tonight: SEC-03, Q-1, LOC-04, FIX-RELOGIO-r); main untouched. 12 todo cards parked 'PAUSA-20261117'; running cards told to commit WIP; no live children. Waiting on Daniel: approval of the 5 scenes with Icaro, Juliana and Heloisa (DIRECAO_FABLE/4_cenas/CENAS.html) and the staged skill patches. The step-by-step to resume is the block 'RETOMAR 17/11 PAUSA-20261117' of [PENDENCIAS](PENDENCIAS.md).
+STATE (history): PAUSED. origin/int/refazer = 222a20d (tonight: SEC-03, Q-1, LOC-04, FIX-RELOGIO-r); main untouched. 12 todo cards parked 'PAUSA-20261117'; running cards told to commit WIP; no live children. Waiting on Daniel: approval of the 5 scenes with Icaro, Juliana and Heloisa (DIRECAO_FABLE/4_cenas/CENAS.html) and the staged skill patches. The step-by-step to resume is the block 'RETOMAR 17/11 PAUSA-20261117' of [PENDENCIAS](PENDENCIAS.md).
 
 ## RESUMPTION of 17/11/2026 (Daniel's GO): history
 

@@ -2,13 +2,13 @@
 tipo: research
 status: in progress
 responsavel: lider-appmaternidade
-revisado_em: 2026-11-24
+revisado_em: 2026-11-25
 fontes_principais: Kanban t_e77b7d39 (REA study); STG/REA_*; EXP/Implantacao_Base_20261124; git int/refazer
 ---
 
 # REA state: references, decisions and real implementation state (24/11/2026)
 
-Inventory only: no research repeated, no scope added. Written by F5-REA (research child, read-only); cited by every F5 card. Paths: `ATT` = `C:/Users/danie.DESKTOP-AUUT84P/AppData/Local/hermes/kanban/boards/appmaternidade/attachments/t_e77b7d39/`; `STG` = `C:/OrchestrationLab/projetos/_staging/appmaternidade/`; `EXP` = `C:/OrchestrationLab/exports/`. Git facts: LOCAL `int/refazer` = `38a4ef6aa412f202415aa7675a17cad6a2361004`; `origin/int/refazer` = `52d42b2a` (2 commits behind; 38a4ef6a and 8fa992ec are not pushed). "Ancestor" below is `git merge-base --is-ancestor <sha> int/refazer`, run today.
+Inventory only: no research repeated, no scope added. Written by F5-REA (research child, read-only); cited by t_e7af037d and, since 25/11 (comments 3097-3099 and 3106-3108), by STAGE t_4401a4f4, SECOND-HALF t_bb3048d4 and IMG-RES t_c64aa48c; WIDTH t_3e461a68 through its release block. Paths: `ATT` = `C:/Users/danie.DESKTOP-AUUT84P/AppData/Local/hermes/kanban/boards/appmaternidade/attachments/t_e77b7d39/`; `STG` = `C:/OrchestrationLab/projetos/_staging/appmaternidade/`; `EXP` = `C:/OrchestrationLab/exports/`. Git facts: LOCAL `int/refazer` = `38a4ef6aa412f202415aa7675a17cad6a2361004`; `origin/int/refazer` = `52d42b2a` (2 commits behind; 38a4ef6a and 8fa992ec are not pushed). "Ancestor" below is `git merge-base --is-ancestor <sha> int/refazer`, run today.
 
 ## 1. References studied (source: `ATT/REPORT.md` table, `ATT/COVERAGE.json` entries)
 Corpus: 20 entries (15 award sites: 8 SOTD + 7 HM; 2 established references; 2 Pato subroutes; LadoMe reused). 19 new REA routes, 38 normal + 38 reduced-motion cases at 1440x900 and 390x844, DPR 2. Status: 16 OBSERVED_SAMPLE, 3 PARTIAL, 1 REUSED. Samples, not full-site passes. Comparison SHA `0bddf52b` (ancestor: yes). Tool: rea-agents 6.8.0 (`STG/REA_SETUP_20261119/REPORT.md`).

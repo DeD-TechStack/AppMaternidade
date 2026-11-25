@@ -48,7 +48,7 @@ Status in parentheses: proposal, draft or Proposed (for ADRs).
 
 - [Flows and screens](../02_Experiencia/Fluxos_e_Telas.md) (proposal)
 - [Website map and pages](../02_Experiencia/Site_Mapa_e_Paginas.md) (under review)
-- [Website visual direction](../02_Experiencia/Direcao_Visual.md) (under review)
+- [Website visual direction](../02_Experiencia/Direcao_Visual.md) (current; section 0 holds Daniel's visual decisions)
 
 **03 Architecture**
 
@@ -88,6 +88,7 @@ Status in parentheses: proposal, draft or Proposed (for ADRs).
 **08 References**
 
 - [Repository analysis](../08_Referencias/Analise_dos_Repositorios.md) and [Licenses and sources](../08_Referencias/Licencas_e_Fontes.md)
+- [REA research on the visual references](../08_Referencias/Pesquisa_REA.md) (index; the raw material is owned by the Kanban attachment directory named there)
 - Repository profiles:
   - [Finnberry](../08_Referencias/Repositorios/Finnberry.md)
   - [Baby Buddy](../08_Referencias/Repositorios/Baby_Buddy.md)
