@@ -100,6 +100,7 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - Running: 6/6 (F7a-1, F7a-3, F8-1, F8-2, F8-4, STAGE).
 - 25/11 ~08h30: F8-4 t_9bfc99a0 blocked on polimento.test.tsx:42, which pins the square door. Comment 3121 put it in scope (conventions 6; assert both lg:aspect-square and the strip) and asks for the 16/20/32 root text at 320/390 plus the logged screens via capturar.mjs before review. Unblocked. Local commit f0d9b8c4 is kept.
 - 25/11 ~08h45: F7a-3 t_e14ba238 delivered the grain study (review pending on GPT; nothing depends on it). Evidence: attachment 177 + _staging/appmaternidade/F7A3_GRAO/. Leader disposition (comment): grain ON for fabric/props/floor/walls, OFF for skin, hair and whites (blotchy at 3x, greys the white); per-plate caps re-derived from the 197000 B page cap. Apply it to every A-card that uses texturizar.py.
+- 25/11 ~09h: [x] F7a-3 t_e14ba238 DONE (no commit). The reviewer approved R1 run 1880; the grao.tar sha 255b8183 matches. Leader disposition 3125 stands. Reviewer model for run 1880 not verified: WIDTH's review is still respawn_guarded blocker_auth at the same time, so it may have been the Opus fallback. Acceptable for a [doc] card with no code. Retained at _staging/appmaternidade/F7A3_GRAO/. Running 5/6: F7a-1, F8-1, F8-2, F8-4, STAGE.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
