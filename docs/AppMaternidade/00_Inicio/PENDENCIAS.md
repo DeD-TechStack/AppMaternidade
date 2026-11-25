@@ -9,6 +9,36 @@ regra: kanban-leader-cycle, seção 0 "Lista durável de pendências"
 
 Live part only. History: PENDENCIAS_HISTORICO.md. Read down to the first `##` after DECIDED FOR DANIEL (current).
 
+## RETOMAR 25/11 ~10h20 D5 SWITCH (old leader session local-0afd008dc32587444829fbaf6718976129c355319a8553c7fc0cbeae8df4acaf; coordinator t_d871f077; prevails over the 24/11 RETOMAR below, which is now the dated log)
+
+ORDERS: ordens-vigentes rev 5 (D10). MANDATO, LIMITS and the standing visual rules: the "OBJECTIVE GO 24/11" block below. Current visual decisions: 02_Experiencia/Direcao_Visual.md section 0 (V1-V12; V11 gate = GPT astra alone on Fable-directed, Sonnet-built pages; Fable/Sonnet advisory). Read list on resume: kanban-leader-cycle "Retrieve before you decide".
+- Git: LOCAL int/refazer = 1946209a37c989975d1e860f500ebce578222486 (G3 integrated, RECIBO 3101). origin/int/refazer 52d42b2a, origin/main 94cac8a0: NO push/CI/Pages/previa/main. Preview :4790 = .worktrees/_local_int at 1946209a (the PID changed to 328080; check before rebuilding).
+- GPT (reviewer + image_gen) is OUT until 26/11 23:53. The reviewer silently falls back to Opus, which is the executor's family: such approvals are ADVISORY and never integrated (comments 3128/3129/3132). Coordinator asked t_d7082161 whether to disable that fallback.
+- WAITING ON THE GPT VERDICT (after 26/11 23:53: `hermes kanban --board appmaternidade reopen-review <id> --reason "GPT review owed: prior approval was the Opus fallback"` for the done ones; WIDTH is still in review):
+  1. WIDTH t_3e461a68 (review, round 2/2): bfe132b023b45250c6f53c06d30118c3b8dd68b3 on 1946209a. Leader evidence 3117; Opus advisory pre-review 3133 (M1/S1 routed to WIDTH-2 t_083e9f7b). On APPROVE: ff onto 1946209a, full check, RECIBO, then post the new tip on STAGE and rebase STAGE if needed.
+  2. F8-4 t_9bfc99a0 (done by the Opus fallback): 8f537f638e87b60481ea099142563a732ebedbe1 on 1946209a. Reopen-review.
+  3. F7a-1 t_bb5e9dfd (done by the Opus fallback): 9f99daceeba09c8248cd4b6c1f1bb0b645d9d4a5 on 1946209a. Reopen-review.
+  4. F8-2 t_d2e71b1d (done by the Opus fallback, R2 site.css): d3b9d2571566780488bbabeeb1ad7dbf4ef10725 on 1946209a. Reopen-review; integrate only on GPT (portoes INTEGRABLE=no until then).
+  Integrate one at a time by ff/merge, a full check each (vaga_suite), stacked merges if several are approved at once (appmaternidade-delivery "Integration chain").
+- RUNNING: F8-1 t_4d190740 (six reading pages, layout only; legal text is Daniel's) and STAGE t_4401a4f4, which is stacked on the WIDTH candidate bfe132b0 (release block AVALIACAO 6.1 + STACKED BUILD NOTE; rebase onto the new WIDTH SHA if WIDTH changes). Both were parked by the OpenCode round queue when last seen.
+- NEXT RELEASES (drafts in C:/OrchestrationLab/projetos/_staging/appmaternidade/DIRECAO_FABLE_F5_20261125/AVALIACAO_LIDER.md §6, sha ace75c86; extract with cache/scratch/extrair_cartoes.py + aplicar_corpos.py pattern):
+  - SECOND-HALF t_bb3048d4 (6.2): stacked on the STAGE candidate as soon as STAGE requests review; first run humanizer on the copy drafts C-2/C-4/C-5 (AVALIACAO §4).
+  - IMG-RES t_c64aa48c (6.3) after SECOND-HALF. It also owns the M05_390 re-export (comment 3095).
+  - WIDTH-2 t_083e9f7b (blocked): release after WIDTH+STAGE integrate.
+  - P-320-200 t_b15d884e (scheduled, skip link, R2): release after F8-2 integrates.
+  - F7a-2 (6.5): after the A40 sprites. F8-L (6.10) later.
+  - F8-3/F8-5/F8-6: NOT in the GO; do not release (coordinator t_0fb33aa4).
+- DIRECTION FILES (all in DIRECAO_FABLE_F5_20261125/):
+  - DIRECAO.md sha 0a29f287 (Fable §1-8 merged);
+  - ARQUITETURA_STAGE.md sha 5a300fba (Opus);
+  - AVALIACAO_LIDER.md sha ace75c86 (184 rows, adopted);
+  - SEC*.md;
+  - mwg/ guides.
+  Grain recipe: F7a-3 disposition (comment 3125): grain ON for fabric, props, floor and walls; OFF for skin, hair and whites.
+- DANIEL (asked via the coordinator, no answer yet): D5.4 Helo outfit and age variants; the S0 canon v3 look; F8-3/5/6 scope. Until then: current canon, Helo O1 at three months, A47 fallback; faces (A01-A04, A44-A51) wait; the S0 v3 is a draft proof only after 26/11 23:53. Also [D] P-G3-SAFARI (real Apple device), P-74/75/76/16/19.
+- Leader-owned open items: P-CLS-FONT (header font-swap CLS 0.004, shell); the D5.1 palette gallery A/B for Daniel (a token card, after the Início chain).
+RETOMAR-OK 25/11 D5 SWITCH
+
 ## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
 
 ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11" block right below (it stays valid). Brief GO_BRIEF.md + I_OBJETIVO_APPMAT.md v2. NOT a pause: cards keep running.
