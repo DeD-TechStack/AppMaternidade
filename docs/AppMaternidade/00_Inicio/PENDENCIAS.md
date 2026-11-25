@@ -115,6 +115,12 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
   - F7a-1 t_bb5e9dfd 9f99daceeba09c8248cd4b6c1f1bb0b645d9d4a5: same (Opus approval, advisory; reopen-review after 26/11 23:53; keep wt/t_bb5e9dfd).
   - Same check for every review completed during the GPT outage (F7a-3 run 1880 accepted as a [doc] with a leader disposition).
   - Coordinator asked (t_d7082161) whether to disable the reviewer's Opus fallback.
+- 25/11 ~10h: Opus ADVISORY pre-review of WIDTH bfe132b0 (INTQ/WIDTH/PRE_REVISAO_OPUS_bfe132b0.md, sha b9dac21d).
+  - F1/F2/item 11/W1/tests/scope all PASS.
+  - M1 (pre-existing on base): the lede overflows at enlarged text on wide windows.
+  - S1: the day frame shows in the 200% hand-over.
+  - Both routed to the new card WIDTH-2 t_083e9f7b (blocked; release with SHAs de base after WIDTH+STAGE integrate; one writer on inicio-casa.css).
+  - Reviewer notes: comments 3133 and 3134.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
