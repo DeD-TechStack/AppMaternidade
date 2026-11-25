@@ -57,6 +57,9 @@ RETOMAR-OK 25/11 D5 SWITCH
 - 25/11 F8-1 REVIEW RETURN 1 (F1: the index marker goes stale after a jump scroll; the IO root starts at the anchor line). Leader comment 3163: class fix, jump tests both ways, one mechanism, no scroll listener; round 2/2 is the LAST; a new commit on 490539d5.
 - 25/11 The coordinator fixed guarda-r2 (t_4165b320, equipe 007d442): STAGE e15f26c0 is now R1, INTEGRABLE=yes. Stack being built: M1 WIDTH 443d487e3343e12483c0f6e2fc6b029d0d3ea6ab (check running) -> M2 STAGE (.worktrees/_int_STAGE) -> M3 SECOND-HALF (.worktrees/_int_SH); full checks M2/M3 queued in proc_f206fcced8c1. ff int to M1, M2, M3 in order, each only when green.
 - 25/11 WIDTH t_3e461a68 INTEGRATED: LOCAL int/refazer 5071d814 -> 443d487e3343e12483c0f6e2fc6b029d0d3ea6ab (full check 0, 5131 passed; RECIBO 3166; logs INTQ/WIDTH/int_443d487e/).
+- 25/11 STAGE t_4401a4f4 (merge f104005a, check 0, 5179 passed, RECIBO 3167) and SECOND-HALF t_bb3048d4 (merge 5a15ab9d, check 0, 5221 passed, RECIBO 3168) INTEGRATED. LOCAL int/refazer = 5a15ab9d0bd34e4d739d07cbbcb68eed0a8215cb. The Início chain WIDTH->STAGE->SECOND-HALF is done; still owed: the GPT pass after 26/11 23:53 on bfe132b0, e15f26c0 and 04b3f291 (plus 8f537f63, 9f99dace).
+- 25/11 RELEASED on 5a15ab9d, in parallel (disjoint files): IMG-RES t_c64aa48c (6.3 note as comment 3170; Phase A kept on branch keep/t_c64aa48c-phaseA = ada757d9) and WIDTH-2 t_083e9f7b (SHAs de base 3171). Preview :4790 rebuild at 5a15ab9d started.
+- NEXT after IMG-RES: F8-3/5/6 stay NOT released (Daniel). F7a-2 waits for the A40 sprites. The page-level judging of the Início (GPT astra alone, V11) runs after 26/11 23:53 on the integrated tip.
 
 ## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
 
