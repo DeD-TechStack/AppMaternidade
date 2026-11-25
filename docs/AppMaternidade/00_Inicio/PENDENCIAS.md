@@ -92,6 +92,7 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
     - F8-3/5/6 6.11-6.13 (outside the GO fronts; confirm with the coordinator).
   - DANIEL: D5.4 outfit/age (sent t_2ae5dbad), the S0 canon v3 look (likeness), legal text boundary.
   - Review queue: WIDTH waits on the GPT reviewer (blocker_auth), question t_eefaa85f.
+- 25/11 ~08h: coordinator t_0ec7100a: D5.4 asked to Daniel, no answer yet. Until he answers, Helo's canon stays unchanged (current outfit, three months only), and A47 is planned with the fallback (rows a-b at three months; c-f show only the mat and the object). Nothing waits before generation (26/11 23:53).
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
