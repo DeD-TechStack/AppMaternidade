@@ -20,6 +20,7 @@ ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11
 - LOCAL preview: .worktrees/_local_int at 1946209a (24/11 ~23h25; was 810cfddf 22:28), vite preview on 127.0.0.1:4790 started with persist_on_release (survives the switch; stop it with encerrar_processos or by PID before rebuilding), Orca page 18b7e0b3. Next: rebuild after each integration.
 - Open [D]: P-74/75/76/16/19 (Daniel); [D coordenador] infra items below.
 - 24/11 ~23h25 (new session local-0afd008dc3): LOCAL int/refazer = 1946209a37c989975d1e860f500ebce578222486 (G3 integrated, RECIBO 3101); WIDTH t_3e461a68 released; STAGE/SECOND-HALF/IMG-RES stay scheduled (one writer on inicio-casa.css) with REA+rules notes 3097-3099; preview :4790 rebuilt at 1946209a (.worktrees/_local_int, vite preview proc persist_on_release PID 321320).
+- 24/11 ~23h35 quota: Max 5h session 89% (reset 25/11 01:30), week 38%, Fable week 1%. Contingency (kanban-leader-cycle quotas): keep the critical path (WIDTH t_3e461a68 running); the STAGE t_4401a4f4 Fable direcao child (P-S1-F1 + story gesture) starts after the 01:30 reset, not before.
 RETOMAR-OK 24/11 D5 SWITCH
 
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
