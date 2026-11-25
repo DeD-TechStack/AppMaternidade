@@ -7,6 +7,20 @@ regra: kanban-leader-cycle, seção 0 "Lista durável de pendências"
 
 # Pendências do AppMaternidade
 
+## RETOMAR 24/11 ~22h20 D5 SWITCH (old leader session local-263b05484d432f82e51db59c24e446f7c59b018475c2b669614bc44c8bdccabd; coordinator t_6b141654)
+
+ORDERS: ordens-vigentes rev 5 (D10). MANDATO and fronts: the "OBJECTIVE GO 24/11" block right below (it stays valid). Brief GO_BRIEF.md + I_OBJETIVO_APPMAT.md v2. NOT a pause: cards keep running.
+- LOCAL int/refazer = 285f6ae038bb1953a20167ab8d642368018921e3 (S1 38a4ef6a + F3 merge), unless the F0 line below says it moved. origin/int/refazer 52d42b2a, origin/main 94cac8a0: NO push/CI/Pages/previa/main.
+- F0 t_eb9146db (done, approved df26c2f4 run 1802): merge 2f96a3ed6ceb6099f5492c11d52e1d93ec74cce6 (df26c2f4 + 285f6ae0) in .worktrees/_int_F0; 3 full checks in a row running (logs .oc/lider_verif/check1..3.exit). If all 3 are 0: in _int_F0 `git switch int/refazer && git merge --ff-only 2f96a3ed`, RECIBO on t_eb9146db (R2 guard INTEGRABLE=yes R1; owned blobs equal; no rerun), copy lider_verif to INTQ/F0, remove _int_F0 + t_eb9146db worktree + wt branch, refresh LOCAL preview. If any check is not 0: F0 is NOT done (the GO forbids "passed after retries"): read the failing test and decide. If the old session ended before the results, rerun `bash C:/OrchestrationLab/projetos/_staging/appmaternidade/INTQ/tools/g5.sh C:/Projetos/AppMaternidade/.worktrees/_int_F0 int-F0 285f6ae038bb1953a20167ab8d642368018921e3 3`.
+- F1 t_33c77f1e: round 2/2 in review on 2c464356b9281c3616e41e05939679436bd7b5a1 (base a36856f), detached review checkout .worktrees/_rev_t_33c77f1e; on approval: check binding (wt == 2c464356, both trees clean), R2 guard, merge --no-ff onto the tip ("Integra o int/refazer na HOJE-REFLOW-200 aprovada"), owned-blob check, g5.sh N=1, ff, RECIBO. A return on 2/2 = leader takes over (no round 3).
+- F2 [x] archived no-code (3062). F3 [x] integrated 285f6ae0 (RECIBO 3080). F6 [x] RESOLVED (t_95aa4b07 archived; residual R2 in OWED AFTER GPT). F5-REA [x] 00_Inicio/REA_ESTADO.md.
+- F5b t_e7af037d HOME-SEAMS-G3 (scheduled = OpenCode round parked by the retorno-oc cron): base 285f6ae0, recipe F5A_SEAMS_G2/DISPOSICAO.md. On its review: the leader owes the WebKit AVIF 4:4:4 decode check (acceptance 6; no WebKit on the host: a child with Playwright WebKit, or report). After its integration: archive t_5ae2cd17 (WIP source) once the restored bytes are observed; t_cbcdf887 likewise.
+- Next in the F5 chain (children of t_e7af037d, scheduled, void-GPT notes posted): WIDTH t_3e461a68 (+ routed Início hero 1440/200% finding, comment 3070) -> STAGE t_4401a4f4 (+P-S1-F1, Fable direcao) -> SECOND-HALF t_bb3048d4 (Fable direcao; Fable must restate the "exactly #F8F6EB" corner rule as delta <= 1, F5a §5) -> IMG-RES t_c64aa48c. Release each with a leader block (new BASE = LOCAL tip full SHA, what overrides the frozen body).
+- Safe review mode: every review reads a leader-made detached checkout .worktrees/_rev_<id> at the candidate SHA; verify binding after the verdict. Attach with the CLI `hermes kanban attach` (native tool writes a stub). Tools: INTQ/tools/{g5.sh,edit_body.py,show.py}.
+- LOCAL preview: .worktrees/_local_int at 285f6ae0, vite preview on 127.0.0.1:4790 (owned by the old session's terminal; if it is gone, rebuild per I_OBJETIVO §8), Orca page 18b7e0b3.
+- Open [D]: P-74/75/76/16/19 (Daniel); [D coordenador] infra items below.
+RETOMAR-OK 24/11 D5 SWITCH
+
 ## OBJECTIVE GO 24/11 ~22h (D10; prevails over every block below)
 
 ORDERS: ordens-vigentes rev 5 (D10). Brief: C:/OrchestrationLab/exports/GO_AppMaternidade_20261124/GO_BRIEF.md; objective: C:/OrchestrationLab/exports/Preparacao_Final_20261124/I_OBJETIVO_APPMAT.md v2 (coordinator [resposta] t_60218433).
