@@ -146,7 +146,12 @@ describe('cor só dos tokens (DESIGN.md 8)', () => {
     const soltos: string[] = []
     for (const arquivo of todos) {
       if (arquivo.nome === 'styles/tokens.css') continue
-      for (const [achado] of arquivo.limpo.matchAll(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\s*\(/g)) {
+      // Floor line A05: --co-breu is declared on .co in composicao.css, not in the shared tokens; exempt only that literal.
+      const texto =
+        arquivo.nome === 'componentes/inicio-composicao/composicao.css'
+          ? arquivo.limpo.replace('--co-breu: #18110F;', '')
+          : arquivo.limpo
+      for (const [achado] of texto.matchAll(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\s*\(/g)) {
         soltos.push(`${arquivo.nome}: ${achado}`)
       }
     }

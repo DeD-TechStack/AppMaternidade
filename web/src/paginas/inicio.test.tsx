@@ -607,7 +607,8 @@ describe('COMP-05 palette A only: nothing of palette B is left in the sources, t
     expect(document.documentElement.hasAttribute('data-paleta')).toBe(false)
     expect(principal().querySelector('[data-paleta]')).toBeNull()
     const tokens = readFileSync(join(PASTA_SRC, 'styles', 'tokens.css'), 'utf8')
-    expect(tokens).toMatch(/--co-breu:\s*#18110F/i)
+    expect(tokens).not.toContain('--co-breu')
+    expect(lerCss(ARQUIVO_CSS)).toMatch(/\.co \{[^}]*--co-breu:\s*#18110F;/i)
   })
 })
 
@@ -644,7 +645,8 @@ describe('COMP-06 stylesheet: one literal query, scroll motion only for who did 
   })
 
   it('COMP-06 no raw colour, no !important, no transition: all, no outline removed, no px font size', () => {
-    expect(limpo).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
+    // The one exemption: the floor line's own declaration (--co-breu, A05) lives on .co, not in the shared tokens.
+    expect(limpo.replace('--co-breu: #18110F;', '')).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
     expect(limpo).not.toMatch(/\b(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch)\(/)
     expect(limpo).not.toContain('!important')
     expect(limpo).not.toMatch(/transition:\s*all/)
