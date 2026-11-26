@@ -69,9 +69,3 @@ html[data-exibicao="c"] {
   --texto-exibicao-tamanho: clamp(2.5rem, calc(2.5rem + (100vw - 390px) * 24 / 1050), 4rem);
   --texto-exibicao-entrelinha: clamp(2.75rem, calc(2.75rem + (100vw - 390px) * 24 / 1050), 4.25rem);
 }
-
-/* Composição de referência do Início (fable/home-composicao). O breu é a linha do chão da rua (A05). */
-:root {
-  --co-breu: #18110F;
-}
-

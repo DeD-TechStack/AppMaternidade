@@ -12,6 +12,8 @@
    full-width container. */
 
 .co {
+  /* The street's floor line (A05); only the composition uses it. */
+  --co-breu: #18110F;
   --dia: var(--color-papel);
   --noite: var(--color-noite);
   --chao-dia: var(--color-areia);

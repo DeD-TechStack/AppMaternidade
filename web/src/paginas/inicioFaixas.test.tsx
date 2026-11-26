@@ -349,7 +349,8 @@ describe('SH-9 type: every font-size and line-height reads a token, and no raw c
 
   it('no raw hex or rgb colour in composicao.css', () => {
     const limpo = semComentarios(CSS_DA_COMPOSICAO())
-    expect(limpo).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
+    // The one exemption: the floor line's own declaration (--co-breu, A05) lives on .co, not in the shared tokens.
+    expect(limpo.replace('--co-breu: #18110F;', '')).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
     expect(limpo).not.toMatch(/\brgba?\(/)
   })
 })

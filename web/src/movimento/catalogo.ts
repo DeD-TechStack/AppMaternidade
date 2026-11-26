@@ -195,8 +195,8 @@ export const CATALOGO = {
     limiar: 0.5,
   },
   // Início, band 7 (HOME-SECOND-HALF): the street's lit windows come on in one step, opacity only, 240 ms on the expo
-  // curve, once per session when 60 % of the plate is in view (`LuzDaLampada gatilho="vista" limiar={0.6}`), and rest
-  // lit. The component starts the step after M15's `atrasoMs`; inicio-casa.css gives that one layer these 240 ms.
+  // curve, once per session when 60 % of the plate is in view, and rest lit. The Início's lit-windows trigger starts
+  // the step after M15's `atrasoMs`; inicio-casa.css gives that one layer these 240 ms.
   M11: {
     id: 'M11',
     tipo: 'tempo',
