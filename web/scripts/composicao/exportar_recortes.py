@@ -85,9 +85,100 @@ def grao(im: Image.Image, desenho: Image.Image, semente: int) -> Image.Image:
     return fora
 
 
-def placa(nome, origem, fundos, *, areia_ligada=None, medidas=None, largura=None, manter_areia=False):
-    """Exporta o recorte de uma placa. `fundos`: tokens de parede/chão que viram transparência."""
+def mistura_entre(im: Image.Image, a, b, tol: float) -> Image.Image:
+    """Máscara L (255) dos pixels a até `tol` do segmento de cor a–b: o antisserrilhado entre dois fundos chapados."""
+    ab = tuple(y - x for x, y in zip(a, b))
+    den = sum(v * v for v in ab) or 1
+    tol2 = tol * tol
+    dados = []
+    bruto = im.convert('RGB').tobytes()
+    for inicio in range(0, len(bruto), 3):
+        c = bruto[inicio:inicio + 3]
+        t = sum((c[i] - a[i]) * ab[i] for i in range(3)) / den
+        t = 0 if t < 0 else 1 if t > 1 else t
+        dados.append(255 if sum((c[i] - (a[i] + t * ab[i])) ** 2 for i in range(3)) <= tol2 else 0)
+    saida = Image.new('L', im.size, 0)
+    saida.putdata(dados)
+    return saida
+
+
+def tirar_ilhas(masc: Image.Image, minimo: int) -> Image.Image:
+    """Apaga de `masc` (L, 0/255) os componentes ligados (8 vizinhos) com menos de `minimo` pixels."""
+    from collections import deque
+    w, h = masc.size
+    px = masc.load()
+    visto = bytearray(w * h)
+    for y0 in range(h):
+        for x0 in range(w):
+            if px[x0, y0] == 0 or visto[y0 * w + x0]:
+                continue
+            visto[y0 * w + x0] = 1
+            fila, comp = deque([(x0, y0)]), [(x0, y0)]
+            while fila:
+                x, y = fila.popleft()
+                for ny in range(max(0, y - 1), min(h, y + 2)):
+                    for nx in range(max(0, x - 1), min(w, x + 2)):
+                        if px[nx, ny] and not visto[ny * w + nx]:
+                            visto[ny * w + nx] = 1
+                            fila.append((nx, ny))
+                            comp.append((nx, ny))
+            if len(comp) < minimo:
+                for x, y in comp:
+                    px[x, y] = 0
+    return masc
+
+
+def sangrar_cor(rgb: Image.Image, valido: Image.Image, camadas: int = 3) -> Image.Image:
+    """Defringe: os pixels fora de `valido` (a borda do desenho e 1 px além) levam a cor dos vizinhos válidos, camada a camada,
+    em vez da cor do fundo antigo misturada pelo antisserrilhado."""
+    px = rgb.load()
+    w, h = rgb.size
+    for _ in range(camadas):
+        cresce = ImageChops.subtract(valido.filter(ImageFilter.MaxFilter(3)), valido)
+        v = valido.load()
+        novos = []
+        for i, marca in enumerate(cresce.tobytes()):
+            if not marca:
+                continue
+            y, x = divmod(i, w)
+            r = g = b = n = 0
+            for ny in range(max(0, y - 1), min(h, y + 2)):
+                for nx in range(max(0, x - 1), min(w, x + 2)):
+                    if v[nx, ny]:
+                        p = px[nx, ny]
+                        r, g, b, n = r + p[0], g + p[1], b + p[2], n + 1
+            if n:
+                novos.append((x, y, (r // n, g // n, b // n)))
+        for x, y, c in novos:
+            px[x, y] = c
+        valido = ImageChops.lighter(valido, cresce)
+    return rgb
+
+
+def recorte_limpo(im: Image.Image, transparente: Image.Image, alfa0: Image.Image, *, ilhas: int, abrir: bool) -> Image.Image:
+    """Recorte sem o anel opaco de 1 px: sem ilhas soltas, borda de alfa suave e cor da borda vinda de dentro do desenho."""
+    desenho = ImageChops.darker(ImageChops.invert(transparente), alfa0)
+    if abrir:
+        desenho = desenho.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))
+    desenho = tirar_ilhas(desenho, ilhas)
+    miolo = desenho.filter(ImageFilter.MinFilter(5))
+    rgb = sangrar_cor(im.convert('RGB'), miolo)
+    alfa = ImageChops.darker(desenho.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7)), alfa0)
+    base = rgb.convert('RGBA')
+    base.putalpha(alfa)
+    return grao(base, desenho, semente=7)
+
+
+def placa(nome, origem, fundos, *, areia_ligada=None, medidas=None, largura=None, manter_areia=False, corte=None,
+          sem_anel=False, bolsos=None, mistura=None, ilhas=150, abrir=False):
+    """Exporta o recorte de uma placa. `fundos`: tokens de parede/chão que viram transparência.
+    `corte`: caixa (x0, y0, x1, y1) em pixels nativos da origem, aplicada logo após abrir, antes de qualquer processo.
+    `sem_anel`: recorte limpo (sem o anel opaco de 1 px, alfa suave, borda sem cor do fundo, sem ilhas de menos de `ilhas` px;
+    `abrir` tira também as pontas de 1 px); `bolsos`: tolerância por canal para tornar transparente o fundo que ficou fechado
+    dentro do desenho; `mistura`: (cor, cor, tol), o antisserrilhado entre dois fundos, ligado à borda, também é fundo."""
     im = Image.open(os.path.join(RAIZ, origem)).convert('RGBA')
+    if corte:
+        im = im.crop(corte)
     if largura and largura != im.width:
         im = im.resize((largura, round(im.height * largura / im.width)), Image.LANCZOS)
     w, h = im.size
@@ -107,6 +198,28 @@ def placa(nome, origem, fundos, *, areia_ligada=None, medidas=None, largura=None
         if not (token == AREIA and manter_areia):
             transparente = ImageChops.lighter(transparente, m)
         info[f'fundo_{"%02X%02X%02X" % token}'] = round(fracao, 4)
+        if bolsos is not None:
+            # Só os bolsos grandes: o antisserrilhado de um branco vivo (fralda, toalha) passa por cores perto do papel.
+            transparente = ImageChops.lighter(transparente, tirar_ilhas(mascara_exata(im, obs, bolsos), 600))
+    if mistura is not None:
+        fundo_exato = Image.new('L', im.size, 0)
+        for token in fundos:
+            obs, _ = cor_observada(im, token)
+            if obs is not None:
+                fundo_exato = ImageChops.lighter(fundo_exato, mascara_exata(im, obs, 2))
+        a, b, tol = mistura
+        ligado = ligado_a_borda(ImageChops.lighter(fundo_exato, mistura_entre(im, a, b, tol)), 'tbed')
+        transparente = ImageChops.lighter(transparente, ligado)
+    if sem_anel:
+        fora = recorte_limpo(im, transparente, alfa0, ilhas=ilhas, abrir=abrir)
+        destino = os.path.join(SAIDA, PALETA, f'{nome}.webp')
+        os.makedirs(os.path.dirname(destino), exist_ok=True)
+        fora.save(destino, 'WEBP', quality=90, method=5, alpha_quality=100, exact=False)
+        info['bytes_a'] = os.path.getsize(destino)
+        if medidas is not None:
+            medidas[nome] = info
+        print(nome, info, flush=True)
+        return im
     # 1 px de fundo fica opaco em volta do desenho, para a borda suave não serrilhar.
     furo = transparente.filter(ImageFilter.MinFilter(3))
     desenho = ImageChops.darker(ImageChops.invert(trocado.filter(ImageFilter.MaxFilter(3))), alfa0)
@@ -186,6 +299,14 @@ def main():
         placa('rua', 'src/assets/cenas/inicio-faixas/a05-rua-fundo-1672w.webp', [CACAU], medidas=medidas)
     if quer('porta'):
         placa('porta', 'public/cenas/inicio-faixas/porta-noite-1254w.webp', [CACAU], medidas=medidas)
+    if quer('m01'):
+        placa('m01', 'C:/OrchestrationLab/projetos/_staging/appmaternidade/DIRECAO_FABLE/4_cenas/01_mamada_0300.png', [CACAU, CHAO], medidas=medidas, sem_anel=True, abrir=True, ilhas=300)
+    if quer('m12'):
+        placa('m12', 'C:/OrchestrationLab/projetos/_staging/appmaternidade/DIRECAO_FABLE/6_scenes1/M12_arms_v3.png', [PAPEL], medidas=medidas,
+              sem_anel=True, bolsos=6)
+    if quer('luminaria'):
+        placa('luminaria', 'src/assets/cenas/inicio/m05-sol-1672w.webp', [CACAU, CHAO], medidas=medidas, corte=(1415, 225, 1610, 870),
+              sem_anel=True, mistura=(CACAU, CHAO, 8), abrir=True, ilhas=40)
     for nome, origem in (('historico', 'public/telas/casa/historico-y-alta-1170w.webp'), ('hoje-n', 'public/telas/casa/hoje-n-1170w.webp'),
                          ('notas', 'public/telas/t1i/notas-1170w.webp'), ('familia', 'public/telas/t1i/familia-1170w.webp')):
         if quer(nome):

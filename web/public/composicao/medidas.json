@@ -63,5 +63,24 @@
  "familia": {
   "largura": 1170,
   "altura": 2532
+ },
+ "m01": {
+  "largura": 1672,
+  "altura": 941,
+  "fundo_2B2320": 0.1385,
+  "bytes_a": 182588
+ },
+ "m12": {
+  "largura": 981,
+  "altura": 1602,
+  "fundo_F8F6EB": 0.0848,
+  "bytes_a": 206708
+ },
+ "luminaria": {
+  "largura": 195,
+  "altura": 645,
+  "fundo_2B2320": 0.496,
+  "fundo_6E6560": 0.1053,
+  "bytes_a": 8304
  }
 }

@@ -662,10 +662,10 @@ describe('COMP-06 stylesheet: one literal query, scroll motion only for who did 
   })
 })
 
-describe('COMP-06 the page directory holds no source file besides the stylesheet and no test reads one that is gone', () => {
-  it('COMP-06 the composition folder is only its stylesheet (the page is paginas/Inicio.tsx)', () => {
+describe('COMP-06 the page directory holds no source file besides the stylesheet and the pieces, and no test reads one that is gone', () => {
+  it('COMP-06 the composition folder is only its stylesheet and the pieces module (the page is paginas/Inicio.tsx)', () => {
     const pasta = join(PASTA_SRC, 'componentes', 'inicio-composicao')
     expect(statSync(pasta).isDirectory()).toBe(true)
-    expect(readdirSync(pasta)).toEqual(['composicao.css'])
+    expect(readdirSync(pasta)).toEqual(['composicao.css', 'pecas.tsx'])
   })
 })

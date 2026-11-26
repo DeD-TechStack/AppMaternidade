@@ -7,6 +7,7 @@ import { INI, INI_FATOS, INI_HORAS, INI_PERGUNTAS, INI_REF, INI_ROTAS } from '..
 // The display cut of Literata (optical size axis): the large titles and the hours pick it by themselves.
 import '@fontsource-variable/literata/opsz.css'
 import '../componentes/inicio-composicao/composicao.css'
+import { Legenda, Telefone } from '../componentes/inicio-composicao/pecas.tsx'
 
 /** The wide composition (the room strip): the same query is written literally in composicao.css. */
 const LARGA = '(min-width: 69em) and (min-aspect-ratio: 1/1)'
@@ -15,36 +16,6 @@ const RAIZ = import.meta.env.BASE_URL
 
 /** The folder of the cut-outs (palette A, the only one). */
 const ARTE = `${RAIZ}composicao/a`
-
-/** A caption in the hour voice: the hour stands alone, large; the rest ("mamada, anotada por Ju") sits beside it. */
-function Legenda({ texto, className }: { texto: string; className?: string }) {
-  const corte = texto.indexOf(', ')
-  return (
-    <p className={`co-leg ${className ?? ''}`} data-legenda="">
-      <span className="co-leg-hora">{texto.slice(0, corte)}</span>
-      <span className="sr-only">, </span>
-      <span className="co-leg-resto">{texto.slice(corte + 2)}</span>
-    </p>
-  )
-}
-
-/** A capture of the product in a phone drawn in CSS (the bezel is a token, so it follows the palette and stays sharp). */
-function Telefone({ arte, nome, alt, sizes, className }: { arte: string; nome: string; alt: string; sizes: string; className?: string }) {
-  return (
-    <figure className={`co-fone ${className ?? ''}`}>
-      <img
-        src={`${arte}/${nome}-780w.webp`}
-        srcSet={`${arte}/${nome}-780w.webp 780w, ${arte}/${nome}-1170w.webp 1170w`}
-        sizes={sizes}
-        width={390}
-        height={844}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-      />
-    </figure>
-  )
-}
 
 /** A slot that still waits for art: a dashed outline with its label, so the gap is seen and not papered over. */
 function Vaga({ rotulo, className }: { rotulo: string; className?: string }) {
