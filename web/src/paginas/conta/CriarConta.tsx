@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, Navigate, useSearchParams } from 'react-router'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { Link, Navigate, useLocation, useSearchParams } from 'react-router'
 import { AreaDoLoginSocial } from '../../componentes/conta/AreaDoLoginSocial.tsx'
+import { BotaoGoogle, erroDoRetornoOAuth, retornoDoGoogle } from '../../componentes/conta/BotaoGoogle.tsx'
 import { Campo, CampoSenha } from '../../componentes/conta/Campos.tsx'
 import { caminhoComVolta, destinoDepoisDeEntrar, urlDoSite, voltaValida } from '../../componentes/conta/destino.ts'
 import { useEnvio } from '../../componentes/conta/envio.ts'
@@ -11,16 +12,19 @@ import { MolduraPublica } from '../../componentes/conta/MolduraPublica.tsx'
 import { BOTAO_PRINCIPAL, Carregando, LINK_ALVO, RegiaoStatus, ResumoErro } from '../../componentes/conta/Partes.tsx'
 import { useDadosConta, useSessao } from '../../componentes/conta/sessao.tsx'
 import { erroDoEmail } from '../../componentes/conta/validarEmail.ts'
-import { AVISO_BANCO_DEMONSTRACAO, COMUM, CRIAR_CONTA, MANCHETES, TITULOS, textoDoErro } from '../../conteudo/conta.ts'
+import { AVISO_BANCO_DEMONSTRACAO, COMUM, CRIAR_CONTA, LOGIN_GOOGLE, MANCHETES, TITULOS, textoDoErro } from '../../conteudo/conta.ts'
 import { modoDados } from '../../dados/comum.ts'
 
 // /criar-conta (RF-12). Cria o usuário no Auth com o nome nos metadados; com sessão devolvida,
 // cria a conta com o nome e o fuso do aparelho e segue para o destino do RF-10. Sem sessão
 // (Confirm email ligado), avisa na região de status e não cria a conta. Se a conta falhar depois
 // do usuário, a pessoa fica com sessão e conta incompleta e o RF-10 a leva ao passo "Seu nome".
+// Com banco, "Entrar com Google" também vale aqui: o Google devolve a pessoa a /entrar, que segue o RF-10
+// (a conta incompleta passa pelo passo "Seu nome").
 export function CriarConta() {
   const sessao = useSessao()
   const dados = useDadosConta()
+  const location = useLocation()
   const [parametros] = useSearchParams()
   const volta = voltaValida(parametros.get('volta'))
 
@@ -37,6 +41,16 @@ export function CriarConta() {
   const erroDoEnvio = estado.fase === 'erro' ? estado.erro : null
   const campoDoErro = erroDoEnvio?.chave === 'senha_fraca' ? 'senha' : erroDoEnvio?.chave === 'email_invalido' ? 'email' : null
   const resumo = useFocoNoResumo(estado.fase === 'erro' && !campoDoErro ? estado : null)
+
+  // O erro que o Supabase põe na URL ao voltar do Google: a frase do catálogo, nunca o texto cru. Some
+  // quando a pessoa começa um envio, que traz o próprio resultado.
+  const comBanco = modoDados() === 'supabase'
+  const erroDoRetornoDaUrl = useMemo(
+    () => (comBanco ? erroDoRetornoOAuth(location.search, location.hash) : null),
+    [comBanco, location.search, location.hash],
+  )
+  const erroDoRetorno = estado.fase === 'ocioso' ? erroDoRetornoDaUrl : null
+  const resumoDoRetorno = useFocoNoResumo(erroDoRetorno)
 
   useEffect(() => {
     if (estado.fase !== 'erro') return
@@ -79,8 +93,16 @@ export function CriarConta() {
     })
   }
 
+  // O navegador sai da página para o Google; a sessão chega na volta, a /entrar, que segue o RF-10.
+  function entrarComGoogle() {
+    void enviar({
+      aoComecar: () => setConfirmacao(null),
+      escrever: () => dados.entrarComGoogle(retornoDoGoogle(volta)),
+      aoSucesso: () => {},
+    })
+  }
+
   const carregando = sessao.estado === 'carregando'
-  const comBanco = modoDados() === 'supabase'
 
   return (
     <MolduraPublica
@@ -98,7 +120,10 @@ export function CriarConta() {
       }
     >
       <RegiaoStatus mensagem={confirmacao} />
-      <AreaDoLoginSocial />
+      {erroDoRetorno ? (
+        <ResumoErro erro={erroDoRetorno} texto={LOGIN_GOOGLE.erroDoRetorno} refResumo={resumoDoRetorno} />
+      ) : null}
+      <AreaDoLoginSocial>{comBanco ? <BotaoGoogle aoClicar={entrarComGoogle} ocupado={enviando} /> : null}</AreaDoLoginSocial>
       {carregando ? (
         <Carregando />
       ) : sessao.estado === 'erro' && sessao.erro ? (

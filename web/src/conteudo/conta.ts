@@ -138,6 +138,18 @@ export const CRIAR_CONTA = {
   confirmacao: (email: string) => `Enviamos um link de confirmação para ${email}. Abra o link para entrar.`,
 } as const
 
+/**
+ * O login com o Google em /entrar e /criar-conta. `erroDoRetorno` é a frase de qualquer erro que o Supabase
+ * devolve na URL ao voltar do Google (o texto cru do provedor nunca vai para a tela). Ela mora aqui, e não em
+ * `TEXTOS_ERRO`, porque a tabela do catálogo é fechada nas chaves do banco e do Auth.
+ */
+export const LOGIN_GOOGLE = {
+  botao: 'Entrar com Google',
+  abrindo: 'Abrindo o Google…',
+  ou: 'ou use e-mail e senha',
+  erroDoRetorno: 'Não foi possível entrar com o Google. Tente de novo ou use e-mail e senha.',
+} as const
+
 export const AVISO_BANCO_DEMONSTRACAO =
   'O banco é de teste. Para a família e o bebê, use só nomes e datas inventados.'
 
