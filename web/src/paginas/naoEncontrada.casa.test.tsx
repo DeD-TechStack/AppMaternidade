@@ -139,10 +139,10 @@ describe('REP-T4 a página inexistente (a rua da composição)', () => {
       expect(fora).not.toMatch(/animation|transition/)
     })
 
-    it('a linha do chão é a --co-breu, de ponta a ponta, e a rua pára em 920 px (57,5 rem)', () => {
+    it('a linha do chão é a --co-breu, de ponta a ponta, e a rua mantém os limites em px com o texto ampliado', () => {
       const css = sem()
       expect(css).toMatch(/\.nf-cena::after\s*\{[^}]*inset:\s*auto 0 0;[^}]*background:\s*var\(--co-breu\)/)
-      expect(css).toMatch(/--nf-rua:\s*clamp\(35rem, 64cqw, 57\.5rem\)/)
+      expect(css).toMatch(/\.nf \.nf-cena\s*\{[^}]*--nf-rua:\s*clamp\(560px, 64cqw, 920px\);/)
     })
   })
 })

@@ -7,9 +7,9 @@
 
 /* ---- A dobra: uma tela, parede de noite, a linha do chão no pé --------------------------------------------------- */
 .nf .nf-cena {
-  /* A rua: 560 em 390 (o recorte da esquerda sai da janela), cresce com a janela e para em 920 (a placa tem 1672 px:
-     1672 / (920 x 2) = 0,91). O chão da placa são os 33 últimos px dela, e a linha de ponta a ponta tem a mesma altura. */
-  --nf-rua: clamp(35rem, 64cqw, 57.5rem);
+  /* A rua cresce com a janela entre 560 e 920 px, independentemente do tamanho do texto. A placa tem 1672 px:
+     1672 / (920 x 2) = 0,91. Os 33 últimos px da placa definem a altura da linha do chão de ponta a ponta. */
+  --nf-rua: clamp(560px, 64cqw, 920px);
   --nf-chao: calc(var(--nf-rua) * 33 / 1672);
   /* Do canto direito da janela até a rua: a placa é mais larga que a tela em 390 e sai pela esquerda. */
   --nf-recuo: calc(100cqw - var(--nf-rua));
