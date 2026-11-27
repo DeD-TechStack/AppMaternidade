@@ -114,6 +114,12 @@
   margin: 0 auto;
 }
 
+#cc-tres,
+.cc-papel-nome {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 /* ---- Faixa 3: os três papéis ---- */
 .cc-papeis-faixa {
   --foco-faixa: var(--color-cacau);
@@ -200,7 +206,7 @@
 
 .cc-sono-horas {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--espaco-pilha);
@@ -209,7 +215,11 @@
 }
 
 .cc-sono-hora {
-  --texto-cc-fantasma-tamanho: clamp(calc(var(--texto-pequeno-tamanho) * 3.4), 15.5cqw, calc(var(--texto-pequeno-tamanho) * 12));
+  /* Cada hora inteira cabe entre as margens (cinco caracteres tabulares ocupam cerca de 2,5 em). */
+  --texto-cc-fantasma-tamanho: min(
+    clamp(calc(var(--texto-pequeno-tamanho) * 3.4), 15.5cqw, calc(var(--texto-pequeno-tamanho) * 12)),
+    (100cqw - 2 * var(--margem)) / 2.6
+  );
 
   font-family: var(--font-titulo);
   font-size: var(--texto-cc-fantasma-tamanho);
@@ -217,6 +227,7 @@
   line-height: var(--texto-cc-fantasma-tamanho);
   letter-spacing: -0.03em;
   font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
   color: color-mix(in srgb, var(--chao-dia) 88%, var(--color-texto-2));
 }
 
