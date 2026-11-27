@@ -106,9 +106,10 @@ describe('/cuidado-compartilhado: composição "a porta"', () => {
     expect(verbos).toEqual([['Administra'], ['Registra', 'Edita e exclui'], ['Nada']])
   })
 
-  it('faixa 4 (duas horas): 13:00 e 14:40 fantasmas aria-hidden e horas marcadas via HorasNoTexto; sem M05', () => {
+  it('faixa 4 (duas horas): 13:00 e 14:40 fantasmas aria-hidden, limiar decorativo e horas via HorasNoTexto; sem M05', () => {
     const { container } = renderizarRota(ROTA)
     const sono = faixas(container)[3]
+    expect(sono.querySelector('.cc-sono-lado')!.getAttribute('aria-hidden')).toBe('true')
     const fantasmas = sono.querySelector('.cc-sono-horas')!
     expect(fantasmas.getAttribute('aria-hidden')).toBe('true')
     expect([...fantasmas.querySelectorAll('.cc-sono-hora')].map((el) => el.textContent)).toEqual(['13:00', '14:40'])
@@ -116,9 +117,12 @@ describe('/cuidado-compartilhado: composição "a porta"', () => {
     expect(sono.querySelectorAll('img')).toHaveLength(0)
   })
 
-  it('faixa 5 (noite): celular Histórico com legenda 03:00 por Ícaro; sem M01', () => {
+  it('faixa 5 (noite): celular Histórico com legenda 03:00 por Ícaro e 03:00 fantasma aria-hidden; sem M01', () => {
     const { container } = renderizarRota(ROTA)
     const senha = faixas(container)[4]
+    const fantasma03 = senha.querySelector('.cc-senha-fantasma')!
+    expect(fantasma03.textContent).toBe('03:00')
+    expect(fantasma03.getAttribute('aria-hidden')).toBe('true')
     const fone = senha.querySelector<HTMLImageElement>('figure.co-fone img')!
     expect(fone).not.toBeNull()
     expect(fone.getAttribute('src')).toContain('/composicao/a/historico-')
@@ -129,14 +133,16 @@ describe('/cuidado-compartilhado: composição "a porta"', () => {
     expect(senha.querySelectorAll('img')).toHaveLength(1)
   })
 
-  it('faixas 6 e 7: "Quando alguém para de cuidar." e fecho de noite com fresta de luz de mel aria-hidden', () => {
+  it('faixas 6 e 7: porta fechada em "Quando alguém para de cuidar." e porta entreaberta em mel no fecho', () => {
     const { container } = renderizarRota(ROTA)
     const [, , , , , parar, fecho] = faixas(container)
     expect(parar.querySelector('h2')!.textContent).toBe(CUIDADO.parar.h2)
     expect([...parar.querySelectorAll('p')].map((p) => p.textContent)).toEqual([CUIDADO.parar.p1, CUIDADO.parar.p2])
+    expect(parar.querySelector('.cc-porta-fechada')!.getAttribute('aria-hidden')).toBe('true')
 
     const luz = fecho.querySelector('.cc-porta-luz')!
     expect(luz.getAttribute('aria-hidden')).toBe('true')
+    expect(luz.querySelector('.cc-porta-batente')).not.toBeNull()
     expect(luz.querySelector('.cc-porta-fresta')).not.toBeNull()
     expect(luz.querySelector('.cc-porta-cunha')).not.toBeNull()
     expect(fecho.querySelector('h2')!.textContent).toBe(CUIDADO.fecho.h2)
@@ -191,6 +197,7 @@ describe('/cuidado-compartilhado: imagens, sem M01/M05/moldura-dia e CSS de toke
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(/)
     expect(css).toMatch(/@media \(min-width: 69em\) and \(min-aspect-ratio: 1\/1\) and \(prefers-reduced-motion: no-preference\)/)
     expect(css).toMatch(/@supports \(\(animation-timeline: view\(\)\) and \(animation-range: entry\)\)/)
+    expect(css).not.toMatch(/co-varre-noite/)
   })
 })
 
