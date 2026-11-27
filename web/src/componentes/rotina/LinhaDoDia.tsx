@@ -13,6 +13,8 @@ interface Props {
   autor: string
   /** A rota do detalhe: a linha inteira é o link. */
   para: string
+  /** A busca canônica da tela Histórico de onde o registro foi aberto. */
+  buscaDoHistorico: string
   /** O encaixe da marca de envio (MAT-41); a MAT-38 nunca a passa. */
   marca?: ReactNode
 }
@@ -21,7 +23,7 @@ interface Props {
  * Uma linha da linha do dia (R38-20): a hora à esquerda, o ícone do tipo, o rótulo e o resumo, `por <autor>`.
  * Usa o mesmo encaixe da marca de envio do `ItemRegistro`, logo depois da hora (R38-13).
  */
-export function LinhaDoDia({ registro, fuso, autor, para, marca }: Props) {
+export function LinhaDoDia({ registro, fuso, autor, para, buscaDoHistorico, marca }: Props) {
   const resumo = resumoDoRegistro(registro, fuso)
   const texto = resumo ? HOJE.rotuloEResumo(ROTULO_TIPO[registro.tipo], resumo) : ROTULO_TIPO[registro.tipo]
   return (
@@ -33,7 +35,7 @@ export function LinhaDoDia({ registro, fuso, autor, para, marca }: Props) {
       <IconeDoTipo tipo={registro.tipo} />
       <div className="min-w-0 flex-1">
         <p className="font-medium wrap-anywhere">
-          <Link to={para} state={{ foco: 'titulo' }} className="rotina-link-esticado">
+          <Link to={para} state={{ foco: 'titulo', buscaDoHistorico }} className="rotina-link-esticado">
             {texto}
           </Link>
         </p>

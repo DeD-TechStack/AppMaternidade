@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { useLocation, useNavigate } from 'react-router'
+import { parsePath, useLocation, useNavigate } from 'react-router'
 import { Trash2 } from 'lucide-react'
 import { ALVO_APP } from '../../componentes/app/alvo.ts'
 import { Botao } from '../../componentes/base/Botao.tsx'
@@ -64,6 +64,8 @@ function HistoricoDoBebe({ ativo }: { ativo: BebeAtivo }) {
   // Quem só vê (observador) ou lê um bebê arquivado recebe o texto do papel; ninguém grava neste histórico.
   const somenteLeitura = ativo.arquivado || ativo.papel === 'observador'
   const { dia, tipos, vista, canonica } = lerParametros(location.search, hoje)
+  // Guarda o dia resolvido mesmo quando a URL usa o padrão de hoje, que pode mudar com o detalhe aberto.
+  const { search: buscaDoHistorico = '' } = parsePath(urlDoHistorico({ dia, tipos, vista }))
 
   // Qualquer parâmetro que não vale vira o padrão, e a URL é trocada pela forma canônica (substitui a entrada).
   useEffect(() => {
@@ -136,7 +138,14 @@ function HistoricoDoBebe({ ativo }: { ativo: BebeAtivo }) {
           ) : (
             <ul className="border-y border-(--cor-fio-suave)">
               {visiveis.map((registro) => (
-                <LinhaDoDia key={registro.id} registro={registro} fuso={fuso} autor={autorDe(registro)} para={`/app/registro/${registro.id}`} />
+                <LinhaDoDia
+                  key={registro.id}
+                  registro={registro}
+                  fuso={fuso}
+                  autor={autorDe(registro)}
+                  para={`/app/registro/${registro.id}`}
+                  buscaDoHistorico={buscaDoHistorico}
+                />
               ))}
             </ul>
           )}

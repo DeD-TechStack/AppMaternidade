@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { useNavigate, useParams } from 'react-router'
+import { useLocation, useNavigate, useParams } from 'react-router'
 import { ChevronLeft, Pencil, Trash2, Undo2 } from 'lucide-react'
 import { ALVO_APP } from '../../componentes/app/alvo.ts'
 import { Botao } from '../../componentes/base/Botao.tsx'
@@ -16,7 +16,7 @@ import { camposMudados } from '../../componentes/rotina/alteracoesDoRegistro.ts'
 import { useRotina } from '../../componentes/rotina/contexto.ts'
 import { dataEHora, ehRestauravel } from '../../componentes/rotina/datasDaRotina.ts'
 import { camposDoDetalhe } from '../../componentes/rotina/detalhesDoRegistro.ts'
-import { urlDoHistoricoDoDia } from '../../componentes/rotina/parametrosHistorico.ts'
+import { lerParametros, urlDoHistoricoDoDia } from '../../componentes/rotina/parametrosHistorico.ts'
 import { textoDoPapel } from '../../componentes/rotina/textoDoPapel.ts'
 import { useAcoesDaRotina } from '../../componentes/rotina/useAcoesDaRotina.ts'
 import { useBebeDoRegistro } from '../../componentes/rotina/useBebeDoRegistro.ts'
@@ -24,6 +24,7 @@ import { useSecao } from '../../componentes/rotina/useSecao.ts'
 import { useTelaDaRotina } from '../../componentes/rotina/useTelaDaRotina.ts'
 import { COMUM, DETALHE, ESTADOS, ROTULO_TIPO, TITULOS } from '../../conteudo/rotina.ts'
 import type { Resultado } from '../../dados/comum.ts'
+import { diaDaFamilia } from '../../dados/rotina.dia.ts'
 import { ehTipoDeSessao, LIMITES, podeEscrever, type Alteracao, type Lista, type Registro } from '../../dados/rotina.tipos.ts'
 import { ehUuid } from '../../dados/rotina.uuid.ts'
 import { useAgora } from '../../prototipo/useAgora.ts'
@@ -57,6 +58,7 @@ function DetalheDoRegistro() {
   const acoes = useAcoesDaRotina()
   const { principal, acionar, focarTitulo } = useTelaDaRotina()
   const navigate = useNavigate()
+  const estadoDaNavegacao: unknown = useLocation().state
   const { id } = useParams()
   const agora = useAgora(UM_MINUTO)
   const [ocupado, setOcupado] = useState(false)
@@ -76,9 +78,17 @@ function DetalheDoRegistro() {
 
   if (!ativo || !dono) return null
   const titulo = TITULOS.registro
+  const buscaDoHistorico =
+    typeof estadoDaNavegacao === 'object' && estadoDaNavegacao !== null && 'buscaDoHistorico' in estadoDaNavegacao
+      ? estadoDaNavegacao.buscaDoHistorico
+      : null
+  const historicoDeOrigem =
+    typeof buscaDoHistorico === 'string' && (buscaDoHistorico === '' || buscaDoHistorico.startsWith('?'))
+      ? `/app/historico${lerParametros(buscaDoHistorico, diaDaFamilia(agora, dono.familia.fuso)).canonica}`
+      : null
   const voltar = (dia: string | null) => (
     <LinkDaRotina
-      to={dia === null ? '/app/historico' : urlDoHistoricoDoDia(dia)}
+      to={historicoDeOrigem ?? (dia === null ? '/app/historico' : urlDoHistoricoDoDia(dia))}
       className="-ml-1 inline-flex items-center gap-1.5 self-start underline underline-offset-4"
       data-voltar=""
       icone={<ChevronLeft className="size-5" strokeWidth={2} />}
