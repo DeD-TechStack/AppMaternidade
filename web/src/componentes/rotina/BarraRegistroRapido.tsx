@@ -30,6 +30,8 @@ interface Props {
   refFralda?: RefObject<HTMLButtonElement | null>
   refMais?: RefObject<HTMLButtonElement | null>
   confirmacao: ConfirmacaoDaRotina | null
+  /** Quando embutida numa prévia (ex.: telefone da Início), não fixa na janela nem escreve `scroll-padding-bottom` no `<html>`. */
+  embutida?: boolean
   aoIniciar: (tipo: TipoSessao) => void
   aoFralda: (conteudo: ConteudoFralda) => void
   aoMais: (item: ItemDoMais) => void
@@ -53,7 +55,17 @@ const ICONE = 'size-6 shrink-0'
  * confirmação, cuja região `role="status"` é única e fica sempre no DOM. Esc fecha o painel aberto e o foco
  * volta ao botão que o abriu.
  */
-export function BarraRegistroRapido({
+export function BarraRegistroRapido(props: Props) {
+  if (props.embutida) return <BarraRegistroRapidoMiolo {...props} fixa={false} />
+  return <BarraRegistroRapidoComFixa {...props} />
+}
+
+function BarraRegistroRapidoComFixa(props: Props) {
+  const { barra, fixa } = useBarraFixa()
+  return <BarraRegistroRapidoMiolo {...props} barra={barra} fixa={fixa} />
+}
+
+function BarraRegistroRapidoMiolo({
   nome,
   textoNoLugarDosBotoes,
   carregando,
@@ -67,8 +79,9 @@ export function BarraRegistroRapido({
   aoFralda,
   aoMais,
   aoAcionar,
-}: Props) {
-  const { barra, fixa } = useBarraFixa()
+  barra,
+  fixa,
+}: Props & { barra?: RefObject<HTMLDivElement | null>; fixa: boolean }) {
   const [painel, setPainel] = useState<'fralda' | 'mais' | null>(null)
   const fraldaInterno = useRef<HTMLButtonElement>(null)
   const maisInterno = useRef<HTMLButtonElement>(null)

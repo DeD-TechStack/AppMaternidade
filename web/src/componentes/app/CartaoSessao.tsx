@@ -25,6 +25,8 @@ interface Props {
   ref?: Ref<HTMLElement>
   /** Um painel em linha (a pergunta da sessão curta, QA-10), logo abaixo das ações. */
   painel?: ReactNode
+  /** Omite as ilustrações decorativas em contextos compactos embutidos (evita busca eager de imagem oculta). */
+  semIlustracao?: boolean
   className?: string
 }
 
@@ -38,7 +40,17 @@ const DESENHO: Record<TipoSessao, NomeIlustracao> = { sono: 'pai-colo', mamada: 
  * madrugada; o tempo correndo em Literata com algarismos tabulares, a pílula de cacau "Encerrar" (de mel
  * na madrugada) e o link "Ver sessão". Sem sessão, diz "Nenhuma sessão em andamento." e como começar.
  */
-export function CartaoSessao({ sessao, agora, aoEncerrar, podeEncerrar = true, ocupado = false, ref, painel, className }: Props) {
+export function CartaoSessao({
+  sessao,
+  agora,
+  aoEncerrar,
+  podeEncerrar = true,
+  ocupado = false,
+  ref,
+  painel,
+  semIlustracao = false,
+  className,
+}: Props) {
   const idTitulo = useId()
   const Icone = sessao ? ICONE[sessao.tipo] : Moon
 
@@ -132,27 +144,29 @@ export function CartaoSessao({ sessao, agora, aoEncerrar, podeEncerrar = true, o
 
       {/* O traço fica mais pesado sem filtro: o desenho ocupa a altura toda do cartão (o traço cresce com
           ele) e duas cópias deslocadas em 1 px engrossam a linha. As cópias são só enfeite. */}
-      <div
-        aria-hidden="true"
-        data-desenho=""
-        className="pointer-events-none relative -mb-esp-painel hidden min-w-[9rem] flex-1 lg:block [[data-tema=madrugada]_&]:hidden"
-      >
-        <span className="absolute inset-y-0 left-0 block">
-          <Ilustracao nome={DESENHO[sessao.tipo]} decorativa carregamento="eager" className="h-full w-auto max-w-none" />
-          <Ilustracao
-            nome={DESENHO[sessao.tipo]}
-            decorativa
-            carregamento="eager"
-            className="absolute inset-y-0 left-0 h-full w-auto max-w-none translate-x-px"
-          />
-          <Ilustracao
-            nome={DESENHO[sessao.tipo]}
-            decorativa
-            carregamento="eager"
-            className="absolute inset-y-0 left-0 h-full w-auto max-w-none translate-y-px"
-          />
-        </span>
-      </div>
+      {!semIlustracao ? (
+        <div
+          aria-hidden="true"
+          data-desenho=""
+          className="pointer-events-none relative -mb-esp-painel hidden min-w-[9rem] flex-1 lg:block [[data-tema=madrugada]_&]:hidden"
+        >
+          <span className="absolute inset-y-0 left-0 block">
+            <Ilustracao nome={DESENHO[sessao.tipo]} decorativa carregamento="eager" className="h-full w-auto max-w-none" />
+            <Ilustracao
+              nome={DESENHO[sessao.tipo]}
+              decorativa
+              carregamento="eager"
+              className="absolute inset-y-0 left-0 h-full w-auto max-w-none translate-x-px"
+            />
+            <Ilustracao
+              nome={DESENHO[sessao.tipo]}
+              decorativa
+              carregamento="eager"
+              className="absolute inset-y-0 left-0 h-full w-auto max-w-none translate-y-px"
+            />
+          </span>
+        </div>
+      ) : null}
     </Cartao>
   )
 }

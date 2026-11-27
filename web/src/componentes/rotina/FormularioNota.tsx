@@ -29,6 +29,8 @@ interface Props {
   nota?: Nota
   /** A origem (R38-24, M1): o destino de salvar e de cancelar. */
   origem: OrigemDasNotas
+  /** Relógio opcional para calcular validade do destaque (padrão: `Date.now`). */
+  agora?: () => number
 }
 
 /**
@@ -47,13 +49,13 @@ interface Chamada {
 const mesmosValores = (a: Chamada, b: Chamada) => a.texto === b.texto && a.bebeId === b.bebeId && a.escolha === b.escolha
 
 /** O formulário de nota, nova e edição (R38-24). `Sobre` só existe como campo na criação. */
-export function FormularioNota({ modo, ativo, nota, origem }: Props) {
+export function FormularioNota({ modo, ativo, nota, origem, agora = Date.now }: Props) {
   const { dados, atualizar, mostrarConfirmacao, podeAlterar } = useRotina()
   const acoes = useAcoesDaRotina()
   const navigate = useNavigate()
   const formulario = useRef<HTMLFormElement>(null)
   const [id] = useState(() => nota?.id ?? uuidV7())
-  const [abertoEm] = useState(() => Date.now())
+  const [abertoEm] = useState(() => agora())
   const destaqueVigente = nota?.destaqueAte != null && Date.parse(nota.destaqueAte) > abertoEm
   const [texto, setTexto] = useState(nota?.texto ?? '')
   const [sobre, setSobre] = useState<Sobre>(ativo.arquivado ? '' : 'bebe')
@@ -75,7 +77,7 @@ export function FormularioNota({ modo, ativo, nota, origem }: Props) {
   function prepararChamada(textoLimpo: string): Chamada {
     const bebeId = modo === 'nova' ? (sobre === 'bebe' ? ativo.bebe.id : null) : (nota?.bebeId ?? null)
     const destaqueAte =
-      destaque === 'manter' ? (nota?.destaqueAte ?? null) : destaque === '' ? null : new Date(Date.now() + DURACAO_DO_DESTAQUE[destaque]).toISOString()
+      destaque === 'manter' ? (nota?.destaqueAte ?? null) : destaque === '' ? null : new Date(agora() + DURACAO_DO_DESTAQUE[destaque]).toISOString()
     const nova: Chamada = { id, texto: textoLimpo, bebeId, destaqueAte, escolha: destaque }
     const anterior = pendente.current
     if (anterior === null) return nova
