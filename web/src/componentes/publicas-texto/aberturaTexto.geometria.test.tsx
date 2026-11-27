@@ -167,6 +167,9 @@ interface Medida {
   piso?: number
   alturaIntrinseca?: number
   pilares?: Caixa[]
+  palavrasDosPilares?: { texto: string; fragmentos: Caixa[]; titulo: Caixa }[]
+  emailNaFaixa?: boolean
+  emailAviso?: Caixa | null
 }
 
 /** O que a medida de F8-1 pode pedir à página: rolar, marcar um link, movimento reduzido e o nome da foto. */
@@ -179,6 +182,7 @@ interface Extras {
   raiz?: number
   enderecoLongo?: string
   focarTitulo?: boolean
+  sobreporEmail?: 'endereço' | 'ação' | 'aviso'
 }
 
 // O script de dentro da página: espera as fontes e as imagens e escreve a medida em JSON num <pre>.
@@ -203,6 +207,16 @@ const SCRIPT_DE_MEDIDA = `
       const endereco = document.querySelector('main .pt-email address')
       const [usuario, dominio] = pedido.enderecoLongo.split('@')
       endereco.replaceChildren(usuario, document.createElement('wbr'), '@' + dominio)
+    }
+    if (pedido.sobreporEmail) {
+      const alvo = document.querySelector({
+        endereço: '.pt-email address',
+        ação: '.pt-email .cm-botao',
+        aviso: '.pt-email .sb-botao-grupo .cm-pequeno',
+      }[pedido.sobreporEmail])
+      const origem = alvo.getBoundingClientRect()
+      const destino = document.querySelector('.pt-luminaria img').getBoundingClientRect()
+      alvo.style.transform = 'translate(' + (destino.x - origem.x) + 'px, ' + (destino.y - origem.y) + 'px)'
     }
     if (pedido.rolar) {
       window.scrollTo(0, pedido.rolar === 'fim' ? 1e7 : pedido.rolar)
@@ -358,6 +372,10 @@ const SCRIPT_DE_MEDIDA = `
     const pilula = cabecalho ? cabecalho.querySelector('a.cm-botao, .cm-botao') : null
     const lampada = document.querySelector('main .pt-luminaria img')
     const abertura = um('main .pt-abertura')
+    const grupoEmail = abertura.querySelector('.pt-email .sb-botao-grupo')
+    const avisoEmail = grupoEmail?.querySelector('.cm-pequeno')
+    // A reserva do grupo é aplicada pelo @container da abertura, inclusive com a raiz ampliada.
+    const emailNaFaixa = grupoEmail ? parseFloat(getComputedStyle(grupoEmail).paddingInlineEnd) > 0 : undefined
     const piso = parseFloat(getComputedStyle(abertura).borderBottomWidth)
     const estiloDaGrade = getComputedStyle(um('.pt-abertura-grade'))
     const alturaIntrinseca = Math.max(caixa(lampada).height, caixa(um('.pt-abertura-quadro')).height) + piso
@@ -403,6 +421,20 @@ const SCRIPT_DE_MEDIDA = `
       piso,
       alturaIntrinseca,
       pilares: [...document.querySelectorAll('main .pt-pilares h3')].map(caixa),
+      palavrasDosPilares: [...document.querySelectorAll('main .pt-pilares h3')].flatMap(titulo => {
+        const texto = titulo.firstChild
+        if (!(texto instanceof Text)) throw new Error('título do pilar sem texto')
+        const intervalo = document.createRange()
+        return [...texto.data.matchAll(/\\S+/gu)].map(palavra => {
+          intervalo.setStart(texto, palavra.index)
+          intervalo.setEnd(texto, palavra.index + palavra[0].length)
+          const fragmentos = [...intervalo.getClientRects()].filter(r => r.width > 0)
+            .map(r => ({ x:r.x, right:r.right, y:r.y, bottom:r.bottom, width:r.width, height:r.height }))
+          return { texto: palavra[0], fragmentos, titulo: caixa(titulo) }
+        })
+      }),
+      emailNaFaixa,
+      emailAviso: avisoEmail?.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ? caixa(avisoEmail) : null,
     }
     let foco
     if (pedido.focarTitulo) {
@@ -784,6 +816,31 @@ function violacoesDoFoco(m: Medida): string[] {
   return problemas
 }
 
+function sobrepostas(a: Caixa, b: Caixa): boolean {
+  return Math.min(a.right, b.right) - Math.max(a.x, b.x) > 0.5 &&
+    Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y) > 0.5
+}
+
+function violacoesDoEmailComLampada(m: Medida): string[] {
+  const { email, emailNaFaixa, emailEndereco, emailBotao, emailAviso, placa, cabeca } = m
+  if (emailNaFaixa === undefined || !email || !emailEndereco || !emailBotao || !emailAviso?.width || !emailAviso.height) {
+    return ['endereço, ação ou aviso não medido']
+  }
+  const problemas: string[] = []
+  if (emailAviso.x < email.x - 0.5 || emailAviso.right > email.right + 0.5) problemas.push('aviso fora da coluna')
+  if (emailNaFaixa ? emailEndereco.bottom > placa.y + 0.5 : cabeca.right > placa.x + 0.5) {
+    problemas.push('luminária sobre o texto')
+  }
+  for (const [nome, caixa] of [['endereço', emailEndereco], ['ação', emailBotao], ['aviso', emailAviso]] as const) {
+    if (sobrepostas(caixa, placa)) problemas.push(`${nome} sobre a luminária`)
+  }
+  const empilhado = emailAviso.y >= emailBotao.bottom - 0.5
+  const aoLado = emailAviso.x >= emailBotao.right - 0.5 &&
+    Math.min(emailAviso.bottom, emailBotao.bottom) > Math.max(emailAviso.y, emailBotao.y)
+  if (!empilhado && !aoLado) problemas.push('aviso não segue a ação')
+  return problemas
+}
+
 function violacoesDaAbertura(caminho: string, m: Medida): string[] {
   const problemas: string[] = []
   const { abertura, placa, cabeca } = m
@@ -792,10 +849,8 @@ function violacoesDaAbertura(caminho: string, m: Medida): string[] {
     problemas.push('abertura compacta perdeu a altura intrínseca')
   }
   if ((m.piso ?? 0) <= 0 || !igual(placa.bottom, abertura.bottom - (m.piso ?? 0), 1)) problemas.push('luminária fora do piso')
-  const sobreTexto = caminho === '/contato' && m.innerWidth < 640
-    ? placa.y < (m.emailEndereco?.bottom ?? 0) - 0.5
-    : placa.x < cabeca.right - 0.5
-  if (sobreTexto) problemas.push('luminária sobre o texto')
+  if (caminho === '/contato') problemas.push(...violacoesDoEmailComLampada(m))
+  else if (placa.x < cabeca.right - 0.5) problemas.push('luminária sobre o texto')
   if (placa.x < abertura.x - 0.5 || placa.y < abertura.y || placa.right > abertura.right + 0.5) problemas.push('luminária fora da abertura')
   if (!igual(abertura.right - placa.right, cabeca.x - abertura.x, 1)) problemas.push('luminária fora da calha direita')
   if (!igual(placa.height, placa.width * 645 / 195, 1) || m.lampadaObjeto?.startsWith('cover ')) {
@@ -1072,7 +1127,7 @@ describe(descreve, () => {
     for (const largura of [320, 390, 1100, 1280, 1440]) {
       const m = await medirPagina('/contato', largura, 900, false, { enderecoLongo })
       expect(m.enderecoGlifos?.linhas.map(({ texto }) => texto).join(''), `endereço medido a ${largura}`).toBe(enderecoLongo)
-      expect([...violacoesDoEndereco(m), ...violacoesDeRolagem(m)], `a ${largura}`).toEqual([])
+      expect([...violacoesDoEndereco(m), ...violacoesDoEmailComLampada(m), ...violacoesDeRolagem(m)], `a ${largura}`).toEqual([])
     }
   }, TEMPO_DO_CHROME * 5)
 
@@ -1081,6 +1136,39 @@ describe(descreve, () => {
       const m = await medirPagina('/sobre', largura, altura)
       expect(m.pilares).toHaveLength(4)
       expect(new Set(m.pilares!.map(({ x }) => Math.round(x))).size).toBe(colunas)
+    }
+  }, TEMPO_DO_CHROME * 3)
+
+  roda('PT-01 Sobre: palavras inteiras e glifos contidos na faixa de pilares', async () => {
+    const problemas: string[] = []
+    for (const [largura, raiz] of [[390, 16], [1056, 16], [1100, 16], [1120, 16], [1280, 16], [1440, 16], [390, 32], [1440, 32]]) {
+      const m = await medirPagina('/sobre', largura, largura === 390 ? 844 : 900, false, { raiz })
+      expect(m.palavrasDosPilares?.map(({ texto }) => texto)).toEqual(['Rotina', 'Desenvolvimento', 'Cuidado', 'compartilhado', 'Comunidade'])
+      for (const { texto, fragmentos, titulo } of m.palavrasDosPilares!) {
+        if (fragmentos.length === 0 || (raiz === 16 && fragmentos.length !== 1) ||
+            fragmentos.some(({ x, right }) => x < titulo.x - 1 || right > titulo.right + 1)) {
+          problemas.push(`${largura}/${raiz} ${texto}: ${fragmentos.length} fragmentos, título ${JSON.stringify(titulo)}, glifos ${JSON.stringify(fragmentos)}`)
+        }
+      }
+      problemas.push(...violacoesDeRolagem(m))
+    }
+    expect(problemas).toEqual([])
+  }, TEMPO_DO_CHROME * 8)
+
+  roda('PT-02 Contato: a faixa estreita acompanha o contêiner também com raiz de 32 px', async () => {
+    for (const [largura, raiz, faixa] of [[390, 16, true], [900, 32, true], [1440, 16, false]] as const) {
+      const m = await medirPagina('/contato', largura, 900, false, { raiz })
+      expect(m.emailNaFaixa, `${largura}/${raiz}`).toBe(faixa)
+      expect(violacoesDoEmailComLampada(m), `${largura}/${raiz}`).toEqual([])
+      if (largura === 390) expect(m.emailAviso!.y).toBeGreaterThanOrEqual(m.emailBotao!.bottom - 0.5)
+      if (largura === 1440) expect(m.emailAviso!.x).toBeGreaterThanOrEqual(m.emailBotao!.right - 0.5)
+    }
+  }, TEMPO_DO_CHROME * 3)
+
+  roda('PT-02 Contato: o Chrome detecta sobreposição real de cada elemento com a luminária', async () => {
+    for (const sobreporEmail of ['endereço', 'ação', 'aviso'] as const) {
+      const m = await medirPagina('/contato', 390, 844, false, { sobreporEmail })
+      expect(violacoesDoEmailComLampada(m)).toContain(`${sobreporEmail} sobre a luminária`)
     }
   }, TEMPO_DO_CHROME * 3)
 
@@ -1222,14 +1310,12 @@ describe(descreve, () => {
             const m = await medirPagina(caminho, largura, 844, false, { raiz })
             const fora = linhasForaDaColuna(m.h1)
             if (fora.length > 0) problemas.push(`${rotulo}: linha(s) do h1 fora da coluna: ${fora.map((l) => `"${l.texto}"`).join('; ')}`)
-            if (caminho === '/contato'
-              ? m.placa.y < (m.emailEndereco?.bottom ?? 0) - 0.5
-              : m.placa.x < m.cabeca.right - 0.5) problemas.push(`${rotulo}: luminária sobre o texto`)
+            if (caminho !== '/contato' && m.placa.x < m.cabeca.right - 0.5) problemas.push(`${rotulo}: luminária sobre o texto`)
             if (m.h1Caixa && m.h1Caixa.right > m.abertura.right + 0.5) problemas.push(`${rotulo}: o h1 passa da faixa (${m.h1Caixa.right.toFixed(1)} > ${m.abertura.right.toFixed(1)})`)
             registro.push(`${rotulo}: página ${m.scrollWidth}, leitura ${m.mainScrollWidth}, janela ${m.innerWidth}`)
             const tetoDaCasca = largura === 320 && raiz === 32 ? 376 : m.innerWidth
             const violacoes = violacoesDeRolagem(m, tetoDaCasca)
-            if (caminho === '/contato') violacoes.push(...violacoesDoEndereco(m))
+            if (caminho === '/contato') violacoes.push(...violacoesDoEndereco(m), ...violacoesDoEmailComLampada(m))
             problemas.push(...violacoes.map((mensagem) => `${rotulo}: ${mensagem}`))
           }
         }

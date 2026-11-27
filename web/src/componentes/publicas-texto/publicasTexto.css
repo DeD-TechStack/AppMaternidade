@@ -171,7 +171,12 @@
 
   @container pt-pagina (min-width: 66rem) {
     .pt-pilares .pt-titulados {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(min-content, 1fr));
+    }
+
+    /* Cada trilho reserva a largura da maior palavra do título antes de repartir a sobra. */
+    .pt-pilares .pt-h3 {
+      overflow-wrap: normal;
     }
 
     .pt-fecho {
