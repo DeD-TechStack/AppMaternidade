@@ -1,11 +1,3 @@
-import { imagemPublica } from '../../componentes/campo/urlPublica.ts'
-import { placa } from '../../componentes/campo/imagens.ts'
-import type { Imagem } from '../../componentes/secoes/contrato.ts'
-import m01Heroi from '../../assets/cenas/como-funciona/m01-heroi-1672w.webp?w=977;1672&format=avif;webp&as=picture'
-import m01Heroi390 from '../../assets/cenas/como-funciona/m01-heroi-390c-1170w.webp?w=390;780;1170&format=avif;webp&as=picture'
-import m04Tummy from '../../assets/cenas/como-funciona/m04-1040w.webp?w=350;520;700;1040&format=avif;webp&as=picture'
-import m06Colo from '../../assets/cenas/como-funciona/m06-900w.webp?w=300;600;900&format=avif;webp&as=picture'
-
 // Approved COPY_como-funciona deck (sha256 84e6bf6d…) with COMO-P3 hero/closing copy; no other copy changes.
 // `cf.aba` (o título da aba) fica em NOMES_DE_PAGINA. Cada frase numa linha, com o id do deck ao lado.
 export const COMO_FUNCIONA = {
@@ -50,58 +42,24 @@ export const PASSOS = [COMO_FUNCIONA.passo1, COMO_FUNCIONA.passo2, COMO_FUNCIONA
 /** O destino das duas ações (hero e fecho). */
 export const DESTINO_CRIAR_CONTA = '/criar-conta'
 
-// As imagens (ASSET-2 serve os arquivos; `largura`/`altura` são as do maior arquivo servido de cada slot).
+const RAIZ = import.meta.env.BASE_URL
 
-/** CF-S1 (1440): a placa M01 inteira, 977 e 1672 de largura. */
-export const CENA_HEROI: Imagem = placa(m01Heroi, '(min-width: 1440px) 977px, 68vw', 977)
+/** Pasta dos recortes e capturas da composição (paleta A). */
+export const ARTE_COMO = `${RAIZ}composicao/a`
 
-/** CF-S1 (390): o recorte das figuras, 390 e 780 de largura. */
-export const CENA_HEROI_390: Imagem = placa(m01Heroi390, '100vw', 390)
+/** Recorte M01 (03:00, família à luz da luminária), dimensões de `public/composicao/medidas.json`. */
+export const CENA_M01 = {
+  src: `${ARTE_COMO}/m01.webp`,
+  largura: 1672,
+  altura: 941,
+} as const
 
-/** CF-S3: a cena das 15:00 (M04, 0 30 1200 900), 350 a 1040 de largura. */
-export const CENA_TUMMY: Imagem = placa(m04Tummy, '(min-width: 768px) 520px, 350px', 520)
-
-/** CF-S4: a noite (M06 inteira), 300 e 600 de largura. */
-export const CENA_COLO: Imagem = placa(m06Colo, '300px', 300)
-
-/** CF-S2: a captura do Histórico (estado Y15), o celular principal: a camada de tela de até 330 numa coluna (a largura
- * do quadro em 390) e de até 390 (a 1:1 da captura) em duas colunas. */
-export const TELA_HISTORICO: Imagem = imagemPublica({
-  src: '/telas/t1i/historico-y15-320w.webp',
-  srcSet: [
-    '/telas/t1i/historico-y15-280w.webp 280w',
-    '/telas/t1i/historico-y15-320w.webp 320w',
-    '/telas/t1i/historico-y15-560w.webp 560w',
-    '/telas/t1i/historico-y15-640w.webp 640w',
-    '/telas/t1i/historico-y15-780w.webp 780w',
-    '/telas/t1i/historico-y15-1170w.webp 1170w',
-  ].join(', '),
-  sizes: '(min-width: 1024px) 390px, (min-width: 768px) 320px, 330px',
-  largura: 1170,
-  altura: 2532,
-})
-
-/** CF-S5: a captura das Notas, mesmos tamanhos. */
-export const TELA_NOTAS: Imagem = imagemPublica({
-  src: '/telas/t1i/notas-320w.webp',
-  srcSet: [
-    '/telas/t1i/notas-280w.webp 280w',
-    '/telas/t1i/notas-320w.webp 320w',
-    '/telas/t1i/notas-560w.webp 560w',
-    '/telas/t1i/notas-640w.webp 640w',
-    '/telas/t1i/notas-780w.webp 780w',
-    '/telas/t1i/notas-1170w.webp 1170w',
-  ].join(', '),
-  sizes: '(min-width: 768px) 320px, 280px',
-  largura: 1170,
-  altura: 2532,
-})
-
-/** A moldura do aparelho de dia (arte decorativa, sem texto alternativo). */
-export const MOLDURA_DIA: Imagem = imagemPublica({
-  src: '/molduras/moldura-dia.png',
-  srcSet: '/molduras/moldura-dia.png 678w, /molduras/moldura-dia-1356w.png 1356w',
-  sizes: '(min-width: 1440px) 414px, 350px',
-  largura: 678,
-  altura: 1423,
-})
+/** Recorte M06 (18:00, Ícaro no colo com a luminária) e a camada de luz. */
+export const CENA_M06 = {
+  src: `${ARTE_COMO}/m06.webp`,
+  largura: 900,
+  altura: 1470,
+  luz: `${RAIZ}cenas/inicio/m06-luz-792w.png`,
+  luzLargura: 792,
+  luzAltura: 1293,
+} as const

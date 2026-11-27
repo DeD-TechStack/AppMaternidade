@@ -1,33 +1,28 @@
 import { useEffect } from 'react'
+import '@fontsource-variable/literata/opsz.css'
+import '../../componentes/inicio-composicao/composicao.css'
+import { Legenda } from '../../componentes/inicio-composicao/pecas.tsx'
 import { BandaComecar } from '../../componentes/como-casa/BandaComecar.tsx'
 import { BandaDepois } from '../../componentes/como-casa/BandaDepois.tsx'
 import { BandaHistorico } from '../../componentes/como-casa/BandaHistorico.tsx'
 import { BandaNota } from '../../componentes/como-casa/BandaNota.tsx'
 import { ID_DO_TITULO, TextoDoHeroi } from '../../componentes/como-casa/TextoDoHeroi.tsx'
 import { useCabecalhoNoite } from '../../componentes/casca/Cabecalho.tsx'
-import { BotaoLargo, CenaHeroi, FaixaInteira, PaginaCasa } from '../../componentes/secoes/index.ts'
-import {
-  COMO_FUNCIONA as T,
-  CENA_HEROI,
-  CENA_HEROI_390,
-  DESTINO_CRIAR_CONTA,
-} from '../../conteudo/casa/comoFunciona.ts'
+import { BotaoLargo, PaginaCasa } from '../../componentes/secoes/index.ts'
+import { CENA_M01, COMO_FUNCIONA as T, DESTINO_CRIAR_CONTA } from '../../conteudo/casa/comoFunciona.ts'
 import { NOMES_DE_PAGINA } from '../../conteudo/publicas-texto.ts'
 import { useTituloDaPagina } from './useTitulo.ts'
 
 /**
- * /como-funciona na casa acesa: um dia contado pelo que ficou anotado. Abre de noite, na mamada das 03:00 (a cena
- * rente a esquerda, o texto na parede de cacau), e cada faixa e uma hora: o Historico emoldurado no papel, a cena das
- * 15:00, a noite das 18:00 sobre o chao de noite, as Notas na areia, os tres passos e o fecho em cacau. As sete
- * partes vem de `secoes/`; o que e so desta pagina fica em `componentes/como-casa/`.
+ * /como-funciona: "um dia, pela hora" (03:00 -> 15:00 -> 18:00 -> amanhã).
+ * Uma única linha de chão atravessa a página; cada faixa marca uma hora na voz da composição do Início.
+ * Todo texto vem de `conteudo/casa/comoFunciona.ts`, inalterado; M01 entra como recorte, M04 sai, e os celulares são
+ * desenhados em CSS (`Telefone`).
  */
 export function ComoFunciona() {
   useTituloDaPagina(NOMES_DE_PAGINA.comoFunciona)
   useCabecalhoNoite()
 
-  // O herói desta página tem o botão "Criar conta" na primeira dobra de 320 (cta1, na parede de cacau): o gancho no
-  // <html> deixa o CSS do cabeçalho tirar a pílula "Criar conta" da linha só abaixo de 360, onde ela mal cabe. A
-  // casca não muda; o gancho sai com a página.
   useEffect(() => {
     document.documentElement.dataset.paginaComoFunciona = ''
     return () => {
@@ -38,31 +33,49 @@ export function ComoFunciona() {
   return (
     <main>
       <PaginaCasa>
-        <CenaHeroi
-          imagem={CENA_HEROI}
-          recorte390={CENA_HEROI_390}
-          alt={T.altCena1}
-          larguraMax={977}
-          parede={{ esquerda: 'cacau', direita: 'cacau' }}
-          chao={{ esquerda: 'nenhum', direita: 'nenhum' }}
-          costura={1}
-          alturaChao={1}
-          lado="esquerda"
-          idTitulo={ID_DO_TITULO}
-        >
-          <TextoDoHeroi />
-        </CenaHeroi>
-        <BandaHistorico />
-        <BandaDepois />
-        <BandaNota />
-        <BandaComecar />
-        <FaixaInteira fundo="cacau">
-          <div data-fechamento="" data-tom="noite" className="cm-fechamento cf-fecho">
-            <h2 className="text-titulo-1 font-titulo cm-sec-titulo">{T.h2Fecho}</h2>
-            <p className="text-corpo font-texto cm-sec-texto">{T.fecho}</p>
-            <BotaoLargo rotulo={T.cta2} para={DESTINO_CRIAR_CONTA} variante="mel" />
-          </div>
-        </FaixaInteira>
+        <div className="co cf-pagina">
+          <section className="cf-faixa cf-heroi" aria-labelledby={ID_DO_TITULO}>
+            <span className="co-fantasma cf-fantasma-noite cf-heroi-fantasma" aria-hidden="true">
+              03:00
+            </span>
+            <TextoDoHeroi />
+            <div className="co-placa cf-m01">
+              <img
+                src={CENA_M01.src}
+                width={CENA_M01.largura}
+                height={CENA_M01.altura}
+                alt={T.altCena1}
+                fetchPriority="high"
+                decoding="async"
+              />
+            </div>
+            <div className="cf-heroi-chao">
+              <Legenda texto={T.leg1} className="cf-heroi-leg" />
+            </div>
+          </section>
+
+          <BandaHistorico />
+          <BandaDepois />
+          <BandaNota />
+          <BandaComecar />
+
+          <section className="cf-faixa cf-fecho" aria-labelledby="cf-fecho">
+            <div className="cf-fecho-dia" aria-hidden="true">
+              <span className="co-fantasma cf-fecho-fantasma">03:00</span>
+              <span className="cf-fecho-chao-dia" />
+            </div>
+            <div className="co-texto cf-fecho-texto">
+              <h2 id="cf-fecho" className="co-h2">
+                {T.h2Fecho}
+              </h2>
+              <p className="co-p">{T.fecho}</p>
+              <div className="co-acoes">
+                <BotaoLargo rotulo={T.cta2} para={DESTINO_CRIAR_CONTA} variante="mel" />
+              </div>
+            </div>
+            <span className="cf-fecho-chao-noite" aria-hidden="true" />
+          </section>
+        </div>
       </PaginaCasa>
     </main>
   )

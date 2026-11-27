@@ -1,41 +1,48 @@
-import { FaixaInteira, Legenda } from '../secoes/index.ts'
-import { COMO_FUNCIONA as T, CENA_COLO } from '../../conteudo/casa/comoFunciona.ts'
+import { Legenda } from '../inicio-composicao/pecas.tsx'
+import { CENA_M06, COMO_FUNCIONA as T } from '../../conteudo/casa/comoFunciona.ts'
 import './como-casa.css'
 
 const ID = 'cf-depois'
-const TAMANHO_CENA = '(min-width: 768px) 420px, 350px'
 
-/** Cocoa band: the existing M06 scene, cropped below the light pool, with its caption directly beneath. */
+/**
+ * Faixa 3 (18:00, noite): "Anoto depois." A noite entra pela direita sobre o chão anterior; recorte M06 com a
+ * luminária acesa em pé no chão de noite e legenda das 18:00 na faixa do chão.
+ */
 export function BandaDepois() {
   return (
-    <FaixaInteira fundo="cacau" idTitulo={ID}>
-      <div className="cf-banda">
-        <div className="cf-duas cf-duas-depois">
-          <div className="cf-texto">
-            <h2 id={ID} className="text-titulo-1 font-titulo cm-sec-titulo">
+    <section className="cf-faixa cf-depois" aria-labelledby={ID}>
+      <div className="cf-depois-dentro">
+        <div className="cf-depois-grade">
+          <div className="co-texto cf-depois-texto">
+            <h2 id={ID} className="co-h2">
               {T.h2Depois}
             </h2>
-            <p className="text-corpo font-texto cm-sec-texto">{T.pDepois}</p>
+            <p className="co-p">{T.pDepois}</p>
           </div>
-          <div className="cf-colo">
-            <span className="cf-chao" aria-hidden="true" />
-            <picture>
-              {CENA_COLO.avif ? <source type="image/avif" srcSet={CENA_COLO.avif} sizes={TAMANHO_CENA} /> : null}
-              <img
-                src={CENA_COLO.src}
-                srcSet={CENA_COLO.srcSet}
-                sizes={TAMANHO_CENA}
-                width={CENA_COLO.largura}
-                height={CENA_COLO.altura}
-                alt={T.altCena3}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-            <Legenda texto={T.leg3} tom="noite" />
+          <div className="co-placa cf-m06">
+            <img
+              src={CENA_M06.src}
+              width={CENA_M06.largura}
+              height={CENA_M06.altura}
+              alt={T.altCena3}
+              loading="lazy"
+              decoding="async"
+            />
+            <img
+              className="co-luz"
+              src={CENA_M06.luz}
+              width={CENA_M06.luzLargura}
+              height={CENA_M06.luzAltura}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
           </div>
         </div>
+        <div className="cf-depois-chao">
+          <Legenda texto={T.leg3} className="cf-depois-leg" />
+        </div>
       </div>
-    </FaixaInteira>
+    </section>
   )
 }
