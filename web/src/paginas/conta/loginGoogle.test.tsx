@@ -262,18 +262,76 @@ describe('com banco: o erro que o Supabase põe na URL ao voltar', () => {
 describe('depois da volta, o endereço fica limpo', () => {
   const BASE = import.meta.env.BASE_URL
   const inicio = window.location.href
+  let roteadorAberto: ReturnType<typeof createBrowserRouter> | null = null
 
   afterEach(() => {
+    roteadorAberto?.dispose()
+    roteadorAberto = null
     window.history.replaceState(null, '', inicio)
   })
 
-  // A URL real do navegador (o roteador em memória não mexe nela); o caminho do roteador é o mesmo.
-  const abrir = (tela: string, resto: string) => {
+  const abrir = (tela: string, resto: string, dados = memoriaComEspiao().dados) => {
+    vi.stubGlobal('scrollTo', vi.fn())
     window.history.replaceState(null, '', `${BASE}${tela.slice(1)}${resto}`)
-    return renderizarComDados(`${tela}${resto}`, { dados: memoriaComEspiao().dados })
+    const roteador = createBrowserRouter(criarRotasProntas(), { basename: BASE })
+    roteadorAberto = roteador
+    render(
+      <ProvedorDadosConta dados={dados}>
+        <RouterProvider router={roteador} />
+      </ProvedorDadosConta>,
+    )
+    return roteador
   }
 
   for (const tela of TELAS) {
+    it(`${tela}: consome o retorno no roteador e a mensagem não volta depois de tentar de novo`, async () => {
+      comBanco()
+      const { dados, espiao } = memoriaComEspiao()
+      const sufixo = `?${ERRO_DA_URL}&volta=/app/hoje&outro=1#detalhes`
+      const antes = window.history.length
+      const roteador = abrir(tela, sufixo, dados)
+      const alerta = await screen.findByRole('alert')
+      await waitFor(() => {
+        expect(roteador.state.location.search).toBe('?volta=/app/hoje&outro=1')
+        expect(window.location.search).toBe('?volta=/app/hoje&outro=1')
+        expect(document.activeElement).toBe(alerta)
+      })
+      expect(roteador.state.location.hash).toBe('#detalhes')
+      expect(window.history.length).toBe(antes)
+      expect(alerta.textContent).toBe(TEXTOS_ERRO.login_google_cancelado)
+
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: LOGIN_GOOGLE.botao }))
+      })
+      expect(espiao).toHaveBeenCalledTimes(1)
+      expect(screen.queryByRole('alert')).toBeNull()
+      expect(screen.getByRole('button', { name: LOGIN_GOOGLE.botao })).toBeTruthy()
+
+      await act(async () => { await roteador.navigate('/recuperar-acesso') })
+      await act(async () => { await roteador.navigate(-1) })
+      await screen.findByRole('button', { name: LOGIN_GOOGLE.botao })
+      expect(roteador.state.location.search).toBe('?volta=/app/hoje&outro=1')
+      expect(screen.queryByRole('alert')).toBeNull()
+    })
+
+    it(`${tela}: falha da sessão suspende as duas formas de entrada até a releitura`, async () => {
+      comBanco()
+      const { dados, espiao } = memoriaComEspiao()
+      vi.spyOn(dados, 'sessaoAtual').mockResolvedValueOnce({ ok: false, erro: erroDaChave('rede') })
+      const { container } = renderizarComDados(`${tela}?${ERRO_DA_URL}`, { dados })
+      const repetir = await screen.findByRole('button', { name: 'Tentar de novo' })
+      expect(screen.getByRole('alert').textContent).toContain(TEXTOS_ERRO.rede)
+      expect(botaoGoogle()).toBeNull()
+      expect(container.querySelector('form')).toBeNull()
+      expect(espiao).not.toHaveBeenCalled()
+
+      fireEvent.click(repetir)
+      await screen.findByRole('button', { name: LOGIN_GOOGLE.botao })
+      await waitFor(() => expect(screen.getByRole('alert').textContent).toBe(TEXTOS_ERRO.login_google_cancelado))
+      expect(container.querySelector('form')).not.toBeNull()
+      expect(document.activeElement).toBe(screen.getByRole('alert'))
+    })
+
     it(`${tela}: ?code= e o fragmento com tokens somem, o volta fica, e o histórico não ganha entrada`, async () => {
       comBanco()
       const antes = window.history.length
@@ -309,6 +367,70 @@ describe('depois da volta, o endereço fica limpo', () => {
       await waitFor(() => expect(window.location.hash).toBe(''))
     })
   }
+})
+
+describe('SDK Supabase instalado, OAuth PKCE sem rede', () => {
+  const inicio = window.location.href
+
+  afterEach(() => {
+    window.history.replaceState(null, '', inicio)
+  })
+
+  it.each(['access_denied', 'server_error'])('o SDK lê %s e a tela consome a mensagem antes de uma tentativa explícita', async (codigo) => {
+    comBanco()
+    vi.stubGlobal('scrollTo', vi.fn())
+    const rede = vi.fn<typeof fetch>(() => { throw new Error('Rede proibida neste teste') })
+    const { createClient: criarSdk } = await vi.importActual<typeof import('@supabase/supabase-js')>('@supabase/supabase-js')
+    const base = import.meta.env.BASE_URL
+    const estadoDaEntrada = { origem: 'fixture' }
+    window.history.replaceState({ usr: estadoDaEntrada, key: 'sdk-teste', idx: 0 }, '', `${base}entrar?volta=/app/conta&error=${codigo}`)
+    const entradas = window.history.length
+    const sdk = criarSdk('https://oauth.exemplo.invalid', 'chave-ficticia', {
+      auth: { flowType: 'pkce', detectSessionInUrl: true, autoRefreshToken: false, persistSession: false, storageKey: `sdk-teste-${codigo}` },
+      global: { fetch: rede },
+    })
+    const original = sdk.auth.signInWithOAuth.bind(sdk.auth)
+    const oauth = vi.spyOn(sdk.auth, 'signInWithOAuth').mockImplementation((pedido) =>
+      original({ ...pedido, options: { ...pedido.options, skipBrowserRedirect: true } }),
+    )
+    const roteador = createBrowserRouter(criarRotasProntas(), { basename: base })
+    const substituir = vi.spyOn(window.history, 'replaceState')
+    try {
+      const { error } = await sdk.auth.initialize()
+      expect(error).toMatchObject({ name: 'AuthImplicitGrantRedirectError', details: { error: codigo } })
+      render(
+        <ProvedorDadosConta dados={criarDadosContaSupabase(sdk)}>
+          <RouterProvider router={roteador} />
+        </ProvedorDadosConta>,
+      )
+      const alerta = await screen.findByRole('alert')
+      expect(alerta.textContent).toBe(codigo === 'access_denied' ? TEXTOS_ERRO.login_google_cancelado : TEXTOS_ERRO.login_google)
+      expect(document.activeElement).toBe(alerta)
+      expect(roteador.state.location.search).toBe('?volta=/app/conta')
+      expect(window.location.search).toBe('?volta=/app/conta')
+      expect(roteador.state.location.pathname).toBe(`${base}entrar`)
+      expect(roteador.state.location.state).toEqual(estadoDaEntrada)
+      expect(window.history.length).toBe(entradas)
+      expect(substituir).toHaveBeenCalledTimes(1)
+      expect(oauth).not.toHaveBeenCalled()
+
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: LOGIN_GOOGLE.botao })) })
+      expect(oauth).toHaveBeenCalledExactlyOnceWith({
+        provider: 'google',
+        options: { redirectTo: `${BASE}entrar?volta=%2Fapp%2Fconta`, queryParams: { prompt: 'select_account' } },
+      })
+      const resultado = await oauth.mock.results[0].value
+      expect(resultado.error).toBeNull()
+      const pedido = new URL(resultado.data.url!)
+      expect(pedido.searchParams.get('prompt')).toBe('select_account')
+      expect(pedido.searchParams.has('code_challenge')).toBe(true)
+      expect(screen.queryByRole('alert')).toBeNull()
+      expect(rede).not.toHaveBeenCalled()
+    } finally {
+      roteador.dispose()
+      await sdk.auth.stopAutoRefresh()
+    }
+  })
 })
 
 describe('a sessão que o Google deixa é reconhecida pelo site', () => {
@@ -353,6 +475,7 @@ describe('a sessão que o Google deixa é reconhecida pelo site', () => {
 
       await waitFor(() => expect(roteador.state.location.pathname).toBe('/app/conta'), { timeout: 5000 })
       await waitFor(() => expect(itens(cabecalho())).toEqual(COM_SESSAO))
+      expect(falso.auth.signInWithOAuth).not.toHaveBeenCalled()
     })
 
     it(`${tela}: sem volta, o destino é o do RF-10 (conta completa: a Família, que sem família leva ao Começar)`, async () => {
@@ -400,12 +523,22 @@ describe('a sessão que o Google deixa é reconhecida pelo site', () => {
 
   it('a volta com erro não cria sessão: continua visitante, na tela de entrar', async () => {
     const falso = criarClienteFalso({ usuario: null })
+    vi.stubGlobal('scrollTo', vi.fn())
     window.history.replaceState(null, '', `${BASE}entrar?error=access_denied`)
-    const roteador = abrirSite('/entrar?error=access_denied', falso)
+    const roteador = createBrowserRouter(criarRotasProntas(), { basename: BASE })
+    try {
+      render(
+        <ProvedorDadosConta dados={criarDadosContaSupabase(falso.cliente)}>
+          <RouterProvider router={roteador} />
+        </ProvedorDadosConta>,
+      )
 
-    await waitFor(() => expect(itens(cabecalho())).toEqual(SEM_SESSAO))
-    expect(roteador.state.location.pathname).toBe('/entrar')
-    await waitFor(() => expect(window.location.search).toBe(''))
+      await waitFor(() => expect(itens(cabecalho())).toEqual(SEM_SESSAO))
+      expect(roteador.state.location.pathname).toBe(`${BASE}entrar`)
+      await waitFor(() => expect(window.location.search).toBe(''))
+    } finally {
+      roteador.dispose()
+    }
   })
 
   it('no roteador do navegador, o cliente sob demanda lê o retorno antes da limpeza e a sessão segue o volta', async () => {

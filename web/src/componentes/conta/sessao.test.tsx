@@ -37,6 +37,9 @@ function Sonda() {
       <button type="button" onClick={() => void sessao.recarregarConta()}>
         recarregar conta
       </button>
+      <button type="button" onClick={() => void sessao.sair()}>
+        sair da sonda
+      </button>
       <button type="button" onClick={() => void dados.atualizarMinhaConta('Juliana Souza', 'UTC')}>
         renomear
       </button>
@@ -222,7 +225,9 @@ describe('useFamiliaAtual', () => {
 
     await waitFor(() => expect(familia()).toContain('pronto|Segunda|'))
     const segunda = (await dados.minhasFamilias())
-    expect(segunda.ok && localStorage.getItem(CHAVE_FAMILIA_ATUAL)).toBe(segunda.ok ? segunda.valor.find((f) => f.nome === 'Segunda')!.id : '')
+    expect(segunda.ok && JSON.parse(localStorage.getItem(CHAVE_FAMILIA_ATUAL)!)).toEqual({
+      pessoa: PESSOAS.juliana.id, familia: segunda.ok ? segunda.valor.find((f) => f.nome === 'Segunda')!.id : '',
+    })
   })
 
   it('a escolha guardada vale se a família ainda é ativa; senão, volta à mais antiga', async () => {
@@ -231,13 +236,13 @@ describe('useFamiliaAtual', () => {
     const segunda = await dados.criarFamilia('Segunda', 'UTC')
     expect(segunda.ok).toBe(true)
 
-    localStorage.setItem(CHAVE_FAMILIA_ATUAL, segunda.ok ? segunda.valor : '')
+    localStorage.setItem(CHAVE_FAMILIA_ATUAL, JSON.stringify({ pessoa: PESSOAS.juliana.id, familia: segunda.ok ? segunda.valor : '' }))
     montar('/sonda', JULIANA, dados)
     await waitFor(() => expect(familia()).toBe('pronto|Segunda|Família Exemplo,Segunda|-'))
   })
 
   it('uma escolha guardada que não está entre as famílias ativas é ignorada', async () => {
-    localStorage.setItem(CHAVE_FAMILIA_ATUAL, '99999999-9999-4999-8999-999999999999')
+    localStorage.setItem(CHAVE_FAMILIA_ATUAL, JSON.stringify({ pessoa: PESSOAS.juliana.id, familia: '99999999-9999-4999-8999-999999999999' }))
     montar('/sonda', JULIANA)
     await waitFor(() => expect(familia()).toBe('pronto|Família Exemplo|Família Exemplo|-'))
   })
@@ -307,6 +312,77 @@ describe('useFamiliaAtual: a carga pertence a uma pessoa e a uma geração', () 
       await dados.entrar(email, SENHA_DEMONSTRACAO)
     })
   }
+
+  function memoriaComFamiliaCompartilhada() {
+    const agora = Date.parse('2026-11-27T12:00:00Z')
+    const fixture = criarFixtureDeTeste(agora)
+    const compartilhada = 'f3333333-3333-4333-8333-333333333333'
+    const criadaEm = new Date(agora).toISOString()
+    fixture.familias.push({ id: compartilhada, nome: 'Compartilhada', fuso: 'UTC', criadaEm, criadaPor: PESSOAS.juliana.id })
+    for (const [i, pessoa] of [PESSOAS.juliana, PESSOAS.carla].entries()) {
+      fixture.vinculos.push({
+        id: `vinculo-compartilhado-${i}`, familiaId: compartilhada, contaId: pessoa.id, papel: 'responsavel',
+        estado: 'ativo', validoAte: null, criadoEm: criadaEm, concedidoPor: null,
+      })
+    }
+    return { dados: criarDadosContaMemoria(fixture, { agora: () => agora }), compartilhada }
+  }
+
+  it.each(['saída pedida', 'fim externo', 'troca direta', 'outra aba'])('%s: nenhuma pessoa herda a seleção da família compartilhada', async (transicao) => {
+    const { dados, compartilhada } = memoriaComFamiliaCompartilhada()
+    montar('/sonda', JULIANA, dados)
+    fireEvent.click(await screen.findByRole('button', { name: 'escolher Compartilhada' }))
+    expect(familia()).toBe('pronto|Compartilhada|Família Exemplo,Compartilhada|-')
+
+    if (transicao === 'saída pedida') fireEvent.click(screen.getByRole('button', { name: 'sair da sonda' }))
+    if (transicao === 'fim externo') act(() => dados.encerrarSessaoPorFora())
+    if (transicao === 'saída pedida' || transicao === 'fim externo') {
+      await waitFor(() => expect(sessao()).toBe('sem_sessao|-|-|-'))
+      expect(localStorage.getItem(CHAVE_FAMILIA_ATUAL)).toBeNull()
+    }
+    if (transicao === 'outra aba') {
+      dados.sessaoParaTeste(CARLA)
+      const visibilidade = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
+      await act(async () => { document.dispatchEvent(new Event('visibilitychange')) })
+      visibilidade.mockRestore()
+    } else {
+      await entrarComo(dados, CARLA)
+    }
+
+    await waitFor(() => expect(familia()).toBe('pronto|Família Teste|Família Teste,Compartilhada|-'))
+    expect(localStorage.getItem(CHAVE_FAMILIA_ATUAL)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'escolher Compartilhada' }))
+    expect(JSON.parse(localStorage.getItem(CHAVE_FAMILIA_ATUAL)!)).toEqual({ pessoa: PESSOAS.carla.id, familia: compartilhada })
+
+    await entrarComo(dados, JULIANA)
+    await waitFor(() => expect(familia()).toBe('pronto|Família Exemplo|Família Exemplo,Compartilhada|-'))
+    expect(localStorage.getItem(CHAVE_FAMILIA_ATUAL)).toBeNull()
+  })
+
+  it('descarta uma preferência legada sem dono mesmo quando a família está ativa para a conta restaurada', async () => {
+    const { dados, compartilhada } = memoriaComFamiliaCompartilhada()
+    localStorage.setItem(CHAVE_FAMILIA_ATUAL, compartilhada)
+    montar('/sonda', JULIANA, dados)
+    await waitFor(() => expect(familia()).toBe('pronto|Família Exemplo|Família Exemplo,Compartilhada|-'))
+    expect(localStorage.getItem(CHAVE_FAMILIA_ATUAL)).toBeNull()
+  })
+
+  it('a primeira leitura da sessão descarta a escolha persistida de outra conta', async () => {
+    const { dados, compartilhada } = memoriaComFamiliaCompartilhada()
+    localStorage.setItem(CHAVE_FAMILIA_ATUAL, JSON.stringify({ pessoa: PESSOAS.carla.id, familia: compartilhada }))
+    montar('/sonda', JULIANA, dados)
+    await waitFor(() => expect(familia()).toBe('pronto|Família Exemplo|Família Exemplo,Compartilhada|-'))
+    expect(localStorage.getItem(CHAVE_FAMILIA_ATUAL)).toBeNull()
+  })
+
+  it('descarta a seleção persistida quando a sessão já terminou antes de abrir a página', async () => {
+    const { dados, compartilhada } = memoriaComFamiliaCompartilhada()
+    localStorage.setItem(CHAVE_FAMILIA_ATUAL, JSON.stringify({ pessoa: PESSOAS.juliana.id, familia: compartilhada }))
+    montar('/sonda', null, dados)
+    await waitFor(() => expect(sessao()).toBe('sem_sessao|-|-|-'))
+    expect(familia()).toBe(SEM_FAMILIA)
+    expect(localStorage.getItem(CHAVE_FAMILIA_ATUAL)).toBeNull()
+  })
 
   it('sair limpa as famílias, a atual e o estado (encerrada por fora ou pela operação sair)', async () => {
     for (const sair of [(d: ReturnType<typeof novaMemoria>) => d.encerrarSessaoPorFora(), (d: ReturnType<typeof novaMemoria>) => void d.sair()]) {
@@ -446,7 +522,7 @@ describe('useFamiliaAtual: a carga pertence a uma pessoa e a uma geração', () 
     const dados = novaMemoria()
     dados.sessaoParaTeste(JULIANA)
     const segunda = await dados.criarFamilia('Segunda', 'UTC')
-    localStorage.setItem(CHAVE_FAMILIA_ATUAL, segunda.ok ? segunda.valor : '')
+    localStorage.setItem(CHAVE_FAMILIA_ATUAL, JSON.stringify({ pessoa: PESSOAS.juliana.id, familia: segunda.ok ? segunda.valor : '' }))
     montar('/sonda', JULIANA, dados)
     await waitFor(() => expect(familia()).toBe('pronto|Segunda|Família Exemplo,Segunda|-'))
 

@@ -34,8 +34,9 @@ export function Entrar() {
 
   const comBanco = modoDados() === 'supabase'
   const carregando = sessao.estado === 'carregando'
-  const erroDoRetornoDaUrl = useRetornoGoogle(comBanco, carregando)
-  const erroDoRetorno = estado.fase === 'ocioso' ? erroDoRetornoDaUrl : null
+  const podeEntrar = sessao.estado === 'sem_sessao'
+  const retorno = useRetornoGoogle(comBanco, carregando, sessao.estado === 'com_sessao')
+  const erroDoRetorno = podeEntrar && estado.fase === 'ocioso' ? retorno.erro : null
   const resumoDoRetorno = useFocoNoResumo(erroDoRetorno)
 
   // A saída já mostrou o motivo aqui; ele não vale para a próxima rota logada.
@@ -58,6 +59,7 @@ export function Entrar() {
     if (novos.senha) return senhaRef.current?.focus()
 
     void enviar({
+      aoComecar: retorno.dispensarErro,
       escrever: () => dados.entrar(email.trim(), senha),
       // Com a sessão lida, esta tela vira o redirecionamento do destino.
       aoSucesso: () => sessao.recarregarConta(),
@@ -66,7 +68,7 @@ export function Entrar() {
 
   // O navegador sai da página para o Google; a sessão chega na volta, a esta mesma tela, que segue o RF-10.
   function entrarComGoogle() {
-    void enviar({ escrever: () => dados.entrarComGoogle(retornoDoGoogle(volta)), aoSucesso: () => {} })
+    void enviar({ aoComecar: retorno.dispensarErro, escrever: () => dados.entrarComGoogle(retornoDoGoogle(volta)), aoSucesso: () => {} })
   }
 
   return (
@@ -91,7 +93,7 @@ export function Entrar() {
       {erroDoRetorno ? (
         <ResumoErro erro={erroDoRetorno} refResumo={resumoDoRetorno} />
       ) : null}
-      <AreaDoLoginSocial>{comBanco && !carregando ? <BotaoGoogle aoClicar={entrarComGoogle} ocupado={enviando} /> : null}</AreaDoLoginSocial>
+      <AreaDoLoginSocial>{comBanco && podeEntrar ? <BotaoGoogle aoClicar={entrarComGoogle} ocupado={enviando} /> : null}</AreaDoLoginSocial>
       {carregando ? (
         <Carregando />
       ) : sessao.estado === 'erro' && sessao.erro ? (

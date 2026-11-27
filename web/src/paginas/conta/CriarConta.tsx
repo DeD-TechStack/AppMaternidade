@@ -44,8 +44,9 @@ export function CriarConta() {
 
   const comBanco = modoDados() === 'supabase'
   const carregando = sessao.estado === 'carregando'
-  const erroDoRetornoDaUrl = useRetornoGoogle(comBanco, carregando)
-  const erroDoRetorno = estado.fase === 'ocioso' ? erroDoRetornoDaUrl : null
+  const podeEntrar = sessao.estado === 'sem_sessao'
+  const retornoGoogle = useRetornoGoogle(comBanco, carregando, sessao.estado === 'com_sessao')
+  const erroDoRetorno = podeEntrar && estado.fase === 'ocioso' ? retornoGoogle.erro : null
   const resumoDoRetorno = useFocoNoResumo(erroDoRetorno)
 
   useEffect(() => {
@@ -74,7 +75,10 @@ export function CriarConta() {
     const emailLimpo = email.trim()
     const retorno = urlDoSite(caminhoComVolta('entrar', volta))
     void enviar({
-      aoComecar: () => setConfirmacao(null),
+      aoComecar: () => {
+        retornoGoogle.dispensarErro()
+        setConfirmacao(null)
+      },
       escrever: () => dados.criarUsuario(emailLimpo, senha, nomeLimpo, retorno),
       aoSucesso: async (criado) => {
         if (!criado) return
@@ -92,7 +96,10 @@ export function CriarConta() {
   // O navegador sai da página para o Google; a sessão chega na volta, a /entrar, que segue o RF-10.
   function entrarComGoogle() {
     void enviar({
-      aoComecar: () => setConfirmacao(null),
+      aoComecar: () => {
+        retornoGoogle.dispensarErro()
+        setConfirmacao(null)
+      },
       escrever: () => dados.entrarComGoogle(retornoDoGoogle(volta)),
       aoSucesso: () => {},
     })
@@ -117,7 +124,7 @@ export function CriarConta() {
       {erroDoRetorno ? (
         <ResumoErro erro={erroDoRetorno} refResumo={resumoDoRetorno} />
       ) : null}
-      <AreaDoLoginSocial>{comBanco && !carregando ? <BotaoGoogle aoClicar={entrarComGoogle} ocupado={enviando} /> : null}</AreaDoLoginSocial>
+      <AreaDoLoginSocial>{comBanco && podeEntrar ? <BotaoGoogle aoClicar={entrarComGoogle} ocupado={enviando} /> : null}</AreaDoLoginSocial>
       {carregando ? (
         <Carregando />
       ) : sessao.estado === 'erro' && sessao.erro ? (

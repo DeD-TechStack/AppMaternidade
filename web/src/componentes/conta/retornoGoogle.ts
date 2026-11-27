@@ -1,5 +1,5 @@
-import { useLayoutEffect, useMemo } from 'react'
-import { useLocation } from 'react-router'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { useLocation, useNavigate, useNavigationType } from 'react-router'
 import { erroDaChave } from '../../dados/conta.erros.ts'
 import { urlDoSite } from './destino.ts'
 
@@ -64,17 +64,46 @@ export function limparRetornoDaUrl(): boolean {
   return true
 }
 
-export function useRetornoGoogle(comBanco: boolean, carregando: boolean) {
-  const { pathname, search, hash } = useLocation()
-  // O roteador conserva o erro lido na entrada mesmo depois da limpeza do endereço.
-  const erro = useMemo(() => (comBanco ? erroDoRetornoOAuth(search, hash) : null), [comBanco, search, hash])
+export function useRetornoGoogle(comBanco: boolean, carregando: boolean, entrando: boolean) {
+  const { pathname, search, hash, key, state } = useLocation()
+  const navegar = useNavigate()
+  const tipo = useNavigationType()
+  const endereco = `${pathname}${search}${hash}`
+  const destino = limparUrlDeRetorno(search, hash, pathname)
+  const [aviso, setAviso] = useState<{
+    erro: NonNullable<ReturnType<typeof erroDoRetornoOAuth>>
+    chave: string
+    destinoPendente: string | null
+  } | null>(null)
+
+  // O aviso pertence apenas à entrada limpa. Voltar a ela depois de sair não reapresenta o erro.
+  if (aviso && aviso.chave !== key) {
+    setAviso(tipo === 'REPLACE' && aviso.destinoPendente === endereco
+      ? { ...aviso, chave: key, destinoPendente: null }
+      : null)
+  }
 
   useLayoutEffect(() => {
-    // A primeira leitura de sessão do provedor espera a inicialização do SDK. Limpe antes do
-    // redirecionamento da tela e preserve a entrada do histórico e o estado do roteador.
-    if (carregando || `${window.location.origin}${window.location.pathname}` !== urlDoSite(pathname.slice(1))) return
+    // No sucesso, limpe o endereço depois da inicialização do SDK, antes de sair da tela.
+    if (carregando || !entrando || `${window.location.origin}${window.location.pathname}` !== urlDoSite(pathname.slice(1))) return
     limparRetornoDaUrl()
-  }, [carregando, pathname, search, hash])
+  }, [carregando, entrando, pathname])
 
-  return carregando ? null : erro
+  useEffect(() => {
+    // Quem já está autenticado sai por Navigate replace e leva apenas o destino validado.
+    if (carregando || entrando || destino === null || destino === endereco) return
+    let vigente = true
+    queueMicrotask(() => {
+      if (!vigente) return
+      const erro = comBanco ? erroDoRetornoOAuth(search, hash) : null
+      setAviso(erro ? { erro, chave: key, destinoPendente: destino } : null)
+      void navegar(destino, { replace: true, state, preventScrollReset: true })
+    })
+    return () => { vigente = false }
+  }, [carregando, entrando, destino, endereco, comBanco, search, hash, key, navegar, state])
+
+  return {
+    erro: aviso?.chave === key && aviso.destinoPendente === null ? aviso.erro : null,
+    dispensarErro: () => setAviso(null),
+  }
 }

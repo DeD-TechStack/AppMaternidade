@@ -1,7 +1,7 @@
 // As chaves que a área de conta guarda no navegador. O armazenamento pode falhar (modo privado,
 // cota, política do navegador): nada aqui lança, e a falha vale como "sem valor".
 
-/** `localStorage`: a família que a tela Família mostra, entre as famílias com vínculo ativo. */
+/** `localStorage`: a preferência de família, vinculada à conta que a escolheu. */
 export const CHAVE_FAMILIA_ATUAL = 'appmaternidade:familia-atual'
 
 /** `sessionStorage`: o código de convite que precisa sobreviver à entrada (37b). */
@@ -42,6 +42,23 @@ export function apagarChave(tipo: Tipo, chave: string): void {
   } catch {
     // Nada a apagar.
   }
+}
+
+export function lerFamiliaAtual(): { pessoa: string; familia: string } | null {
+  const texto = lerChave('local', CHAVE_FAMILIA_ATUAL)
+  if (texto === null) return null
+  try {
+    const escolha = JSON.parse(texto)
+    if (typeof escolha?.pessoa === 'string' && typeof escolha.familia === 'string') return escolha
+  } catch {
+    // O formato antigo guardava somente o id da família.
+  }
+  return null
+}
+
+export function limparFamiliaAtual(pessoa: string | null): void {
+  const escolha = lerFamiliaAtual()
+  if (!escolha || escolha.pessoa === pessoa) apagarChave('local', CHAVE_FAMILIA_ATUAL)
 }
 
 const PARAMETROS_DE_AUTENTICACAO = ['code', 'access_token', 'error', 'error_code', 'error_description']
