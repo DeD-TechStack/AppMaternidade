@@ -2,6 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { act } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { DEMO_CASCA } from '../componentes/demo-telefone/textosCasca.ts'
 import { INI, INI_FATOS, INI_HORAS, INI_PERGUNTAS, INI_REF } from '../conteudo/inicio.ts'
 import { INICIO as INICIO_ANTIGO } from '../conteudo/textos.ts'
 import { aguardarCarga, renderizarRota } from '../teste/renderizarRota.tsx'
@@ -454,7 +455,7 @@ describe('COMP-03 copy: every rendered text and alt is a COPY constant, ini.leg3
 
   it('COMP-03 every text node of main and every non-empty alt equals a COPY constant (or a run of one, split by a span)', async () => {
     expect(existsSync(ARQUIVO_COPY)).toBe(true)
-    const constantes = [...literais(readFileSync(ARQUIVO_COPY, 'utf8'))].filter((texto) => texto !== '')
+    const constantes = [...literais(readFileSync(ARQUIVO_COPY, 'utf8')), DEMO_CASCA.experimentar].filter((texto) => texto !== '')
     await abrir(1440)
     const estrangeiros: string[] = []
     const percurso = document.createTreeWalker(principal(), NodeFilter.SHOW_TEXT)
