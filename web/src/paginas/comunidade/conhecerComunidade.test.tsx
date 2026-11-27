@@ -25,6 +25,16 @@ beforeEach(() => {
 
 afterEach(() => vi.unstubAllEnvs())
 
+const linkDasRegras = () => within(screen.getByRole('main')).getByRole<HTMLAnchorElement>('link', { name: 'Regras da comunidade' })
+
+function entrarNasRegrasPeloTeclado() {
+  const link = linkDasRegras()
+  link.focus()
+  fireEvent.keyDown(link, { key: 'Enter' })
+  // O jsdom não gera o click de ativação do link ao receber Enter.
+  expect(fireEvent.click(link, { detail: 0 })).toBe(false)
+}
+
 // Usa a árvore real, inclusive lazy e basename. Só o teste de continuidade usa uma sessão fictícia.
 function abrirIntroducao(base: string, sessao: 'juliana' | null = null) {
   const dados = criarDadosContaMemoria(sessao ? criarFixtureDeTeste(Date.now()) : {
@@ -93,7 +103,7 @@ describe('introdução pública da Comunidade', () => {
     const { roteador } = abrirIntroducao(base)
     await screen.findByRole('heading', { name: 'Conheça a comunidade' })
     const principal = () => within(screen.getByRole('main'))
-    expect(fireEvent.click(principal().getByRole('link', { name: 'Regras da comunidade' }))).toBe(false)
+    expect(fireEvent.click(principal().getByRole('link', { name: 'Regras da comunidade' }), { detail: 1 })).toBe(false)
     await screen.findByRole('heading', { level: 1, name: 'Regras da comunidade' })
     expect(roteador.state.location.pathname).toBe(`${base}regras-da-comunidade`)
     await act(async () => { await roteador.navigate(-1) })
@@ -104,6 +114,55 @@ describe('introdução pública da Comunidade', () => {
     expect(roteador.state.location.search).toBe('?volta=%2Fapp%2Fcomunidade')
     expect(obterCliente).not.toHaveBeenCalled()
     expect(fetch).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    { base: '/', banco: false, y: 710, restaurada: true },
+    { base: '/AppMaternidade/previa/', banco: true, y: 1050, restaurada: false },
+  ])('Enter em Regras e Voltar em $base devolvem foco a um link visível', async ({ base, banco, y, restaurada }) => {
+    vi.stubEnv('BASE_URL', base)
+    if (!banco) vi.stubEnv('VITE_SUPABASE_URL', '')
+    const { roteador } = abrirIntroducao(base)
+    await screen.findByRole('heading', { name: 'Conheça a comunidade' })
+    vi.stubGlobal('scrollY', 1217)
+    const medir = vi.spyOn(HTMLAnchorElement.prototype, 'getBoundingClientRect').mockReturnValue(new DOMRect(20, y, 172, 44))
+    const trazerParaVista = vi.fn(() => medir.mockReturnValue(new DOMRect(20, 710, 172, 44)))
+    Object.defineProperty(HTMLAnchorElement.prototype, 'scrollIntoView', { configurable: true, value: trazerParaVista })
+    try {
+      entrarNasRegrasPeloTeclado()
+      await screen.findByRole('heading', { level: 1, name: 'Regras da comunidade' })
+      expect(roteador.state.location.pathname).toBe(`${base}regras-da-comunidade`)
+      vi.mocked(window.scrollTo).mockClear()
+      if (!restaurada) vi.stubGlobal('scrollY', 0)
+      await act(async () => { await roteador.navigate(-1) })
+      await screen.findByRole('heading', { name: 'Conheça a comunidade' })
+      const link = linkDasRegras()
+      await waitFor(() => {
+        expect(document.activeElement).toBe(link)
+        expect(link.getBoundingClientRect().top).toBeGreaterThanOrEqual(0)
+        expect(link.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight)
+      })
+      expect(window.scrollTo).toHaveBeenCalledWith(0, 0) // Rolagem da casca compartilhada.
+      if (restaurada) expect(window.scrollTo).toHaveBeenCalledTimes(1)
+      else expect(window.scrollTo).toHaveBeenLastCalledWith({ left: 0, top: 1217, behavior: 'instant' })
+      expect(trazerParaVista).toHaveBeenCalledTimes(y > window.innerHeight ? 1 : 0)
+    } finally {
+      Reflect.deleteProperty(HTMLAnchorElement.prototype, 'scrollIntoView')
+    }
+  })
+
+  it('mantém o foco normal na primeira visita e em Voltar vindo de outra página', async () => {
+    const { roteador } = abrirIntroducao('/')
+    const titulo = await screen.findByRole('heading', { name: 'Conheça a comunidade' })
+    expect(document.activeElement).not.toBe(titulo)
+    expect(document.activeElement).not.toBe(linkDasRegras())
+    entrarNasRegrasPeloTeclado()
+    await screen.findByRole('heading', { level: 1, name: 'Regras da comunidade' })
+    await act(async () => { await roteador.navigate('/privacidade') })
+    await screen.findByRole('heading', { level: 1, name: 'Privacidade' })
+    await act(async () => { await roteador.navigate(-2) })
+    const retorno = await screen.findByRole('heading', { name: 'Conheça a comunidade' })
+    await waitFor(() => expect(document.activeElement).toBe(retorno))
   })
 
   it('em Pages, participar preserva a sessão em memória e abre a Comunidade', async () => {
