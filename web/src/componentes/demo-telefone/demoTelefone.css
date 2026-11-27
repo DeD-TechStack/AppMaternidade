@@ -51,6 +51,19 @@
   .co-prova .dt-barra-gatilho {
     bottom: calc(100% + 12px);
   }
+
+  /* No erro, mantenha a mensagem e o botão dentro da moldura recortada. */
+  .co-p2 .dt-barra-gatilho:has(.dt-erro-carga),
+  .co-p3 .dt-barra-gatilho:has(.dt-erro-carga) {
+    top: auto;
+    bottom: 12px;
+    inline-size: min-content;
+  }
+
+  .co-so .dt-barra-gatilho:has(.dt-erro-carga) {
+    top: 12px;
+    bottom: auto;
+  }
 }
 
 .dt-erro-carga,
