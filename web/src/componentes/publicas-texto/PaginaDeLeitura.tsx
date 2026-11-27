@@ -1,13 +1,14 @@
-import { Fragment, useEffect, type ReactNode } from 'react'
-import { useLocation } from 'react-router'
+import { Fragment, useEffect, useRef, type ReactNode } from 'react'
+import { useLocation, useNavigationType } from 'react-router'
 import type { PaginaDeTexto } from '../../conteudo/publicas-texto.ts'
 import { Botao } from '../base/Botao.tsx'
 import { Pilha, QuadroLayout, Secao } from '../base/layout/index.ts'
 import { useCabecalhoNoite } from '../casca/Cabecalho.tsx'
 import { BlocoDeEmail } from './BlocoDeEmail.tsx'
 import { IndiceDaPagina } from './IndiceDaPagina.tsx'
-import { PlacaDaRua } from './PlacaDaRua.tsx'
+import { Luminaria } from './Luminaria.tsx'
 import { SecaoDeTexto } from './SecaoDeTexto.tsx'
+import '../inicio-composicao/composicao.css'
 import './publicasTexto.css'
 
 /**
@@ -55,49 +56,72 @@ function tituloDoFragmento(hash: string, secoes: PaginaDeTexto['secoes']): HTMLE
   return document.getElementById(id)
 }
 
-/**
- * Página pública de leitura longa (F8-1: a placa de rua, em noite). Duas partes, igual nas seis páginas:
- * 1. a abertura: uma faixa de cacau, da altura do próprio texto, que é um bloco só com o cabeçalho (a página liga
- *    `useCabecalhoNoite()`): o nome da página (`h1`, o maior texto, em papel, no degrau `titulo-1`) e a frase de
- *    abertura (`subtitulo`, no degrau `abertura`); só Exclusão ("Ir para a Conta") e Contato (o bloco de e-mail) trazem
- *    uma ação. A placa da rua (M11) é a faixa de luz na parte direita (rente à borda direita e ao pé, com a altura da
- *    faixa); abaixo de 60 rem ela é uma linha própria no pé da faixa, rente à borda direita;
- * 2. o documento, sobre papel: uma coluna de leitura de 640 px na borda esquerda do quadro (a mesma do `h1`), com as
- *    seções separadas só por espaço e títulos, e o índice "Nesta página" (três seções ou mais) à direita da coluna
- *    quando o quadro tem lugar para 640 + vão + 320 (consulta de contêiner em `publicasTexto.css`), gruda na linha de
- *    âncora e marca a seção atual; abaixo disso o índice vem antes do documento, em fluxo. Com menos de três seções
- *    (Contato) não há índice e as duas seções ficam lado a lado, em telas largas.
- * Os campos `ilustracao` e `apoio` ficam no conteúdo, mas esta página não os mostra.
- * Quem chega por um endereço com `#secao-...` (como o link das Regras, no Contato) cai no título da seção,
- * com o foco nele.
- *
- * O `h1` leva só o nome da página (o texto exato que as rotas conferem), por isso não usa o `Titulo`
- * animado, cujo texto para leitor de tela repete as linhas; a frase de abertura é um parágrafo logo depois dele.
- * Nada se move na abertura: o primeiro desenho já é o final. O único movimento da página é o marcador do índice.
- */
-export function PaginaDeLeitura({ pagina }: { pagina: PaginaDeTexto }) {
+function FaixasDeLeitura({ secoes }: { secoes: PaginaDeTexto['secoes'] }) {
+  const [destinatario, pilares, ...fecho] = secoes
+  return (
+    <>
+      <Secao as="div">
+        <QuadroLayout className="pt-destinatario">
+          <SecaoDeTexto dados={destinatario} editorial lede />
+        </QuadroLayout>
+      </Secao>
+      <Secao as="div" className="pt-pilares">
+        <QuadroLayout className="pt-pagina">
+          <SecaoDeTexto dados={pilares} editorial pilares />
+        </QuadroLayout>
+      </Secao>
+      <Secao as="div">
+        <QuadroLayout className="pt-pagina">
+          <div className="pt-fecho">
+            {fecho.map((dados) => <SecaoDeTexto key={dados.secao.id} dados={dados} editorial />)}
+          </div>
+        </QuadroLayout>
+      </Secao>
+    </>
+  )
+}
+
+export function PaginaDeLeitura({
+  pagina,
+  destaques,
+}: { pagina: PaginaDeTexto; destaques?: Readonly<Record<string, readonly string[]>> }) {
   useCabecalhoNoite()
-  const { hash, key } = useLocation()
-  const { nome, subtitulo, acao, blocoDeEmail, apresentacao, secoes } = pagina
+  const { hash, key, pathname } = useLocation()
+  const navegacao = useNavigationType()
+  const caminhoAnterior = useRef<string | null>(null)
+  const titulo = useRef<HTMLHeadingElement>(null)
+  const { nome, subtitulo, acao, blocoDeEmail, abertura, disposicao, apresentacao, secoes } = pagina
+  const cena = abertura === 'cena'
+  const faixas = disposicao === 'faixas'
   const temIndice = secoes.length >= 3
 
   useEffect(() => {
+    const mudouDePagina = caminhoAnterior.current !== pathname
+    caminhoAnterior.current = pathname
+    if (!hash) {
+      // A casca cuida da rolagem. Carga inicial e Voltar/Avançar preservam o foco do navegador.
+      if (mudouDePagina && navegacao !== 'POP') titulo.current?.focus({ preventScroll: true })
+      return
+    }
     const alvo = tituloDoFragmento(hash, secoes)
     if (!alvo) return
     alvo.scrollIntoView?.()
     alvo.focus({ preventScroll: true })
-  }, [hash, key, secoes])
+  }, [hash, key, navegacao, pathname, secoes])
 
   return (
-    <main>
-      <Secao as="div" className="pt-abertura" data-faixa-fundo="cacau">
+    <main className={blocoDeEmail ? 'co pt-contato' : 'co'}>
+      <Secao as="div" className={cena ? 'pt-abertura pt-cena' : 'pt-abertura'} data-faixa-fundo="cacau">
         <div className="pt-abertura-grade">
           <QuadroLayout largura="leitura" className="pt-abertura-quadro">
             <Pilha vao="pilha" dataH="coluna" className="pt-cabeca">
               <Pilha vao="junto">
-                <h1 className="cm-h1">{ligarPalavrasCurtas(nome)}</h1>
-                <p className="cm-lide">{subtitulo}</p>
+                <h1 ref={titulo} tabIndex={-1} className={cena ? 'co-h1' : 'co-h2'}>
+                  {cena ? nome : ligarPalavrasCurtas(nome)}
+                </h1>
+                <p className="co-lede">{subtitulo}</p>
               </Pilha>
+              {cena && apresentacao ? <p className="co-lede">{apresentacao}</p> : null}
               {blocoDeEmail ? <BlocoDeEmail /> : null}
               {acao ? (
                 <div className="pt-acao">
@@ -108,22 +132,26 @@ export function PaginaDeLeitura({ pagina }: { pagina: PaginaDeTexto }) {
               ) : null}
             </Pilha>
           </QuadroLayout>
-          <PlacaDaRua />
+          <Luminaria />
         </div>
       </Secao>
-      <Secao as="div" className="pt-secao-leitura">
-        <QuadroLayout className="pt-pagina">
-          <div className={temIndice ? 'pt-pagina-grade' : 'pt-pagina-grade pt-sem-indice'}>
-            <IndiceDaPagina secoes={secoes.map(({ secao }) => secao)} />
-            <Pilha vao="midia" className="pt-leitura max-w-leitura">
-              {apresentacao ? <p className="cm-lide">{apresentacao}</p> : null}
-              {secoes.map((dados) => (
-                <SecaoDeTexto key={dados.secao.id} dados={dados} />
-              ))}
-            </Pilha>
-          </div>
-        </QuadroLayout>
-      </Secao>
+      {faixas ? (
+        <FaixasDeLeitura secoes={secoes} />
+      ) : (
+        <Secao as="div" className="pt-secao-leitura">
+          <QuadroLayout className="pt-pagina">
+            <div className={temIndice ? 'pt-pagina-grade' : 'pt-pagina-grade pt-sem-indice'}>
+              {temIndice ? <IndiceDaPagina secoes={secoes.map(({ secao }) => secao)} /> : null}
+              <Pilha vao="midia" className="pt-leitura max-w-leitura">
+                {!cena && apresentacao ? <p className="cm-lide">{apresentacao}</p> : null}
+                {secoes.map((dados) => (
+                  <SecaoDeTexto key={dados.secao.id} dados={dados} destaques={destaques?.[dados.secao.id]} />
+                ))}
+              </Pilha>
+            </div>
+          </QuadroLayout>
+        </Secao>
+      )}
     </main>
   )
 }

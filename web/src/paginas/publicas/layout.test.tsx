@@ -42,6 +42,7 @@ describe('páginas públicas: o <main> tem só Secao', () => {
 
 describe('páginas de leitura: coluna de leitura de 640', () => {
   for (const caminho of PAGINAS_DE_TEXTO) {
+    if (caminho === '/sobre') continue
     it(`${caminho}: as seções de texto são itens de uma só Pilha midia (64 px em 1440), a coluna de leitura de 640, dentro do quadro da página`, () => {
       const { container } = renderizarRota(caminho)
       const quadro = principal(container).querySelector('[data-h~="quadro"].pt-pagina')!
@@ -106,6 +107,7 @@ describe('T2: nenhuma caixa de conteúdo na abertura (nada de cartão, painel ne
 
 describe('H-3c R1-05: a cabeça da página de leitura tem o limite de leitura (640)', () => {
   for (const caminho of PAGINAS_DE_TEXTO) {
+    if (caminho === '/sobre') continue
     it(`${caminho}: título e abertura ficam num QuadroLayout leitura (640), e o corpo numa coluna com max-w-leitura`, () => {
       const { container } = renderizarRota(caminho)
       const cabeca = principal(container).querySelector('.pt-abertura .pt-cabeca')!
@@ -115,6 +117,12 @@ describe('H-3c R1-05: a cabeça da página de leitura tem o limite de leitura (6
       expect(corpo.classList.contains('max-w-leitura')).toBe(true)
     })
   }
+
+  it('/sobre: o corpo ocupa três faixas no quadro da página', () => {
+    const { container } = renderizarRota('/sobre')
+    const quadros = principal(container).querySelectorAll(':scope > [data-h~="secao"] > [data-h-largura="quadro"]')
+    expect([...quadros].map((quadro) => quadro.querySelectorAll('section.pt-secao').length)).toEqual([1, 1, 2])
+  })
 })
 
 describe('os arquivos de estilo das páginas públicas não têm espaço solto', () => {
