@@ -69,6 +69,28 @@
   background-color: var(--chao-dia);
 }
 
+/* Janela baixa: o texto e a ação vêm antes da cena, com espaço para quebrar linhas. */
+@media (max-height: 30em) {
+  .cc-abertura {
+    padding-top: var(--espaco-junto);
+  }
+
+  .cc-abertura-texto .co-h1 {
+    font-size: var(--texto-titulo-1-tamanho);
+    line-height: var(--texto-titulo-1-entrelinha);
+  }
+
+  .cc-abertura-texto .co-lede {
+    margin-top: var(--espaco-junto);
+    font-size: var(--texto-corpo-tamanho);
+    line-height: var(--texto-corpo-entrelinha);
+  }
+
+  .cc-abertura-texto .co-acoes {
+    margin-top: calc(var(--espaco-junto) * 0.75);
+  }
+}
+
 /* ---- Faixa 2: chão de areia, "Por enquanto, somos três." + celular Família ---- */
 .cc-tres {
   --foco-faixa: var(--color-cacau);
