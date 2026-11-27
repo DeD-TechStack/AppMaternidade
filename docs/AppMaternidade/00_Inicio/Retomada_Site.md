@@ -8,6 +8,10 @@ fontes_principais: appmaternidade Kanban board; itsaplan MAT-27 to MAT-43; git m
 
 # Resuming the site: state at 03/11/2026
 
+<!-- checkpoint:t_3e2265ba:begin -->
+- 27 Nov 2026 — `t_3e2265ba`: safe session-switch checkpoint in [PENDENCIAS](PENDENCIAS.md). Current public `25b24519`, local development `5d81253`, skip link `b1e45f58`, History compatibility handback `1acafdc6` awaiting card intake/browser verification, Conta tree `71fb1606`. Review holds and owners preserved; no transfer or RELEASE yet. No changes to the preview, product, subscriptions or publication.
+<!-- checkpoint:t_3e2265ba:end -->
+
 This is the starting note for the next working session on the site. It records the state of the 03/11/2026 session. Before acting, check the `appmaternidade` board, itsaplan (MAT-27 and its child tasks) and the `git log` of main: the true state is there, not in this note.
 
 **Published site (06/11/2026):** https://ded-techstack.github.io/AppMaternidade/ (MAT-48a, main 2beddee). It shows Início, Hoje and Sessão with the "Demonstração sem banco" notice. The database variables go into the build with MAT-37.

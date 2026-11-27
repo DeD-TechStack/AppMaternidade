@@ -7,6 +7,10 @@ atualizado: 2026-10-22 15:13 (America/Sao_Paulo)
 
 # Progress — APP-001 (executed by Hermes)
 
+<!-- checkpoint:t_3e2265ba:begin -->
+- 27/11 — `t_3e2265ba` / `t_e2c18193`: documented the safe boundary and the exact owners, unconsumed History handback `1acafdc6`, review holds `5d81253` and `b1e45f58`, next-cut Conta `71fb1606` and live preview. Public `25b24519` unchanged; ownership transfer awaits workshop and explicit RELEASE.
+<!-- checkpoint:t_3e2265ba:end -->
+
 Live checkpoint for task APP-001-DESIGNDOCS. When resuming after an interruption, read this file and check the receipts in [Organization log](Registro_Organizacao.md) before repeating any creation (itsaplan project, Obsidian vault, tasks).
 
 - Input package (source material, do not edit): `C:/Projetos/AppMaternidade/tasks/hermes/APP-001-design-docs/`
