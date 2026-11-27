@@ -32,44 +32,34 @@ function ComVerbos({ texto, verbos }: { texto: string; verbos: readonly string[]
 const gancho = (nome: string) => nome.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
 
 /**
- * Os três papéis, numa lista de três linhas com um fio de 1 px entre elas, nunca em cartões. Cada papel tem os mesmos
- * três campos, na mesma ordem (quem é, o que vê, o que muda), numa `<dl>` com rótulo curto. Em 1440 a lista lê como uma
- * tabela: um cabeçalho de colunas (`aria-hidden`, só desenho) e os `<dt>` ocultos só para a vista, que seguem no DOM para
- * o leitor de tela; em 390 cada campo mostra o próprio rótulo. O verbo que decide (administra, registra, edita e exclui,
- * nada) vai em negrito, e a linha do Cuidador ganha um tom de fundo discreto. O nome da lista é `aria-label`.
+ * Faixa 3: "Quem convida escolhe o papel."
+ * Três colunas em 1440 (Responsável / Cuidador / Observador), empilhadas em 390. Nome do papel na voz da hora
+ * (Literata 800), os três campos rotulados abaixo e os verbos que decidem em `<strong>`.
  */
 export function PapeisDaFamilia() {
   const [rotuloQuem, rotuloVe, rotuloMuda] = CUIDADO.papeis.rotulos
   return (
-    <div className="cc-papeis-bloco">
-      <h2 id="cc-papeis" className="text-titulo-1 font-titulo cm-sec-titulo cc-medida">
-        {CUIDADO.papeis.h2}
-      </h2>
-      <div className="cc-papeis-tabela">
-        <div aria-hidden="true" data-cc-papeis-cab="" className="cc-papeis-cab">
-          <span />
-          {CUIDADO.papeis.rotulos.map((rotulo) => (
-            <span key={rotulo} data-cc-rotulo-cab="" className="text-pequeno font-texto cc-rotulo">
-              {rotulo}
-            </span>
-          ))}
-        </div>
+    <section className="cc-faixa cc-papeis-faixa" aria-labelledby="cc-papeis">
+      <div className="co-texto cc-papeis-bloco">
+        <h2 id="cc-papeis" className="co-h2">
+          {CUIDADO.papeis.h2}
+        </h2>
         <ul aria-label={CUIDADO.papeis.legenda} className="cc-papeis">
           {CUIDADO.papeis.linhas.map((linha) => (
             <li key={linha.nome} data-papel={gancho(linha.nome)} className="cc-papel">
-              <h3 className="text-titulo-4 font-titulo cm-sec-titulo">{linha.nome}</h3>
+              <h3 className="cc-papel-nome">{linha.nome}</h3>
               <dl className="cc-campos">
                 <div className="cc-campo">
-                  <dt className="text-pequeno font-texto cc-rotulo">{rotuloQuem}</dt>
-                  <dd className="text-corpo font-texto cm-sec-texto">{linha.quem}</dd>
+                  <dt className="cc-rotulo">{rotuloQuem}</dt>
+                  <dd className="co-p cc-campo-valor">{linha.quem}</dd>
                 </div>
                 <div className="cc-campo">
-                  <dt className="text-pequeno font-texto cc-rotulo">{rotuloVe}</dt>
-                  <dd className="text-corpo font-texto cm-sec-texto">{linha.ve}</dd>
+                  <dt className="cc-rotulo">{rotuloVe}</dt>
+                  <dd className="co-p cc-campo-valor">{linha.ve}</dd>
                 </div>
                 <div className="cc-campo">
-                  <dt className="text-pequeno font-texto cc-rotulo">{rotuloMuda}</dt>
-                  <dd className="text-corpo font-texto cm-sec-texto">
+                  <dt className="cc-rotulo">{rotuloMuda}</dt>
+                  <dd className="co-p cc-campo-valor">
                     <ComVerbos texto={linha.muda} verbos={VERBOS_DOS_PAPEIS[linha.nome] ?? []} />
                   </dd>
                 </div>
@@ -78,6 +68,6 @@ export function PapeisDaFamilia() {
           ))}
         </ul>
       </div>
-    </div>
+    </section>
   )
 }

@@ -3,9 +3,7 @@ import { dirname, join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { renderizarRota } from './renderizarRota.tsx'
 
-// MOTION-PAGES (.oc/CENAS.md, assinado): os seis tempos presos à rolagem das três páginas, só em CSS. O CSS de cada
-// página importa o seu arquivo de movimento; tudo dele mora sob o @supports da linha do tempo e o
-// prefers-reduced-motion: no-preference, para que sem suporte, ou com movimento reduzido, a página seja a base.
+// Desenvolvimento conserva os tempos de MOTION-PAGES. Como e Cuidado usam as cenas da AGY-04.
 // O Vitest roda em web/.
 
 const SRC = join(process.cwd(), 'src')
@@ -16,8 +14,6 @@ const SUPORTE = '@supports ((animation-timeline: view()) and (animation-range: e
 const SEM_REDUCAO = '@media (prefers-reduced-motion: no-preference)'
 
 const PAGINAS = [
-  { pagina: 'componentes/como-casa/como-casa.css', linhas: ['--cf-depois', '--cf-comecar'], molduras: ['.cf-colo', '.cf-colo > picture', '.cf-passos'] },
-  { pagina: 'componentes/cuidado-casa/cuidado-casa.css', linhas: ['--cc-sono', '--cc-senha'], molduras: ['.cc-meio-cena'] },
   { pagina: 'componentes/desenvolvimento-casa/desenvolvimento-casa.css', linhas: ['--dc-ideias', '--dc-fase'], molduras: ['.dc-familia', '.dc-fases'] },
 ]
 
@@ -35,7 +31,7 @@ function corpo(texto: string, inicio: number): { dentro: string; fim: number } {
 /** Cada regra `seletor { declarações }` sem blocos dentro. */
 const regras = (texto: string) => [...texto.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, seletor, decl]) => ({ seletor: seletor.trim(), decl }))
 
-describe('MOTION-PAGES os seis tempos de CENAS.md', () => {
+describe('MOTION-PAGES os tempos de Desenvolvimento de CENAS.md', () => {
   for (const { pagina, linhas, molduras } of PAGINAS) {
     const css = ler(join(SRC, pagina))
     const importado = /@import\s+'([^']+)';/.exec(css)?.[1]
@@ -135,15 +131,8 @@ function ladoDaBase(decl: string): Lado {
 const BASE_COMO = ler(join(SRC, 'componentes/como-casa/como-casa.css'))
 const BASE_CUIDADO = ler(join(SRC, 'componentes/cuidado-casa/cuidado-casa.css'))
 const BASE_DESENVOLVIMENTO = ler(join(SRC, 'componentes/desenvolvimento-casa/desenvolvimento-casa.css'))
-const MOV_COMO = ler(join(SRC, 'movimento/paginas/como.css'))
-const MOV_CUIDADO = ler(join(SRC, 'movimento/paginas/cuidado.css'))
 const MOV_DESENVOLVIMENTO = ler(join(SRC, 'movimento/paginas/desenvolvimento.css'))
 
-const LARGO_CC = '@container cc-pagina (min-width: 1024px)'
-const D1_CENA = ".cc-meio[data-cc-cena='cena2'] .cc-meio-cena"
-const D2_CENA = ".cc-meio[data-cc-cena='cena3'] .cc-meio-cena"
-
-/** Os quatro tempos de placa: quem é a linha do tempo, quem anda, e de que borda a placa é rente em cada quebra. */
 const PLACAS: {
   tempo: string
   rota: string
@@ -155,41 +144,6 @@ const PLACAS: {
   largo: string
   lado: { estreito: Lado; largo: Lado }
 }[] = [
-  {
-    tempo: 'C2',
-    rota: '/como-funciona',
-    movimento: MOV_COMO,
-    linha: '--cf-depois',
-    dono: '.cf-duas-depois > .cf-colo > picture',
-    animada: '.cf-duas-depois > .cf-colo > picture > img',
-    variavel: '--cf-entra',
-    largo: '@container cf-banda (min-width: 700px)',
-    // Pela folha assinada (CENAS.md): M06 chega pela direita nas duas quebras.
-    lado: { estreito: 'direita', largo: 'direita' },
-  },
-  {
-    tempo: 'D1',
-    rota: '/cuidado-compartilhado',
-    movimento: MOV_CUIDADO,
-    linha: '--cc-sono',
-    dono: D1_CENA,
-    animada: `${D1_CENA} img`,
-    variavel: '--cc-entra',
-    largo: LARGO_CC,
-    // No estreito a cena sangra até as duas bordas; o lado é o mesmo a que a placa se ancora no largo.
-    lado: { estreito: ladoDaBase(declDe(blocos(BASE_CUIDADO, LARGO_CC), D1_CENA)), largo: ladoDaBase(declDe(blocos(BASE_CUIDADO, LARGO_CC), D1_CENA)) },
-  },
-  {
-    tempo: 'D2',
-    rota: '/cuidado-compartilhado',
-    movimento: MOV_CUIDADO,
-    linha: '--cc-senha',
-    dono: D2_CENA,
-    animada: `${D2_CENA} img`,
-    variavel: '--cc-entra',
-    largo: LARGO_CC,
-    lado: { estreito: ladoDaBase(declDe(blocos(BASE_CUIDADO, LARGO_CC), D2_CENA)), largo: ladoDaBase(declDe(blocos(BASE_CUIDADO, LARGO_CC), D2_CENA)) },
-  },
   {
     tempo: 'E2',
     rota: '/desenvolvimento',
@@ -207,16 +161,10 @@ const PLACAS: {
 ]
 
 describe('R1 a linha do tempo de cada placa é uma moldura parada, recortada, só com a imagem', () => {
-  it('o mapa de lados lido da página base é o esperado (D1 e E2 largo à direita; D2 e E2 estreito à esquerda)', () => {
+  it('E2: esquerda no estreito e direita no largo', () => {
     expect(PLACAS.map((p) => [p.tempo, p.lado.estreito, p.lado.largo])).toEqual([
-      ['C2', 'direita', 'direita'],
-      ['D1', 'direita', 'direita'],
-      ['D2', 'esquerda', 'esquerda'],
       ['E2', 'esquerda', 'direita'],
     ])
-    // A base do C2 não muda: a <picture> segue sem caixa, a coluna da placa segue sem recorte.
-    expect(declDe(BASE_COMO, '.cf-colo > picture')).toMatch(/display:\s*contents;/)
-    expect(declDe(BASE_COMO, '.cf-colo')).not.toMatch(/overflow/)
   })
 
   for (const placa of PLACAS) {
@@ -276,17 +224,7 @@ describe('R2 a placa entra pela borda de que é rente, em cada quebra', () => {
   }
 })
 
-describe('C3 e E3 os fios', () => {
-  it('C3: o fio é o ::after dos itens 2 e 3 (li + li), com exatamente duas regras de degrau', () => {
-    const fio = seletores(MOV_COMO).filter((r) => /animation-name:\s*cf-fio;/.test(r.decl))
-    expect(fio.map((r) => r.seletor)).toEqual(['.cf-passos > li + li::after'])
-    const degraus = seletores(MOV_COMO).filter((r) => r.seletor.startsWith('.cf-passos') && /animation-range:/.test(r.decl))
-    expect(degraus.map((r) => r.seletor)).toEqual(['.cf-passos > li:nth-child(2)::after', '.cf-passos > li:nth-child(3)::after'])
-    const { container } = renderizarRota('/como-funciona')
-    expect(container.querySelectorAll('.cf-passos > li')).toHaveLength(3)
-    expect(container.querySelectorAll('.cf-passos > li + li')).toHaveLength(2)
-  })
-
+describe('E3 o fio de Desenvolvimento', () => {
   it('E3: as regras ficam nos itens diretos das fases (`.dc-fases > li`), seis fases', () => {
     const fases = seletores(MOV_DESENVOLVIMENTO).filter((r) => r.seletor.includes('.dc-fases'))
     expect(fases.length).toBeGreaterThan(0)
@@ -297,4 +235,170 @@ describe('C3 e E3 os fios', () => {
     const { container } = renderizarRota('/desenvolvimento')
     expect(container.querySelectorAll('.dc-fases > li')).toHaveLength(6)
   })
+})
+
+const LARGO = '@media (min-width: 69em) and (min-aspect-ratio: 1/1)'
+const MOVIMENTO_LARGO = LARGO + ' and (prefers-reduced-motion: no-preference)'
+const MOVIMENTO = /(?:^|[;\s])(?:animation|transition|view-timeline)(?:-[\w-]+)?\s*:/
+const OCULTO = /(?:display:\s*none|visibility:\s*hidden|opacity:\s*0)\s*;/
+const COMPOSICAO = ler(join(SRC, 'componentes/inicio-composicao/composicao.css'))
+
+describe.each([
+  {
+    rota: '/como-funciona',
+    css: BASE_COMO,
+    molduras: ['.cf-faixa', '.cf-passos'],
+    legado: /(?:\.cf-colo|\.cf-duas-depois|movimento\/paginas\/como\.css)/,
+    tempos: [
+      ['.cf-hist-fone img', 'co-rolar', 'entry 15% entry 95%'],
+      ['.cf-depois-dentro', 'co-varre-noite', 'entry 0% entry 50%'],
+      ['.cf-m06 .co-luz', 'co-acende', 'entry 35% cover 45%'],
+      ['.cf-fecho-dia', 'co-varre-dia', 'entry 0% entry 55%'],
+    ],
+  },
+  {
+    rota: '/cuidado-compartilhado',
+    css: BASE_CUIDADO,
+    molduras: ['.cc-faixa', '.cc-m12', '.cc-senha-fone'],
+    legado: /(?:\.cc-meio|data-cc-cena|movimento\/paginas\/cuidado\.css)/,
+    tempos: [
+      ['.cc-senha-dentro', 'co-varre-noite', 'entry 0% entry 50%'],
+      ['.cc-porta-cunha', 'cc-porta-abre', 'entry 15% entry 80%'],
+    ],
+  },
+])('AGY-04 $rota', ({ rota, css, molduras, legado, tempos }) => {
+  const largo = css.indexOf(MOVIMENTO_LARGO + ' {')
+  const comMovimento = largo < 0 ? '' : corpo(css, largo).dentro
+  const suporte = comMovimento.indexOf(SUPORTE + ' {')
+  const nativo = suporte < 0 ? '' : corpo(comMovimento, suporte).dentro
+  const base = largo < 0 ? css : css.slice(0, largo) + css.slice(corpo(css, largo).fim)
+
+  it.each(tempos)('%s existe no DOM e segue a faixa nativa da cena', (seletor, nome, faixa) => {
+    const { container } = renderizarRota(rota)
+    expect(container.querySelectorAll(seletor)).toHaveLength(1)
+    const decl = declDe(nativo, seletor)
+    expect(decl).toContain('animation: ' + nome + ' linear both;')
+    // O shorthand deve vir primeiro para não redefinir a linha do tempo.
+    expect(decl).toMatch(/animation:[^;]+;[\s\S]*animation-timeline:\s*view\(\);/)
+    expect(decl).toContain('animation-range: ' + faixa + ';')
+    expect(decl).not.toMatch(/animation-duration:\s*(?!auto;)\S/)
+  })
+
+  it('só os elementos previstos da cena animam, sem herdar os tempos do Início', () => {
+    const animados = seletores(nativo).filter(({ decl }) => MOVIMENTO.test(decl))
+    expect(animados.map(({ seletor }) => seletor)).toEqual(tempos.map(([seletor]) => seletor))
+    const { container } = renderizarRota(rota)
+    const movimentoDoInicio = seletores(COMPOSICAO).filter(({ decl }) => MOVIMENTO.test(decl))
+    expect(movimentoDoInicio.length).toBeGreaterThan(0)
+    for (const { seletor } of movimentoDoInicio) expect(container.querySelector(seletor), seletor).toBeNull()
+  })
+
+  it('com movimento reduzido ou na quebra estreita, nenhuma regra de movimento fica ativa', () => {
+    expect(largo).toBeGreaterThanOrEqual(0)
+    expect(base).not.toMatch(MOVIMENTO)
+  })
+
+  it('sem suporte a view() e entry, nenhuma regra de movimento fica ativa', () => {
+    expect(suporte).toBeGreaterThanOrEqual(0)
+    const foraDoSuporte = comMovimento.slice(0, suporte) + comMovimento.slice(corpo(comMovimento, suporte).fim)
+    expect(base + foraDoSuporte).not.toMatch(MOVIMENTO)
+  })
+
+  it('mantém as faixas recortadas sem reintroduzir o layout de movimento antigo', () => {
+    expect(css).not.toMatch(legado)
+    expect(declDe(base, molduras[0])).toMatch(/overflow:\s*clip;/)
+    for (const { seletor, decl } of seletores(css)) {
+      if (molduras.some((moldura) => seletor.includes(moldura))) expect(decl, seletor).not.toMatch(/overflow(?:-[xy])?\s*:\s*hidden/)
+    }
+  })
+})
+
+describe('Como funciona', () => {
+  it('o telefone fica no fim do Histórico e a luminária pertence ao recorte M06', () => {
+    const { container } = renderizarRota('/como-funciona')
+    expect(container.querySelector('.cf-hist .co-fone.cf-hist-fone > img')?.getAttribute('src')).toMatch(/\/historico-\d+w\.webp$/)
+    expect(declDe(BASE_COMO, '.cf-hist-fone img')).toMatch(/object-position:\s*bottom;/)
+    const placa = container.querySelector('.cf-depois-dentro .co-placa.cf-m06')
+    expect([...(placa?.children ?? [])].map((img) => img.getAttribute('src'))).toEqual([
+      '/composicao/a/m06.webp',
+      '/cenas/inicio/m06-luz-792w.png',
+    ])
+    expect(placa?.querySelector('img.co-luz')?.getAttribute('alt')).toBe('')
+    expect(declDe(COMPOSICAO, '.co-placa .co-luz')).not.toMatch(OCULTO)
+  })
+
+  it('as duas paredes mantêm o estado final no CSS estático', () => {
+    const noite = declDe(BASE_COMO, '.cf-depois-dentro')
+    expect(noite).toContain('background-color: var(--noite);')
+    expect(noite).not.toMatch(OCULTO)
+    expect(noite).not.toMatch(/clip-path:/)
+    const dia = declDe(blocos(BASE_COMO, LARGO + ' {'), '.cf-fecho-dia')
+    expect(dia).toContain('display: block;')
+    expect(dia).toContain('background-color: var(--dia);')
+    expect(dia).not.toMatch(/clip-path:/)
+  })
+
+  it('as três etapas ficam numeradas sem fio', () => {
+    const { container } = renderizarRota('/como-funciona')
+    expect(container.querySelectorAll('ol.cf-passos > li.cf-passo')).toHaveLength(3)
+    expect(declDe(BASE_COMO, '.cf-passo::before')).toContain('content: counter(cf-passo);')
+    expect(declDe(BASE_COMO, '.cf-passo')).toContain('counter-increment: cf-passo;')
+    expect(BASE_COMO).not.toMatch(/cf-fio|\.cf-passos[^{}]*li\s*\+\s*li::after/)
+  })
+
+  it('a rota não carrega a placa M04 nem a moldura antiga', () => {
+    const { container } = renderizarRota('/como-funciona')
+    expect(container.querySelector('.cf-colo, .cf-duas-depois')).toBeNull()
+    expect(container.querySelector('[src*="/m04"], [srcset*="/m04"], [src*="moldura-dia.png"], [srcset*="moldura-dia.png"]')).toBeNull()
+  })
+})
+
+describe('Cuidado compartilhado', () => {
+  it('as horas substituem a placa M05 no sono', () => {
+    const { container } = renderizarRota('/cuidado-compartilhado')
+    const horas = container.querySelectorAll('.cc-sono .cc-sono-horas[aria-hidden="true"] > .cc-sono-hora')
+    expect([...horas].map((hora) => hora.textContent)).toEqual(['13:00', '14:40'])
+    expect(container.querySelector('.cc-sono img, .cc-meio, [data-cc-cena]')).toBeNull()
+  })
+
+  it('o Histórico fica parado em 03:00 no lugar do recorte M01', () => {
+    const { container } = renderizarRota('/cuidado-compartilhado')
+    const historico = container.querySelector('.cc-senha-dentro .co-fone.cc-senha-fone > img')
+    expect(historico?.getAttribute('src')).toMatch(/\/historico-\d+w\.webp$/)
+    expect(historico?.getAttribute('alt')).toMatch(/^03:00/)
+    expect(declDe(BASE_CUIDADO, '.cc-senha-fone img')).toMatch(/object-position:\s*top;/)
+    const noite = declDe(BASE_CUIDADO, '.cc-senha-dentro')
+    expect(noite).toContain('background-color: var(--noite);')
+    expect(noite).not.toMatch(OCULTO)
+    expect(noite).not.toMatch(/clip-path:/)
+    expect(container.querySelector('[src*="/m01"], [srcset*="/m01"], [src*="/m05"], [srcset*="/m05"], [src*="moldura-dia.png"], [srcset*="moldura-dia.png"]')).toBeNull()
+  })
+
+  it('a fresta e a cunha têm o desenho final no CSS estático', () => {
+    const { container } = renderizarRota('/cuidado-compartilhado')
+    const porta = container.querySelector('.cc-fecho .cc-porta-luz[aria-hidden="true"]')
+    expect([...(porta?.children ?? [])].map((lado) => lado.className)).toEqual(['cc-porta-fresta', 'cc-porta-cunha'])
+    expect(container.querySelector('.cc-fecho img')).toBeNull()
+    expect(declDe(BASE_CUIDADO, '.cc-porta-fresta')).toContain('background-color: var(--color-mel);')
+    expect(declDe(BASE_CUIDADO, '.cc-porta-cunha')).toContain('clip-path: polygon(0 0, 1.5rem 0, 100% 100%, 0 100%);')
+    const largo = declDe(blocos(BASE_CUIDADO, LARGO + ' {'), '.cc-porta-cunha')
+    const final = 'clip-path: polygon(0 0, 2.25rem 0, 100% 100%, 0 100%);'
+    expect(largo).toContain(final)
+    const abertura = blocos(BASE_CUIDADO, '@keyframes cc-porta-abre')
+    expect(declDe(abertura, 'from')).toContain('clip-path: polygon(0 0, 10% 0, 10% 100%, 0 100%);')
+    expect(declDe(abertura, 'to')).toContain(final)
+  })
+})
+
+it('as cenas mantêm a direção da varredura e o início da luz e do Histórico', () => {
+  for (const [nome, inicio] of [
+    ['co-varre-noite', 'clip-path: inset(0 0 0 100%);'],
+    ['co-varre-dia', 'clip-path: inset(0 100% 0 0);'],
+    ['co-acende', 'opacity: 0;'],
+    ['co-rolar', 'object-position: top;'],
+  ]) {
+    const quadros = blocos(COMPOSICAO, '@keyframes ' + nome)
+    expect(declDe(quadros, 'from'), nome).toContain(inicio)
+    if (nome.startsWith('co-varre')) expect(declDe(quadros, 'to'), nome).toContain('clip-path: inset(0 0 0 0);')
+  }
 })

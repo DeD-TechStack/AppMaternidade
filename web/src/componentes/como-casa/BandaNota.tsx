@@ -1,26 +1,31 @@
-import { FaixaInteira, ProdutoEmMoldura } from '../secoes/index.ts'
-import { COMO_FUNCIONA as T, MOLDURA_DIA, TELA_NOTAS } from '../../conteudo/casa/comoFunciona.ts'
+import { Telefone } from '../inicio-composicao/pecas.tsx'
+import { ARTE_COMO, COMO_FUNCIONA as T } from '../../conteudo/casa/comoFunciona.ts'
 import './como-casa.css'
 
 const ID = 'cf-nota'
 
-/** Faixa 4 (areia): a moldura das Notas na esquerda, o texto na segunda coluna (acima da moldura numa coluna so). */
+/**
+ * Faixa 4 (areia): "Pomada só à noite." O celular das Notas nasce do chão (base cortada pela linha de chão), ao lado
+ * do título e do texto.
+ */
 export function BandaNota() {
   return (
-    <FaixaInteira fundo="areia" idTitulo={ID}>
-      <div className="cf-banda">
-        <div className="cf-duas cf-duas-nota">
-          <div className="cf-texto">
-            <h2 id={ID} className="text-titulo-1 font-titulo cm-sec-titulo">
-              {T.h2Nota}
-            </h2>
-            <p className="text-corpo font-texto cm-sec-texto">{T.pNota}</p>
-          </div>
-          <div className="cf-lado">
-            <ProdutoEmMoldura tela={{ ...TELA_NOTAS, alt: T.altTela2 }} moldura={MOLDURA_DIA} />
-          </div>
+    <section className="cf-faixa cf-nota" aria-labelledby={ID}>
+      <div className="cf-nota-grade">
+        <div className="co-texto cf-nota-texto">
+          <h2 id={ID} className="co-h2">
+            {T.h2Nota}
+          </h2>
+          <p className="co-p">{T.pNota}</p>
         </div>
+        <Telefone
+          arte={ARTE_COMO}
+          nome="notas"
+          alt={T.altTela2}
+          sizes="(min-width: 69em) 360px, 300px"
+          className="cf-nota-fone"
+        />
       </div>
-    </FaixaInteira>
+    </section>
   )
 }

@@ -1,49 +1,60 @@
-import { QuadroLayout } from '../base/layout/QuadroLayout.tsx'
 import { BotaoLargo } from '../secoes/BotaoLargo.tsx'
-import { ProdutoEmMoldura } from '../secoes/ProdutoEmMoldura.tsx'
-import { CUIDADO, DESTINO_CRIAR_CONTA, IMAGENS_CUIDADO } from '../../conteudo/casa/cuidado.ts'
-import { CenaDaPagina } from './CenaDaPagina.tsx'
+import { Telefone } from '../inicio-composicao/pecas.tsx'
+import { ARTE_CUIDADO, CENA_M12, CUIDADO, DESTINO_CRIAR_CONTA } from '../../conteudo/casa/cuidado.ts'
 import './cuidado-casa.css'
 
 /**
- * A primeira faixa, em papel: a cena (CC-S1, a placa inteira, sem a cena herói do pacote), o título, o texto, a
- * ação, a tela Família na moldura (CC-S2, só o alto dela, recortado pela página) e "por enquanto, somos três". A
- * composição muda pela largura do contêiner da página (cuidado-casa.css): uma coluna no celular (o título ao lado da
- * cena, o texto, a ação logo abaixo, a moldura e o "três" colado nela) e, de 640 em diante, duas colunas, a mesma
- * ordem do DOM em todas: cena e chamada em cima; a moldura e o "três" embaixo, o "três" ao lado da moldura.
+ * Faixas 1 e 2 de /cuidado-compartilhado ("a porta"):
+ * - Faixa 1 (dia): recorte M12 (família + porta entreaberta) à esquerda, h1 + lede + CTA no centro, sobre a linha de
+ *   chão de areia. Em 390: título, lede e ação vêm primeiro; M12 inteira logo abaixo.
+ * - Faixa 2 (chão de areia): "Por enquanto, somos três." e o celular Família em CSS. Em 1440 o celular sobe para a
+ *   mesma linha de chão da faixa 1 à extrema direita, cruzando a emenda para dentro desta faixa; em 390 fica aqui.
  */
 export function AberturaCuidado() {
   return (
-    <section data-faixa="" data-faixa-fundo="papel" aria-labelledby="cc-h1" className="cc-abertura">
-      <QuadroLayout className="cc-abertura-quadro">
-        <CenaDaPagina cena={IMAGENS_CUIDADO.cena1} alt={CUIDADO.alt.cena1} prioritaria />
-
-        <div className="cc-texto">
-          <div className="cc-chamada">
-            <div className="cc-titulos">
-              <h1 id="cc-h1" className="cm-h1 cm-exibicao">
-                {CUIDADO.h1}
-              </h1>
-              <p className="text-abertura font-texto cm-sec-texto cc-medida">{CUIDADO.lede}</p>
-            </div>
-            <BotaoLargo variante="primario" rotulo={CUIDADO.cta1} para={DESTINO_CRIAR_CONTA} />
-          </div>
-          <div className="cc-moldura">
-            {/* O recorte é da página: o ProdutoEmMoldura é o do pacote, inteiro, e a página só mostra o alto dele (o
-                aparelho com Membros e o primeiro convite), cortando o resto com `overflow: clip`. */}
-            <div className="cc-recorte">
-              <ProdutoEmMoldura tela={{ ...IMAGENS_CUIDADO.tela, alt: CUIDADO.alt.tela1 }} moldura={IMAGENS_CUIDADO.moldura} />
+    <>
+      <section className="cc-faixa cc-abertura" aria-labelledby="cc-h1">
+        <div className="cc-abertura-grade">
+          <div className="co-texto cc-abertura-texto">
+            <h1 id="cc-h1" className="co-h1">
+              {CUIDADO.h1}
+            </h1>
+            <p className="co-lede">{CUIDADO.lede}</p>
+            <div className="co-acoes">
+              <BotaoLargo variante="primario" rotulo={CUIDADO.cta1} para={DESTINO_CRIAR_CONTA} />
             </div>
           </div>
-        </div>
-
-        <div className="cc-tres cc-medida">
-          <div className="cc-par">
-            <h2 className="text-titulo-1 font-titulo cm-sec-titulo">{CUIDADO.tres.h2}</h2>
-            <p className="text-corpo font-texto cm-sec-texto">{CUIDADO.tres.p}</p>
+          <div className="co-placa cc-m12">
+            <img
+              src={CENA_M12.src}
+              width={CENA_M12.largura}
+              height={CENA_M12.altura}
+              alt={CUIDADO.alt.cena1}
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
         </div>
-      </QuadroLayout>
-    </section>
+        <span className="cc-abertura-chao" aria-hidden="true" />
+      </section>
+
+      <section className="cc-faixa cc-tres" aria-labelledby="cc-tres">
+        <div className="cc-tres-grade">
+          <Telefone
+            arte={ARTE_CUIDADO}
+            nome="familia"
+            alt={CUIDADO.alt.tela1}
+            sizes="(min-width: 69em) 288px, 300px"
+            className="cc-tres-fone"
+          />
+          <div className="co-texto cc-tres-texto">
+            <h2 id="cc-tres" className="co-h2">
+              {CUIDADO.tres.h2}
+            </h2>
+            <p className="co-p">{CUIDADO.tres.p}</p>
+          </div>
+        </div>
+      </section>
+    </>
   )
 }
