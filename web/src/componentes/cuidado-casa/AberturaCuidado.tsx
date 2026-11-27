@@ -25,14 +25,28 @@ export function AberturaCuidado() {
             </div>
           </div>
           <div className="co-placa cc-m12">
-            <img
-              src={CENA_M12.src}
-              width={CENA_M12.largura}
-              height={CENA_M12.altura}
-              alt={CUIDADO.alt.cena1}
-              fetchPriority="high"
-              decoding="async"
-            />
+            <picture>
+              <source
+                type="image/webp"
+                sizes="(min-width: 69em) and (min-aspect-ratio: 1/1) min(34vw, 31.5rem), min(90vw, 21.875rem)"
+                srcSet={[
+                  `${ARTE_CUIDADO}/m12-agy04-360w.webp 360w`,
+                  `${ARTE_CUIDADO}/m12-agy04-520w.webp 520w`,
+                  `${ARTE_CUIDADO}/m12-agy04-720w.webp 720w`,
+                  `${ARTE_CUIDADO}/m12-agy04-840w.webp 840w`,
+                  `${CENA_M12.src} 981w`,
+                ].join(', ')}
+              />
+              <img
+                src={CENA_M12.src}
+                width={CENA_M12.largura}
+                height={CENA_M12.altura}
+                alt={CUIDADO.alt.cena1}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
           </div>
         </div>
         <span className="cc-abertura-chao" aria-hidden="true" />

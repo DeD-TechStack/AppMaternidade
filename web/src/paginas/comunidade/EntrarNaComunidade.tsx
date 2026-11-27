@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router'
 import { Cartao } from '../../componentes/base/layout/Cartao.tsx'
 import { BOTAO_PRINCIPAL, LINK_ALVO } from '../../componentes/conta/Partes.tsx'
@@ -33,17 +33,23 @@ interface PassoProps {
 function PassoDosTermos({ versao, aoMudar }: PassoProps) {
   const dados = useDadosComunidade()
   const [aceito, setAceito] = useState(false)
-  const [tentou, setTentou] = useState(false)
+  const [tentativasSemMarca, setTentativasSemMarca] = useState(0)
+  const caixa = useRef<HTMLInputElement>(null)
   const envio = useEscrita<boolean>()
   const erro = envio.estado.fase === 'erro' ? envio.estado : null
   const resumo = useFocoNoResumo(erro)
-  const marcaFaltando = tentou && !aceito
+  const marcaFaltando = tentativasSemMarca > 0 && !aceito
+
+  // Em cada envio sem a marca, a descrição do erro já está ligada quando a caixa recebe o foco.
+  useLayoutEffect(() => {
+    if (tentativasSemMarca > 0) caixa.current?.focus()
+  }, [tentativasSemMarca])
 
   function aoAceitar(evento: FormEvent<HTMLFormElement>) {
     evento.preventDefault()
     // Sem a marca, nada vai ao banco.
     if (!aceito) {
-      setTentou(true)
+      setTentativasSemMarca((total) => total + 1)
       return
     }
     void envio.enviar({
@@ -92,6 +98,7 @@ function PassoDosTermos({ versao, aoMudar }: PassoProps) {
         <div className="flex flex-col gap-1">
           <label className="alvo-toque flex cursor-pointer items-start gap-3 py-2">
             <input
+              ref={caixa}
               type="checkbox"
               checked={aceito}
               onChange={(evento) => setAceito(evento.target.checked)}
@@ -194,6 +201,7 @@ function PassoDoPerfil({ aoMudar, focarNoApelido }: Pick<PassoProps, 'aoMudar'> 
           erro={erroDoApelido}
           ajuda={TX.tx04}
           autoComplete="nickname"
+          obrigatorio
           tentou={tentou}
         />
         <CampoComContador

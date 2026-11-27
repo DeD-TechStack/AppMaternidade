@@ -888,6 +888,7 @@
     line-height: var(--texto-titulo-3-entrelinha);
     font-weight: var(--peso-titulo);
     letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
   }
 
   /* Abaixo de 768 os 11 links são uma lista só, em DUAS colunas iguais e calmas (FOOTER-3), em seis fileiras de 44 px
