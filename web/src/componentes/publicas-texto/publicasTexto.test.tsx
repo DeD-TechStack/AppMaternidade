@@ -1,10 +1,18 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { EMAIL_CONTATO, PAGINAS_DE_TEXTO, ROTULO_INDICE, TEXTO_APOIO_CONTATO } from '../../conteudo/publicas-texto.ts'
 import { renderizarRota } from '../../teste/renderizarRota.tsx'
 import { ROTULO_CRIAR_CONTA } from '../casca/textos.ts'
+import { BlocoDeLeitura } from './BlocoDeLeitura.tsx'
+
+it('destaca o ponto literal sem marcar outro caractere ou atravessar limites Unicode', () => {
+  const texto = '1.2, 1x2, é1.2, 1.2ó, 11.2 e 1.22.'
+  const { container } = render(<BlocoDeLeitura bloco={texto} destaques={['1.2']} />)
+  expect(container.textContent).toBe(texto)
+  expect([...container.querySelectorAll('strong')].map((no) => no.textContent)).toEqual(['1.2'])
+})
 
 // As seis páginas públicas de leitura longa do Campo de mel: Regras da comunidade, Privacidade, Termos de
 // uso, Exclusão de conta, Contato e Sobre. O que a pessoa vê e faz: o título, as seções, o índice, o
@@ -983,6 +991,17 @@ describe('abertura em noite e índice por largura (CSS)', () => {
   const css = lerCss().replace(/\/\*[\s\S]*?\*\//g, '')
   const regras = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, seletor, corpo]) => ({ seletor: seletor.trim(), corpo }))
   const corpos = (seletor: string) => regras.filter((regra) => regra.seletor === seletor).map(({ corpo }) => corpo)
+
+  it('a leitura usa cores do tema e a abertura compacta não fixa dimensões em px', () => {
+    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl)a?\(/i)
+    for (const { seletor, corpo } of regras) {
+      if (!/^\.pt-(abertura|luminaria)\b/.test(seletor)) continue
+      const dimensoes = corpo.matchAll(/(?:^|\s)((?:(?:min|max)-)?(?:width|height|inline-size|block-size)):\s*([^;]+)/g)
+      for (const [, propriedade, valor] of dimensoes) {
+        expect(valor, `${seletor} ${propriedade}`).not.toMatch(/-?\d+(?:\.\d+)?px\b/i)
+      }
+    }
+  })
 
   it('a luminária é assentada no piso da Casa, dentro da mesma abertura', () => {
     const { container } = renderizarRota('/sobre')
