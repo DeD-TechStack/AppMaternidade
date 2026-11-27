@@ -1,4 +1,4 @@
-import { fusoValido } from '../../dados/comum.ts'
+import { fusoValido } from '../../dados/comum.puro.ts'
 import type { Aparelho } from '../../dados/rotina.dia.ts'
 
 // Relógio determinístico da demo: ancorado na data fixa 18/11/2026 no horário local do aparelho,

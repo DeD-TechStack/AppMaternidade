@@ -1,4 +1,4 @@
-import { classificarErro, ehErroDados, lerOrigemDoErro, type ClasseErro, type ErroDados } from './comum.ts'
+import { classificarErro, ehErroDados, lerOrigemDoErro, type ClasseErro, type ErroDados } from './comum.puro.ts'
 
 // O catálogo da área de conta: liga cada erro do banco e do Auth a uma chave e a uma classe. O
 // texto de cada chave mora em `conteudo/conta.ts`. A parte comum (rede, P0002, 42501...) é de
