@@ -37,6 +37,8 @@ import { focoDoEstado } from '../../prototipo/foco.ts'
 import { useTituloDaTela } from '../../prototipo/useTituloDaTela.ts'
 import { ProvedorDaPendencia, usePendencia } from './pendencia.tsx'
 
+const HASH_TUMMY = `#${ID_TITULO_TUMMY}`
+
 /**
  * `/app/desenvolvimento` (MAT-39a): o bebê da tela, a fase dele, as ideias para brincar e os artigos. O bloco
  * de tummy time (MAT-39b) entra no lugar marcado abaixo e liga a pendência da página (`definirPendente`).
@@ -79,6 +81,7 @@ export function CorpoDaPagina({ focarTituloAoCarregar = false, aoPerderAcesso }:
   const foco = focoDoEstado(location.state)
   const focadoAoCarregar = useRef(false)
   const carregando = contexto.fase === 'carregando'
+  const ancoraPendente = useRef(!focarTituloAoCarregar && location.hash === HASH_TUMMY ? location : null)
 
   // Chegando por navegação interna que pede o título, o foco vai ao `h1`; pela URL não se move.
   useEffect(() => {
@@ -90,6 +93,30 @@ export function CorpoDaPagina({ focarTituloAoCarregar = false, aoPerderAcesso }:
     focadoAoCarregar.current = true
     focarTitulo()
   }, [focarTituloAoCarregar, carregando, focarTitulo])
+
+  useEffect(() => {
+    const cancelar = () => {
+      ancoraPendente.current = null
+    }
+    if (!ancoraPendente.current) return
+    if (ancoraPendente.current !== location) return cancelar()
+
+    // A casca pode parar de procurar antes de a leitura da família terminar. Só esta âncora
+    // espera o contexto ficar pronto, enquanto a pessoa não interagir com a página.
+    if (carregando) {
+      const eventos = ['keydown', 'pointerdown', 'wheel', 'focusin'] as const
+      for (const evento of eventos) window.addEventListener(evento, cancelar, true)
+      return () => {
+        for (const evento of eventos) window.removeEventListener(evento, cancelar, true)
+      }
+    }
+
+    cancelar()
+    if (contexto.fase !== 'pronto' || document.activeElement !== document.body) return
+    const alvo = principal.current?.querySelector<HTMLElement>(HASH_TUMMY)
+    alvo?.scrollIntoView?.({ block: 'start', behavior: 'auto' })
+    alvo?.focus({ preventScroll: true })
+  }, [carregando, contexto.fase, location, principal])
 
   return (
     <>
@@ -150,6 +177,21 @@ function ConteudoDoBebe({ contexto, aoPerderAcesso }: { contexto: Pronto; aoPerd
   const { conteudo, todasAsFases, artigos } = useBlocosEstaticos()
   const { familia, bebe, bebes, papel, agora } = contexto
   const identidade = `${familia.id}:${bebe.id}`
+  const atalhoTummy = useRef<HTMLAnchorElement>(null)
+  const origemDoSalto = useRef<string | null>(null)
+
+  useEffect(() => {
+    function aoMudarFragmento(evento: HashChangeEvent) {
+      const link = atalhoTummy.current
+      if (!link || evento.newURL !== origemDoSalto.current || evento.oldURL !== link.href) return
+      const foco = document.activeElement
+      if (foco !== document.body && !foco?.closest('[data-tummy]')) return
+      // A volta nativa já restaura a rolagem. Retomamos só a posição na ordem do teclado.
+      link.focus({ preventScroll: true })
+    }
+    window.addEventListener('hashchange', aoMudarFragmento)
+    return () => window.removeEventListener('hashchange', aoMudarFragmento)
+  }, [])
 
   const hoje = diaDaFamilia(agora, familia.fuso)
   const dias = idadeEmDias(bebe.nascimento, hoje)
@@ -225,7 +267,15 @@ function ConteudoDoBebe({ contexto, aoPerderAcesso }: { contexto: Pronto; aoPerd
             <AvisoDeEstado dado="observador">{T.soVer}</AvisoDeEstado>
           ) : null}
           {aparelho !== familia.fuso ? <AvisoDeFuso>{avisoDeFuso(aparelho, familia.fuso)}</AvisoDeFuso> : null}
-          <a href={`#${ID_TITULO_TUMMY}`} className={`${LINK_ALVO} self-start`}>
+          <a
+            ref={atalhoTummy}
+            href={HASH_TUMMY}
+            className={`${LINK_ALVO} self-start`}
+            onClick={(evento) => {
+              if (evento.defaultPrevented || evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return
+              if (window.location.hash !== HASH_TUMMY) origemDoSalto.current = window.location.href
+            }}
+          >
             {TT.titulo}
           </a>
         </Pilha>

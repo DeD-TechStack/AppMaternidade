@@ -147,6 +147,66 @@ function renderizarCustom({ mundo, caminho, basename, itens, siteDeProducao, pen
 }
 
 describe('/app/desenvolvimento: a página', () => {
+  it('DEV-NAV-1: Voltar do salto devolve o foco ao atalho sem rolar', async () => {
+    relogioEm()
+    renderizarRota('/app/desenvolvimento')
+    await aguardarCarga()
+
+    const link = screen.getByRole('link', { name: 'Tummy time' })
+    const titulo = screen.getByRole('heading', { level: 2, name: 'Tummy time' })
+    const focarAtalho = vi.spyOn(link, 'focus')
+    const origem = window.location.href
+    const destino = new URL(link.getAttribute('href')!, origem).href
+    // O jsdom não implementa a rolagem nem o foco da navegação por fragmento.
+    document.addEventListener('click', (evento) => evento.preventDefault(), { once: true })
+    fireEvent.click(link)
+    titulo.focus()
+    window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: origem, newURL: destino }))
+    expect(document.activeElement).toBe(titulo)
+
+    window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL: destino, newURL: origem }))
+    expect(document.activeElement).toBe(link)
+    expect(focarAtalho).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
+  })
+
+  it.each([false, true])('DEV-NAV-2: resolve o fragmento quando o bebê chega (entrada da pessoa: %s)', async (interagiu) => {
+    relogioEm()
+    const mundo = criarMundoDeTeste({ fusoDaFamilia: FUSO })
+    const lerFamilia = mundo.conta.detalheFamilia
+    let liberar!: () => void
+    const leitura = new Promise<void>((resolve) => {
+      liberar = resolve
+    })
+    const detalheFamilia = vi.spyOn(mundo.conta, 'detalheFamilia').mockImplementation(async (id) => {
+      await leitura
+      return lerFamilia(id)
+    })
+    const rolar = vi.fn()
+    const descritor = Object.getOwnPropertyDescriptor(Element.prototype, 'scrollIntoView')
+    Object.defineProperty(Element.prototype, 'scrollIntoView', { configurable: true, value: rolar })
+    try {
+      const caminho = '/AppMaternidade/app/desenvolvimento?fixture=1#desenv-tummy-time'
+      renderizarCustom({ mundo, caminho, basename: '/AppMaternidade' })
+      await waitFor(() => expect(detalheFamilia).toHaveBeenCalled())
+      expect(screen.queryByRole('heading', { level: 2, name: 'Tummy time' })).toBeNull()
+      if (interagiu) fireEvent.keyDown(document.body, { key: 'Tab' })
+
+      liberar()
+      await aguardarCarga()
+      const titulo = screen.getByRole('heading', { level: 2, name: 'Tummy time' })
+      if (interagiu) {
+        expect(document.activeElement).not.toBe(titulo)
+        expect(rolar).not.toHaveBeenCalled()
+      } else {
+        expect(document.activeElement).toBe(titulo)
+        expect(rolar.mock.contexts).toEqual([titulo])
+      }
+    } finally {
+      if (descritor) Object.defineProperty(Element.prototype, 'scrollIntoView', descritor)
+      else Reflect.deleteProperty(Element.prototype, 'scrollIntoView')
+    }
+  })
+
   it.each(['', '/AppMaternidade'])('oferece um link para o título do bloco na mesma página (base %j)', async (base) => {
     relogioEm()
     const mundo = await mundoComBebeDe(100)
