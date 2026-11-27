@@ -427,14 +427,16 @@ describe('U6 the page at 1440 x 900 carries no stage: no marker, overlay, twin r
     const texto = colapsar(principal().textContent ?? '')
     for (const antigo of [INI.acaoTela1, INI.inicialTela1, INI.detalheTela1]) expect(texto).not.toContain(antigo)
     expect(within(principal()).queryAllByRole('button', { name: INI.acaoTela1 })).toHaveLength(0)
-    expect(principal().querySelectorAll('button')).toHaveLength(0)
+    // Os únicos botões de `<main>` antes da interação são os quatro gatilhos `Experimentar` da demo nos telefones.
+    expect(principal().querySelectorAll('button:not(.dt-gatilho)')).toHaveLength(0)
   })
 
-  it('the Histórico capture of scene 2 is a plain picture: not a button, not a toggle, not scrollable by the reader', async () => {
+  it('the Histórico capture of scene 2 is a plain picture until activated: only the demo trigger sits in the slot', async () => {
     await abrir({ largura: 1440 })
     const fone = principal().querySelector<HTMLElement>('.co-p2-fone')!
     expect(fone.querySelector('img')!.getAttribute('alt')).toBe(INI.altTela1)
-    expect(fone.querySelector('button, [aria-pressed], [role="button"], [tabindex]')).toBeNull()
+    expect(fone.querySelector('button:not(.dt-gatilho), [aria-pressed], [role="button"], [tabindex]')).toBeNull()
+    expect(fone.querySelectorAll('button.dt-gatilho')).toHaveLength(1)
   })
 })
 

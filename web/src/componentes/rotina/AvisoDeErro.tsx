@@ -4,7 +4,7 @@ import { CircleAlert } from 'lucide-react'
 import { COMUM, LIGACOES, ehErroRepetivel, textoDoErro } from '../../conteudo/rotina.ts'
 import type { ErroDados, Papel } from '../../dados/comum.ts'
 import { Cartao } from '../base/layout/index.ts'
-import { BOTAO_SECUNDARIO, LINK_ALVO } from '../conta/Partes.tsx'
+import { BOTAO_SECUNDARIO, LINK_ALVO } from '../conta/partesClasses.ts'
 
 interface Props {
   erro: ErroDados

@@ -1,4 +1,4 @@
-import { dataNoFuso, fusoValido } from '../../dados/comum.ts'
+import { dataNoFuso, fusoValido } from '../../dados/comum.puro.ts'
 
 // Datas e horas da área de conta: sempre em pt-BR e no fuso pedido (o da família, ou o da conta
 // quando a tela não sabe o da família). O banco devolve instantes em UTC; `nascimento` é `AAAA-MM-DD`.

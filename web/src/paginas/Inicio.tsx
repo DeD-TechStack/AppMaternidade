@@ -1,4 +1,5 @@
 import { Botao } from '../componentes/base/Botao.tsx'
+import { TelefoneDemo } from '../componentes/demo-telefone/TelefoneDemo.tsx'
 import { ID_FAIXA_NOITE, ID_FAIXA_SO, ID_FAIXA_TELA, ID_TITULO } from '../componentes/inicio-casa/ids.ts'
 import { useGanchoDoCabecalho } from '../componentes/inicio-casa/usoDaCasa.ts'
 import { BotaoLargo } from '../componentes/secoes/BotaoLargo.tsx'
@@ -88,7 +89,9 @@ export function Inicio() {
                     <p className="co-p">{INI.pNoite}</p>
                   </div>
                   <div className="co-p2-cena">
-                    <Telefone arte={arte} nome="historico" alt={INI.altTela1} sizes={`${LARGA} 360px, 64vw`} className="co-p2-fone" />
+                    <TelefoneDemo fluxo="historico" className="co-p2-fone">
+                      <Telefone arte={arte} nome="historico" alt={INI.altTela1} sizes={`${LARGA} 360px, 64vw`} className="co-p2-fone" />
+                    </TelefoneDemo>
                     <div className="co-placa co-m06">
                       <img src={`${arte}/m06.webp`} width={900} height={1470} alt={INI.altCena2} loading="lazy" decoding="async" />
                       <img className="co-luz" src={`${RAIZ}cenas/inicio/m06-luz-792w.png`} width={792} height={1293} alt="" loading="lazy" decoding="async" />
@@ -106,7 +109,9 @@ export function Inicio() {
                   </div>
                   <div className="co-p3-cena">
                     <Vaga rotulo={INI_REF.slotBerco} className="co-p3-vaga" />
-                    <Telefone arte={arte} nome="hoje-n" alt={INI.altTela2} sizes={`${LARGA} 360px, 78vw`} className="co-p3-fone" />
+                    <TelefoneDemo fluxo="hoje" className="co-p3-fone">
+                      <Telefone arte={arte} nome="hoje-n" alt={INI.altTela2} sizes={`${LARGA} 360px, 78vw`} className="co-p3-fone" />
+                    </TelefoneDemo>
                   </div>
                 </section>
               </div>
@@ -126,7 +131,9 @@ export function Inicio() {
                 </h2>
                 <p className="co-p">{INI.pSo}</p>
               </div>
-              <Telefone arte={arte} nome="familia" alt={INI.altTela3} sizes={`${LARGA} 290px, 64vw`} className="co-so-fone" />
+              <TelefoneDemo fluxo="familia" className="co-so-fone">
+                <Telefone arte={arte} nome="familia" alt={INI.altTela3} sizes={`${LARGA} 290px, 64vw`} className="co-so-fone" />
+              </TelefoneDemo>
               <figure className="co-placa co-m04">
                 <img src={`${arte}/m04.webp`} width={1200} height={870} alt={INI.altCena3} loading="lazy" decoding="async" />
               </figure>
@@ -146,7 +153,9 @@ export function Inicio() {
                   ))}
                 </ul>
               </div>
-              <Telefone arte={arte} nome="notas" alt={INI.altNotas} sizes={`${LARGA} 375px, 78vw`} className="co-prova-fone" />
+              <TelefoneDemo fluxo="notas" className="co-prova-fone">
+                <Telefone arte={arte} nome="notas" alt={INI.altNotas} sizes={`${LARGA} 375px, 78vw`} className="co-prova-fone" />
+              </TelefoneDemo>
             </div>
           </section>
 

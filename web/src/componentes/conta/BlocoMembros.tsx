@@ -4,7 +4,7 @@ import type { DetalheFamilia, Membro } from '../../dados/conta.ts'
 import { Pilha } from '../base/layout/index.ts'
 import type { AcoesDaFamilia } from './acoesFamilia.ts'
 import { formatarData } from './datas.ts'
-import { BOTAO_SECUNDARIO, LINK_ALVO } from './Partes.tsx'
+import { BOTAO_SECUNDARIO, LINK_ALVO } from './partesClasses.ts'
 
 interface Props {
   detalhe: DetalheFamilia

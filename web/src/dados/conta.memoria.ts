@@ -4,7 +4,7 @@ import {
   type ErroDados,
   type Papel,
   type Resultado,
-} from './comum.ts'
+} from './comum.puro.ts'
 import { carregadorDaFonte, fonteDeAvisos, fonteDeExportacao, SEM_ROTINA } from './fontes.ts'
 import { classificarErroConta, erroDaChave, type ChaveErro } from './conta.erros.ts'
 import type { Nota, Registro } from './rotina.tipos.ts'

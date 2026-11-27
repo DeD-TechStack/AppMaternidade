@@ -1,4 +1,4 @@
-import { fusoValido } from '../../dados/comum.ts'
+import { fusoValido } from '../../dados/comum.puro.ts'
 
 // A lista de fusos do controle compartilhado entre Começar, Família e Conta.
 

@@ -1,4 +1,4 @@
-import { classificarErro, ehErroDados, lerOrigemDoErro, type ClasseErro, type ErroDados } from './comum.ts'
+import { classificarErro, ehErroDados, lerOrigemDoErro, type ClasseErro, type ErroDados } from './comum.puro.ts'
 
 // O catálogo da rotina (Anexo B): liga cada erro do banco a uma chave e a uma classe. O texto de cada
 // chave mora em `conteudo/rotina.ts`. A rotina aplica primeiro as linhas próprias e depois o
