@@ -129,6 +129,8 @@ export interface PaginaDeTexto {
   acao?: AcaoPrincipal
   /** A página mostra o bloco de e-mail de contato na abertura, no lugar do botão de ação. */
   blocoDeEmail?: true
+  abertura?: 'cena'
+  disposicao?: 'faixas'
   /** O parágrafo de abertura, antes das seções. */
   apresentacao?: string
   secoes: readonly SecaoDeLeitura[]
@@ -442,6 +444,7 @@ const CONTATO: PaginaDeTexto = {
   apoio: TEXTO_APOIO_CONTATO,
   // O e-mail vem num bloco próprio na abertura (cartão com o rótulo, o endereço e o botão `mailto:`).
   blocoDeEmail: true,
+  abertura: 'cena',
   secoes: [
     {
       secao: secao('Em uma urgência'),
@@ -465,6 +468,8 @@ const CONTATO: PaginaDeTexto = {
 
 const SOBRE: PaginaDeTexto = {
   nome: 'Sobre',
+  abertura: 'cena',
+  disposicao: 'faixas',
   subtitulo: 'Quem faz e para quem.',
   ilustracao: 'tummy-time',
   apoio: 'Feito para o dia a dia do cuidado.',

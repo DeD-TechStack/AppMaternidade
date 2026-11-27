@@ -89,8 +89,7 @@ describe('LEGAL-D54a', () => {
     expect(() => conferirSemTextoAntigo(`texto ${ANTIGO_IDADE}`)).toThrow()
   })
 
-  // T2 (REP-T2): a frase de apoio saiu da abertura das seis páginas; o campo `apoio` segue no conteúdo, sem aparecer.
-  it('LEGA-I-02 Contato: o endereço fictício aparece uma vez como texto, o botão leva ao mesmo endereço e a frase de apoio não é mostrada (T2)', () => {
+  it('LEGA-I-02 Contato: mostra o endereço fictício uma vez e explica por que a ação está desativada', () => {
     expect(EMAIL_CONTATO).toBe(ENDERECO)
     const { container } = renderizarRota('/contato')
     const principal = container.querySelector('main')!
@@ -101,12 +100,18 @@ describe('LEGAL-D54a', () => {
     conferirEndereco(enderecos[0].textContent ?? '')
     expect(ocorrencias(texto, ENDERECO)).toBe(1)
 
-    const botao = principal.querySelector<HTMLAnchorElement>('a[href^="mailto:"]')!
-    expect(botao.getAttribute('href')).toBe(`mailto:${ENDERECO}`)
-    conferirEndereco((botao.getAttribute('href') ?? '').replace('mailto:', ''))
+    expect(principal.querySelector('a[href^="mailto:" i]')).toBeNull()
+    const botao = screen.getByRole('button', { name: 'Escrever para nós', description: A7 })
+    expect(principal.contains(botao)).toBe(true)
+    expect(botao.getAttribute('aria-disabled')).toBe('true')
 
     expect(TEXTO_APOIO_CONTATO).toBe(A7)
-    expect(ocorrencias(texto, A7)).toBe(0)
+    expect(ocorrencias(texto, A7)).toBe(1)
+    const aviso = screen.getByText(A7)
+    expect(aviso.closest('[hidden], [aria-hidden="true"], .sr-only')).toBeNull()
+    expect(getComputedStyle(aviso).display).not.toBe('none')
+    expect(getComputedStyle(aviso).visibility).toBe('visible')
+    expect(botao.getAttribute('aria-describedby')?.split(/\s+/)).toContain(aviso.id)
   })
 
   it('LEGA-I-02 controle negativo: o auxiliar recusa um endereço de outro domínio', () => {
