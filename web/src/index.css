@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './styles/tokens.css';
 @import './styles/tema.css';
+@import './styles/rotina-conta-tokens.css';
 @import '@fontsource/fraunces/latin-600.css';
 @import '@fontsource/fraunces/latin-800.css';
 @import '@fontsource/fraunces/latin-400-italic.css';

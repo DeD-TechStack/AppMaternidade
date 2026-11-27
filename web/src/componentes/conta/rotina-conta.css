@@ -1,0 +1,305 @@
+/* Tokens adicionais e controles das telas de acesso e rotina. */
+@layer components {
+  .rotina-conta {
+    --cm-margem: clamp(20px, 3.619vw + 5.886px, 64px);
+    --cm-recuo-painel: clamp(12px, 1.905vw + 4.571px, 32px);
+    --cm-respiro-painel: clamp(24px, 3.81vw + 9.143px, 64px);
+    --cm-entre-secoes: clamp(64px, 6.095vw + 40.229px, 128px);
+    --cm-reserva-seta: 48px;
+    --cm-reserva-olho: 56px;
+    --cor-primario-fundo: var(--color-cacau);
+    --cor-primario-texto: var(--color-papel);
+    --cor-link: var(--color-oliva-tinta);
+    --cor-fio-suave: color-mix(in srgb, var(--color-cacau) 20%, transparent);
+    --cor-cartao: var(--color-branco);
+    --cor-secundario: var(--color-texto-2);
+    --cor-desativado-fundo: var(--color-areia);
+    --cor-desativado-texto: var(--color-oliva-tinta);
+    --alvo-toque: 44px;
+    --cm-cabecalho: 0px;
+    --fonte-titulo: var(--fonte-exibicao);
+  }
+  :where(.rotina-conta) .cm-area {
+    width: min(100% - 2 * var(--cm-margem), 1312px);
+    margin-inline: auto;
+  }
+  :where(.rotina-conta) .cm-h1,
+:where(.rotina-conta) .cm-h2,
+:where(.rotina-conta) .cm-h3,
+:where(.rotina-conta) .cm-h4 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-weight: var(--peso-titulo);
+    text-wrap: balance;
+  }
+  :where(.rotina-conta) .cm-h1,
+:where(.rotina-conta) .cm-h2,
+:where(.rotina-conta) .cm-h3,
+:where(.rotina-conta) .cm-h4 {
+    overflow-wrap: anywhere;
+  }
+  :where(.rotina-conta) .cm-h1 {
+    font-size: var(--texto-titulo-1-tamanho);
+    line-height: var(--texto-titulo-1-entrelinha);
+    letter-spacing: -0.02em;
+  }
+
+  :where(.rotina-conta) .cm-h2 {
+    font-size: var(--texto-titulo-1-tamanho);
+    line-height: var(--texto-titulo-1-entrelinha);
+    letter-spacing: -0.015em;
+  }
+
+  :where(.rotina-conta) .cm-h3 {
+    font-size: var(--texto-titulo-3-tamanho);
+    line-height: var(--texto-titulo-3-entrelinha);
+    letter-spacing: -0.01em;
+  }
+
+  :where(.rotina-conta) .cm-h4 {
+    font-size: var(--texto-titulo-4-tamanho);
+    line-height: var(--texto-titulo-4-entrelinha);
+  }
+  :where(.rotina-conta) .cm-segunda-linha {
+    display: block;
+  }
+
+  :where(.rotina-conta) .cm-corpo {
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-corpo-tamanho);
+    line-height: var(--texto-corpo-entrelinha);
+    text-wrap: pretty;
+  }
+  :where(.rotina-conta) .cm-lide {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-abertura-tamanho);
+    line-height: var(--texto-abertura-entrelinha);
+    text-wrap: pretty;
+  }
+
+  :where(.rotina-conta) .cm-pequeno {
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-pequeno-tamanho);
+    line-height: var(--texto-pequeno-entrelinha);
+  }
+  :where(.rotina-conta) .cm-rotulo {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-sobretitulo-tamanho);
+    line-height: var(--texto-sobretitulo-entrelinha);
+    font-weight: 500;
+  }
+
+  :where(.rotina-conta) .cm-texto-2 {
+    color: var(--cor-texto-2);
+  }
+
+  :where(.rotina-conta) .cm-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(.rotina-conta) .cm-medida {
+    max-width: 38rem;
+  }
+  :where(.rotina-conta) .cm-botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 56px;
+    padding: 0 28px;
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-pilula);
+    background-color: transparent;
+    color: inherit;
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-corpo-tamanho);
+    font-weight: 500;
+    line-height: var(--texto-corpo-entrelinha);
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    /* Só a escala do toque anima; a troca de cor do hover é instantânea (DESIGN.md 5). */
+    transition-property: scale;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+
+  :where(.rotina-conta) .cm-botao:active:not([aria-disabled='true']) {
+    scale: 0.96;
+  }
+
+  :where(.rotina-conta) .cm-botao[data-tamanho='app'] {
+    min-height: 48px;
+    padding: 0 22px;
+  }
+
+  :where(.rotina-conta) .cm-botao:focus-visible,
+:where(.rotina-conta) .cm-botao[data-forcar='foco'] {
+    outline: 2px solid var(--cor-foco);
+    outline-offset: 3px;
+  }
+  :where(.rotina-conta) .cm-botao-primario {
+    border-color: var(--cor-primario-fundo);
+    background-color: var(--cor-primario-fundo);
+    color: var(--cor-primario-texto);
+  }
+
+  :where(.rotina-conta) .cm-botao-primario:hover,
+:where(.rotina-conta) .cm-botao-primario[data-forcar='hover'] {
+    background-color: var(--cor-primario-texto);
+    color: var(--cor-primario-fundo);
+  }
+  :where(.rotina-conta) .cm-botao-mel {
+    border-color: var(--color-mel);
+    background-color: var(--color-mel);
+    color: var(--color-cacau);
+  }
+
+  :where(.rotina-conta) .cm-botao-mel:hover,
+:where(.rotina-conta) .cm-botao-mel[data-forcar='hover'] {
+    background-color: var(--color-cacau);
+    color: var(--color-mel);
+  }
+  :where(.rotina-conta) .cm-botao-contorno {
+    border-color: currentColor;
+  }
+
+  :where(.rotina-conta) .cm-botao-contorno:hover,
+:where(.rotina-conta) .cm-botao-contorno[data-forcar='hover'] {
+    border-color: var(--cor-texto);
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+  }
+
+  :where(.rotina-conta) .cm-botao-contorno[aria-pressed='true'] {
+    border-color: var(--cor-texto);
+    background-color: var(--cor-texto);
+    color: var(--cor-fundo);
+  }
+  :where(.rotina-conta) .cm-botao-texto {
+    min-height: 44px;
+    margin-inline: -4px;
+    padding: 0 4px;
+    border: 0;
+    border-radius: 6px;
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 6px;
+  }
+
+  :where(.rotina-conta) .cm-botao-texto:hover,
+:where(.rotina-conta) .cm-botao-texto[data-forcar='hover'] {
+    text-decoration-color: currentColor;
+  }
+  :where(.rotina-conta) .cm-botao[aria-disabled='true'],
+:where(.rotina-conta) .cm-botao[aria-disabled='true']:hover {
+    border-color: var(--cor-desativado-fundo);
+    background-color: var(--cor-desativado-fundo);
+    color: var(--cor-desativado-texto);
+    text-decoration-color: transparent;
+    cursor: not-allowed;
+  }
+
+  :where(.rotina-conta) .cm-botao-texto[aria-disabled='true'],
+:where(.rotina-conta) .cm-botao-texto[aria-disabled='true']:hover {
+    background-color: transparent;
+  }
+
+  :where(.rotina-conta) .cm-botao-icone {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+  :where(.rotina-conta) .cm-campo {
+    display: grid;
+    gap: 8px;
+    max-width: 28rem;
+  }
+
+  :where(.rotina-conta) .cm-campo-rotulo {
+    font-weight: 500;
+  }
+
+  :where(.rotina-conta) .cm-campo-controle {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  :where(.rotina-conta) .cm-campo-entrada {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 56px;
+    padding: 0 18px;
+    border: 1.5px solid var(--cor-texto-2);
+    border-radius: var(--radius-campo);
+    background-color: var(--cor-cartao);
+    color: var(--cor-texto);
+    font-size: var(--texto-corpo-tamanho);
+    line-height: var(--texto-corpo-entrelinha);
+    appearance: none;
+  }
+
+  :where(.rotina-conta) .cm-campo-entrada:hover {
+    border-color: var(--cor-texto);
+  }
+
+  :where(.rotina-conta) .cm-campo-entrada:focus-visible {
+    border-color: var(--cor-texto);
+    outline-offset: 2px;
+  }
+
+  :where(.rotina-conta) .cm-campo-entrada[aria-invalid='true'] {
+    border-width: 2px;
+    border-color: var(--cor-texto);
+  }
+  :where(.rotina-conta) .cm-campo-controle[data-select] .cm-campo-entrada {
+    padding-right: var(--cm-reserva-seta);
+    cursor: pointer;
+  }
+
+  :where(.rotina-conta) .cm-campo-seta {
+    position: absolute;
+    right: 16px;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+  }
+
+  :where(.rotina-conta) .cm-campo-olho {
+    position: absolute;
+    right: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+    color: inherit;
+  }
+
+  :where(.rotina-conta) .cm-campo-controle[data-senha] .cm-campo-entrada {
+    padding-right: var(--cm-reserva-olho);
+  }
+
+  :where(.rotina-conta) .cm-campo-mensagem {
+    margin: 0;
+  }
+
+  :where(.rotina-conta) .cm-campo-erro {
+    font-weight: 500;
+  }
+
+  :root[data-tema='madrugada'] .rotina-conta {
+    --cor-primario-fundo: var(--color-mel);
+    --cor-primario-texto: var(--color-cacau);
+  }
+}
