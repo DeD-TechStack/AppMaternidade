@@ -154,7 +154,7 @@
 .cf-depois-chao {
   position: relative;
   z-index: 1;
-  padding: var(--espaco-bloco) var(--margem) var(--espaco-grupo);
+  padding: var(--espaco-secao) var(--margem) var(--espaco-grupo);
   background-color: var(--chao-noite);
   color: var(--tinta-noite);
 }
@@ -373,7 +373,7 @@
   /* 3: 18:00 — M06 à esquerda no chão de noite, texto à direita */
   .cf-depois-dentro {
     display: block;
-    padding-top: var(--espaco-secao);
+    padding-top: var(--espaco-bloco);
   }
 
   .cf-depois-grade {
@@ -489,6 +489,27 @@
 }
 
 /* ---- Movimento (1440, view timeline, sem movimento reduzido): fora disso, tudo parado no estado final ---- */
+/* Sem recorte de conteúdo (R25): a cena de 18:00 e o fecho de dia permanecem visíveis em qualquer rolagem. */
+@keyframes cf-luz-acende {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cf-fantasma-entra {
+  from {
+    transform: translateX(-18px);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
 @media (min-width: 69em) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
     .cf-hist-fone img {
@@ -497,22 +518,16 @@
       animation-range: entry 15% entry 95%;
     }
 
-    .cf-depois-dentro {
-      animation: co-varre-noite linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 50%;
-    }
-
     .cf-m06 .co-luz {
-      animation: co-acende linear both;
+      animation: cf-luz-acende linear both;
       animation-timeline: view();
-      animation-range: entry 35% cover 45%;
+      animation-range: entry 20% cover 45%;
     }
 
-    .cf-fecho-dia {
-      animation: co-varre-dia linear both;
+    .cf-fecho-fantasma {
+      animation: cf-fantasma-entra linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+      animation-range: entry 10% entry 65%;
     }
   }
 }
