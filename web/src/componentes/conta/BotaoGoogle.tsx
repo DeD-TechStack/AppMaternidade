@@ -1,14 +1,6 @@
-import type { ErroDados } from '../../dados/comum.ts'
 import { LOGIN_GOOGLE } from '../../conteudo/conta.ts'
 import { caminhoComVolta, urlDoSite } from './destino.ts'
 import { BOTAO_SECUNDARIO } from './Partes.tsx'
-
-// O botão "Entrar com Google" de /entrar e /criar-conta (OAuth do Supabase, PKCE) e o que a tela precisa
-// saber sobre a ida e a volta: para onde o Google devolve a pessoa e como ler o erro que o Supabase
-// põe na URL quando a volta não deu certo.
-
-/** A chave do erro da volta do Google; a frase é `LOGIN_GOOGLE.erroDoRetorno` (`conteudo/conta.ts`). */
-export const CHAVE_ERRO_GOOGLE = 'login_google'
 
 /**
  * O endereço de retorno do login: a própria tela de entrar, sob a base do site, com o `volta` válido.
@@ -16,23 +8,6 @@ export const CHAVE_ERRO_GOOGLE = 'login_google'
  */
 export function retornoDoGoogle(volta: string | null): string {
   return urlDoSite(caminhoComVolta('entrar', volta))
-}
-
-const PARAMETROS_DE_ERRO = ['error', 'error_code', 'error_description'] as const
-
-const trazErro = (texto: string) => {
-  const parametros = new URLSearchParams(texto.replace(/^[?#]/, ''))
-  return PARAMETROS_DE_ERRO.some((nome) => parametros.has(nome))
-}
-
-/**
- * O erro da volta do Google, se a URL traz um (na busca ou no fragmento): qualquer `error`, `error_code`
- * ou `error_description` conta, inclusive `access_denied`. O texto cru da URL não entra no resultado:
- * a tela mostra só a frase do catálogo.
- */
-export function erroDoRetornoOAuth(busca: string, fragmento: string): ErroDados | null {
-  if (!trazErro(busca) && !trazErro(fragmento)) return null
-  return { classe: 'negocio', chave: CHAVE_ERRO_GOOGLE, codigo: 'oauth_retorno', mensagemOriginal: '' }
 }
 
 // As quatro cores do "G" são as da marca do Google, a única cor que não vem dos tokens (é um logotipo).

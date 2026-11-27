@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { LOGIN_GOOGLE } from '../../conteudo/conta.ts'
-import { BotaoGoogle, erroDoRetornoOAuth, retornoDoGoogle } from './BotaoGoogle.tsx'
+import { BotaoGoogle, retornoDoGoogle } from './BotaoGoogle.tsx'
 
 // O botão "Entrar com Google": peso secundário, largura cheia, rótulo que quebra linha, e travado
-// enquanto o pedido está em andamento. Aqui também: para onde o Google devolve a pessoa e a leitura do
-// erro que o Supabase põe na URL quando a volta não deu certo (o texto cru nunca vai para a tela).
+// enquanto o pedido está em andamento. Aqui também: para onde o Google devolve a pessoa (a leitura do erro
+// da volta e a limpeza do endereço estão em retornoGoogle.test.ts).
 
 const BASE = `${window.location.origin}${import.meta.env.BASE_URL}`
 
@@ -16,36 +16,6 @@ describe('retornoDoGoogle', () => {
 
   it('com volta válida, leva o volta na tela de entrar (que decide o destino do RF-10)', () => {
     expect(retornoDoGoogle('/app/hoje')).toBe(`${BASE}entrar?volta=%2Fapp%2Fhoje`)
-  })
-})
-
-describe('erroDoRetornoOAuth', () => {
-  it('sem parâmetro de erro, não há erro (inclusive na volta com sucesso, com ?code=)', () => {
-    expect(erroDoRetornoOAuth('', '')).toBeNull()
-    expect(erroDoRetornoOAuth('?volta=%2Fapp%2Fhoje', '')).toBeNull()
-    expect(erroDoRetornoOAuth('?code=abc123', '')).toBeNull()
-    expect(erroDoRetornoOAuth('', '#access_token=x')).toBeNull()
-  })
-
-  it('qualquer erro na busca ou no fragmento vira a mesma chave, inclusive access_denied', () => {
-    const casos: Array<[string, string]> = [
-      ['?error=access_denied&error_code=bad_oauth_callback&error_description=User+denied', ''],
-      ['?error=server_error', ''],
-      ['?error_code=unexpected_failure', ''],
-      ['?error_description=algo', ''],
-      ['', '#error=access_denied&error_code=bad_oauth_callback&error_description=Segredo+do+provedor'],
-      ['?volta=%2Fapp%2Fhoje&error=qualquer_coisa', ''],
-    ]
-    for (const [busca, fragmento] of casos) {
-      const erro = erroDoRetornoOAuth(busca, fragmento)
-      expect(erro, `${busca}${fragmento}`).not.toBeNull()
-      expect([erro!.classe, erro!.chave]).toEqual(['negocio', 'login_google'])
-    }
-  })
-
-  it('o erro devolvido não carrega o texto cru que veio na URL', () => {
-    const erro = erroDoRetornoOAuth('?error=access_denied&error_description=Segredo+do+provedor', '')!
-    expect(JSON.stringify(erro)).not.toMatch(/Segredo|provedor|access_denied/)
   })
 })
 

@@ -1,15 +1,16 @@
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router'
 import { AreaDoLoginSocial } from '../../componentes/conta/AreaDoLoginSocial.tsx'
-import { BotaoGoogle, erroDoRetornoOAuth, retornoDoGoogle } from '../../componentes/conta/BotaoGoogle.tsx'
+import { BotaoGoogle, retornoDoGoogle } from '../../componentes/conta/BotaoGoogle.tsx'
 import { CampoSenha, Campo } from '../../componentes/conta/Campos.tsx'
 import { caminhoComVolta, destinoDepoisDeEntrar, voltaValida } from '../../componentes/conta/destino.ts'
 import { useEnvio } from '../../componentes/conta/envio.ts'
 import { useFocoNoResumo } from '../../componentes/conta/foco.ts'
 import { MolduraPublica } from '../../componentes/conta/MolduraPublica.tsx'
 import { BOTAO_PRINCIPAL, Carregando, LINK_ALVO, RegiaoStatus, ResumoErro } from '../../componentes/conta/Partes.tsx'
+import { useRetornoGoogle } from '../../componentes/conta/retornoGoogle.ts'
 import { useDadosConta, useSessao } from '../../componentes/conta/sessao.tsx'
-import { COMUM, ENTRAR, LOGIN_GOOGLE, MANCHETES, TITULOS, textoDaPassagem } from '../../conteudo/conta.ts'
+import { COMUM, ENTRAR, MANCHETES, TITULOS, textoDaPassagem } from '../../conteudo/conta.ts'
 import { modoDados } from '../../dados/comum.ts'
 
 // /entrar (RF-12): e-mail e senha, ou "Entrar com Google" quando há banco. Campo vazio dá erro no
@@ -31,13 +32,9 @@ export function Entrar() {
   const { estado, enviar, tentarDeNovo, enviando } = useEnvio()
   const resumo = useFocoNoResumo(estado.fase === 'erro' ? estado : null)
 
-  // O erro que o Supabase põe na URL ao voltar do Google: a frase do catálogo, nunca o texto cru. Some
-  // quando a pessoa começa um envio, que traz o próprio resultado.
   const comBanco = modoDados() === 'supabase'
-  const erroDoRetornoDaUrl = useMemo(
-    () => (comBanco ? erroDoRetornoOAuth(location.search, location.hash) : null),
-    [comBanco, location.search, location.hash],
-  )
+  const carregando = sessao.estado === 'carregando'
+  const erroDoRetornoDaUrl = useRetornoGoogle(comBanco, carregando)
   const erroDoRetorno = estado.fase === 'ocioso' ? erroDoRetornoDaUrl : null
   const resumoDoRetorno = useFocoNoResumo(erroDoRetorno)
 
@@ -72,8 +69,6 @@ export function Entrar() {
     void enviar({ escrever: () => dados.entrarComGoogle(retornoDoGoogle(volta)), aoSucesso: () => {} })
   }
 
-  const carregando = sessao.estado === 'carregando'
-
   return (
     <MolduraPublica
       titulo={TITULOS.entrar}
@@ -94,9 +89,9 @@ export function Entrar() {
     >
       <RegiaoStatus mensagem={textoDaPassagem(location.state)} />
       {erroDoRetorno ? (
-        <ResumoErro erro={erroDoRetorno} texto={LOGIN_GOOGLE.erroDoRetorno} refResumo={resumoDoRetorno} />
+        <ResumoErro erro={erroDoRetorno} refResumo={resumoDoRetorno} />
       ) : null}
-      <AreaDoLoginSocial>{comBanco ? <BotaoGoogle aoClicar={entrarComGoogle} ocupado={enviando} /> : null}</AreaDoLoginSocial>
+      <AreaDoLoginSocial>{comBanco && !carregando ? <BotaoGoogle aoClicar={entrarComGoogle} ocupado={enviando} /> : null}</AreaDoLoginSocial>
       {carregando ? (
         <Carregando />
       ) : sessao.estado === 'erro' && sessao.erro ? (

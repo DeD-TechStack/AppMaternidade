@@ -434,7 +434,10 @@ export function criarDadosContaSupabase(cliente: SupabaseClient): DadosConta {
 
     entrarComGoogle: (voltarPara) =>
       executar(async () => {
-        const { error } = await auth.signInWithOAuth({ provider: 'google', options: { redirectTo: voltarPara } })
+        const { error } = await auth.signInWithOAuth({
+          provider: 'google',
+          options: { redirectTo: voltarPara, queryParams: { prompt: 'select_account' } },
+        })
         if (error) throw error
         return null
       }),

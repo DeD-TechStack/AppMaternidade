@@ -6,7 +6,8 @@ import { criarDadosConta, type DadosConta, type FamiliaResumo } from '../../dado
 import { SENHA_DEMONSTRACAO } from '../../dados/conta.demonstracao.ts'
 import { erroDaChave } from '../../dados/conta.erros.ts'
 import { criarDadosContaMemoria, simularFalha } from '../../dados/conta.memoria.ts'
-import { PESSOAS, criarFixtureDeTeste } from '../../teste/renderizarComDados.tsx'
+import { criarDadosContaSupabase } from '../../dados/conta.supabase.ts'
+import { PESSOAS, USUARIO_FALSO, criarClienteFalso, criarFixtureDeTeste } from '../../teste/renderizarComDados.tsx'
 import { CHAVE_FAMILIA_ATUAL } from './armazenamento.ts'
 import { ProvedorDadosConta, ProvedorSessao, useDadosConta, useFamiliaAtual, useSessao } from './sessao.tsx'
 
@@ -149,6 +150,49 @@ describe('useDadosConta', () => {
     }
     render(<Solta />)
     expect(screen.getByTestId('igual').textContent).toBe('true')
+  })
+})
+
+describe('useSessao com o adaptador do banco: a sessão que o cliente cria depois (volta do Google, PKCE)', () => {
+  const LINHA_CONTA = { id: USUARIO_FALSO.id, nome_privado: 'Juliana', fuso: 'America/Sao_Paulo', criada_em: '2026-10-01T10:00:00+00:00' }
+
+  function montarComBanco(opcoes: Parameters<typeof criarClienteFalso>[0]) {
+    const falso = criarClienteFalso({ tabelas: { contas: [{ data: LINHA_CONTA, error: null }] }, ...opcoes })
+    const roteador = createMemoryRouter(
+      [{ element: <ProvedorSessao />, children: [{ path: '/sonda', element: <Sonda /> }] }],
+      { initialEntries: ['/sonda'] },
+    )
+    render(
+      <ProvedorDadosConta dados={criarDadosContaSupabase(falso.cliente)}>
+        <RouterProvider router={roteador} />
+      </ProvedorDadosConta>,
+    )
+    return falso
+  }
+
+  it('o cliente já tem a sessão na primeira leitura (o código foi trocado na inicialização): com_sessao', async () => {
+    montarComBanco({})
+    await waitFor(() => expect(sessao()).toBe('com_sessao|juliana@exemplo.invalid|Juliana|-'))
+  })
+
+  it('a sessão criada depois de montar chega pelo evento SIGNED_IN e vira com_sessao', async () => {
+    const falso = montarComBanco({ usuario: null })
+    await waitFor(() => expect(sessao()).toBe('sem_sessao|-|-|-'))
+
+    falso.auth.getSession.mockResolvedValue({ data: { session: { user: USUARIO_FALSO } }, error: null })
+    act(() => falso.emitirAuth('SIGNED_IN', { user: USUARIO_FALSO }))
+
+    await waitFor(() => expect(sessao()).toBe('com_sessao|juliana@exemplo.invalid|Juliana|-'))
+  })
+
+  it('o SIGNED_IN da volta sem conta ainda (conta incompleta) vira com_sessao com conta null, para o passo "Seu nome"', async () => {
+    const falso = montarComBanco({ usuario: null, tabelas: { contas: [{ data: null, error: null }] } })
+    await waitFor(() => expect(sessao()).toBe('sem_sessao|-|-|-'))
+
+    falso.auth.getSession.mockResolvedValue({ data: { session: { user: USUARIO_FALSO } }, error: null })
+    act(() => falso.emitirAuth('SIGNED_IN', { user: USUARIO_FALSO }))
+
+    await waitFor(() => expect(sessao()).toBe('com_sessao|juliana@exemplo.invalid|-|-'))
   })
 })
 

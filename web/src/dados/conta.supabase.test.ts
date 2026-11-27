@@ -119,7 +119,10 @@ describe('entrarComGoogle (OAuth com PKCE)', () => {
     const { dados, auth, from, rpc } = montar()
     expect(valor(await dados.entrarComGoogle(RETORNO))).toBeNull()
     expect(auth.signInWithOAuth).toHaveBeenCalledTimes(1)
-    expect(auth.signInWithOAuth).toHaveBeenCalledWith({ provider: 'google', options: { redirectTo: RETORNO } })
+    expect(auth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: 'google',
+      options: { redirectTo: RETORNO, queryParams: { prompt: 'select_account' } },
+    })
     expect(RETORNO.startsWith(`${window.location.origin}${import.meta.env.BASE_URL}`)).toBe(true)
     expect(from).not.toHaveBeenCalled()
     expect(rpc).not.toHaveBeenCalled()
