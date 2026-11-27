@@ -79,13 +79,20 @@ export function CuidadoCompartilhado() {
           </section>
 
           <section className="cc-faixa cc-parar-faixa" aria-labelledby="cc-parar">
-            <div className="co-texto cc-parar">
-              <h2 id="cc-parar" className="co-h2">
-                {CUIDADO.parar.h2}
-              </h2>
-              <div className="cc-parar-corpo">
-                <p className="co-p">{CUIDADO.parar.p1}</p>
-                <p className="co-p">{CUIDADO.parar.p2}</p>
+            <div className="cc-parar-palco">
+              <div className="co-texto cc-parar">
+                <h2 id="cc-parar" className="co-h2">
+                  {CUIDADO.parar.h2}
+                </h2>
+                <div className="cc-parar-corpo">
+                  <p className="co-p">{CUIDADO.parar.p1}</p>
+                  <p className="co-p">{CUIDADO.parar.p2}</p>
+                </div>
+              </div>
+              <div className="cc-porta-fechada" aria-hidden="true">
+                <span className="cc-porta-folha">
+                  <span className="cc-porta-macaneta" />
+                </span>
               </div>
             </div>
             <span className="cc-parar-chao" aria-hidden="true" />
@@ -93,6 +100,9 @@ export function CuidadoCompartilhado() {
 
           <section className="cc-faixa cc-fecho" aria-labelledby="cc-fecho">
             <div className="cc-porta-luz" aria-hidden="true">
+              <span className="cc-porta-batente">
+                <span className="cc-porta-fechadura" />
+              </span>
               <span className="cc-porta-fresta" />
               <span className="cc-porta-cunha" />
             </div>
