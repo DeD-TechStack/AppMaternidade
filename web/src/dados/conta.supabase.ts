@@ -247,6 +247,15 @@ export function criarDadosContaSupabase(cliente: SupabaseClient): DadosConta {
     return paraUsuario(data.session.user)
   }
 
+  async function conferirRecusaDeLeitura(erro: unknown, status?: number): Promise<never> {
+    // Um JWT recusado pelo PostgREST não prova que a sessão do Auth acabou (a resposta pode
+    // até pertencer ao token anterior). Sem confirmação do Auth, não anuncie saída nem repita a consulta.
+    const classificado = classificarErroConta(erro)
+    if (classificado.classe !== 'sessao_encerrada' && !(status === 401 && classificado.classe === 'desconhecido')) throw erro
+    await meuUsuario() // Ausência ou erro do Auth tem precedência, inclusive se a conferência ficar sem rede.
+    throw { ...classificado, classe: 'tente_de_novo', chave: 'tente_de_novo' }
+  }
+
   async function chamar(nome: string, argumentos?: Record<string, unknown>): Promise<unknown> {
     const { data, error } = await cliente.rpc(nome, argumentos)
     if (error) throw error
@@ -260,8 +269,8 @@ export function criarDadosContaSupabase(cliente: SupabaseClient): DadosConta {
   }
 
   async function buscarConta(id: string, email: string): Promise<Conta | null> {
-    const { data, error } = await cliente.from('contas').select(COLUNAS_CONTA).eq('id', id).maybeSingle()
-    if (error) throw error
+    const { data, error, status } = await cliente.from('contas').select(COLUNAS_CONTA).eq('id', id).maybeSingle()
+    if (error) return conferirRecusaDeLeitura(error, status)
     return data ? paraConta(linhaConta(data), email) : null
   }
 
@@ -270,14 +279,17 @@ export function criarDadosContaSupabase(cliente: SupabaseClient): DadosConta {
    * vínculos de cada família (`familias(..., vinculos(...))`) e uma de `contas` dá os nomes; os membros
    * ficam só nas famílias em que a pessoa é responsável. Nunca lê `bebes` nem `convites`.
    */
-  async function familiasDaPessoa(id: string, comMembros = false): Promise<FamiliaResumo[]> {
+  async function familiasDaPessoa(id: string, comMembros = false, conferirSessao = false): Promise<FamiliaResumo[]> {
     const embutidos = comMembros ? `, vinculos(${COLUNAS_VINCULO})` : ''
-    const { data, error } = await cliente
+    const { data, error, status } = await cliente
       .from('vinculos')
       .select(`id, papel, valido_ate, familias(${COLUNAS_FAMILIA}${embutidos})`)
       .eq('conta_id', id)
       .eq('estado', 'ativo')
-    if (error) throw error
+    if (error) {
+      if (conferirSessao) return conferirRecusaDeLeitura(error, status)
+      throw error
+    }
     const lista: FamiliaResumo[] = []
     const dosMembros: Array<{ resumo: FamiliaResumo; brutos: LinhaVinculo[] }> = []
     for (const linha of ((data ?? []) as unknown[]).map(linhaVinculoComFamilia)) {
@@ -536,7 +548,7 @@ export function criarDadosContaSupabase(cliente: SupabaseClient): DadosConta {
     minhasFamilias: (opcoes) =>
       executar(async () => {
         const usuario = await meuUsuario()
-        return familiasDaPessoa(usuario.id, opcoes?.comMembros === true)
+        return familiasDaPessoa(usuario.id, opcoes?.comMembros === true, true)
       }),
 
     detalheFamilia: (familiaId, escopo = 'completo') =>
