@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+from io import BytesIO
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 RAIZ = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
@@ -169,6 +170,40 @@ def recorte_limpo(im: Image.Image, transparente: Image.Image, alfa0: Image.Image
     return grao(base, desenho, semente=7)
 
 
+def limpar_borda_m01(origem: Image.Image, recorte: Image.Image) -> Image.Image:
+    """Recupera o antisserrilhado do encontro do cone e da cúpula com a parede na placa nativa M01."""
+    fonte = origem.load()
+    pixels = recorte.load()
+
+    def limpar_faixa(faixa: list[tuple[int, int]]) -> None:
+        # Na origem, o vermelho separa a parede escura da luz e da cúpula clara.
+        parede, luz = 53, 210
+        borda = next((i for i, p in enumerate(faixa) if fonte[p][0] >= luz), None)
+        if borda is None:
+            return
+        # No encontro com o berço a faixa de luz termina logo após a borda.
+        fim = max(i for i in range(borda, borda + 3) if fonte[faixa[i]][0] >= luz)
+        interior = faixa[fim]
+        vermelho = fonte[interior][0]
+        cor = pixels[interior][:3]
+        for p in faixa[:fim]:
+            nivel = fonte[p][0]
+            if nivel <= parede:
+                pixels[p] = (*pixels[p][:3], 0)
+            elif nivel < vermelho - 12:
+                alfa = round(255 * (nivel - parede) / (vermelho - parede))
+                pixels[p] = (*cor, alfa)
+            else:
+                pixels[p] = (*pixels[p][:3], 255)
+
+    # Faixas da borda esquerda até a luz tocar o quadro e da diagonal até o berço.
+    for y in range(530):
+        limpar_faixa([(x, y) for x in range(80)])
+    for x in range(88, 895):
+        limpar_faixa([(x, y) for y in range(430)])
+    return recorte
+
+
 def placa(nome, origem, fundos, *, areia_ligada=None, medidas=None, largura=None, manter_areia=False, corte=None,
           sem_anel=False, bolsos=None, mistura=None, ilhas=150, abrir=False):
     """Exporta o recorte de uma placa. `fundos`: tokens de parede/chão que viram transparência.
@@ -214,7 +249,16 @@ def placa(nome, origem, fundos, *, areia_ligada=None, medidas=None, largura=None
         fora = recorte_limpo(im, transparente, alfa0, ilhas=ilhas, abrir=abrir)
         destino = os.path.join(SAIDA, PALETA, f'{nome}.webp')
         os.makedirs(os.path.dirname(destino), exist_ok=True)
-        fora.save(destino, 'WEBP', quality=90, method=5, alpha_quality=100, exact=False)
+        opcoes_webp = dict(quality=90, method=5, alpha_quality=100, exact=False)
+        if nome == 'm01':
+            # Repete a codificação original e preserva os pixels decodificados fora da borda.
+            with BytesIO() as codificado:
+                fora.save(codificado, 'WEBP', **opcoes_webp)
+                with Image.open(codificado) as original:
+                    fora = limpar_borda_m01(im, original.convert('RGBA'))
+            fora.save(destino, 'WEBP', lossless=True, method=5, exact=True)
+        else:
+            fora.save(destino, 'WEBP', **opcoes_webp)
         info['bytes_a'] = os.path.getsize(destino)
         if medidas is not None:
             medidas[nome] = info
