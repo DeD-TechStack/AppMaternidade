@@ -116,6 +116,7 @@ describe('imagemPublica (o ajudante único da base)', () => {
 // vite-imagetools (LIB-IMG) serves generated URLs in the test/dev server as /@imagetools/<hash>, and plain asset imports
 // (the fixed M04 and M05 plates) as /src/assets/...; the build gives both the base.
 const GERADA = /^\/(@imagetools|src\/assets)\//
+const PUBLICA_NA_RAIZ = /^\/(cenas|telas|molduras|ilustracoes|composicao)\//
 
 /** Os endereços de imagem da tela: cada `src`, cada candidato de `srcset` de `<img>` e de `<source>`. */
 
@@ -199,10 +200,21 @@ describe(`as páginas públicas no build do Pages (BASE_URL=${BASE})`, () => {
   })
 
   it('na base padrão "/" o endereço continua o mesmo caminho público (nada mudou fora do Pages)', async () => {
+    vi.stubEnv('BASE_URL', '/')
     const { renderizarRotaPronta } = await import('./renderizarRota.tsx')
     const { container } = await renderizarRotaPronta('/como-funciona')
     const urls = enderecosDeImagem(container)
-    expect(urls.length).toBeGreaterThan(0)
-    expect(urls.every((url) => GERADA.test(url) || /^\/(cenas|telas|molduras|ilustracoes)\//.test(url))).toBe(true)
+    expect(urls).toContain('/composicao/a/m01.webp')
+    expect(urls.filter((url) => !GERADA.test(url) && !PUBLICA_NA_RAIZ.test(url))).toEqual([])
+  })
+
+  it('na base padrão rejeita outro prefixo e endereços externos, mesmo para composicao', () => {
+    const fora = [
+      `${BASE}composicao/a/m01.webp`,
+      '/composicao-errada/a/m01.webp',
+      'https://exemplo.com/composicao/a/m01.webp',
+      '//exemplo.com/composicao/a/m01.webp',
+    ]
+    expect(fora.filter((url) => !GERADA.test(url) && !PUBLICA_NA_RAIZ.test(url))).toEqual(fora)
   })
 })
