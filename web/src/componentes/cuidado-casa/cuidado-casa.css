@@ -20,6 +20,8 @@
   --cc-w12: min(90cqw, 21.875rem);
   --cc-m12-topo: calc(var(--cc-w12) * 1602 / 981 * -0.35);
   --cc-m12-base: calc(var(--cc-w12) * 1602 / 981 * -0.042);
+
+  background-color: var(--noite);
 }
 
 .cc-faixa {
