@@ -114,10 +114,16 @@ describe('/como-funciona: composição "um dia, pela hora"', () => {
 
     expect(hist.querySelectorAll('figure.co-fone')).toHaveLength(1)
     expect(hist.querySelector('p[data-legenda]')!.textContent).toBe(COMO_FUNCIONA.leg2)
+    const fantasma15 = hist.querySelector('.cf-hist-fantasma')!
+    expect(fantasma15.textContent).toBe('15:00')
+    expect(fantasma15.getAttribute('aria-hidden')).toBe('true')
 
     expect(depois.querySelector('.cf-m06 img[src*="/composicao/a/m06.webp"]')).not.toBeNull()
     expect(depois.querySelector('.cf-m06 img.co-luz[alt=""]')).not.toBeNull()
     expect(depois.querySelector('p[data-legenda]')!.textContent).toBe(COMO_FUNCIONA.leg3)
+    const fantasma18 = depois.querySelector('.cf-depois-fantasma')!
+    expect(fantasma18.textContent).toBe('18:00')
+    expect(fantasma18.getAttribute('aria-hidden')).toBe('true')
 
     expect(nota.querySelectorAll('figure.co-fone')).toHaveLength(1)
 
@@ -210,6 +216,7 @@ describe('/como-funciona: imagens, recortes e celulares em CSS', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(/)
     expect(css).toMatch(/@media \(min-width: 69em\) and \(min-aspect-ratio: 1\/1\) and \(prefers-reduced-motion: no-preference\)/)
     expect(css).toMatch(/@supports \(\(animation-timeline: view\(\)\) and \(animation-range: entry\)\)/)
+    expect(css).not.toMatch(/co-varre-noite|co-varre-dia/)
   })
 })
 
