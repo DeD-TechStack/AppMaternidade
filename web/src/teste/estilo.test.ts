@@ -383,6 +383,27 @@ describe('movimento reduzido (DESIGN.md 5)', () => {
     )
   })
 
+  it('a folha compartilhada desliga os pseudoelementos das View Transitions só com movimento reduzido', () => {
+    expect(lerTexto('main.tsx')).toMatch(/import ['"]\.\/index\.css['"]/)
+    const pseudoelementos = [
+      '::view-transition',
+      '::view-transition-group(*)',
+      '::view-transition-image-pair(*)',
+      '::view-transition-old(*)',
+      '::view-transition-new(*)',
+    ]
+    const folha = semComentariosCss(indexCss)
+    const reduzido = /@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)^\}/m
+    const regras = reduzido.exec(folha)?.[1] ?? ''
+    for (const seletor of pseudoelementos) {
+      const regra = [...regras.matchAll(/([^{}]+)\{([^{}]*)\}/g)].find(([, seletores]) =>
+        seletores.split(',').some((parte) => parte.trim() === seletor),
+      )
+      expect(regra?.[2] ?? '', seletor).toMatch(/animation:\s*none\s*!important;/)
+    }
+    expect(folha.replace(reduzido, '')).not.toMatch(/::view-transition[^{}]*\{[^{}]*animation:\s*none/)
+  })
+
   it('o letreiro dos selos dura 60 s e, com movimento reduzido, para e esconde a cópia e o botão', () => {
     const campo = css.find((f) => f.nome === 'styles/campo.css')!.limpo
     expect(campo).toMatch(/\.cm-selos-trilho\s*\{[^}]*animation:\s*cm-letreiro 60s linear infinite/)

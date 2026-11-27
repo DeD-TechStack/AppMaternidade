@@ -268,7 +268,7 @@
 .co-p2-cena {
   --w6: min(76cqw, 28rem);
   --h6: calc(var(--w6) * 1470 / 900);
-  --fone-w: min(64cqw, 21rem);
+  --fone-w: min(64cqw, 21rem, (100svh - var(--cm-cabecalho)) / 2.1);
   position: relative;
   margin-top: 32px;
 }
@@ -598,7 +598,7 @@
 
   .co-p2-fone,
   .co-p3-fone {
-    --fone-w: min(25cqw, 22.5rem, (var(--palco) - var(--chao) - 4.75rem) / 2.1);
+    --fone-w: min(25cqw, 22.5rem, (var(--palco-util, var(--palco)) - var(--chao) - 4.75rem) / 2.1);
     position: absolute;
     top: auto;
     right: var(--margem);
@@ -822,10 +822,11 @@
     }
 
     .co-palco {
+      --palco-util: calc(100svh - var(--cm-cabecalho));
       position: sticky;
       top: var(--cm-cabecalho);
       overflow: clip;
-      height: calc(100svh - var(--cm-cabecalho));
+      height: var(--palco-util);
     }
 
     .co-fita {

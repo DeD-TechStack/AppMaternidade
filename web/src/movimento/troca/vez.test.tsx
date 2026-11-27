@@ -449,13 +449,14 @@ describe('U7 the page at 390 x 844 is the same still DOM: no stacked frame with 
 })
 
 describe('U8 the caption and the lamp are no longer state: both captions are in the page, signed once, and no lamp is remembered', () => {
+  const chavesDasLuzes = ['casa-luz-m05', 'casa-luz-m06', 'casa-luz-a05', 'casa-luz-m11']
+
   it('both captions (16:00 and 17:30) are static paragraphs, no data-troca-lado exists, and nothing is stored for the lamps', async () => {
     await abrir({ largura: 1440 })
     const legendas = [...principal().querySelectorAll('p[data-legenda]')].map((p) => colapsar(p.textContent ?? ''))
     expect(legendas).toEqual([INI.leg1, INI.leg2])
     expect(document.querySelector('[data-troca-lado]')).toBeNull()
-    expect(sessionStorage.getItem('casa-luz-m06')).toBeNull()
-    expect(sessionStorage.getItem('casa-luz-m11')).toBeNull()
+    for (const chave of chavesDasLuzes) expect(sessionStorage.getItem(chave), chave).toBeNull()
   })
 
   it('a scroll and a resize change nothing the page owns: the lamps stay decorative images lit by CSS, and no storage is written', async () => {
@@ -472,8 +473,7 @@ describe('U8 the caption and the lamp are no longer state: both captions are in 
       expect(luz.getAttribute('alt')).toBe('')
       expect(luz.hasAttribute('data-luz-estado')).toBe(false)
     }
-    expect(sessionStorage.getItem('casa-luz-m06')).toBeNull()
-    expect(sessionStorage.getItem('casa-luz-m11')).toBeNull()
+    for (const chave of chavesDasLuzes) expect(sessionStorage.getItem(chave), chave).toBeNull()
   })
 })
 
