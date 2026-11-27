@@ -16,6 +16,12 @@
   overflow: clip;
 }
 
+#cf-historico,
+#cf-comecar {
+  hyphens: auto;
+  overflow-wrap: anywhere;
+}
+
 /* ---- Faixa 1, 03:00: noite, família em pé na linha de chão ---- */
 .cf-heroi {
   --foco-faixa: var(--color-papel);
