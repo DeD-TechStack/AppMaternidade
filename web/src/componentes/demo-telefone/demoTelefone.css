@@ -27,12 +27,50 @@
   }
 }
 
-/* ---- Gatilho sobre a captura estática (antes do clique) ---- */
+/* ---- Gatilho fora da imagem estática (nunca cobre a captura em 390 nem em 1440) ---- */
 .dt-barra-gatilho {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 69em) and (min-aspect-ratio: 1/1) {
+  .co-p2 .dt-barra-gatilho,
+  .co-p3 .dt-barra-gatilho {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    z-index: 4;
+    margin-bottom: 0;
+    transform: translateX(-50%);
+  }
+
+  .co-so .dt-barra-gatilho,
+  .co-prova .dt-barra-gatilho {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    z-index: 4;
+    margin-bottom: 0;
+    transform: translateX(-50%);
+  }
+}
+
+.dt-erro-carga {
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--cor-fio-suave);
+  border-radius: var(--radius-campo);
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+  font-family: var(--font-texto);
+  font-size: var(--texto-pequeno-tamanho);
+  line-height: var(--texto-pequeno-entrelinha);
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .dt-gatilho {
@@ -49,7 +87,13 @@
   font-size: var(--texto-pequeno-tamanho);
   font-weight: 600;
   line-height: var(--texto-pequeno-entrelinha);
+  white-space: nowrap;
   transition: scale 120ms ease-out;
+}
+
+.dt-gatilho[aria-disabled='true'] {
+  cursor: wait;
+  opacity: 0.85;
 }
 
 .dt-gatilho:active {
@@ -96,7 +140,6 @@
   aspect-ratio: 390 / 844;
 }
 
-.dt-carregando,
 .dt-tela {
   position: absolute;
   inset: 0;
@@ -120,13 +163,11 @@
   --cor-primario-texto: var(--color-cacau);
 }
 
-.dt-carregando {
-  align-items: center;
-  justify-content: center;
-  padding: var(--espaco-pilha);
-  font-family: var(--font-texto);
-  font-size: var(--texto-pequeno-tamanho);
-  line-height: var(--texto-pequeno-entrelinha);
+.dt-roteador-casca {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
 }
 
 /* ---- Barra superior interna do telefone (Reiniciar, Voltar à imagem) em linha única ---- */
@@ -229,10 +270,6 @@
   max-width: 100%;
   margin-inline: 0;
   padding-inline: 4px;
-}
-
-.dt-tela [data-desenho] {
-  display: none;
 }
 
 .dt-tela [data-andamento] {

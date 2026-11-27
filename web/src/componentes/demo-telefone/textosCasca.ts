@@ -6,6 +6,7 @@ export type FluxoDemoTelefone = 'historico' | 'hoje' | 'familia' | 'notas'
 export const DEMO_CASCA = {
   experimentar: 'Experimentar',
   carregando: 'Abrindo…',
+  erroCarga: 'Não foi possível abrir a prévia.',
   nomes: {
     historico: 'Histórico',
     hoje: 'Hoje à noite',
@@ -13,4 +14,5 @@ export const DEMO_CASCA = {
     notas: 'Notas',
   },
   experimentarFluxo: (fluxo: FluxoDemoTelefone) => `Experimentar ${DEMO_CASCA.nomes[fluxo]}`,
+  abrindoFluxo: (fluxo: FluxoDemoTelefone) => `Abrindo… ${DEMO_CASCA.nomes[fluxo]}`,
 } as const

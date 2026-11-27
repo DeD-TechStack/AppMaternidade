@@ -174,10 +174,18 @@ export function criarMotorDemo(fluxo: FluxoDemoTelefone): MotorDemo {
   conta.sessaoParaTeste(inicial)
 
   const fixtureRotina = montarFixtureRotina(fluxo, relogio)
-  const rotina = criarDadosRotinaMemoria(conta, fixtureRotina, {
+  const rotinaBase = criarDadosRotinaMemoria(conta, fixtureRotina, {
     agora: relogio.agora,
     aparelho: relogio.aparelho,
   })
+  // Avança 1 min determinístico ao salvar cada nova nota, preservando ordem mais-nova-primeiro sem usar relógio real.
+  const rotina: DadosRotina = {
+    ...rotinaBase,
+    gravarNota(entrada) {
+      relogio.avancarMinutos(1)
+      return rotinaBase.gravarNota(entrada)
+    },
+  }
 
   return {
     conta,

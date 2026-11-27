@@ -32,7 +32,7 @@ import { DEMO_TEXTOS } from './textos.ts'
 import type { FluxoDemoTelefone } from './textosCasca.ts'
 
 const formatarSono = (minutos: number) => HOJE.umaHoraEMinutos(Math.floor(minutos / 60), minutos % 60)
-const maisNovaNotaPrimeiro = (a: Nota, b: Nota) => Date.parse(b.criadaEm) - Date.parse(a.criadaEm) || (a.id < b.id ? -1 : 1)
+const maisNovaNotaPrimeiro = (a: Nota, b: Nota) => Date.parse(b.criadaEm) - Date.parse(a.criadaEm) || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0)
 
 function RotaForaDaDemo({ destino }: { destino: string }) {
   return (
@@ -241,6 +241,7 @@ function TelaHistoricoDemo() {
       </div>
 
       <BarraRegistroRapido
+        embutida
         nome={ativo.bebe.nome}
         textoNoLugarDosBotoes={null}
         carregando={false}
@@ -442,6 +443,7 @@ function TelaHojeDemo() {
 
             <CartaoSessao
               ref={cartaoRef}
+              semIlustracao
               className="p-esp-pilha"
               sessao={
                 principal
@@ -490,6 +492,7 @@ function TelaHojeDemo() {
       </div>
 
       <BarraRegistroRapido
+        embutida
         nome={ativo.bebe.nome}
         textoNoLugarDosBotoes={null}
         carregando={false}
@@ -781,6 +784,7 @@ function TelaListaNotasDemo() {
 
 function TelaNovaNotaDemo() {
   const { ativo } = useRotina()
+  const { motor } = useExtraDemo()
   if (!ativo) return null
 
   return (
@@ -792,7 +796,7 @@ function TelaNovaNotaDemo() {
             <span>{NOTAS.voltarParaNotas}</span>
           </Link>
           <p className="font-titulo text-titulo-4 font-semibold">{NOTAS.nova}</p>
-          <FormularioNota modo="nova" ativo={ativo} origem="/app/notas" />
+          <FormularioNota modo="nova" ativo={ativo} origem="/app/notas" agora={motor.relogio.agora} />
         </Pilha>
       </div>
     </div>

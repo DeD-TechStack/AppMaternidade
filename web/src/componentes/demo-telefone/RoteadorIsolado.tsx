@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import {
   NavigationType,
   parsePath,
@@ -44,7 +44,10 @@ function normalizarDestino(to: To, atual: Location, state?: unknown): Location {
  * Qualquer `<Link>` ou `useNavigate()` dentro do telefone navega só neste estado local, nunca mudando
  * `window.location`, `window.history`, `document.title` ou a rolagem da página.
  */
+const HREF_INTERNO_DEMO = '#demo-previa'
+
 export function RoteadorIsolado({ entradaInicial, children }: Props) {
+  const cascaRef = useRef<HTMLDivElement>(null)
   const [estado, setEstado] = useState<{ pilha: Location[]; indice: number; tipo: NavigationType }>(() => {
     const p = parsePath(entradaInicial)
     return {
@@ -54,11 +57,34 @@ export function RoteadorIsolado({ entradaInicial, children }: Props) {
     }
   })
 
+  // Impede que Ctrl/Cmd/Shift-clique ou clique do meio em links da demo disparem abertura nativa fora do telefone.
+  useEffect(() => {
+    const elemento = cascaRef.current
+    if (!elemento) return
+    const bloquearAtivacaoNativa = (evento: MouseEvent) => {
+      const alvo = evento.target instanceof Element ? evento.target.closest('a[href]') : null
+      if (!alvo) return
+      const modificado = evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey
+      const botaoAuxiliar = evento.type === 'auxclick' || evento.button !== 0
+      if (modificado || botaoAuxiliar) {
+        evento.preventDefault()
+        evento.stopPropagation()
+      }
+    }
+    elemento.addEventListener('click', bloquearAtivacaoNativa, true)
+    elemento.addEventListener('auxclick', bloquearAtivacaoNativa, true)
+    return () => {
+      elemento.removeEventListener('click', bloquearAtivacaoNativa, true)
+      elemento.removeEventListener('auxclick', bloquearAtivacaoNativa, true)
+    }
+  }, [])
+
   const location = estado.pilha[estado.indice]
 
   const navigator = useMemo<Navigator>(
     () => ({
-      createHref: (to) => (typeof to === 'string' ? to : `${to.pathname ?? ''}${to.search ?? ''}${to.hash ?? ''}`),
+      // Nunca expõe `/app/...` no atributo `href`: abrir em nova aba ou copiar o link nunca leva à área real.
+      createHref: () => HREF_INTERNO_DEMO,
       push(to, state) {
         setEstado((ant) => {
           const prox = normalizarDestino(to, ant.pilha[ant.indice], state)
@@ -93,7 +119,11 @@ export function RoteadorIsolado({ entradaInicial, children }: Props) {
       <UNSAFE_DataRouterStateContext.Provider value={null}>
         <UNSAFE_RouteContext.Provider value={routeCtx}>
           <UNSAFE_NavigationContext.Provider value={navCtx}>
-            <UNSAFE_LocationContext.Provider value={locCtx}>{children}</UNSAFE_LocationContext.Provider>
+            <UNSAFE_LocationContext.Provider value={locCtx}>
+              <div ref={cascaRef} className="dt-roteador-casca">
+                {children}
+              </div>
+            </UNSAFE_LocationContext.Provider>
           </UNSAFE_NavigationContext.Provider>
         </UNSAFE_RouteContext.Provider>
       </UNSAFE_DataRouterStateContext.Provider>

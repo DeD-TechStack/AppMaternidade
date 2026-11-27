@@ -31,8 +31,9 @@ export default function DemoTelefoneMotor({ fluxo, aoFechar }: Props) {
     if (!elemento) return
     function aoTeclar(evento: KeyboardEvent) {
       if (evento.key !== 'Escape' || evento.defaultPrevented) return
-      // Se um painel interno (fralda/mais da barra rápida) estiver aberto, deixa ele fechar primeiro.
-      if (elemento?.querySelector('[data-painel][data-aberto]')) return
+      // Se um menu local de escolhas (Fralda ou Mais) estiver aberto, deixa a barra fechar esse menu primeiro.
+      // Quando há apenas a confirmação visível (sem [role="group"]), Escape sai normalmente da prévia.
+      if (elemento?.querySelector('[data-painel] [role="group"]')) return
       evento.stopPropagation()
       aoFechar()
     }

@@ -7,7 +7,6 @@ import { useEffect, useState, type RefObject } from 'react'
 
 const CONSULTA_FAIXA_PRESA =
   '(min-width: 69em) and (min-aspect-ratio: 1/1) and (min-height: 40em) and (prefers-reduced-motion: no-preference)'
-const MARGEM_VISIVEL_PX = 8
 
 function faixaPresaAtiva(): boolean {
   if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
@@ -16,7 +15,7 @@ function faixaPresaAtiva(): boolean {
   return window.matchMedia(CONSULTA_FAIXA_PRESA).matches
 }
 
-export function useInertNaFaixa(ref: RefObject<HTMLElement | null>): boolean {
+export function useInertNaFaixa(ref: RefObject<HTMLElement | null>, ativa: boolean): boolean {
   const [foraDaTela, setForaDaTela] = useState(false)
 
   useEffect(() => {
@@ -30,13 +29,20 @@ export function useInertNaFaixa(ref: RefObject<HTMLElement | null>): boolean {
         setForaDaTela(false)
         return
       }
-      const rect = elemento.getBoundingClientRect()
+      const palco = elemento.closest<HTMLElement>('.co-palco')
+      const palcoRect = palco ? palco.getBoundingClientRect() : null
+      const visEsq = Math.max(0, palcoRect && palcoRect.width > 0 ? palcoRect.left : 0)
+      const visDir = Math.min(window.innerWidth, palcoRect && palcoRect.width > 0 ? palcoRect.right : window.innerWidth)
+
+      // Mede o alvo interativo real (tela ativa ou barra do gatilho); qualquer recorte parcial mantém `inert` (WCAG 2.4.11).
+      const alvo = elemento.querySelector<HTMLElement>('.dt-moldura-ativa, .dt-barra-gatilho') ?? elemento
+      const rect = alvo.getBoundingClientRect()
       // Em jsdom ou elemento sem layout (width === 0), nunca prende como fora da tela.
       if (rect.width === 0) {
         setForaDaTela(false)
         return
       }
-      const fora = rect.right <= MARGEM_VISIVEL_PX || rect.left >= window.innerWidth - MARGEM_VISIVEL_PX
+      const fora = rect.left < visEsq || rect.right > visDir
       setForaDaTela(fora)
     }
 
@@ -54,7 +60,7 @@ export function useInertNaFaixa(ref: RefObject<HTMLElement | null>): boolean {
       window.removeEventListener('scroll', agendar)
       window.removeEventListener('resize', agendar)
     }
-  }, [ref])
+  }, [ref, ativa])
 
   return foraDaTela
 }
