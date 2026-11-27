@@ -7,7 +7,7 @@ import { rodarAxe } from '../../teste/axe.ts'
 import { aguardarCarga, renderizarRota } from '../../teste/renderizarRota.tsx'
 import { TelefoneDemo, type FluxoDemoTelefone } from './TelefoneDemo.tsx'
 
-// Testes de comportamento, teclado, `inert` na faixa presa, movimento reduzido e acessibilidade dos 4 fluxos.
+// Testes de comportamento, teclado, `inert` (incluindo recorte parcial), carga/falha, determinismo e acessibilidade.
 
 const MATCHMEDIA_ORIGINAL = window.matchMedia
 const CSS_ORIGINAL = globalThis.CSS
@@ -27,6 +27,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  vi.restoreAllMocks()
   vi.unstubAllGlobals()
   Object.defineProperty(window, 'matchMedia', { configurable: true, writable: true, value: MATCHMEDIA_ORIGINAL })
   Object.defineProperty(globalThis, 'CSS', { configurable: true, writable: true, value: CSS_ORIGINAL })
@@ -45,11 +46,9 @@ describe('fluxos interativos da demo no telefone', () => {
       expect(ul!.querySelectorAll('li').length).toBe(11)
       return ul!
     })
-    // Primeiro item inicial: 17:30 Fralda, Xixi por Ícaro.
     expect(lista.querySelector('li')!.textContent).toContain('17:30')
     expect(lista.querySelector('li')!.textContent).toContain('por Ícaro')
 
-    // Registra uma fralda Cocô pela barra rápida real.
     fireEvent.click(within(painel).getByRole('button', { name: /Registrar fralda de Heloísa/i }))
     fireEvent.click(within(painel).getByRole('button', { name: 'Cocô' }))
 
@@ -61,7 +60,6 @@ describe('fluxos interativos da demo no telefone', () => {
       expect(itens[0].textContent).toContain('por Ícaro')
     })
 
-    // Registra uma mamada também e vê aparecer no topo.
     fireEvent.click(within(painel).getByRole('button', { name: /Iniciar mamada de Heloísa/i }))
     await waitFor(() => {
       const itens = painel.querySelectorAll('[data-dt-lista-historico] li')
@@ -71,13 +69,11 @@ describe('fluxos interativos da demo no telefone', () => {
       expect(itens[0].textContent).toContain('por Ícaro')
     })
 
-    // Desfazer tira o último registro.
     fireEvent.click(within(painel).getByRole('button', { name: 'Desfazer' }))
     await waitFor(() => {
       expect(painel.querySelectorAll('[data-dt-lista-historico] li')).toHaveLength(12)
     })
 
-    // Reiniciar volta exatamente à semente de 11 registros.
     fireEvent.click(within(painel).getByRole('button', { name: /Reiniciar/ }))
     await waitFor(() => {
       expect(painel.querySelectorAll('[data-dt-lista-historico] li')).toHaveLength(11)
@@ -92,7 +88,6 @@ describe('fluxos interativos da demo no telefone', () => {
     expect(painel.getAttribute('data-tema-local')).toBe('madrugada')
     expect(document.documentElement.hasAttribute('data-tema')).toBe(false)
 
-    // Sono inicial das 20:30 (1:12:02) em andamento e total concluído inicial = 6 h 35.
     await within(painel).findByText(/Início às 20:30/)
     const lerSonoTotal = () => {
       const resumo = painel.querySelector('[data-resumo]')!
@@ -102,12 +97,10 @@ describe('fluxos interativos da demo no telefone', () => {
     }
     expect(lerSonoTotal()).toBe('6 h 35')
 
-    // Encerra o sono das 20:30 -> total sobe em 1 h 12 (para 7 h 47) e cartão fica sem sessão.
     fireEvent.click(within(painel).getByRole('button', { name: 'Encerrar' }))
     await within(painel).findByText('Nenhuma sessão em andamento.')
     await waitFor(() => expect(lerSonoTotal()).toBe('7 h 47'))
 
-    // Inicia novo sono pela barra rápida e encerra novamente -> total aumenta mais 15 min (para 8 h 02).
     fireEvent.click(within(painel).getByRole('button', { name: /Iniciar sono de Heloísa/i }))
     await within(painel).findByRole('button', { name: 'Encerrar' })
     fireEvent.click(within(painel).getByRole('button', { name: 'Encerrar' }))
@@ -121,18 +114,15 @@ describe('fluxos interativos da demo no telefone', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Experimentar Cuidado compartilhado' }))
     const painel = await screen.findByRole('group', { name: 'Tela interativa de Cuidado compartilhado' })
 
-    // Começa em Juliana (Responsável): vê registros de Ícaro desde 16:20.
     await waitFor(() => expect(painel.querySelector('[data-dt-papel-ativo]')?.textContent).toMatch(/responsável/i))
     await within(painel).findByText(/Desde o seu último registro, às 16:20/i)
     expect(within(painel).getAllByText(/por Ícaro/i).length).toBeGreaterThanOrEqual(1)
 
-    // Troca para Ícaro (Cuidador): linha muda para 18:05 e "Nada novo".
     fireEvent.click(within(painel).getByRole('button', { name: 'Ícaro' }))
     await waitFor(() => expect(painel.querySelector('[data-dt-papel-ativo]')?.textContent).toMatch(/cuidador/i))
     await within(painel).findByText(/Desde o seu último registro, às 18:05/i)
     await within(painel).findByText(/Nada novo desde o seu último registro\./i)
 
-    // Anota uma fralda como Ícaro e volta para Juliana -> novo registro aparece para Juliana.
     fireEvent.click(within(painel).getByRole('button', { name: /Anotar fralda como Ícaro/i }))
     await within(painel).findByText(/Fralda anotada por Ícaro/i)
     fireEvent.click(within(painel).getByRole('button', { name: 'Juliana' }))
@@ -140,7 +130,10 @@ describe('fluxos interativos da demo no telefone', () => {
     expect(within(painel).getAllByText(/Fralda, Xixi/i).length).toBeGreaterThanOrEqual(2)
   })
 
-  it('fluxo 4 (Notas): abre o formulário real FormularioNota, salva uma nota curta e ela entra no topo da lista', async () => {
+  it('fluxo 4 (Notas): usa o relógio da demo para destaque mesmo com relógio real distante e mantém várias notas em ordem mais-nova-primeiro', async () => {
+    // Simula um aparelho com relógio em 2025 (muito antes da âncora de 18/11/2026).
+    vi.spyOn(Date, 'now').mockReturnValue(Date.parse('2025-01-10T10:00:00Z'))
+
     montarFluxo('notas')
     fireEvent.click(screen.getByRole('button', { name: 'Experimentar Notas' }))
     const painel = await screen.findByRole('group', { name: 'Tela interativa de Notas' })
@@ -148,36 +141,131 @@ describe('fluxos interativos da demo no telefone', () => {
     await within(painel).findByText('Pomada só à noite.')
     await within(painel).findByText('Fraldas P no armário de cima.')
 
+    // Nota 1 com destaque de 12 h: precisa continuar destacada mesmo com Date.now() em 2025.
     fireEvent.click(within(painel).getByRole('button', { name: /Nova nota/i }))
-    const campo = await within(painel).findByRole('textbox')
-    fireEvent.change(campo, { target: { value: 'Pediatra na sexta às 10h.' } })
+    fireEvent.change(await within(painel).findByRole('textbox'), { target: { value: 'Pediatra na sexta às 10h.' } })
+    fireEvent.change(within(painel).getByRole('combobox', { name: /Destaque/i }), { target: { value: '12h' } })
     fireEvent.click(within(painel).getByRole('button', { name: 'Salvar' }))
 
     await waitFor(() => {
       const itens = painel.querySelectorAll('[data-dt-lista-notas] li')
       expect(itens).toHaveLength(3)
       expect(itens[0].textContent).toContain('Pediatra na sexta às 10h.')
+      // Parágrafo em destaque recebe a classe de destaque (`bg-(--cor-papel-fundo)`).
+      expect(itens[0].querySelector('p')?.className).toContain('bg-(--cor-papel-fundo)')
+    })
+
+    // Nota 2 salva logo em seguida entra estritamente acima da Nota 1 (ordem mais-nova-primeiro determinística).
+    fireEvent.click(within(painel).getByRole('button', { name: /Nova nota/i }))
+    fireEvent.change(await within(painel).findByRole('textbox'), { target: { value: 'Levar caderneta de vacina.' } })
+    fireEvent.click(within(painel).getByRole('button', { name: 'Salvar' }))
+
+    await waitFor(() => {
+      const itens = painel.querySelectorAll('[data-dt-lista-notas] li')
+      expect(itens).toHaveLength(4)
+      expect(itens[0].textContent).toContain('Levar caderneta de vacina.')
+      expect(itens[1].textContent).toContain('Pediatra na sexta às 10h.')
     })
   })
 })
 
-describe('teclado, inert fora da tela, movimento reduzido e acessibilidade', () => {
-  it('entra pelo botão Experimentar, fecha por Escape e devolve o foco ao botão', async () => {
-    montarFluxo('notas')
-    const gatilho = screen.getByRole('button', { name: 'Experimentar Notas' })
-    fireEvent.click(gatilho)
-    const painel = await screen.findByRole('group', { name: 'Tela interativa de Notas' })
+describe('teclado, carga/erro, inert em recorte parcial, movimento reduzido e acessibilidade', () => {
+  it('Escape fecha primeiro o menu local de escolhas e sai da prévia mesmo quando há confirmação visível', async () => {
+    montarFluxo('historico')
+    fireEvent.click(screen.getByRole('button', { name: 'Experimentar Histórico' }))
+    const painel = await screen.findByRole('group', { name: 'Tela interativa do Histórico' })
 
-    // Foco entra no controle de sair; Escape devolve à captura estática e foca Experimentar.
-    const sair = within(painel).getByRole('button', { name: /Voltar à imagem/i })
-    expect(document.activeElement).toBe(sair)
+    // Abre menu local de escolhas da fralda -> 1º Escape fecha só o menu e mantém a prévia aberta.
+    const botaoFralda = await within(painel).findByRole('button', { name: /Registrar fralda de Heloísa/i })
+    fireEvent.click(botaoFralda)
+    expect(within(painel).getByRole('button', { name: 'Cocô' })).toBeTruthy()
+    fireEvent.keyDown(painel, { key: 'Escape' })
+    expect(screen.getByRole('group', { name: 'Tela interativa do Histórico' })).toBeTruthy()
+    await waitFor(() => expect(within(painel).queryByRole('button', { name: 'Cocô' })).toBeNull())
+
+    // Grava fralda para deixar apenas a confirmação aberta (sem menu de escolhas) -> Escape sai e devolve o foco.
+    fireEvent.click(botaoFralda)
+    fireEvent.click(within(painel).getByRole('button', { name: 'Cocô' }))
+    await within(painel).findByText(/Fralda registrada: Cocô/i)
 
     fireEvent.keyDown(painel, { key: 'Escape' })
-    const gatilhoDeVolta = await screen.findByRole('button', { name: 'Experimentar Notas' })
+    const gatilhoDeVolta = await screen.findByRole('button', { name: 'Experimentar Histórico' })
     expect(document.activeElement).toBe(gatilhoDeVolta)
   })
 
-  it('na faixa presa em 1440 (.co-fita), telefone fora da viewport horizontal fica inert e volta ao ficar visível', async () => {
+  it('preserva a captura estática e o alt durante o carregamento pendente e se recupera localmente se o import rejeitar', async () => {
+    let resolver!: (mod: { default: typeof import('./DemoTelefoneMotor.tsx').default }) => void
+    const promessaPendente = new Promise<{ default: typeof import('./DemoTelefoneMotor.tsx').default }>((res) => {
+      resolver = res
+    })
+
+    const roteador = createMemoryRouter(
+      [
+        {
+          path: '/',
+          element: (
+            <TelefoneDemo fluxo="historico" carregarMotor={() => promessaPendente}>
+              <figure className="co-fone">
+                <img src="/composicao/a/historico-780w.webp" alt="Captura estática do Histórico" />
+              </figure>
+            </TelefoneDemo>
+          ),
+        },
+      ],
+      { initialEntries: ['/'] },
+    )
+    render(<RouterProvider router={roteador} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Experimentar Histórico' }))
+    // Enquanto o import está pendente, a imagem original e seu alt continuam na tela.
+    expect(screen.getByAltText('Captura estática do Histórico')).toBeTruthy()
+    const botaoCarregando = screen.getByRole('button', { name: 'Abrindo… Histórico' })
+    expect(botaoCarregando.getAttribute('aria-busy')).toBe('true')
+
+    const moduloReal = await import('./DemoTelefoneMotor.tsx')
+    await act(async () => {
+      resolver(moduloReal)
+      await promessaPendente
+    })
+    await screen.findByRole('group', { name: 'Tela interativa do Histórico' })
+  })
+
+  it('se o import do motor rejeitar, mantém a imagem original, exibe aviso calmo local e permite tentar de novo', async () => {
+    let tentativas = 0
+    const carregador = () => {
+      tentativas += 1
+      if (tentativas === 1) return Promise.reject(new Error('falha simulada'))
+      return import('./DemoTelefoneMotor.tsx')
+    }
+
+    const roteador = createMemoryRouter(
+      [
+        {
+          path: '/',
+          element: (
+            <TelefoneDemo fluxo="notas" carregarMotor={carregador}>
+              <figure className="co-fone">
+                <img src="/composicao/a/notas-780w.webp" alt="Captura estática de Notas" />
+              </figure>
+            </TelefoneDemo>
+          ),
+        },
+      ],
+      { initialEntries: ['/'] },
+    )
+    render(<RouterProvider router={roteador} />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Experimentar Notas' }))
+    await screen.findByRole('status')
+    expect(screen.getByText('Não foi possível abrir a prévia.')).toBeTruthy()
+    expect(screen.getByAltText('Captura estática de Notas')).toBeTruthy()
+
+    // Segunda tentativa recupera normalmente sem recarregar a página.
+    fireEvent.click(screen.getByRole('button', { name: 'Experimentar Notas' }))
+    await screen.findByRole('group', { name: 'Tela interativa de Notas' })
+  })
+
+  it('na faixa presa em 1440 (.co-palco > .co-fita), mantém inert enquanto o alvo está fora ou parcialmente recortado à esquerda/direita', async () => {
     Object.defineProperty(globalThis, 'CSS', {
       configurable: true,
       writable: true,
@@ -199,31 +287,64 @@ describe('teclado, inert fora da tela, movimento reduzido e acessibilidade', () 
       }),
     })
 
-    let esquerda = 1520
+    let alvoEsq = 1520
     const { container } = render(
-      <div className="co-fita">
-        <TelefoneDemo fluxo="historico" className="co-p2-fone" />
+      <div className="co-palco">
+        <div className="co-fita">
+          <TelefoneDemo fluxo="historico" className="co-p2-fone" />
+        </div>
       </div>,
     )
-    const envoltoria = container.querySelector<HTMLElement>('.dt-envoltoria')!
-    vi.spyOn(envoltoria, 'getBoundingClientRect').mockImplementation(
-      () => ({ left: esquerda, right: esquerda + 300, top: 100, bottom: 700, width: 300, height: 600, x: esquerda, y: 100, toJSON: () => ({}) }),
-    )
-
-    // Fora da tela à direita -> inert ligado.
-    await act(async () => {
-      window.dispatchEvent(new Event('resize'))
-      await new Promise((r) => setTimeout(r, 30))
+    const palco = container.querySelector<HTMLElement>('.co-palco')!
+    const barraGatilho = container.querySelector<HTMLElement>('.dt-barra-gatilho')!
+    vi.spyOn(palco, 'getBoundingClientRect').mockReturnValue({
+      left: 0,
+      right: 1440,
+      top: 0,
+      bottom: 812,
+      width: 1440,
+      height: 812,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
     })
-    expect(container.querySelector('.dt-barra-gatilho')?.hasAttribute('inert')).toBe(true)
+    vi.spyOn(barraGatilho, 'getBoundingClientRect').mockImplementation(() => ({
+      left: alvoEsq,
+      right: alvoEsq + 140,
+      top: 720,
+      bottom: 764,
+      width: 140,
+      height: 44,
+      x: alvoEsq,
+      y: 720,
+      toJSON: () => ({}),
+    }))
 
-    // Rola para dentro da tela -> inert removido.
-    esquerda = 1040
-    await act(async () => {
-      window.dispatchEvent(new Event('scroll'))
-      await new Promise((r) => setTimeout(r, 30))
-    })
-    expect(container.querySelector('.dt-barra-gatilho')?.hasAttribute('inert')).toBe(false)
+    const disparar = async () => {
+      await act(async () => {
+        window.dispatchEvent(new Event('scroll'))
+        await new Promise((r) => setTimeout(r, 30))
+      })
+    }
+
+    // 1. Totalmente fora à direita -> inert = true.
+    await disparar()
+    expect(barraGatilho.hasAttribute('inert')).toBe(true)
+
+    // 2. Parcialmente entrando pela direita (1380..1520 > 1440) -> inert = true!
+    alvoEsq = 1380
+    await disparar()
+    expect(barraGatilho.hasAttribute('inert')).toBe(true)
+
+    // 3. Inteiramente visível dentro do palco (1120..1260) -> inert = false!
+    alvoEsq = 1120
+    await disparar()
+    expect(barraGatilho.hasAttribute('inert')).toBe(false)
+
+    // 4. Parcialmente saindo pela esquerda (-20..120 < 0) -> inert = true!
+    alvoEsq = -20
+    await disparar()
+    expect(barraGatilho.hasAttribute('inert')).toBe(true)
   })
 
   it('dentro da Início, abrir uma demo não cria segundo <main> nem segundo <h1> e passa no axe-core', async () => {
