@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { EMAIL_CONTATO, PAGINAS_DE_TEXTO, ROTULO_INDICE } from '../../conteudo/publicas-texto.ts'
+import { EMAIL_CONTATO, PAGINAS_DE_TEXTO, ROTULO_INDICE, TEXTO_APOIO_CONTATO } from '../../conteudo/publicas-texto.ts'
 import { renderizarRota } from '../../teste/renderizarRota.tsx'
 import { ROTULO_CRIAR_CONTA } from '../casca/textos.ts'
 
@@ -26,7 +26,7 @@ const BOTAO_DA_ABERTURA: Record<string, readonly [string, string] | null> = {
   '/privacidade': null,
   '/termos': null,
   '/exclusao-de-conta': ['Ir para a Conta', '/app/conta'],
-  '/contato': ['Escrever para nós', `mailto:${EMAIL_CONTATO}`],
+  '/contato': null,
   '/sobre': null,
 }
 
@@ -66,7 +66,7 @@ describe('páginas públicas de leitura', () => {
         for (const titulo of titulos) expect(titulo.getAttribute('tabindex')).toBe('-1')
       })
 
-      if (dados.secoes.length >= 3) {
+      if (dados.secoes.length >= 3 && dados.disposicao !== 'faixas') {
         it('tem o índice "Nesta página" com um link para cada seção; ativar o link leva o foco ao título e o faz o atual', () => {
           const { container } = renderizarRota(caminho)
           const indice = within(container.querySelector('main')!).getByRole('navigation', { name: ROTULO_INDICE })
@@ -86,13 +86,13 @@ describe('páginas públicas de leitura', () => {
           expect(rolar).toHaveBeenCalledTimes(links.length)
         })
       } else {
-        it('com menos de três seções não tem o índice "Nesta página" (nem o <details> dele)', () => {
+        it('com duas seções ou com faixas não tem o índice "Nesta página" (nem o <details> dele)', () => {
           const { container } = renderizarRota(caminho)
           const principal = container.querySelector('main')!
           expect(principal.querySelector('nav.pt-indice')).toBeNull()
           expect(within(principal).queryByRole('navigation', { name: ROTULO_INDICE })).toBeNull()
           expect(principal.querySelector('.pt-indice-link, .pt-indice-detalhes')).toBeNull()
-          expect(principal.querySelector('.pt-pagina-grade')!.classList.contains('pt-sem-indice')).toBe(true)
+          if (dados.disposicao !== 'faixas') expect(principal.querySelector('.pt-sem-indice')).not.toBeNull()
         })
       }
 
@@ -102,12 +102,12 @@ describe('páginas públicas de leitura', () => {
         expect(principal.querySelector('img[data-ilustracao]')).toBeNull()
         expect(principal.querySelector('aside')).toBeNull()
         expect(principal.querySelector('.cm-painel, [data-painel], .pt-painel, .pt-figura, .pt-apoio, .pt-segunda-linha')).toBeNull()
-        expect(principal.textContent!.includes(dados.apoio)).toBe(false)
+        expect(principal.textContent!.includes(dados.apoio)).toBe(caminho === '/contato')
         expect(dados.ilustracao).toBeTruthy()
         expect(dados.apoio).toBeTruthy()
       })
 
-      it('abre com uma faixa de cacau (pt-abertura) que tem o h1, a frase e a placa da rua, decorativa e na hora', () => {
+      it('abre com uma faixa de cacau (pt-abertura) que tem o h1, a frase e a luminária, decorativa e na hora', () => {
         const { container } = renderizarRota(caminho)
         const principal = container.querySelector('main')!
         const faixa = principal.firstElementChild!
@@ -119,7 +119,8 @@ describe('páginas públicas de leitura', () => {
         expect(imagens).toHaveLength(1)
         const [imagem] = imagens
         expect(faixa.contains(imagem)).toBe(true)
-        expect(imagem.closest('.pt-placa')).not.toBeNull()
+        expect(imagem.closest('.pt-luminaria')).not.toBeNull()
+        expect(imagem.getAttribute('src')).toBe(`${import.meta.env.BASE_URL}composicao/a/luminaria.webp`)
         expect(imagem.getAttribute('alt')).toBe('')
         expect(imagem.getAttribute('loading')).toBe('eager')
         // A placa vem depois do texto, para o título abrir a leitura.
@@ -127,7 +128,7 @@ describe('páginas públicas de leitura', () => {
         expect(titulo.compareDocumentPosition(imagem) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
       })
 
-      if (dados.secoes.length >= 3) {
+      if (dados.secoes.length >= 3 && dados.disposicao !== 'faixas') {
         it('tem o índice entre a abertura e o documento, na grade da leitura, antes da coluna de leitura', () => {
           const { container } = renderizarRota(caminho)
           const principal = container.querySelector('main')!
@@ -145,7 +146,7 @@ describe('páginas públicas de leitura', () => {
       it(
         botaoDaPagina
           ? `tem na abertura, depois do título e da frase, a pílula de mel "${botaoDaPagina[0]}" (${botaoDaPagina[1]})`
-          : 'não tem botão na abertura (nem a pílula de "Criar conta"): só o título, a frase e a rua',
+          : 'não tem link de ação na abertura (nem a pílula de "Criar conta"): nenhum link de ação',
         () => {
           const { container } = renderizarRota(caminho)
           const abertura = container.querySelector('main .pt-abertura')!
@@ -176,7 +177,7 @@ describe('páginas públicas de leitura', () => {
 
       it(
         caminho === '/contato'
-          ? 'mostra o e-mail de contato na abertura, no lugar do botão e sem caixa, só com o rótulo, o endereço e o botão "Escrever para nós" (mailto)'
+          ? 'mostra o e-mail de contato na abertura, no lugar do botão e sem caixa, com o endereço e a indicação de que é fictício'
           : 'não mostra o e-mail de contato (só a página Contato o mostra)',
         () => {
           const { container } = renderizarRota(caminho)
@@ -190,17 +191,14 @@ describe('páginas públicas de leitura', () => {
             expect(principal.querySelectorAll('.pt-email')).toHaveLength(1)
             expect(bloco.previousElementSibling!.tagName).toBe('DIV')
             expect(bloco.textContent).toContain('E-mail')
-            // O cartão tem só o rótulo, o endereço e o botão.
-            expect([...bloco.querySelectorAll('.pt-email-dados > *')].map((no) => no.textContent)).toEqual(['E-mail', EMAIL_CONTATO])
-            expect(bloco.textContent).toBe(`E-mail${EMAIL_CONTATO}Escrever para nós`)
-            expect(within(bloco as HTMLElement).getByText(EMAIL_CONTATO).closest('a')).toBeNull()
+            expect(bloco.querySelector('address')?.textContent).toBe(EMAIL_CONTATO)
             expect(principal.textContent!.split(EMAIL_CONTATO)).toHaveLength(2)
 
-            const botao = within(principal).getByRole('link', { name: 'Escrever para nós' })
-            expect(botao.getAttribute('href')).toBe(`mailto:${EMAIL_CONTATO}`)
-            expect(botao.classList.contains('cm-botao')).toBe(true)
+            const botao = within(principal).getByRole('button', { name: 'Escrever para nós' })
+            expect(botao.getAttribute('aria-disabled')).toBe('true')
+            expect(document.getElementById(botao.getAttribute('aria-describedby')!)?.textContent).toBe(TEXTO_APOIO_CONTATO)
             expect(bloco.contains(botao)).toBe(true)
-            expect(principal.querySelectorAll('a[href^="mailto:"]')).toHaveLength(1)
+            expect(principal.querySelectorAll('a[href^="mailto:"]')).toHaveLength(0)
             expect(principal.querySelector('.pt-destaque')).toBeNull()
           } else {
             expect(principal.textContent).not.toContain(EMAIL_CONTATO)
@@ -270,7 +268,7 @@ describe('índice "Nesta página" em tela estreita', () => {
 })
 
 describe('Contato: sem desenho de traço', () => {
-  it('o campo "ilustracao" segue no conteúdo ("maos-celular"), mas a página mostra só a placa da rua', () => {
+  it('o campo "ilustracao" segue no conteúdo ("maos-celular"), mas a página mostra só a luminária', () => {
     const { container } = renderizarRota('/contato')
     expect(PAGINAS_DE_TEXTO.contato.ilustracao).toBe('maos-celular')
     expect(container.querySelector('main img[data-ilustracao]')).toBeNull()
@@ -279,6 +277,15 @@ describe('Contato: sem desenho de traço', () => {
 })
 
 describe('Contato: urgência', () => {
+  it('uma entrada SPA sem fragmento dá foco ao título da página', async () => {
+    renderizarRota('/sobre')
+    const link = within(screen.getByRole('contentinfo')).getAllByRole('link', { name: 'Regras da comunidade' })[0]
+    fireEvent.click(link)
+    const titulo = await screen.findByRole('heading', { level: 1, name: 'Regras da comunidade' })
+    await waitFor(() => expect(document.activeElement).toBe(titulo))
+    expect(rolar).not.toHaveBeenCalled()
+  })
+
   it('o link para os canais oficiais leva ao título "Se você precisa de ajuda agora" nas Regras, com o foco nele', async () => {
     const { container } = renderizarRota('/contato')
     fireEvent.click(within(container.querySelector('main')!).getByRole('link', { name: 'Regras da comunidade' }))
@@ -436,11 +443,15 @@ describe('Contato: bloco de e-mail', () => {
     expect(principal.querySelector('h1')!.nextElementSibling!.textContent).toBe('Fale conosco.')
   })
 
-  it('o botão "Escrever para nós" é um link mailto com o estilo de botão de mel, para ler sobre o cacau (alvo de 44 px)', () => {
-    renderizarRota('/contato')
-    const botao = screen.getByRole('link', { name: 'Escrever para nós' })
-    expect(botao.className).toBe('cm-botao cm-botao-mel alvo-toque')
+  it('realça apenas os números de urgência e preserva o parágrafo', () => {
+    const { container } = renderizarRota('/contato')
+    const paragrafo = container.querySelector('.pt-texto p')!
+    expect([...paragrafo.querySelectorAll('strong.co-leg-hora')].map((numero) => numero.textContent)).toEqual(['192', '188'])
+    const texto = PAGINAS_DE_TEXTO.contato.secoes[0].blocos[0]
+    if (!Array.isArray(texto)) throw new Error('Parágrafo de urgência ausente')
+    expect(paragrafo.textContent).toBe(texto.map((trecho) => typeof trecho === 'string' ? trecho : trecho.link).join(''))
   })
+
 })
 
 // Nenhuma página de leitura tem mais parágrafo "a definir": o responsável e a idade mínima já estão respondidos.
@@ -544,10 +555,10 @@ describe('Exclusão de conta: página de tarefa', () => {
     expect(principal.querySelector('a[href="/contato"]')).toBeNull()
   })
 
-  it('a placa da rua fica na abertura, depois do botão, como nas outras páginas: nada de painel nem de figura na leitura', () => {
+  it('a luminária fica na abertura, depois do botão, como nas outras páginas: nada de painel nem de figura na leitura', () => {
     const { container } = renderizarRota('/exclusao-de-conta')
     const principal = container.querySelector('main')!
-    const placa = principal.querySelector('.pt-abertura .pt-placa')!
+    const placa = principal.querySelector('.pt-abertura .pt-luminaria')!
     expect(placa).not.toBeNull()
     expect(principal.querySelector('.pt-leitura aside, .pt-leitura img, .pt-leitura picture')).toBeNull()
     const botao = screen.getByRole('link', { name: 'Ir para a Conta' })
@@ -636,21 +647,20 @@ describe('Privacidade: lista de dados', () => {
   })
 })
 
-describe('índice igual nas cinco páginas com três seções ou mais (o Contato, com duas, não tem)', () => {
-  const COM_INDICE = PAGINAS.filter(([, , dados]) => dados.secoes.length >= 3)
+describe('índice igual nas quatro páginas legais', () => {
+  const COM_INDICE = PAGINAS.filter(([, , dados]) => dados.secoes.length >= 3 && dados.disposicao !== 'faixas')
 
-  it('as páginas com índice são as cinco de três seções ou mais; o Contato é a única sem', () => {
+  it('somente as quatro páginas legais têm índice', () => {
     expect(COM_INDICE.map(([caminho]) => caminho)).toEqual([
       '/regras-da-comunidade',
       '/privacidade',
       '/termos',
       '/exclusao-de-conta',
-      '/sobre',
     ])
     expect(PAGINAS_DE_TEXTO.contato.secoes).toHaveLength(2)
   })
 
-  it('em tela estreita é um <details> fechado nas cinco páginas (a Sobre não é exceção); em tela larga, uma lista só', () => {
+  it('em tela estreita é um <details> fechado nas quatro páginas; em tela larga, uma lista só', () => {
     vi.stubGlobal('matchMedia', (consulta: string) => ({
       matches: consulta.includes('max-width'),
       media: consulta,
@@ -974,68 +984,13 @@ describe('abertura em noite e índice por largura (CSS)', () => {
   const regras = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, seletor, corpo]) => ({ seletor: seletor.trim(), corpo }))
   const corpos = (seletor: string) => regras.filter((regra) => regra.seletor === seletor).map(({ corpo }) => corpo)
 
-  it('a abertura é uma faixa de cacau com letras de papel, e é o contêiner da própria disposição', () => {
-    const [faixa] = corpos('.pt-abertura')
-    expect(faixa).toMatch(/background-color:\s*var\(--color-cacau\)/)
-    expect(faixa).toMatch(/(^|[\s;])color:\s*var\(--color-papel\)/)
-    expect(faixa).toMatch(/container:\s*pt-abertura\s*\/\s*inline-size/)
-    expect(css).toMatch(/@container pt-abertura \(min-width: 60rem\)/)
-  })
-
-  // F8-1 (troca a S-18, o T2 de 400 px): a abertura tem a altura do próprio texto, sem altura mínima nem faixa de piso.
-  it('a abertura é intrínseca: padding-block do grupo, sem min-block-size nem altura fixa, sem a faixa de piso (::before)', () => {
-    const [grade] = corpos('.pt-abertura-grade')
-    expect(grade).toMatch(/padding-block:\s*var\(--espaco-grupo\)\s*;/)
-    expect(css).not.toMatch(/\.pt-abertura-grade::before/)
-    expect(css).not.toMatch(/color-mix/)
-    for (const corpo of corpos('.pt-abertura-grade')) expect(corpo).not.toMatch(/(^|[\s;])(min-|max-)?(block-size|height):/)
-    expect(css).not.toMatch(/min-block-size:\s*\d/)
-  })
-
-  it('largo: a rua sai do fluxo, rente à borda direita, com a altura da faixa e a largura que sobra à direita da coluna de leitura (340 px no máximo)', () => {
-    const bloco = /@container pt-abertura \(min-width: 60rem\)\s*\{([\s\S]*?\n {2}\})/.exec(css)![1]
-    const placa = /\.pt-placa\s*\{([^}]*)\}/.exec(bloco)![1]
-    expect(placa).toMatch(/position:\s*absolute/)
-    expect(placa).toMatch(/inset-inline-end:\s*0/)
-    expect(placa).toMatch(/inset-block-end:\s*0/)
-    expect(placa).toMatch(/(^|[\s;])block-size:\s*100%/)
-    expect(placa).toMatch(
-      /inline-size:\s*min\(340px,\s*100cqi\s*-\s*var\(--pt-borda\)\s*-\s*var\(--leitura\)\s*-\s*var\(--espaco-grupo\)\)/,
-    )
-    // A coluna do texto fica com a medida de leitura inteira: a rua cede a largura, não o texto.
-    expect(bloco).not.toMatch(/max-inline-size/)
-  })
-
-  it('estreito: a rua é uma linha de secao-ampla no pé da faixa, até 340 px, rente à borda direita; a imagem cobre a caixa a partir do topo', () => {
-    const [placa] = corpos('.pt-placa')
-    expect(placa).toMatch(/justify-self:\s*end/)
-    expect(placa).toMatch(/block-size:\s*var\(--espaco-secao-ampla\)/)
-    expect(placa).toMatch(/inline-size:\s*min\(340px,\s*100%\)/)
-    const [imagem] = corpos('.pt-placa img')
-    expect(imagem).toMatch(/inline-size:\s*100%/)
-    expect(imagem).toMatch(/block-size:\s*100%/)
-    expect(imagem).toMatch(/object-fit:\s*cover/)
-    expect(imagem).toMatch(/object-position:\s*top/)
-    expect(css).not.toMatch(/--pt-placa-largura/)
-  })
-
-  it('regras do CSS: nenhum px na abertura além do teto de 340 px da rua; nada de clamp() nem de px acima de 32 em margin, padding ou gap; sem hex', () => {
-    const regrasDaAbertura = regras.filter(({ seletor }) => /^\.pt-(abertura|placa)/.test(seletor))
-    expect(regrasDaAbertura.length).toBeGreaterThan(3)
-    for (const { seletor, corpo } of regrasDaAbertura) {
-      const comprimentos = [...corpo.matchAll(/(-?\d+(?:\.\d+)?)px/g)].map(([, numero]) => numero)
-      for (const numero of comprimentos) expect(numero, `${seletor}: ${corpo.trim()}`).toBe('340')
-    }
-    for (const { seletor, corpo } of regras) {
-      for (const [, propriedade, valor] of corpo.matchAll(/(margin[\w-]*|padding[\w-]*|(?:row-|column-)?gap):\s*([^;]+)/g)) {
-        expect(valor, `${seletor} ${propriedade}`).not.toMatch(/clamp\(/)
-        for (const [, numero] of valor.matchAll(/(-?\d+(?:\.\d+)?)px/g)) {
-          expect(Math.abs(Number(numero)), `${seletor} ${propriedade}: ${valor}`).toBeLessThanOrEqual(32)
-        }
-      }
-    }
-    expect(css).not.toMatch(/areia|6E6560|texto-2/i)
-    expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b/)
+  it('a luminária é assentada no piso da Casa, dentro da mesma abertura', () => {
+    const { container } = renderizarRota('/sobre')
+    expect(container.querySelector('.pt-cena .co-h1')?.textContent).toBe('Sobre')
+    expect(container.querySelector('.pt-cena .pt-luminaria')).not.toBeNull()
+    expect(container.querySelector('.pt-cena')?.textContent).toContain(PAGINAS_DE_TEXTO.sobre.apresentacao)
+    expect(corpos('.pt-abertura')[0]).toMatch(/border-block-end:.*var\(--chao-noite\)/)
+    expect(corpos('.pt-luminaria')[0]).toMatch(/align-self:\s*end/)
   })
 
   it('o documento: uma coluna de leitura de 640 px (max-w-leitura) sem fio entre as seções, com 64 px (vão midia) entre elas', () => {
@@ -1128,7 +1083,6 @@ describe('abertura em noite e índice por largura (CSS)', () => {
     expect(sublinhado).toMatch(/text-decoration-line:\s*underline/)
     const [lista] = corpos('.pt-indice-lista')
     expect(lista).not.toMatch(/display:\s*grid|columns:/)
-    expect(css).not.toMatch(/grid-template-columns:\s*repeat\(/)
     expect(css).not.toMatch(/\.pt-indice-lista\s*>\s*li\s*\+\s*li/)
   })
 

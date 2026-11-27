@@ -1,109 +1,72 @@
-/* Páginas públicas de leitura longa (Regras, Privacidade, Termos, Exclusão, Contato, Sobre): a placa de rua em noite
-   (F8-1). Só valores dos tokens: cores, raios e as duas famílias vêm de tema.css e tokens.css; espaço e tipo, das
-   variáveis do tema gerado (`--espaco-*`, `--texto-*`). Classes `pt-*`.
-   Ordem da página: a abertura (uma faixa de cacau da altura do próprio texto, um bloco só com o cabeçalho: o título, a
-   frase de abertura e, na parte direita, a faixa de luz da rua), depois o documento sobre papel (uma coluna de 640 px,
-   com o índice à direita quando há lugar: ele gruda na linha de âncora e marca a seção atual). Na abertura nada se move
-   nem gruda; o único movimento é o do marcador do índice (a transformação do traço de 2 px, no tempo de `--mov-fechar`).
-   O espaço vem das primitivas de layout (H-3a): a página é uma pilha de `Secao`; a abertura e a leitura leem o limite
-   de leitura do quadro (borda esquerda única: o `h1`, a frase, o botão, os títulos e os parágrafos). As disposições
-   mudam por consulta de contêiner (a faixa da abertura e o quadro da leitura), não pela janela. */
+/* Páginas públicas de leitura. A abertura usa a escala da Casa e a luminária sobre o piso.
+   Os documentos mantêm a coluna e o índice originais. */
 @layer components {
-  /* Palavra curta colada à seguinte (ver `ligarPalavrasCurtas`): o par fica junto quando cabe na linha (é uma caixa
-     só) e, quando não cabe (320 px, texto a 200%), quebra por dentro em vez de passar da coluna. */
   .pt-junto {
     display: inline-block;
     max-inline-size: 100%;
   }
 
-  /* Uma palavra longa quebra no título em vez de alargar a coluna (texto ampliado, tela estreita). */
-  .pt-abertura h1 {
-    overflow-wrap: anywhere;
-  }
-
-  /* ----- Abertura: uma faixa de cacau, de ponta a ponta, logo abaixo do cabeçalho ----- */
-
-  /* A faixa é o contêiner da própria disposição. O papel das letras e o anel de foco vêm de `data-faixa-fundo`
-     (secoes.css). `--pt-borda`: onde o texto começa (a borda esquerda do quadro). */
   .pt-abertura {
-    --pt-borda: max(var(--quadro-calha), (100% - var(--quadro-largura)) / 2);
+    --pt-borda: max(var(--quadro-calha), (100cqi - var(--quadro-largura)) / 2);
+    --pt-lampada: calc(var(--alvo-toque) * 1.28);
 
     container: pt-abertura / inline-size;
-    overflow-x: clip;
-    background-color: var(--color-cacau);
-    color: var(--color-papel);
+    display: grid;
+    border-block-end: var(--espaco-junto) solid var(--chao-noite);
+    background-color: var(--noite);
+    color: var(--tinta-noite);
   }
 
-  /* A faixa não tem padding próprio (a grade dá o espaço): vence a regra da primeira `Secao` do `<main>`. */
   main > .pt-abertura[data-h~='secao']:first-child:not([data-h-variante='painel']) {
     padding-block: 0;
   }
 
-  /* A faixa tem a altura do próprio texto (nenhuma altura mínima): o espaço do pé e do topo é o do grupo. Estreito: o
-     texto em cima e a rua numa linha só no pé da faixa, rente à borda direita (o recuo do pé devolve o espaço para a rua
-     encostar na borda de baixo). */
   .pt-abertura-grade {
-    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--espaco-grupo);
-    box-sizing: border-box;
+    align-items: center;
+    padding-block-start: var(--espaco-junto);
+  }
+
+  .pt-abertura-quadro[data-h~='quadro'] {
+    grid-area: 1 / 1;
+    inline-size: min(var(--leitura), 100% - 2 * var(--pt-borda) - var(--pt-lampada) - var(--espaco-pilha));
     padding-block: var(--espaco-grupo);
   }
 
-  /* A rua: a imagem preenche a caixa (`cover`, ancorada no topo, onde estão a janela acesa e o poste). Estreito: uma
-     linha de `secao-ampla` de altura, até 340 px de largura (o teto é a largura em que o arquivo de 542 px ainda tem
-     densidade 1,59: nunca ampliada), rente à borda direita. */
-  .pt-placa {
-    position: relative;
+  .pt-abertura h1,
+  .pt-abertura p {
+    overflow-wrap: anywhere;
+  }
+
+  .pt-abertura :is(h1, .cm-botao):focus-visible {
+    outline: 2px solid var(--tinta-noite);
+    outline-offset: var(--espaco-junto);
+  }
+
+  .pt-abertura .cm-botao {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .pt-luminaria {
+    grid-area: 1 / 1;
+    align-self: end;
     justify-self: end;
-    block-size: var(--espaco-secao-ampla);
-    inline-size: min(340px, 100%);
-    margin-block-end: calc(var(--espaco-grupo) * -1);
+    inset-inline-end: var(--pt-borda);
+    inline-size: var(--pt-lampada);
+    pointer-events: none;
   }
 
-  /* A `<picture>` (AVIF + WebP) não tem caixa: a `<img>` segue como filha da placa. */
-  .pt-placa > picture {
-    display: contents;
-  }
-
-  .pt-placa img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    max-inline-size: none;
-    object-fit: cover;
-    object-position: top;
-  }
-
-  /* Largo: a rua sai do fluxo e fica na parte direita, rente à borda direita e aos dois lados da faixa (a altura é a da
-     faixa). A largura nunca passa por baixo da coluna do texto: o que sobra à direita de borda + leitura + vão. */
-  @container pt-abertura (min-width: 60rem) {
-    .pt-abertura-grade {
-      row-gap: 0;
-    }
-
-    .pt-placa {
-      position: absolute;
-      inset-inline-end: 0;
-      inset-block-end: 0;
-      block-size: 100%;
-      inline-size: min(340px, 100cqi - var(--pt-borda) - var(--leitura) - var(--espaco-grupo));
-      margin-block-end: 0;
-    }
-  }
-
-  /* Cartão de e-mail (Contato): o rótulo, o endereço e o botão, e mais nada, no lugar do botão, em papel sobre o
-     cacau (14,2:1). Sem caixa, fundo nem borda. Texto e botão lado a lado quando cabem; senão, um sobre o outro. */
   .pt-email {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--espaco-pilha) var(--espaco-grupo);
+    display: grid;
+    justify-items: start;
+    gap: var(--espaco-pilha);
+    min-inline-size: 0;
   }
 
   .pt-email-dados {
-    min-width: 0;
+    min-inline-size: 0;
   }
 
   .pt-email-rotulo {
@@ -113,20 +76,85 @@
     font-weight: 600;
   }
 
-  .pt-email-endereco {
-    margin: 2px 0 0;
-    font-family: var(--fonte-texto);
-    font-style: normal;
-    font-size: var(--texto-corpo-tamanho);
-    line-height: var(--texto-corpo-entrelinha);
-    font-weight: 700;
-    overflow-wrap: anywhere;
+  .pt-pilares {
+    background-color: var(--chao-dia);
+  }
+
+  .pt-fecho {
+    display: grid;
+    gap: var(--espaco-bloco);
+  }
+
+  .pt-pilares .pt-titulados {
+    display: grid;
+  }
+
+  @container pt-pagina (min-width: 40rem) {
+    .pt-pilares .pt-titulados {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 66rem) {
+    .pt-cena > .pt-abertura-grade {
+      --pt-lampada: calc(var(--alvo-toque) * 2.2);
+
+      padding-block-start: var(--espaco-midia);
+    }
+  }
+
+  .pt-contato .pt-abertura-quadro[data-h~='quadro'] {
+    inline-size: calc(100% - 2 * var(--pt-borda) - var(--pt-lampada) - var(--espaco-junto));
+    max-inline-size: none;
+  }
+
+  .pt-contato .pt-abertura h1 {
+    max-inline-size: var(--leitura);
+  }
+
+  .pt-email .sb-botao-grupo {
+    flex-wrap: wrap;
+    gap: var(--espaco-junto);
+  }
+
+  .pt-email .cm-texto-2 {
+    color: var(--tinta-noite);
+  }
+
+  @container pt-abertura (width < 40rem) {
+    .pt-contato .pt-abertura-quadro[data-h~='quadro'] {
+      inline-size: calc(100% - 2 * var(--pt-borda));
+    }
+
+    /* Na abertura estreita, a linha do endereço atravessa o quadro acima da luminária. */
+    .pt-contato .pt-email .sb-botao-grupo {
+      box-sizing: border-box;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      min-block-size: calc(var(--pt-lampada) * 645 / 195 - var(--espaco-grupo));
+      padding-inline-end: calc(var(--pt-lampada) + var(--espaco-pilha));
+      align-content: center;
+    }
+  }
+
+  @media (min-width: 69.5rem) {
+    .pt-contato {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      min-block-size: calc(100svh - var(--cm-cabecalho));
+    }
   }
 
   /* ----- Documento: sobre papel, logo abaixo da faixa ----- */
 
   .pt-secao-leitura[data-h~='secao'] {
     padding-block-start: var(--espaco-midia);
+  }
+
+  /* Cabeça e corpo partem da largura disponível e da mesma calha, inclusive com barra de rolagem. */
+  .pt-pagina[data-h~='quadro'],
+  .pt-destinatario[data-h~='quadro'] {
+    inline-size: min(var(--quadro-largura), 100% - 2 * var(--quadro-calha));
   }
 
   /* O quadro da página é o contêiner do índice: ele vai para a direita da coluna quando cabem 640 + vão + 320. */
@@ -142,6 +170,14 @@
   }
 
   @container pt-pagina (min-width: 66rem) {
+    .pt-pilares .pt-titulados {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .pt-fecho {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .pt-pagina-grade {
       grid-template-columns: minmax(0, var(--leitura)) minmax(0, 20rem);
       column-gap: var(--espaco-secao);
@@ -466,5 +502,50 @@
     .pt-tabela td {
       padding: var(--espaco-junto);
     }
+  }
+}
+
+/* A composição fornece os degraus tipográficos. Estes ajustes dizem respeito à disposição da leitura. */
+.pt-cabeca .co-lede {
+  margin-block-start: 0;
+}
+
+.pt-email .pt-email-endereco {
+  --texto-pt-email-tamanho: clamp(calc(var(--texto-corpo-tamanho) * 1.12), 5cqi, var(--texto-co-h2-tamanho));
+  --texto-pt-email-entrelinha: calc(var(--texto-pt-email-tamanho) * 1.15);
+
+  font-size: var(--texto-pt-email-tamanho);
+  font-style: normal;
+  font-weight: 800;
+  line-height: var(--texto-pt-email-entrelinha);
+  overflow-wrap: anywhere;
+}
+
+@container pt-abertura (width < 40rem) {
+  .pt-email .pt-email-endereco {
+    letter-spacing: -0.024em;
+  }
+}
+
+.pt-numero {
+  color: var(--tinta-dia);
+  font-family: var(--font-titulo);
+  white-space: nowrap;
+}
+
+@container pt-pagina (width < 66rem) {
+  .pt-numero {
+    --texto-co-leg-tamanho: calc(var(--texto-corpo-tamanho) * 1.5);
+  }
+}
+
+.pt-destinatario .pt-texto {
+  max-inline-size: calc(100% * 2 / 3);
+  margin-block-start: 0;
+}
+
+@container (width < 66rem) {
+  .pt-destinatario .pt-texto {
+    max-inline-size: var(--leitura);
   }
 }
