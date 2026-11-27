@@ -3,10 +3,10 @@ import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { CHAVE_CONVITE } from '../../componentes/conta/armazenamento.ts'
 import { hojeNoFuso, somarDias } from '../../componentes/conta/datas.ts'
 import { fusoDoAparelho, listaDeFusos } from '../../componentes/conta/fusos.ts'
-import { AVISO_BANCO_DEMONSTRACAO, NOMES_DO_H1, PORTA_ACESSO, TEXTOS_ERRO } from '../../conteudo/conta.ts'
-import { CODIGO_CONVITE_PENDENTE } from '../../dados/conta.demonstracao.ts'
-import { criarDadosContaMemoria, simularFalha } from '../../dados/conta.memoria.ts'
-import { criarFixtureDeTeste, renderizarComDados } from '../../teste/renderizarComDados.tsx'
+import { AVISO_BANCO_DEMONSTRACAO, COMUM, NOMES_DO_H1, PORTA_ACESSO, TEXTOS_ERRO } from '../../conteudo/conta.ts'
+import { CODIGO_CONVITE_PENDENTE, SENHA_DEMONSTRACAO } from '../../dados/conta.demonstracao.ts'
+import { criarDadosContaMemoria, simularFalha, simularRespostaPerdida } from '../../dados/conta.memoria.ts'
+import { criarFixtureDeTeste, PESSOAS, renderizarComDados } from '../../teste/renderizarComDados.tsx'
 
 // RF-14 (37a): o passo "Seu nome" de /app/comecar e a lista de fusos do controle compartilhado.
 
@@ -405,6 +405,183 @@ describe('a escolha (RF-14, 37b)', () => {
     expect(await screen.findByRole('heading', { level: 2, name: 'Casa da Heloísa' })).toBeTruthy()
     expect(await screen.findByText('Heloísa')).toBeTruthy()
     expect(roteador.state.location.search).toBe('')
+  })
+
+  it('uma criação recusada mostra o erro e fica no formulário da família', async () => {
+    const { dados } = await abrirEscolha()
+    simularFalha(dados, 'criarFamilia', 'sem_permissao')
+    const criar = vi.spyOn(dados, 'criarFamilia')
+    fireEvent.click(botao('Criar uma família'))
+    digitar('Nome da família', 'Casa Nova')
+    fireEvent.click(botao('Criar família'))
+
+    expect((await screen.findByRole('alert')).textContent).toContain(TEXTOS_ERRO.sem_permissao)
+    expect(campo('Nome da família').value).toBe('Casa Nova')
+    expect(screen.queryByRole('heading', { level: 2, name: 'Agora, o primeiro bebê' })).toBeNull()
+    expect(criar).toHaveBeenCalledTimes(1)
+    const familias = await dados.minhasFamilias()
+    expect(familias.ok && familias.valor).toHaveLength(0)
+  })
+
+  it.each(['erro retornado', 'promessa rejeitada'])('a releitura com %s não substitui a incerteza da criação', async (falha) => {
+    const { dados } = await abrirEscolha()
+    const criar = vi.spyOn(dados, 'criarFamilia')
+    const ler = vi.spyOn(dados, 'minhasFamilias')
+    if (falha === 'erro retornado') simularFalha(dados, 'minhasFamilias', 'rede')
+    else ler.mockRejectedValueOnce(new Error('releitura fictícia indisponível'))
+    simularFalha(dados, 'criarFamilia', 'rede')
+
+    fireEvent.click(botao('Criar uma família'))
+    digitar('Nome da família', 'Casa Nova')
+    digitar('Fuso horário da família', 'America/Manaus')
+    fireEvent.click(botao('Criar família'))
+
+    const alerta = await screen.findByRole('alert')
+    expect(alerta.textContent).toContain(COMUM.conexaoCaiu)
+    expect(campo('Nome da família').value).toBe('Casa Nova')
+    expect(screen.queryByRole('heading', { level: 2, name: 'Agora, o primeiro bebê' })).toBeNull()
+    expect(criar).toHaveBeenCalledTimes(1)
+    fireEvent.click(botao('Atualizar lista de famílias'))
+    await waitFor(() => expect(ler).toHaveBeenCalledTimes(2))
+    expect(criar).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('alert').textContent).toContain(COMUM.conexaoCaiu)
+  })
+
+  it('uma rejeição explícita permite tentar de novo e só o UUID confirmado chega ao bebê', async () => {
+    const { dados } = await abrirEscolha()
+    const anterior = await dados.criarFamilia('Casa Nova', 'America/Manaus')
+    if (!anterior.ok) throw new Error('Falha ao preparar a família fictícia.')
+    const criar = vi.spyOn(dados, 'criarFamilia')
+    const cadastrar = vi.spyOn(dados, 'cadastrarBebe')
+    simularFalha(dados, 'criarFamilia', 'tente_de_novo')
+    fireEvent.click(botao('Criar uma família'))
+    digitar('Nome da família', 'Casa Nova')
+    digitar('Fuso horário da família', 'America/Manaus')
+    fireEvent.click(botao('Criar família'))
+    const alerta = await screen.findByRole('alert')
+    expect(alerta.textContent).toContain(TEXTOS_ERRO.tente_de_novo)
+    fireEvent.click(within(alerta).getByRole('button', { name: 'Tentar de novo' }))
+    await screen.findByRole('heading', { level: 2, name: 'Agora, o primeiro bebê' })
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(criar).toHaveBeenCalledTimes(2)
+    const confirmada = await criar.mock.results[1].value
+    if (!confirmada.ok) throw new Error('A criação fictícia não foi confirmada.')
+    expect(confirmada.valor).toMatch(/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i)
+    expect(confirmada.valor).not.toBe(anterior.valor)
+
+    digitar('Nome ou apelido', 'Mel')
+    const nascimento = somarDias(hojeNoFuso('America/Manaus'), -5)
+    digitar('Data de nascimento', nascimento)
+    fireEvent.click(botao('Salvar bebê'))
+    await waitFor(() => expect(cadastrar).toHaveBeenCalledExactlyOnceWith(confirmada.valor, 'Mel', nascimento))
+    const familias = await dados.minhasFamilias()
+    expect(familias.ok && familias.valor.map(({ nome, meuPapel }) => [nome, meuPapel])).toEqual([
+      ['Casa Nova', 'responsavel'],
+      ['Casa Nova', 'responsavel'],
+    ])
+  })
+
+  it('uma resposta perdida não repete a criação nem avança por nome, mesmo com duas famílias iguais na lista', async () => {
+    const { dados } = await abrirEscolha()
+    const anterior = await dados.criarFamilia('Casa Nova', 'America/Sao_Paulo')
+    expect(anterior.ok).toBe(true)
+    simularRespostaPerdida(dados, 'criarFamilia')
+    const criar = vi.spyOn(dados, 'criarFamilia')
+    fireEvent.click(botao('Criar uma família'))
+    digitar('Nome da família', 'Casa Nova')
+    fireEvent.click(botao('Criar família'))
+
+    expect((await screen.findByRole('alert')).textContent).toContain(COMUM.conexaoCaiu)
+    expect(screen.getByRole('link', { name: 'Ir para a família' })).toBeTruthy()
+    expect(screen.queryByRole('heading', { level: 2, name: 'Agora, o primeiro bebê' })).toBeNull()
+    expect(criar).toHaveBeenCalledTimes(1)
+    const familias = await dados.minhasFamilias()
+    expect(familias.ok && familias.valor.map(({ nome }) => nome)).toEqual(['Casa Nova', 'Casa Nova'])
+    expect(familias.ok && new Set(familias.valor.map(({ id }) => id)).size).toBe(2)
+  })
+
+  it('3453: uma escrita confirmada só no servidor não pode ser repetida no mesmo fluxo', async () => {
+    const { dados } = await abrirEscolha()
+    simularRespostaPerdida(dados, 'criarFamilia')
+    const criar = vi.spyOn(dados, 'criarFamilia')
+    fireEvent.click(botao('Criar uma família'))
+    digitar('Nome da família', 'Casa Nova')
+    fireEvent.click(botao('Criar família'))
+    const alerta = await screen.findByRole('alert')
+    expect(alerta.textContent).toContain(COMUM.conexaoCaiu)
+    const tentar = within(alerta).queryByRole('button', { name: 'Tentar de novo' })
+    await act(async () => {
+      if (tentar) fireEvent.click(tentar)
+      else fireEvent.submit(botao('Criar família').closest('form')!)
+    })
+    expect(criar).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('alert').textContent).toContain(COMUM.conexaoCaiu)
+    expect(botao('Criar família').disabled).toBe(true)
+    expect(within(screen.getByRole('alert')).queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
+    expect(screen.queryByRole('heading', { level: 2, name: 'Agora, o primeiro bebê' })).toBeNull()
+    expect(await screen.findByRole('link', { name: 'Ir para a família' })).toBeTruthy()
+    const lista = await dados.minhasFamilias()
+    expect(lista.ok && lista.valor).toHaveLength(1)
+    fireEvent.click(botao('Voltar'))
+    fireEvent.click(botao('Criar uma família'))
+    expect(screen.getByRole('alert').textContent).toContain(COMUM.conexaoCaiu)
+    expect(botao('Criar família').disabled).toBe(true)
+  })
+
+  it('3453: uma resposta sem UUID confirmado também bloqueia o reenvio e a etapa do bebê', async () => {
+    const { dados } = await abrirEscolha()
+    const criar = vi.spyOn(dados, 'criarFamilia').mockResolvedValueOnce({ ok: true, valor: 'Casa Nova' })
+    fireEvent.click(botao('Criar uma família'))
+    digitar('Nome da família', 'Casa Nova')
+    fireEvent.click(botao('Criar família'))
+
+    const alerta = await screen.findByRole('alert')
+    expect(alerta.textContent).toContain('Não foi possível confirmar se a família foi criada.')
+    expect(within(alerta).queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
+    expect(botao('Criar família').disabled).toBe(true)
+    fireEvent.submit(botao('Criar família').closest('form')!)
+    expect(criar).toHaveBeenCalledTimes(1)
+    expect(screen.queryByRole('heading', { name: 'Agora, o primeiro bebê' })).toBeNull()
+  })
+
+  it.each(['incerta', 'pendente'])('3453: a operação %s de outra conta não atravessa a troca de conta na rota', async (fase) => {
+    const { dados, roteador } = await abrirEscolha()
+    const escrever = dados.criarFamilia
+    let liberar!: () => void
+    const espera = new Promise<void>((resolve) => {
+      liberar = resolve
+    })
+    if (fase === 'incerta') simularRespostaPerdida(dados, 'criarFamilia')
+    const criar = vi.spyOn(dados, 'criarFamilia').mockImplementationOnce(async (nome, fuso) => {
+      const resultado = await escrever(nome, fuso)
+      if (fase === 'pendente') await espera
+      return resultado
+    })
+    fireEvent.click(botao('Criar uma família'))
+    digitar('Nome da família', 'Casa Nova')
+    fireEvent.click(botao('Criar família'))
+    if (fase === 'incerta') await screen.findByRole('alert')
+    else expect(botao('Salvando…').disabled).toBe(true)
+
+    await act(async () => {
+      const entrada = await dados.entrar(PESSOAS.juliana.email, SENHA_DEMONSTRACAO)
+      expect(entrada.ok).toBe(true)
+    })
+    expect(await screen.findByRole('heading', { name: 'Como você quer começar?' })).toBeTruthy()
+    await act(async () => {
+      liberar()
+    })
+    expect(caminhoDe(roteador)).toBe('/app/comecar')
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Agora, o primeiro bebê' })).toBeNull()
+
+    fireEvent.click(botao('Criar uma família'))
+    digitar('Nome da família', 'Casa Nova')
+    fireEvent.click(botao('Criar família'))
+    expect(await screen.findByRole('heading', { name: 'Agora, o primeiro bebê' })).toBeTruthy()
+    expect(criar).toHaveBeenCalledTimes(2)
+    const atuais = await dados.minhasFamilias()
+    expect(atuais.ok && atuais.valor.filter(({ nome }) => nome === 'Casa Nova')).toHaveLength(1)
   })
 
   it('"Fazer depois" leva à Família sem bebê', async () => {
