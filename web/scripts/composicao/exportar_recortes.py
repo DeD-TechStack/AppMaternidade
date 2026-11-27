@@ -5,14 +5,20 @@ a parede e o chão com os tokens, de modo que o recorte encaixa na parede sem em
 luz) ganha grão de papel; o fundo e a luz ficam lisos. Só a paleta A (a de hoje) existe: a paleta B ("hora azul") saiu
 do código e da pasta public/composicao.
 
-Uso (da pasta web/):  python scripts/composicao/exportar_recortes.py
+Uso (da pasta web/):
+  python scripts/composicao/exportar_recortes.py             # todos os recortes e telas do repositório
+  python scripts/composicao/exportar_recortes.py m05 porta   # somente as saídas selecionadas
+  python scripts/composicao/exportar_recortes.py --mestres /caminho/para/DIRECAO_FABLE m01 m12
+
+M01 e M12 exigem seleção explícita. A pasta --mestres contém 4_cenas/01_mamada_0300.png e
+6_scenes1/M12_arms_v3.png, conforme a seleção. Caminhos relativos partem do diretório da chamada.
 Só Pillow. Saída: public/composicao/a/*.webp, mais medidas.json.
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
-import sys
 from io import BytesIO
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
@@ -71,14 +77,19 @@ def ligado_a_borda(masc: Image.Image, bordas: str) -> Image.Image:
     return m.point([255 if v == 128 else 0 for v in range(256)])
 
 
-def grao(im: Image.Image, desenho: Image.Image, semente: int) -> Image.Image:
+def ruido_papel(tamanho: tuple[int, int]) -> Image.Image:
+    w, h = tamanho
+    ruido = Image.effect_noise((w, h), 26).filter(ImageFilter.GaussianBlur(0.55))
+    fibra = Image.effect_noise((w // 3 + 1, h // 3 + 1), 14).resize((w, h), Image.BICUBIC)
+    return ImageChops.add(ruido, fibra, scale=1, offset=-128)
+
+
+def grao(im: Image.Image, desenho: Image.Image, semente: int, ruido: Image.Image | None = None) -> Image.Image:
     """Grão de papel só dentro do desenho (máscara `desenho`), em luz suave; o fundo e a luz ficam lisos."""
     import random
     random.seed(semente)
-    w, h = im.size
-    ruido = Image.effect_noise((w, h), 26).filter(ImageFilter.GaussianBlur(0.55))
-    fibra = Image.effect_noise((w // 3 + 1, h // 3 + 1), 14).resize((w, h), Image.BICUBIC)
-    ruido = ImageChops.add(ruido, fibra, scale=1, offset=-128)
+    if ruido is None:
+        ruido = ruido_papel(im.size)
     rgb = im.convert('RGB')
     textura = ImageChops.soft_light(rgb, Image.merge('RGB', (ruido, ruido, ruido)))
     fora = Image.composite(textura, rgb, desenho).convert('RGBA')
@@ -156,7 +167,8 @@ def sangrar_cor(rgb: Image.Image, valido: Image.Image, camadas: int = 3) -> Imag
     return rgb
 
 
-def recorte_limpo(im: Image.Image, transparente: Image.Image, alfa0: Image.Image, *, ilhas: int, abrir: bool) -> Image.Image:
+def recorte_limpo(im: Image.Image, transparente: Image.Image, alfa0: Image.Image, *, ilhas: int, abrir: bool,
+                  ruido: Image.Image | None) -> Image.Image:
     """Recorte sem o anel opaco de 1 px: sem ilhas soltas, borda de alfa suave e cor da borda vinda de dentro do desenho."""
     desenho = ImageChops.darker(ImageChops.invert(transparente), alfa0)
     if abrir:
@@ -167,7 +179,7 @@ def recorte_limpo(im: Image.Image, transparente: Image.Image, alfa0: Image.Image
     alfa = ImageChops.darker(desenho.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7)), alfa0)
     base = rgb.convert('RGBA')
     base.putalpha(alfa)
-    return grao(base, desenho, semente=7)
+    return grao(base, desenho, semente=7, ruido=ruido)
 
 
 def limpar_borda_m01(origem: Image.Image, recorte: Image.Image) -> Image.Image:
@@ -204,8 +216,25 @@ def limpar_borda_m01(origem: Image.Image, recorte: Image.Image) -> Image.Image:
     return recorte
 
 
+def limpar_borda_m12(origem: Image.Image, recorte: Image.Image) -> Image.Image:
+    """Recupera o verde sob o resíduo de papel à direita da porta, com o alfa original."""
+    fonte = origem.load()
+    pixels = recorte.load()
+    # A lateral verde começa abaixo do canto e termina antes da transição para o piso.
+    for y in range(578, 1462):
+        cor = pixels[962, y][:3]
+        papel = fonte[980, y][0]
+        # Variações pequenas do grão são naturais. Só substitui cor deslocada na direção do papel.
+        limite = cor[0] + (papel - cor[0]) / 4
+        for x in range(963, 967):
+            r, _, _, alfa = pixels[x, y]
+            if alfa and r > limite:
+                pixels[x, y] = (*cor, alfa)
+    return recorte
+
+
 def placa(nome, origem, fundos, *, areia_ligada=None, medidas=None, largura=None, manter_areia=False, corte=None,
-          sem_anel=False, bolsos=None, mistura=None, ilhas=150, abrir=False):
+          sem_anel=False, bolsos=None, mistura=None, ilhas=150, abrir=False, ruido=None):
     """Exporta o recorte de uma placa. `fundos`: tokens de parede/chão que viram transparência.
     `corte`: caixa (x0, y0, x1, y1) em pixels nativos da origem, aplicada logo após abrir, antes de qualquer processo.
     `sem_anel`: recorte limpo (sem o anel opaco de 1 px, alfa suave, borda sem cor do fundo, sem ilhas de menos de `ilhas` px;
@@ -246,16 +275,18 @@ def placa(nome, origem, fundos, *, areia_ligada=None, medidas=None, largura=None
         ligado = ligado_a_borda(ImageChops.lighter(fundo_exato, mistura_entre(im, a, b, tol)), 'tbed')
         transparente = ImageChops.lighter(transparente, ligado)
     if sem_anel:
-        fora = recorte_limpo(im, transparente, alfa0, ilhas=ilhas, abrir=abrir)
+        fora = recorte_limpo(im, transparente, alfa0, ilhas=ilhas, abrir=abrir, ruido=ruido)
         destino = os.path.join(SAIDA, PALETA, f'{nome}.webp')
         os.makedirs(os.path.dirname(destino), exist_ok=True)
         opcoes_webp = dict(quality=90, method=5, alpha_quality=100, exact=False)
-        if nome == 'm01':
+        if nome in ('m01', 'm12'):
             # Repete a codificação original e preserva os pixels decodificados fora da borda.
             with BytesIO() as codificado:
                 fora.save(codificado, 'WEBP', **opcoes_webp)
                 with Image.open(codificado) as original:
-                    fora = limpar_borda_m01(im, original.convert('RGBA'))
+                    decodificado = original.convert('RGBA')
+            limpar = limpar_borda_m01 if nome == 'm01' else limpar_borda_m12
+            fora = limpar(im, decodificado)
             fora.save(destino, 'WEBP', lossless=True, method=5, exact=True)
         else:
             fora.save(destino, 'WEBP', **opcoes_webp)
@@ -319,42 +350,85 @@ def costura(im: Image.Image, y_frac: float) -> float:
 
 
 def main():
-    so = set(sys.argv[1:])
+    repositorio = {
+        'm05': 'src/assets/cenas/inicio/m05-sol-1672w.webp',
+        'm05m': 'src/assets/cenas/inicio/m05-sol-390c-1170w.webp',
+        'm06': 'src/assets/cenas/inicio/m06-apagada-900w.webp',
+        'm04': 'src/assets/cenas/inicio-faixas/m04-faixa-1200w.webp',
+        'rua': 'src/assets/cenas/inicio-faixas/a05-rua-fundo-1672w.webp',
+        'porta': 'public/cenas/inicio-faixas/porta-noite-1254w.webp',
+        'luminaria': 'src/assets/cenas/inicio/m05-sol-1672w.webp',
+        'historico': 'public/telas/casa/historico-y-alta-1170w.webp',
+        'hoje-n': 'public/telas/casa/hoje-n-1170w.webp',
+        'notas': 'public/telas/t1i/notas-1170w.webp',
+        'familia': 'public/telas/t1i/familia-1170w.webp',
+    }
+    externos = {
+        'm01': ('4_cenas/01_mamada_0300.png', (1672, 941)),
+        'm12': ('6_scenes1/M12_arms_v3.png', (981, 1602)),
+    }
+    nomes = ', '.join((*repositorio, *externos))
+    parser = argparse.ArgumentParser(description='Exporta recortes da composição de referência do Início.')
+    parser.add_argument('--mestres', metavar='PASTA', help='pasta dos PNGs mestres de m01 e m12')
+    parser.add_argument('seletores', nargs='*', help=f'sem seleção, exporta só o repositório. Opções: {nomes}')
+    args = parser.parse_intermixed_args()
+    origens = {}
+    for nome in dict.fromkeys(args.seletores or repositorio):
+        if nome in repositorio:
+            origem = os.path.join(RAIZ, repositorio[nome])
+        elif nome in externos:
+            if args.mestres is None:
+                parser.error(f'{nome} exige --mestres PASTA')
+            origem = os.path.abspath(os.path.join(args.mestres, externos[nome][0]))
+        else:
+            parser.error(f'seletor inválido: {nome}. Opções: {nomes}')
+        try:
+            with Image.open(origem) as imagem:
+                if nome in externos and imagem.size != externos[nome][1]:
+                    raise ValueError(f'dimensões {imagem.size}, esperadas {externos[nome][1]}')
+                imagem.load()
+        except (OSError, ValueError, SyntaxError) as erro:
+            parser.error(f'entrada de {nome} indisponível ou inválida: {origem} ({erro})')
+        origens[nome] = origem
+
     medidas: dict = {}
     caminho_medidas = os.path.join(SAIDA, 'medidas.json')
     if os.path.exists(caminho_medidas):
         medidas = json.load(open(caminho_medidas, encoding='utf-8'))
 
-    def quer(nome):
-        return not so or nome in so
+    ruido_m01 = ruido_m12 = None
+    if 'm12' in origens:
+        # Pillow avança o gerador a cada textura. O M12 publicado usou a segunda,
+        # logo depois de M01, e precisa do mesmo grão mesmo quando é pedido sozinho.
+        ruido_m01 = ruido_papel(externos['m01'][1])
+        ruido_m12 = ruido_papel(externos['m12'][1])
 
-    if quer('m05'):
-        im = placa('m05', 'src/assets/cenas/inicio/m05-sol-1672w.webp', [PAPEL, CACAU, AREIA, CHAO], medidas=medidas)
+    if 'm05' in origens:
+        im = placa('m05', origens['m05'], [PAPEL, CACAU, AREIA, CHAO], medidas=medidas)
         medidas['m05'].update(chao=linha_do_chao(im, 0.99, CHAO), costura=costura(im, 0.02))
-    if quer('m05m'):
-        im = placa('m05m', 'src/assets/cenas/inicio/m05-sol-390c-1170w.webp', [PAPEL, CACAU, AREIA, CHAO], medidas=medidas)
+    if 'm05m' in origens:
+        im = placa('m05m', origens['m05m'], [PAPEL, CACAU, AREIA, CHAO], medidas=medidas)
         medidas['m05m'].update(chao=linha_do_chao(im, 0.99, CHAO), costura=costura(im, 0.02))
-    if quer('m06'):
-        im = placa('m06', 'src/assets/cenas/inicio/m06-apagada-900w.webp', [CACAU, CHAO], medidas=medidas)
+    if 'm06' in origens:
+        im = placa('m06', origens['m06'], [CACAU, CHAO], medidas=medidas)
         medidas['m06'].update(chao=linha_do_chao(im, 0.02, CHAO))
-    if quer('m04'):
-        placa('m04', 'src/assets/cenas/inicio-faixas/m04-faixa-1200w.webp', [PAPEL, AREIA], areia_ligada='b', manter_areia=True, medidas=medidas)
-    if quer('rua'):
-        placa('rua', 'src/assets/cenas/inicio-faixas/a05-rua-fundo-1672w.webp', [CACAU], medidas=medidas)
-    if quer('porta'):
-        placa('porta', 'public/cenas/inicio-faixas/porta-noite-1254w.webp', [CACAU], medidas=medidas)
-    if quer('m01'):
-        placa('m01', 'C:/OrchestrationLab/projetos/_staging/appmaternidade/DIRECAO_FABLE/4_cenas/01_mamada_0300.png', [CACAU, CHAO], medidas=medidas, sem_anel=True, abrir=True, ilhas=300)
-    if quer('m12'):
-        placa('m12', 'C:/OrchestrationLab/projetos/_staging/appmaternidade/DIRECAO_FABLE/6_scenes1/M12_arms_v3.png', [PAPEL], medidas=medidas,
-              sem_anel=True, bolsos=6)
-    if quer('luminaria'):
-        placa('luminaria', 'src/assets/cenas/inicio/m05-sol-1672w.webp', [CACAU, CHAO], medidas=medidas, corte=(1415, 225, 1610, 870),
+    if 'm04' in origens:
+        placa('m04', origens['m04'], [PAPEL, AREIA], areia_ligada='b', manter_areia=True, medidas=medidas)
+    if 'rua' in origens:
+        placa('rua', origens['rua'], [CACAU], medidas=medidas)
+    if 'porta' in origens:
+        placa('porta', origens['porta'], [CACAU], medidas=medidas)
+    if 'm01' in origens:
+        placa('m01', origens['m01'], [CACAU, CHAO], medidas=medidas, sem_anel=True, abrir=True, ilhas=300, ruido=ruido_m01)
+    if 'm12' in origens:
+        placa('m12', origens['m12'], [PAPEL], medidas=medidas,
+              sem_anel=True, bolsos=6, ruido=ruido_m12)
+    if 'luminaria' in origens:
+        placa('luminaria', origens['luminaria'], [CACAU, CHAO], medidas=medidas, corte=(1415, 225, 1610, 870),
               sem_anel=True, mistura=(CACAU, CHAO, 8), abrir=True, ilhas=40)
-    for nome, origem in (('historico', 'public/telas/casa/historico-y-alta-1170w.webp'), ('hoje-n', 'public/telas/casa/hoje-n-1170w.webp'),
-                         ('notas', 'public/telas/t1i/notas-1170w.webp'), ('familia', 'public/telas/t1i/familia-1170w.webp')):
-        if quer(nome):
-            tela(nome, origem, [780, 1170], medidas)
+    for nome in ('historico', 'hoje-n', 'notas', 'familia'):
+        if nome in origens:
+            tela(nome, origens[nome], [780, 1170], medidas)
     json.dump(medidas, open(caminho_medidas, 'w', encoding='utf-8'), indent=1)
 
 
