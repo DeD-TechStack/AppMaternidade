@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from 'react'
-import { useLocation, useNavigate, useParams } from 'react-router'
+import { useContext, useLayoutEffect, useState, type ReactNode } from 'react'
+import { UNSAFE_DataRouterContext, useLocation, useNavigate, useParams } from 'react-router'
 import { ChevronLeft, Pencil, Trash2, Undo2 } from 'lucide-react'
 import { ALVO_APP } from '../../componentes/app/alvo.ts'
 import { Botao } from '../../componentes/base/Botao.tsx'
@@ -9,6 +9,7 @@ import { ErroDaRotina } from '../../componentes/estado/ErroDaRotina.tsx'
 import { AvisoDeLista } from '../../componentes/rotina/AvisoDeLista.tsx'
 import { AvisoDoPapel } from '../../componentes/rotina/AvisoDoPapel.tsx'
 import { ItemRegistro } from '../../componentes/rotina/ItemRegistro.tsx'
+import { voltaAoRegistro } from '../../componentes/rotina/LinhaDoDia.tsx'
 import { LinkDaRotina } from '../../componentes/rotina/LinkDaRotina.tsx'
 import { SecaoDoHoje } from '../../componentes/rotina/SecaoDoHoje.tsx'
 import { TelaRotina } from '../../componentes/rotina/TelaRotina.tsx'
@@ -58,11 +59,26 @@ function DetalheDoRegistro() {
   const acoes = useAcoesDaRotina()
   const { principal, acionar, focarTitulo } = useTelaDaRotina()
   const navigate = useNavigate()
-  const estadoDaNavegacao: unknown = useLocation().state
+  const { key, state: estadoDaNavegacao } = useLocation() as { key: string; state: unknown }
+  const roteador = useContext(UNSAFE_DataRouterContext)?.router
   const { id } = useParams()
   const agora = useAgora(UM_MINUTO)
   const [ocupado, setOcupado] = useState(false)
   const invalido = !ehUuid(id)
+  const origem = typeof estadoDaNavegacao === 'object' && estadoDaNavegacao !== null
+    ? estadoDaNavegacao as { chaveDoHistorico?: unknown; buscaDoHistorico?: unknown }
+    : null
+  const { chaveDoHistorico, buscaDoHistorico } = origem ?? {}
+
+  // O POP precisa voltar à mesma entrada que abriu este detalhe, não só a uma URL parecida.
+  useLayoutEffect(() => {
+    if (!roteador || !ehUuid(id) || typeof chaveDoHistorico !== 'string' || typeof buscaDoHistorico !== 'string') return
+    return roteador.subscribe(({ location, historyAction }) => {
+      if (location.key !== key && historyAction === 'POP' && location.key === chaveDoHistorico) {
+        voltaAoRegistro.set(roteador, { localizacao: location, id, busca: buscaDoHistorico })
+      }
+    })
+  }, [roteador, id, key, chaveDoHistorico, buscaDoHistorico])
 
   const leitura = useSecao<Leitura>(invalido ? null : `${PREFIXO}${id}`, async (chave): Promise<Resultado<Leitura>> => {
     const lido = await dados.registro(chave.slice(PREFIXO.length))
@@ -78,10 +94,6 @@ function DetalheDoRegistro() {
 
   if (!ativo || !dono) return null
   const titulo = TITULOS.registro
-  const buscaDoHistorico =
-    typeof estadoDaNavegacao === 'object' && estadoDaNavegacao !== null && 'buscaDoHistorico' in estadoDaNavegacao
-      ? estadoDaNavegacao.buscaDoHistorico
-      : null
   const historicoDeOrigem =
     typeof buscaDoHistorico === 'string' && (buscaDoHistorico === '' || buscaDoHistorico.startsWith('?'))
       ? `/app/historico${lerParametros(buscaDoHistorico, diaDaFamilia(agora, dono.familia.fuso)).canonica}`

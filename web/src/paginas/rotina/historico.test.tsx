@@ -128,6 +128,70 @@ describe('R38-20: a vista do dia', () => {
     expect(linhas().map((l) => l.texto)).toEqual(['Mamada, 18 min · lado esquerdo'])
   })
 
+  it.each([
+    { base: '', linha: 'visível' },
+    { base: '/AppMaternidade', linha: 'visível' },
+    { base: '', linha: 'removida' },
+    { base: '', linha: 'fora da janela' },
+  ])('volta nativa com linha $linha (base $base)', async ({ base, linha }) => {
+    const { conta, rotina } = criarMundoDeTeste({ diaCompleto: true })
+    const pathname = `${base}/app/historico`
+    const search = '?dia=2026-11-04&tipos=tummy'
+    const roteador = createMemoryRouter(criarRotasProntas(), {
+      basename: base || '/',
+      initialEntries: [{ pathname, search, state: base ? { foco: 'titulo' } : null }],
+    })
+    vi.stubGlobal('scrollTo', vi.fn())
+    const focarLink = vi.spyOn(HTMLAnchorElement.prototype, 'focus')
+    render(
+      <ProvedorDadosConta dados={conta}>
+        <ProvedorDadosRotina dados={rotina}>
+          <RouterProvider router={roteador} />
+        </ProvedorDadosRotina>
+      </ProvedorDadosConta>,
+    )
+    await aguardarCarga()
+
+    const abrir = screen.getByRole('link', { name: 'Tummy time, 8 min' })
+    const href = abrir.getAttribute('href')!
+    const id = href.split('/').at(-1)!
+    abrir.focus()
+    fireEvent.click(abrir)
+    await aguardarCarga()
+    if (linha === 'removida') expect((await rotina.excluirRegistro(id)).ok).toBe(true)
+    // O jsdom não tem layout nem restauração de rolagem. Só a geometria do link é simulada.
+    vi.spyOn(HTMLAnchorElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLAnchorElement) {
+      return new DOMRect(20, this.getAttribute('href') === href && linha === 'visível' ? 250 : 1600, 160, 44)
+    })
+    focarLink.mockClear()
+    await act(async () => {
+      await roteador.navigate(-1)
+    })
+    await aguardarCarga()
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(48)
+    })
+
+    expect(roteador.state.historyAction).toBe('POP')
+    expect(roteador.state.location).toMatchObject({ pathname, search })
+    expect(botao('Dia').getAttribute('aria-pressed')).toBe('true')
+    expect(botao('Tummy time').getAttribute('aria-pressed')).toBe('true')
+    const registro = screen.queryByRole('link', { name: 'Tummy time, 8 min' })
+    if (linha === 'visível') {
+      expect(registro).not.toBeNull()
+      expect(document.activeElement).toBe(registro)
+      expect(focarLink).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
+    } else if (linha === 'removida') {
+      expect(registro).toBeNull()
+      expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1, name: 'Histórico' }))
+    } else {
+      expect(registro).not.toBeNull()
+      expect(document.activeElement).toBe(document.body)
+      expect(focarLink).not.toHaveBeenCalled()
+    }
+    expect(screen.getByRole('link', { name: 'Tummy time, 10 min' })).toBeTruthy()
+  })
+
   it('o resumo do dia tem só totais, com a parte do sono que começou ontem', async () => {
     await renderizarRotaPronta('/app/historico', { diaCompleto: true })
 

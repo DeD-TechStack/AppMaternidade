@@ -1,11 +1,16 @@
-import type { ReactNode } from 'react'
-import { Link } from 'react-router'
+import type { ContextType, ReactNode } from 'react'
+import { Link, UNSAFE_DataRouterContext, useLocation, type Location } from 'react-router'
 import { HOJE, ROTULO_TIPO, SESSOES } from '../../conteudo/rotina.ts'
 import type { Registro } from '../../dados/rotina.tipos.ts'
 import { formatarHora } from '../../prototipo/formatar.ts'
 import { MarcaDeEnvio } from './ItemRegistro.tsx'
 import { IconeDoTipo } from './IconeDoTipo.tsx'
 import { resumoDoRegistro } from './formatos.ts'
+
+type Roteador = NonNullable<ContextType<typeof UNSAFE_DataRouterContext>>['router']
+
+// Só o Histórico consome a volta observada pelo detalhe. A localização é a desta travessia.
+export const voltaAoRegistro = new WeakMap<Roteador, { localizacao: Location; id: string; busca: string }>()
 
 interface Props {
   registro: Registro
@@ -24,6 +29,7 @@ interface Props {
  * Usa o mesmo encaixe da marca de envio do `ItemRegistro`, logo depois da hora (R38-13).
  */
 export function LinhaDoDia({ registro, fuso, autor, para, buscaDoHistorico, marca }: Props) {
+  const { key: chaveDoHistorico } = useLocation()
   const resumo = resumoDoRegistro(registro, fuso)
   const texto = resumo ? HOJE.rotuloEResumo(ROTULO_TIPO[registro.tipo], resumo) : ROTULO_TIPO[registro.tipo]
   return (
@@ -35,7 +41,7 @@ export function LinhaDoDia({ registro, fuso, autor, para, buscaDoHistorico, marc
       <IconeDoTipo tipo={registro.tipo} />
       <div className="min-w-0 flex-1">
         <p className="font-medium wrap-anywhere">
-          <Link to={para} state={{ foco: 'titulo', buscaDoHistorico }} className="rotina-link-esticado">
+          <Link to={para} state={{ foco: 'titulo', buscaDoHistorico, chaveDoHistorico }} className="rotina-link-esticado">
             {texto}
           </Link>
         </p>
