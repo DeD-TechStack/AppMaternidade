@@ -12,6 +12,9 @@ export function BandaDepois() {
   return (
     <section className="cf-faixa cf-depois" aria-labelledby={ID}>
       <div className="cf-depois-dentro">
+        <span className="co-fantasma cf-fantasma-noite cf-depois-fantasma" aria-hidden="true">
+          18:00
+        </span>
         <div className="cf-depois-grade">
           <div className="co-texto cf-depois-texto">
             <h2 id={ID} className="co-h2">
@@ -40,7 +43,9 @@ export function BandaDepois() {
           </div>
         </div>
         <div className="cf-depois-chao">
-          <Legenda texto={T.leg3} className="cf-depois-leg" />
+          <div className="cf-depois-chao-miolo">
+            <Legenda texto={T.leg3} className="cf-depois-leg" />
+          </div>
         </div>
       </div>
     </section>

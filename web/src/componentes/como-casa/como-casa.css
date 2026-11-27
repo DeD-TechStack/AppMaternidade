@@ -335,17 +335,25 @@
     margin-top: 4px;
   }
 
-  /* 2: 15:00 — texto à esquerda, Histórico à direita sobre a linha de chão (cabe numa tela de 1440x900) */
+  /* 2: 15:00 — texto à esquerda com 15:00 fantasma na parede, Histórico à direita sobre a linha de chão */
   .cf-hist {
     position: relative;
     display: block;
     padding-top: var(--espaco-bloco);
   }
 
+  .cf-hist-fantasma {
+    top: 0.08em;
+    left: max(var(--margem), (100cqw - var(--quadro-largura)) / 2 + var(--margem));
+  }
+
   .cf-hist-grade {
     position: relative;
     z-index: 2;
-    grid-template-columns: minmax(0, 1fr) auto;
+    max-width: var(--quadro-largura);
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 34rem) auto;
+    justify-content: space-between;
     column-gap: var(--espaco-midia);
     align-items: end;
     padding: 0 var(--margem);
@@ -357,7 +365,7 @@
   }
 
   .cf-hist-fone {
-    --fone-w: min(24cqw, 22rem, (100svh - var(--cm-cabecalho) - var(--cf-chao) - 5.5rem) / 2.15);
+    --fone-w: min(25cqw, 22rem, (100svh - var(--cm-cabecalho) - var(--cf-chao) - 4rem) / 2.15);
 
     margin: 0;
   }
@@ -367,19 +375,35 @@
     align-items: center;
     height: var(--cf-chao);
     margin-top: 0;
+    padding: 0;
+  }
+
+  .cf-hist-chao-miolo {
+    width: 100%;
+    max-width: var(--quadro-largura);
+    margin-inline: auto;
     padding: 0 var(--margem);
   }
 
-  /* 3: 18:00 — M06 à esquerda no chão de noite, texto à direita */
+  /* 3: 18:00 — M06 à esquerda no chão de noite, texto à direita com 18:00 fantasma na parede */
   .cf-depois-dentro {
     display: block;
     padding-top: var(--espaco-bloco);
   }
 
+  .cf-depois-fantasma {
+    top: 0.06em;
+    right: max(var(--margem), (100cqw - var(--quadro-largura)) / 2 + var(--margem));
+    left: auto;
+  }
+
   .cf-depois-grade {
     position: relative;
     z-index: 2;
-    grid-template-columns: auto minmax(0, 1fr);
+    max-width: var(--quadro-largura);
+    margin-inline: auto;
+    grid-template-columns: var(--cf-w6) minmax(0, 36rem);
+    justify-content: space-between;
     column-gap: var(--espaco-midia);
     align-items: end;
     padding: 0 var(--margem);
@@ -401,7 +425,22 @@
     display: flex;
     align-items: center;
     height: var(--cf-chao);
-    padding: 0 var(--margem) 0 calc(var(--margem) + var(--cf-w6) + var(--espaco-midia));
+    padding: 0;
+  }
+
+  .cf-depois-chao-miolo {
+    display: grid;
+    grid-template-columns: var(--cf-w6) minmax(0, 36rem);
+    justify-content: space-between;
+    column-gap: var(--espaco-midia);
+    width: 100%;
+    max-width: var(--quadro-largura);
+    margin-inline: auto;
+    padding: 0 var(--margem);
+  }
+
+  .cf-depois-leg {
+    grid-column: 2;
   }
 
   /* 4: a nota — celular à esquerda nascendo da linha de chão, texto à direita */
@@ -410,10 +449,12 @@
   }
 
   .cf-nota-grade {
-    grid-template-columns: auto minmax(0, 38rem);
+    max-width: var(--quadro-largura);
+    margin-inline: auto;
+    grid-template-columns: auto minmax(0, 36rem);
+    justify-content: space-between;
     column-gap: var(--espaco-midia);
     align-items: end;
-    justify-content: center;
     padding: 0 var(--margem);
   }
 
@@ -434,6 +475,11 @@
   /* 5: para começar — três colunas com algarismos na voz da hora */
   .cf-comecar {
     padding-block: var(--espaco-secao-ampla);
+  }
+
+  .cf-comecar-miolo {
+    max-width: var(--quadro-largura);
+    margin-inline: auto;
   }
 
   .cf-passos {
