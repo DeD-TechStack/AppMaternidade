@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { createBrowserRouter, createMemoryRouter, RouterProvider } from 'react-router'
 import { ProvedorDadosConta } from '../../componentes/conta/sessao.tsx'
-import { LOGIN_GOOGLE, TEXTOS_ERRO } from '../../conteudo/conta.ts'
+import { LOGIN_GOOGLE, TEXTOS_ERRO, TITULOS } from '../../conteudo/conta.ts'
 import type { Resultado } from '../../dados/comum.ts'
 import { SENHA_DEMONSTRACAO } from '../../dados/conta.demonstracao.ts'
 import { erroDaChave } from '../../dados/conta.erros.ts'
@@ -381,14 +381,21 @@ describe('a sessão que o Google deixa é reconhecida pelo site', () => {
     const falso = criarClienteFalso({ usuario: null, tabelas: contaPronta })
     const roteador = abrirSite('/entrar?volta=%2Fapp%2Fconta', falso, 390)
     await screen.findByRole('button', { name: 'Menu' })
+    await waitFor(() => expect(itens(cabecalho())).toEqual(SEM_SESSAO))
 
     falso.auth.getSession.mockResolvedValue({ data: { session: { user: USUARIO_FALSO } }, error: null })
     act(() => falso.emitirAuth('SIGNED_IN', { user: USUARIO_FALSO }))
     await waitFor(() => expect(roteador.state.location.pathname).toBe('/app/conta'), { timeout: 5000 })
+    await screen.findByRole('heading', { level: 1, name: TITULOS.conta })
 
-    fireEvent.click(screen.getByRole('button', { name: 'Menu' }))
-    const painel = within(document.querySelector<HTMLElement>('[data-menu-celular]')!)
-    await waitFor(() => expect(itens(painel)).toEqual(COM_SESSAO))
+    const menu = cabecalho().getByRole('button', { name: 'Menu', expanded: false })
+    const painel = document.getElementById(menu.getAttribute('aria-controls')!)!
+    fireEvent.click(menu)
+
+    expect(menu.getAttribute('aria-expanded')).toBe('true')
+    expect(painel.hidden).toBe(false)
+    expect(itens(within(painel))).toEqual(COM_SESSAO)
+    expect(document.activeElement).toBe(within(painel).getAllByRole('link')[0])
   })
 
   it('a volta com erro não cria sessão: continua visitante, na tela de entrar', async () => {
