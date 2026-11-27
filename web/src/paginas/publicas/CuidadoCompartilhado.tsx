@@ -1,27 +1,25 @@
 import { useEffect } from 'react'
+import '@fontsource-variable/literata/opsz.css'
+import '../../componentes/inicio-composicao/composicao.css'
+import { Legenda, Telefone } from '../../componentes/inicio-composicao/pecas.tsx'
 import { AberturaCuidado } from '../../componentes/cuidado-casa/AberturaCuidado.tsx'
-import { FaixaComCena } from '../../componentes/cuidado-casa/FaixaComCena.tsx'
 import { HorasNoTexto } from '../../componentes/cuidado-casa/HorasNoTexto.tsx'
 import { PapeisDaFamilia } from '../../componentes/cuidado-casa/PapeisDaFamilia.tsx'
-import { FaixaInteira } from '../../componentes/secoes/FaixaInteira.tsx'
-import { Fechamento } from '../../componentes/secoes/Fechamento.tsx'
+import { BotaoLargo } from '../../componentes/secoes/BotaoLargo.tsx'
 import { PaginaCasa } from '../../componentes/secoes/PaginaCasa.tsx'
-import { CUIDADO, DESTINO_CRIAR_CONTA, IMAGENS_CUIDADO } from '../../conteudo/casa/cuidado.ts'
+import { ARTE_CUIDADO, CUIDADO, DESTINO_CRIAR_CONTA } from '../../conteudo/casa/cuidado.ts'
 import { NOMES_DE_PAGINA } from '../../conteudo/publicas-texto.ts'
 import { useTituloDaPagina } from './useTitulo.ts'
 
 /**
- * /cuidado-compartilhado, nas seções da casa (CLONE-CUIDADO): a página responde quem vê o quê. Seis faixas, nos chãos
- * papel (a abertura, com a cena, o texto e a tela Família na moldura), areia (os três papéis em uma lista), papel (as
- * mãos, rente à borda direita), cacau (Ícaro com o celular, rente à borda esquerda), papel (o título numa coluna e o
- * texto na outra) e cacau (o fechamento). Todo texto vem de `conteudo/casa/cuidado.ts`; as horas (13:00, 14:40 e
- * 03:00) ganham o tipo dos títulos por `HorasNoTexto`, sem mudar a frase.
+ * /cuidado-compartilhado: "a porta" (quem entra e o que vê).
+ * Página de dia com uma linha de chão contínua; M12 (família + porta) abre na primeira tela junto do título e do
+ * celular Família; M01 e M05 saem desta página; as faixas 4 e 7 sustentam-se por tipografia (13:00 / 14:40) e pela
+ * fresta de luz de mel na noite, sem espaços reservados para A-CC4 nem A-CC7. Todo texto vem de `CUIDADO`, inalterado.
  */
 export function CuidadoCompartilhado() {
   useTituloDaPagina(NOMES_DE_PAGINA.cuidadoCompartilhado)
 
-  // Nesta página a pílula "Criar conta" do cabeçalho fica quieta (contorno): o gancho é um atributo do <html>, que
-  // o CSS da página lê; a casca não muda.
   useEffect(() => {
     document.documentElement.dataset.paginaCuidado = ''
     return () => {
@@ -32,58 +30,78 @@ export function CuidadoCompartilhado() {
   return (
     <main>
       <PaginaCasa>
-        <AberturaCuidado />
-
-        <FaixaInteira fundo="areia" idTitulo="cc-papeis">
+        <div className="co cc-pagina">
+          <AberturaCuidado />
           <PapeisDaFamilia />
-        </FaixaInteira>
 
-        <FaixaInteira fundo="papel" idTitulo="cc-sono">
-          <FaixaComCena cena="cena2" imagem={IMAGENS_CUIDADO.cena2} alt={CUIDADO.alt.cena2}>
-            <div className="cc-par">
-              <h2 id="cc-sono" className="text-titulo-1 font-titulo cm-sec-titulo">
+          <section className="cc-faixa cc-sono" aria-labelledby="cc-sono">
+            <div className="cc-sono-horas" aria-hidden="true">
+              <span className="cc-sono-hora">13:00</span>
+              <span className="cc-sono-hora">14:40</span>
+            </div>
+            <div className="co-texto cc-sono-texto">
+              <h2 id="cc-sono" className="co-h2">
                 {CUIDADO.sono.h2}
               </h2>
-              <p className="text-abertura font-texto cm-sec-texto">
+              <p className="co-p">
                 <HorasNoTexto texto={CUIDADO.sono.p} />
               </p>
             </div>
-          </FaixaComCena>
-        </FaixaInteira>
+            <span className="cc-sono-chao" aria-hidden="true" />
+          </section>
 
-        <FaixaInteira fundo="cacau" idTitulo="cc-senha">
-          <FaixaComCena cena="cena3" imagem={IMAGENS_CUIDADO.cena3} alt={CUIDADO.alt.cena3}>
-            <div className="cc-par">
-              <h2 id="cc-senha" className="text-titulo-1 font-titulo cm-sec-titulo">
-                {CUIDADO.senha.h2}
-              </h2>
-              <p className="text-corpo font-texto cm-sec-texto">{CUIDADO.senha.p}</p>
+          <section className="cc-faixa cc-senha" aria-labelledby="cc-senha">
+            <div className="cc-senha-dentro">
+              <div className="cc-senha-grade">
+                <Telefone
+                  arte={ARTE_CUIDADO}
+                  nome="historico"
+                  alt={CUIDADO.senha.legenda}
+                  sizes="(min-width: 69em) 360px, 300px"
+                  className="cc-senha-fone"
+                />
+                <div className="co-texto cc-senha-texto">
+                  <h2 id="cc-senha" className="co-h2">
+                    {CUIDADO.senha.h2}
+                  </h2>
+                  <p className="co-p">{CUIDADO.senha.p}</p>
+                </div>
+              </div>
+              <div className="cc-senha-chao">
+                <Legenda texto={CUIDADO.senha.legenda} className="cc-senha-leg" />
+              </div>
             </div>
-            {/* A legenda da casa (p[data-legenda], tom noite), com a hora no tipo dos títulos: a peça Legenda do
-                pacote só aceita um nó de texto. */}
-            <p data-legenda="" data-tom="noite" className="text-abertura font-texto cm-legenda cc-legenda">
-              <HorasNoTexto texto={CUIDADO.senha.legenda} />
-            </p>
-          </FaixaComCena>
-        </FaixaInteira>
+          </section>
 
-        <FaixaInteira fundo="papel" idTitulo="cc-parar">
-          <div className="cc-parar">
-            <div className="cc-parar-titulo">
-              <h2 id="cc-parar" className="text-titulo-1 font-titulo cm-sec-titulo">
+          <section className="cc-faixa cc-parar-faixa" aria-labelledby="cc-parar">
+            <div className="co-texto cc-parar">
+              <h2 id="cc-parar" className="co-h2">
                 {CUIDADO.parar.h2}
               </h2>
+              <div className="cc-parar-corpo">
+                <p className="co-p">{CUIDADO.parar.p1}</p>
+                <p className="co-p">{CUIDADO.parar.p2}</p>
+              </div>
             </div>
-            <div className="cc-par cc-medida">
-              <p className="text-corpo font-texto cm-sec-texto">{CUIDADO.parar.p1}</p>
-              <p className="text-corpo font-texto cm-sec-texto">{CUIDADO.parar.p2}</p>
-            </div>
-          </div>
-        </FaixaInteira>
+            <span className="cc-parar-chao" aria-hidden="true" />
+          </section>
 
-        <FaixaInteira fundo="cacau">
-          <Fechamento titulo={CUIDADO.fecho.h2} acao={{ rotulo: CUIDADO.fecho.cta2, para: DESTINO_CRIAR_CONTA }} tom="noite" />
-        </FaixaInteira>
+          <section className="cc-faixa cc-fecho" aria-labelledby="cc-fecho">
+            <div className="cc-porta-luz" aria-hidden="true">
+              <span className="cc-porta-fresta" />
+              <span className="cc-porta-cunha" />
+            </div>
+            <div className="co-texto cc-fecho-texto">
+              <h2 id="cc-fecho" className="co-h2">
+                {CUIDADO.fecho.h2}
+              </h2>
+              <div className="co-acoes">
+                <BotaoLargo variante="mel" rotulo={CUIDADO.fecho.cta2} para={DESTINO_CRIAR_CONTA} />
+              </div>
+            </div>
+            <span className="cc-fecho-chao" aria-hidden="true" />
+          </section>
+        </div>
       </PaginaCasa>
     </main>
   )
