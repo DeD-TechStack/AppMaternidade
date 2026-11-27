@@ -5,7 +5,7 @@ import './demoTelefone.css'
 
 export type { FluxoDemoTelefone }
 
-export interface TelefoneDemoProps {
+interface TelefoneDemoProps {
   /** Qual tela interativa do app montar dentro do telefone quando o visitante ativar a prévia. */
   fluxo: FluxoDemoTelefone
   /** Classe do slot de posicionamento na composição (ex.: co-p2-fone, co-p3-fone, co-so-fone, co-prova-fone). */

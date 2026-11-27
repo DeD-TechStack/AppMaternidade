@@ -24,7 +24,7 @@ export function instanteDoDiaDemo(hora: number, minuto: number, segundo = 0, des
 }
 
 /** Fuso IANA do navegador quando válido; senão, America/Sao_Paulo. */
-export function fusoDaDemo(): string {
+function fusoDaDemo(): string {
   try {
     const detectado = Intl.DateTimeFormat().resolvedOptions().timeZone
     if (detectado && fusoValido(detectado)) return detectado
