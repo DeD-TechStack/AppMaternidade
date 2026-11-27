@@ -5,13 +5,7 @@ import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { describe, expect, it, vi } from 'vitest'
 import { renderizarRota } from '../../teste/renderizarRota.tsx'
-import { EMAIL_CONTATO } from '../../conteudo/publicas-texto.ts'
 
-// F8-1: a placa de rua em noite. A abertura tem a altura do próprio texto (170 px em 1440, 240 px em 390; 240 e 340 com ação),
-// um bloco só com o cabeçalho (de noite), com a rua rente à borda direita e à altura da faixa (em 390, uma linha no pé);
-// o índice fica grudado na linha de âncora com o marcador no link atual, e o Contato (duas seções) não tem índice. Isto
-// troca as réguas do REP-T2 (S-18: faixa de 400 px no mínimo e placa de 340 px de chão a chão), assinadas antes.
-// Fotos e medidas saem em densidade 2 para `.oc/olhar/texto` e `.oc/medidas`, com o prefixo da rodada (antes_ ou depois_).
 // VIS-4, as seis páginas de texto: a abertura (título, frase, botão e placa) medida num Chrome de
 // verdade. O jsdom não tem layout: o corpo serializado vai para uma página com o CSS e as imagens do build
 // (`web/dist`), numa janela de 1440 x 900 (a leitura no computador) e de 390 x 844 (o celular). Sem Chrome ou
@@ -35,7 +29,8 @@ const BUSCADOS = [
 const CHROME: string = BUSCADOS.find((caminho) => existsSync(caminho)) ?? BUSCADOS[0] ?? 'chrome'
 const PASTA_DIST = resolve(import.meta.dirname, '..', '..', '..', 'dist')
 const PASTA_CSS = join(PASTA_DIST, 'assets')
-const PASTA_DAS_FOTOS = resolve(import.meta.dirname, '..', '..', '..', '..', '.oc', 'olhar', 'texto')
+const PASTA_DE_EVIDENCIAS = process.env.PT_GEOMETRY_EVIDENCE_DIR
+const PASTA_DAS_FOTOS = PASTA_DE_EVIDENCIAS ?? resolve(import.meta.dirname, '..', '..', '..', '..', '.oc', 'olhar', 'texto')
 const ALTURA_DA_FOTO = 2600
 // As fotos (só onde a pasta `.oc/olhar/texto` existe) saem em densidade 2, com este prefixo no nome do arquivo.
 const PREFIXO_DAS_FOTOS = 'depois_'
@@ -45,7 +40,7 @@ const TEMPO_DO_CHROME = 240_000
 
 /** Escreve um relatório curto em `.oc/medidas` (só onde a pasta de trabalho existe), com o prefixo da rodada. */
 function escreverMedidas(nome: string, linhas: string[]): void {
-  const pasta = resolve(import.meta.dirname, '..', '..', '..', '..', '.oc', 'medidas')
+  const pasta = PASTA_DE_EVIDENCIAS ?? resolve(import.meta.dirname, '..', '..', '..', '..', '.oc', 'medidas')
   if (!existsSync(resolve(pasta, '..'))) return
   mkdirSync(pasta, { recursive: true })
   writeFileSync(join(pasta, `${PREFIXO_DAS_FOTOS}${nome}`), linhas.join('\n') + '\n', 'utf8')
@@ -100,7 +95,8 @@ interface Medida {
   innerHeight: number
   fontes: string
   scrollWidth: number
-  /** A faixa de cacau da abertura (`.pt-abertura`) e a placa da rua dentro dela (`.pt-placa`). */
+  mainScrollWidth: number
+  /** A faixa de cacau da abertura (`.pt-abertura`) e a placa da rua dentro dela (`.pt-luminaria`). */
   abertura: Caixa
   placa: Caixa
   /** A coluna do texto da abertura (`.pt-cabeca`). */
@@ -131,6 +127,8 @@ interface Medida {
   emailBotao: Caixa | null
   emailEndereco: Caixa | null
   enderecoLinhas: number | null
+  enderecoGlifos?: H1Medido
+  foco?: { ativo: boolean; visivel: boolean; contorno: number }
   /** F8-1: o `scrollY` lido de volta depois da rolagem pedida e a densidade real da janela. */
   scrollY?: number
   densidade?: number
@@ -154,10 +152,10 @@ interface Medida {
   /** F8-1: o cabeçalho do site (tom e a pílula "Criar conta": contorno ou mel) e o `h1` (altura da linha). */
   cabecalhoTom?: string
   cabecalhoPilulaFundo?: string
-  /** F8-1: a rua (`.pt-placa`): a imagem servida e a razão arquivo/css (largura natural ÷ largura em css × densidade). */
-  ruaArquivo?: string
-  ruaRazao?: number
-  ruaObjeto?: string
+  /** F8-1: a rua (`.pt-luminaria`): a imagem servida e a razão arquivo/css (largura natural ÷ largura em css × densidade). */
+  lampadaArquivo?: string
+  lampadaRazao?: number
+  lampadaObjeto?: string
   /** F8-1: os pixels de mel dentro da abertura: contagem de pixels de fundo de cor mel nos elementos (devem ser só a ação). */
   elementosComMel?: string[]
   /** F8-1: a caixa do h1 e da frase de abertura, a última linha de texto da abertura e a caixa da placa em relação ao texto. */
@@ -166,9 +164,9 @@ interface Medida {
   acaoCaixa?: Caixa | null
   /** F8-1: a primeira seção do Contato e a segunda (lado a lado): as duas caixas, ou null. */
   secoesDoContato?: Caixa[]
-  /** F8-1: o `padding-block` e o `min-block-size` computados da abertura. */
-  aberturaPaddingBloco?: string
-  aberturaMinBloco?: string
+  piso?: number
+  alturaIntrinseca?: number
+  pilares?: Caixa[]
 }
 
 /** O que a medida de F8-1 pode pedir à página: rolar, marcar um link, movimento reduzido e o nome da foto. */
@@ -179,6 +177,8 @@ interface Extras {
   nomeDaFoto?: string
   alturaDaFoto?: number
   raiz?: number
+  enderecoLongo?: string
+  focarTitulo?: boolean
 }
 
 // O script de dentro da página: espera as fontes e as imagens e escreve a medida em JSON num <pre>.
@@ -193,25 +193,17 @@ const SCRIPT_DE_MEDIDA = `
   try {
     document.body.offsetWidth
     for (const img of document.images) img.loading = 'eager'
-    // A placa da rua: o arquivo mais largo do build (o harness tirou os endereços de desenvolvimento dela).
-    const imgDaRua = document.querySelector('main .pt-placa img')
-    const ruas = window.__RUAS || []
-    if (imgDaRua && ruas.length > 0) {
-      const lidas = await Promise.all(ruas.map((url) => new Promise((r) => {
-        const img = new Image()
-        img.onload = () => r([url, img.naturalWidth])
-        img.onerror = () => r([url, 0])
-        img.src = url
-      })))
-      lidas.sort((a, b) => b[1] - a[1])
-      imgDaRua.src = lidas[0][0]
-    }
     await document.fonts.ready
     await Promise.all([...document.images].map((img) => (img.complete ? null : new Promise((r) => { img.onload = img.onerror = r }))))
     await new Promise((r) => setTimeout(r, 100))
     // F8-1: o que o teste pediu (tamanho do texto da raiz, um link marcado, a rolagem).
     const pedido = window.__PEDIDO || {}
     if (pedido.raiz) document.documentElement.style.fontSize = pedido.raiz + 'px'
+    if (pedido.enderecoLongo) {
+      const endereco = document.querySelector('main .pt-email address')
+      const [usuario, dominio] = pedido.enderecoLongo.split('@')
+      endereco.replaceChildren(usuario, document.createElement('wbr'), '@' + dominio)
+    }
     if (pedido.rolar) {
       window.scrollTo(0, pedido.rolar === 'fim' ? 1e7 : pedido.rolar)
       await new Promise((r) => setTimeout(r, 200))
@@ -248,8 +240,9 @@ const SCRIPT_DE_MEDIDA = `
     }
     const segundaSecao = document.querySelector('main').children[1]
     const paragrafo = [...segundaSecao.querySelectorAll('p')].find((p) => p.textContent.trim().length > 60) ?? null
+    const paragrafos = document.querySelectorAll('main .pt-texto p')
     const letrasPorLinha = []
-    for (const p of segundaSecao.querySelectorAll('.pt-texto p')) {
+    for (const p of paragrafos) {
       const total = p.textContent.trim().length
       if (total <= 150) continue
       const intervalo = document.createRange()
@@ -257,10 +250,10 @@ const SCRIPT_DE_MEDIDA = `
       const topos = new Set([...intervalo.getClientRects()].filter((r) => r.width > 0).map((r) => Math.round(r.top)))
       letrasPorLinha.push(total / Math.max(1, topos.size))
     }
-    // VIS-4-r3-I-03: todo parágrafo de leitura da segunda seção, de qualquer tamanho. Cada letra visível vai para a
+    // VIS-4-r3-I-03: todo parágrafo das seções de leitura, de qualquer tamanho. Cada letra visível vai para a
     // linha do seu topo; o texto de cada linha sai em ordem do DOM e conta por trim().length.
     const linhasDosParagrafos = []
-    for (const p of segundaSecao.querySelectorAll('.pt-texto p')) {
+    for (const p of paragrafos) {
       const porTopoDoParagrafo = new Map()
       const caminhante = document.createTreeWalker(p, NodeFilter.SHOW_TEXT)
       while (caminhante.nextNode()) {
@@ -329,9 +322,10 @@ const SCRIPT_DE_MEDIDA = `
     }
     // VIS-4-r4-I-04: o cartão de e-mail (só em /contato; null nas outras): o botão, o endereço e as linhas do endereço.
     let enderecoLinhas = null
+    let enderecoGlifos
     const enderecoEl = document.querySelector('main .pt-email address')
     if (enderecoEl) {
-      const topos = new Set()
+      const linhas = new Map()
       const caminhanteDoEndereco = document.createTreeWalker(enderecoEl, NodeFilter.SHOW_TEXT)
       while (caminhanteDoEndereco.nextNode()) {
         const no = caminhanteDoEndereco.currentNode
@@ -339,10 +333,20 @@ const SCRIPT_DE_MEDIDA = `
         for (let i = 0; i < no.length; i++) {
           faixa.setStart(no, i)
           faixa.setEnd(no, i + 1)
-          for (const r of faixa.getClientRects()) if (r.width > 0) topos.add(Math.round(r.top))
+          for (const r of faixa.getClientRects()) {
+            if (r.width <= 0) continue
+            const topo = Math.round(r.top)
+            const linha = linhas.get(topo) || { texto: '', esquerda: Infinity, direita: -Infinity }
+            linha.texto += no.data[i]
+            linha.esquerda = Math.min(linha.esquerda, r.left)
+            linha.direita = Math.max(linha.direita, r.right)
+            linhas.set(topo, linha)
+          }
         }
       }
-      enderecoLinhas = topos.size
+      const limites = caixa(enderecoEl)
+      enderecoLinhas = linhas.size
+      enderecoGlifos = { colunaEsquerda: limites.x, colunaDireita: limites.right, linhas: [...linhas.values()] }
     }
     // F8-1: o índice depois da rolagem, o rodapé, o marcador, o cabeçalho, a rua e o mel da abertura.
     const nav = document.querySelector('main .pt-indice')
@@ -352,7 +356,12 @@ const SCRIPT_DE_MEDIDA = `
     const rodape = document.querySelector('[data-rodape], body > div > footer, footer')
     const cabecalho = document.querySelector('header[data-cabecalho]')
     const pilula = cabecalho ? cabecalho.querySelector('a.cm-botao, .cm-botao') : null
-    const rua = document.querySelector('main .pt-placa img')
+    const lampada = document.querySelector('main .pt-luminaria img')
+    const abertura = um('main .pt-abertura')
+    const piso = parseFloat(getComputedStyle(abertura).borderBottomWidth)
+    const estiloDaGrade = getComputedStyle(um('.pt-abertura-grade'))
+    const alturaIntrinseca = Math.max(caixa(lampada).height, caixa(um('.pt-abertura-quadro')).height) + piso
+      + parseFloat(estiloDaGrade.paddingTop) + parseFloat(estiloDaGrade.paddingBottom)
     const MEL = 'rgb(242, 193, 78)'
     const elementosComMel = [...document.querySelectorAll('main .pt-abertura, main .pt-abertura *')]
       .filter((el) => {
@@ -360,8 +369,7 @@ const SCRIPT_DE_MEDIDA = `
         return e.backgroundColor === MEL || e.borderTopColor === MEL
       })
       .map((el) => el.tagName.toLowerCase() + '.' + String(el.className).split(' ')[0])
-    const estiloDaAbertura = getComputedStyle(document.querySelector('main .pt-abertura-grade'))
-    const lide = document.querySelector('main .pt-abertura .cm-lide')
+    const lide = document.querySelector('main .pt-abertura .co-lede')
     const acao = document.querySelector('main .pt-abertura .pt-acao, main .pt-abertura .pt-email')
     const secoesDoContato = [...document.querySelectorAll('main .pt-leitura > section')].map((el) => caixa(el))
     const extrasF81 = {
@@ -381,36 +389,51 @@ const SCRIPT_DE_MEDIDA = `
       linksAtuais: document.querySelectorAll('main .pt-indice-link[aria-current="location"]').length,
       cabecalhoTom: cabecalho ? cabecalho.getAttribute('data-tom') : null,
       cabecalhoPilulaFundo: pilula ? getComputedStyle(pilula).backgroundColor : null,
-      ruaArquivo: rua ? rua.currentSrc.split('/').pop() + ' ' + rua.naturalWidth + 'x' + rua.naturalHeight : null,
+      lampadaArquivo: lampada ? lampada.currentSrc.split('/').pop() + ' ' + lampada.naturalWidth + 'x' + lampada.naturalHeight : null,
       // Pixels do arquivo por pixel físico: 1 ÷ (px css por px de arquivo × densidade). Com object-fit cover vale o maior dos dois fatores.
-      ruaRazao: rua && rua.naturalWidth
-        ? 1 / (Math.max(rua.getBoundingClientRect().width / rua.naturalWidth, rua.getBoundingClientRect().height / rua.naturalHeight) * window.devicePixelRatio)
+      lampadaRazao: lampada && lampada.naturalWidth
+        ? 1 / (Math.max(lampada.getBoundingClientRect().width / lampada.naturalWidth, lampada.getBoundingClientRect().height / lampada.naturalHeight) * window.devicePixelRatio)
         : null,
-      ruaObjeto: rua ? getComputedStyle(rua).objectFit + ' ' + getComputedStyle(rua).objectPosition : null,
+      lampadaObjeto: lampada ? getComputedStyle(lampada).objectFit + ' ' + getComputedStyle(lampada).objectPosition : null,
       elementosComMel,
       h1Caixa: caixa(h1),
       lideCaixa: lide ? caixa(lide) : null,
       acaoCaixa: acao ? caixa(acao) : null,
       secoesDoContato,
-      aberturaPaddingBloco: estiloDaAbertura.paddingTop + ' ' + estiloDaAbertura.paddingBottom,
-      aberturaMinBloco: estiloDaAbertura.minBlockSize,
+      piso,
+      alturaIntrinseca,
+      pilares: [...document.querySelectorAll('main .pt-pilares h3')].map(caixa),
+    }
+    let foco
+    if (pedido.focarTitulo) {
+      h1.focus({ preventScroll: true })
+      const estilo = getComputedStyle(h1)
+      const transparente = estilo.outlineColor === 'rgba(0, 0, 0, 0)'
+      foco = {
+        ativo: document.activeElement === h1,
+        visivel: h1.matches(':focus-visible'),
+        contorno: estilo.outlineStyle === 'none' || transparente ? 0 : parseFloat(estilo.outlineWidth),
+      }
     }
     emitir({
       ...extrasF81,
       email: talvezCaixa('main .pt-email'),
-      emailBotao: talvezCaixa('main .pt-email a'),
+      emailBotao: talvezCaixa('main .pt-email .cm-botao'),
       emailEndereco: talvezCaixa('main .pt-email address'),
       enderecoLinhas,
+      enderecoGlifos,
+      foco,
       innerWidth: window.innerWidth,
       innerHeight: window.innerHeight,
       fontes: document.fonts.status,
       scrollWidth: document.documentElement.scrollWidth,
-      abertura: caixa(um('main .pt-abertura')),
-      placa: caixa(um('main .pt-placa')),
+      mainScrollWidth: um('main').scrollWidth,
+      abertura: caixa(abertura),
+      placa: caixa(lampada),
       cabeca: caixa(um('main .pt-cabeca')),
       indice: nav ? caixa(nav) : null,
-      leitura: caixa(um('main .pt-leitura')),
-      primeiroH2: caixa(um('main .pt-leitura h2')),
+      leitura: caixa(um('main .pt-leitura, main .pt-destinatario')),
+      primeiroH2: caixa(um('main h2')),
       h1Tamanho: parseFloat(estiloDoH1.fontSize),
       maiorOutroTamanho,
       primeiroParagrafo: paragrafo ? caixa(paragrafo) : null,
@@ -425,25 +448,6 @@ const SCRIPT_DE_MEDIDA = `
   }
 })()
 `
-
-/** Os `m11-janela-542w-*.webp` do build (os arquivos da placa da rua): a página escolhe o mais largo pelo `naturalWidth`. */
-function arquivosDaRuaNoDist(): string[] {
-  return readdirSync(PASTA_CSS)
-    .filter((nome) => /^m11-janela-542w-.+\.webp$/.test(nome))
-    .map((nome) => `${pathToFileURL(PASTA_DIST).href}/assets/${nome}`)
-}
-
-/**
- * Na renderização do vitest a placa da rua sai com endereços do servidor de desenvolvimento (`/@imagetools/<hash>`), que
- * não existem no dist. O harness tira o `<source>` e o `srcset`; a página (ver `SCRIPT_DE_MEDIDA`) aponta a `<img>` para o
- * arquivo mais largo do build, para `currentSrc` e `naturalWidth` serem os do arquivo de verdade.
- */
-function semEnderecosDeDesenvolvimento(corpo: string): string {
-  return corpo
-    .replace(/<source[^>]*\/@imagetools\/[^>]*>/g, '')
-    .replace(/ srcset="[^"]*\/@imagetools\/[^"]*"/g, '')
-    .replace(/ src="\/@imagetools\/[^"]*"/g, ' src="data:,"')
-}
 
 /** O CSS do build aponta fontes e imagens por `/...`: numa página file:// isso vira a raiz do disco, então apontam para o dist. */
 function comArquivosDoDist(texto: string): string {
@@ -565,15 +569,13 @@ async function medirNoChrome(
       return `<link rel="stylesheet" href="${pathToFileURL(arquivo).href}">`
     })
     const base = `${pathToFileURL(PASTA_DIST).href}/`
-    // `assets`: a placa da rua (vite-imagetools) sai do build em /assets/, com hash no nome.
-    const corpo = semEnderecosDeDesenvolvimento(
-      corpoHtml.replace(/(["'\s,])\/(ilustracoes|cenas|assets)\//g, (_t, antes: string, pasta2: string) => `${antes}${base}${pasta2}/`),
-    )
+    const corpo = corpoHtml.replace(/(["'\s,])\/(ilustracoes|cenas|assets|composicao)\//g,
+      (_t, antes: string, pasta2: string) => `${antes}${base}${pasta2}/`)
     const pagina = join(pasta, 'pagina.html')
     writeFileSync(
       pagina,
       `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">${folhas.join('')}</head>` +
-        `<body>${corpo}<pre id="geometria" hidden></pre><script>window.__PEDIDO=${JSON.stringify({ rolar: extras.rolar, marcar: extras.marcar, raiz: extras.raiz })};window.__RUAS=${JSON.stringify(arquivosDaRuaNoDist())}</script><script>${SCRIPT_DE_MEDIDA}</script></body></html>`,
+        `<body>${corpo}<pre id="geometria" hidden></pre><script>window.__PEDIDO=${JSON.stringify(extras)}</script><script>${SCRIPT_DE_MEDIDA}</script></body></html>`,
       'utf8',
     )
     // O Chrome sem janela não passa de ~500 px de largura: a página vai num iframe da largura e da altura pedidas
@@ -666,7 +668,6 @@ async function medirPagina(
   largura: number,
   altura: number,
   foto = false,
-  trocar?: [string, string],
   extras: Extras = {},
 ): Promise<Medida> {
   vi.stubGlobal('matchMedia', consultaPelaLargura(largura))
@@ -676,11 +677,6 @@ async function medirPagina(
     const { unmount } = renderizarRota(caminho)
     corpo = document.body.innerHTML
     unmount()
-    // VIS-4-r4-I-04: o texto trocado no corpo serializado (o endereço de e-mail mais longo que o real).
-    if (trocar) {
-      expect(corpo, `o texto "${trocar[0]}" existe no corpo de ${caminho}`).toContain(trocar[0])
-      corpo = corpo.replaceAll(trocar[0], trocar[1])
-    }
     // O celular real tem barra de rolagem de sobreposição: a janela estreita não perde 15 px de largura.
     if (largura < 600) corpo = `<style>html{scrollbar-width:none}</style>${corpo}`
   } finally {
@@ -735,107 +731,84 @@ function linhasForaDaColuna(h1: H1Medido, tolerancia = 1): LinhaDoH1[] {
 /** Dois valores de px iguais, com folga de `folga` px. */
 const igual = (a: number, b: number, folga: number) => Math.abs(a - b) <= folga
 
-/** A razão servida da rua na base (arquivo de 542 px mostrado em 340 px, densidade 2): nunca abaixo dela (F8-1). */
-const RAZAO_DA_RUA_NA_BASE = 0.797
+const MEL = 'rgb(242, 193, 78)'
 
-/** As páginas que mantêm uma ação na abertura (Exclusão: "Ir para a Conta"; Contato: o bloco de e-mail). */
-const COM_ACAO: readonly string[] = ['/exclusao-de-conta', '/contato']
-
-/** O mel (o fundo e a borda do botão e das luzes): os elementos da abertura que o usam, por `tag.classe`. */
-function violacoesDoMel(rotulo: string, caminho: string, m: Medida): string[] {
-  const esperados = COM_ACAO.includes(caminho) ? 1 : 0
-  const achados = m.elementosComMel ?? []
-  return achados.length === esperados
-    ? []
-    : [`${rotulo}: ${achados.length} elemento(s) de mel na abertura (${achados.join(', ') || 'nenhum'}); esperado ${esperados} (só a ação)`]
-}
-
-/**
- * F8-1 a 1440 (régua pura, sem Chrome): a abertura tem a altura do próprio texto (até 170 px nas quatro páginas sem
- * ação e até 240 em Exclusão e Contato, sem altura mínima e com o `padding-block` do grupo), o `h1` do degrau titulo-1
- * é a maior letra, o cabeçalho é de noite, a rua fica rente à borda direita e aos dois lados da faixa (nunca abaixo da
- * razão da base) sem passar por baixo do texto, o `h1` e a coluna de leitura têm a mesma borda esquerda, o índice (com
- * três seções ou mais) fica à direita da coluna, e não há rolagem horizontal. Devolve as mensagens (vazio = ok).
- */
-function violacoesDaAberturaLarga(rotulo: string, caminho: string, m: Medida): string[] {
+function violacoesDeRolagem(m: Medida, tetoDaCasca = m.innerWidth): string[] {
   const problemas: string[] = []
-  const { abertura, placa, cabeca, indice, leitura } = m
-  const teto = COM_ACAO.includes(caminho) ? 240 : 170
-  if (abertura.height > teto + 0.5) problemas.push(`${rotulo}: a abertura tem ${abertura.height.toFixed(1)} px de altura (máximo ${teto})`)
-  if (m.aberturaMinBloco && m.aberturaMinBloco !== 'auto' && m.aberturaMinBloco !== '0px') {
-    problemas.push(`${rotulo}: a abertura tem min-block-size ${m.aberturaMinBloco} (esperado nenhum)`)
-  }
-  const [cima, baixo] = (m.aberturaPaddingBloco ?? '').split(' ')
-  if (!cima || cima !== baixo || parseFloat(cima) < 23) {
-    problemas.push(`${rotulo}: o padding-block da abertura é "${m.aberturaPaddingBloco}" (esperado o do grupo nos dois lados)`)
-  }
-  if (!igual(placa.right, abertura.right, 0.5)) {
-    problemas.push(`${rotulo}: a rua acaba em ${placa.right.toFixed(1)} e a faixa em ${abertura.right.toFixed(1)} (esperado: rente à borda direita)`)
-  }
-  if (!igual(placa.y, abertura.y, 0.5) || !igual(placa.bottom, abertura.bottom, 0.5)) {
-    problemas.push(`${rotulo}: a rua vai de ${placa.y.toFixed(1)} a ${placa.bottom.toFixed(1)} e a faixa de ${abertura.y.toFixed(1)} a ${abertura.bottom.toFixed(1)} (esperado: a altura da faixa)`)
-  }
-  if (placa.width > 340.5) problemas.push(`${rotulo}: a rua tem ${placa.width.toFixed(1)} px de largura (teto 340)`)
-  if (cabeca.right > placa.x + 0.5) {
-    problemas.push(`${rotulo}: a coluna do texto acaba em ${cabeca.right.toFixed(1)}, depois do começo da rua (${placa.x.toFixed(1)})`)
-  }
-  if ((m.ruaObjeto ?? '') !== 'cover 50% 0%') problemas.push(`${rotulo}: a imagem da rua tem object-fit/position "${m.ruaObjeto}" (esperado cover 50% 0%)`)
-  if ((m.ruaRazao ?? 0) < RAZAO_DA_RUA_NA_BASE - 0.005) {
-    problemas.push(`${rotulo}: a rua é servida a ${(m.ruaRazao ?? 0).toFixed(3)} (arquivo ÷ pixels físicos), abaixo da base (${RAZAO_DA_RUA_NA_BASE})`)
-  }
-  if (m.cabecalhoTom !== 'noite') problemas.push(`${rotulo}: o cabeçalho está de "${m.cabecalhoTom}" (esperado noite)`)
-  if (!igual(m.h1.colunaEsquerda, leitura.x, 1) && indice !== null) {
-    problemas.push(`${rotulo}: o h1 começa em ${m.h1.colunaEsquerda} e a coluna de leitura em ${leitura.x.toFixed(1)} (esperado: a mesma borda esquerda)`)
-  }
-  if (indice !== null) {
-    if (leitura.width > 640.5) problemas.push(`${rotulo}: a coluna de leitura tem ${leitura.width.toFixed(1)} px (máximo 640)`)
-    if (indice.x < leitura.right - 0.5) {
-      problemas.push(`${rotulo}: o índice começa em ${indice.x.toFixed(1)}, antes do fim da coluna de leitura (${leitura.right.toFixed(1)}): não está à direita dela`)
-    }
-    if (indice.right > m.innerWidth + 0.5) problemas.push(`${rotulo}: o índice acaba em ${indice.right.toFixed(1)}, fora da janela de ${m.innerWidth} px`)
-  }
-  if (m.h1Tamanho <= m.maiorOutroTamanho) problemas.push(`${rotulo}: o h1 tem ${m.h1Tamanho} px e há letra de ${m.maiorOutroTamanho} px na página (o h1 deve ser a maior)`)
-  problemas.push(...violacoesDoMel(rotulo, caminho, m))
-  if (m.scrollWidth > m.innerWidth) problemas.push(`${rotulo}: rolagem horizontal (${m.scrollWidth} > ${m.innerWidth})`)
+  if (m.scrollWidth > tetoDaCasca) problemas.push(`rolagem horizontal da página (${m.scrollWidth} > ${tetoDaCasca})`)
+  if (m.mainScrollWidth > m.innerWidth) problemas.push(`rolagem horizontal da leitura (${m.mainScrollWidth} > ${m.innerWidth})`)
   return problemas
 }
 
-/**
- * F8-1 a 390 (régua pura): a abertura tem até 240 px (340 em Exclusão e Contato); a rua é uma linha no pé da faixa, rente
- * à borda direita, abaixo do texto; o cabeçalho é de noite; o índice, quando há, fica em fluxo entre a faixa e o
- * documento; as quatro páginas sem ação começam o documento até y 422; o `h1` é a maior letra; sem rolagem horizontal.
- */
-function violacoesDaAberturaEstreita(rotulo: string, caminho: string, m: Medida): string[] {
+function violacoesDaColuna(caminho: string, m: Medida): string[] {
+  const { abertura, h1, indice, leitura, primeiroH2 } = m
+  if (caminho === '/sobre' || caminho === '/contato') return indice ? ['índice em página sem índice'] : []
   const problemas: string[] = []
-  const { abertura, placa, cabeca, indice, leitura } = m
-  const teto = COM_ACAO.includes(caminho) ? 340 : 240
-  if (abertura.height > teto + 0.5) problemas.push(`${rotulo}: a abertura tem ${abertura.height.toFixed(1)} px de altura (máximo ${teto})`)
-  if (placa.y < cabeca.bottom - 0.5) {
-    problemas.push(`${rotulo}: a rua começa em y ${placa.y.toFixed(1)}, antes do fim do texto (${cabeca.bottom.toFixed(1)}): devia ficar embaixo dele`)
+  if (leitura.width > 640.5) problemas.push('coluna legal maior que 640 px')
+  if (!igual(h1.colunaEsquerda, leitura.x, 1) || !igual(primeiroH2.x, leitura.x, 1)) {
+    problemas.push('títulos desalinhados da coluna legal')
   }
-  if (!igual(placa.right, abertura.right, 0.5)) {
-    problemas.push(`${rotulo}: a rua acaba em ${placa.right.toFixed(1)} e a faixa em ${abertura.right.toFixed(1)} (esperado: rente à borda direita)`)
-  }
-  if (!igual(placa.bottom, abertura.bottom, 0.5)) {
-    problemas.push(`${rotulo}: a rua acaba em ${placa.bottom.toFixed(1)} e a faixa em ${abertura.bottom.toFixed(1)} (esperado: rente ao pé)`)
-  }
-  if (placa.width > 340.5) problemas.push(`${rotulo}: a rua tem ${placa.width.toFixed(1)} px de largura (teto 340)`)
-  if ((m.ruaRazao ?? 0) < RAZAO_DA_RUA_NA_BASE - 0.005) {
-    problemas.push(`${rotulo}: a rua é servida a ${(m.ruaRazao ?? 0).toFixed(3)} (arquivo ÷ pixels físicos), abaixo da base (${RAZAO_DA_RUA_NA_BASE})`)
-  }
-  if (m.cabecalhoTom !== 'noite') problemas.push(`${rotulo}: o cabeçalho está de "${m.cabecalhoTom}" (esperado noite)`)
-  if (indice !== null) {
-    if (indice.y < abertura.bottom - 0.5) problemas.push(`${rotulo}: o índice começa em y ${indice.y.toFixed(1)}, dentro da faixa (que acaba em ${abertura.bottom.toFixed(1)})`)
-    if (indice.bottom > leitura.y + 0.5) {
-      problemas.push(`${rotulo}: o índice acaba em y ${indice.bottom.toFixed(1)}, depois do começo do documento (${leitura.y.toFixed(1)}): devia vir antes dele, em fluxo`)
+  if (!indice) return [...problemas, 'índice legal ausente']
+  if (indice.x < -0.5 || indice.right > m.innerWidth + 0.5) problemas.push('índice fora da janela')
+  if (indice.y < abertura.bottom - 0.5) problemas.push('índice dentro da abertura')
+  if (m.innerWidth >= 1120) {
+    if (indice.x < leitura.right - 0.5) problemas.push('índice lateral sobre a leitura')
+  } else {
+    if (indice.bottom > leitura.y + 0.5) problemas.push('índice em fluxo sobre a leitura')
+    if (m.innerWidth === 390 && caminho !== '/exclusao-de-conta' && leitura.y > 422.5) {
+      problemas.push('coluna legal começa depois de y 422')
     }
   }
-  if (!COM_ACAO.includes(caminho) && leitura.y > 422.5) {
-    problemas.push(`${rotulo}: a primeira linha do documento está em y ${leitura.y.toFixed(1)} (máximo 422)`)
+  return problemas
+}
+
+function violacoesDoEndereco(m: Medida): string[] {
+  const { email, emailBotao, emailEndereco, enderecoGlifos, cabeca } = m
+  if (!email || !emailBotao || !emailEndereco || !enderecoGlifos?.linhas.length) return ['bloco de e-mail incompleto']
+  const problemas: string[] = []
+  if (email.x < 0 || email.right > m.innerWidth || email.x < cabeca.x - 0.5 || email.right > cabeca.right + 0.5) {
+    problemas.push('bloco de e-mail fora da coluna ou da janela')
   }
-  if (m.h1Tamanho <= m.maiorOutroTamanho) problemas.push(`${rotulo}: o h1 tem ${m.h1Tamanho} px e há letra de ${m.maiorOutroTamanho} px na página (o h1 deve ser a maior)`)
-  problemas.push(...violacoesDoMel(rotulo, caminho, m))
-  if (m.scrollWidth > m.innerWidth) problemas.push(`${rotulo}: rolagem horizontal (${m.scrollWidth} > ${m.innerWidth})`)
+  if (emailEndereco.x < email.x - 0.5 || emailEndereco.right > email.right + 0.5 ||
+      linhasForaDaColuna(enderecoGlifos).length > 0) problemas.push('endereço fora da coluna')
+  if (emailBotao.x < email.x - 0.5 || emailBotao.right > email.right + 0.5) problemas.push('ação fora da coluna')
+  if (emailBotao.y <= emailEndereco.bottom) problemas.push('ação não fica abaixo do endereço')
+  return problemas
+}
+
+function violacoesDoFoco(m: Medida): string[] {
+  const problemas: string[] = []
+  if (!m.foco?.ativo) problemas.push('título não recebe foco')
+  if (!m.foco?.visivel) problemas.push('título sem foco visível')
+  if (!(m.foco && m.foco.contorno > 0)) problemas.push('título focado sem contorno')
+  return problemas
+}
+
+function violacoesDaAbertura(caminho: string, m: Medida): string[] {
+  const problemas: string[] = []
+  const { abertura, placa, cabeca } = m
+  const cena = caminho === '/sobre' || caminho === '/contato'
+  if (!cena && (m.alturaIntrinseca === undefined || !igual(abertura.height, m.alturaIntrinseca, 1))) {
+    problemas.push('abertura compacta perdeu a altura intrínseca')
+  }
+  if ((m.piso ?? 0) <= 0 || !igual(placa.bottom, abertura.bottom - (m.piso ?? 0), 1)) problemas.push('luminária fora do piso')
+  const sobreTexto = caminho === '/contato' && m.innerWidth < 640
+    ? placa.y < (m.emailEndereco?.bottom ?? 0) - 0.5
+    : placa.x < cabeca.right - 0.5
+  if (sobreTexto) problemas.push('luminária sobre o texto')
+  if (placa.x < abertura.x - 0.5 || placa.y < abertura.y || placa.right > abertura.right + 0.5) problemas.push('luminária fora da abertura')
+  if (!igual(abertura.right - placa.right, cabeca.x - abertura.x, 1)) problemas.push('luminária fora da calha direita')
+  if (!igual(placa.height, placa.width * 645 / 195, 1) || m.lampadaObjeto?.startsWith('cover ')) {
+    problemas.push('luminária recortada ou deformada')
+  }
+  if (!m.lampadaArquivo?.startsWith('luminaria.webp 195x645')) problemas.push('arquivo da luminária incorreto')
+  if ((m.lampadaRazao ?? 0) < 0.9) problemas.push('luminária sem resolução suficiente')
+  if (m.cabecalhoTom !== 'noite') problemas.push('cabeçalho fora do tema noite')
+  if (m.cabecalhoPilulaFundo === MEL) problemas.push('pílula do cabeçalho em mel')
+  const melEsperado = caminho === '/exclusao-de-conta' ? ['a.cm-botao'] : []
+  if (m.elementosComMel?.join() !== melEsperado.join()) problemas.push('mel fora da ação disponível')
+  if (m.h1Tamanho <= m.maiorOutroTamanho) problemas.push('h1 menor do que outro texto')
+  problemas.push(...violacoesDaColuna(caminho, m), ...violacoesDeRolagem(m))
   return problemas
 }
 
@@ -862,16 +835,18 @@ function violacoesDoIndiceGrudado(rotulo: string, m: Medida, noFim: boolean): st
   return problemas
 }
 
+const caixa = (x: number, y: number, width: number, height: number): Caixa => ({ x, y, width, height, right: x + width, bottom: y + height })
+
 /** Uma medida de 1440 que passa nas réguas (para os controles negativos): cada controle muda um só campo. */
 function medidaLarga(): Medida {
-  const caixa = (x: number, y: number, width: number, height: number): Caixa => ({ x, y, width, height, right: x + width, bottom: y + height })
   return {
     innerWidth: 1440,
     innerHeight: 900,
     fontes: 'loaded',
     scrollWidth: 1440,
-    abertura: caixa(0, 80, 1440, 160),
-    placa: caixa(1100, 80, 340, 160),
+    mainScrollWidth: 1440,
+    abertura: caixa(0, 80, 1440, 200),
+    placa: caixa(1264, 87, 56, 185),
     cabeca: caixa(120, 112, 640, 96),
     indice: caixa(840, 320, 320, 400),
     leitura: caixa(120, 320, 640, 1500),
@@ -888,10 +863,10 @@ function medidaLarga(): Medida {
     emailBotao: null,
     emailEndereco: null,
     enderecoLinhas: null,
-    aberturaPaddingBloco: '32px 32px',
-    aberturaMinBloco: 'auto',
-    ruaObjeto: 'cover 50% 0%',
-    ruaRazao: 0.797,
+    piso: 8,
+    alturaIntrinseca: 200,
+    lampadaArquivo: 'luminaria.webp 195x645',
+    lampadaRazao: 1.74,
     cabecalhoTom: 'noite',
     elementosComMel: [],
   }
@@ -966,73 +941,100 @@ describe(descreve, () => {
     expect(dentro).toEqual([])
   })
 
-  // F8-1: controles negativos das réguas da abertura em noite, nas funções puras (sem Chrome, fora do skipIf). Cada controle
-  // muda um só campo de uma medida que passa, e a régua tem de apontar exatamente esse campo. Eles trocam os do T2 antigo
-  // (REP-T2: faixa de 400 px no mínimo, placa de 340 px de chão a chão): a regra assinada S-18 foi trocada por esta.
-  it('F8-1 controle: a medida de 1440 de referência passa nas réguas da abertura', () => {
-    expect(violacoesDaAberturaLarga('/privacidade a 1440', '/privacidade', medidaLarga())).toEqual([])
+  it('R21: os controles isolam altura, piso, calha, integridade do recorte, tom e hierarquia', () => {
+    const m = medidaLarga()
+    expect(violacoesDaAbertura('/privacidade', m)).toEqual([])
+    const casos: [string, Partial<Medida>][] = [
+      ['abertura compacta perdeu a altura intrínseca', { alturaIntrinseca: 190 }],
+      ['luminária fora do piso', { piso: 0 }],
+      ['luminária fora da calha direita', { placa: caixa(1254, 87, 56, 185) }],
+      ['luminária fora da abertura', { placa: caixa(1264, 79, 56, 193) }],
+      ['luminária sobre o texto', { cabeca: caixa(120, 112, 1150, 96) }],
+      ['luminária recortada ou deformada', { lampadaObjeto: 'cover 50% 0%' }],
+      ['arquivo da luminária incorreto', { lampadaArquivo: 'm11.webp 542x340' }],
+      ['luminária sem resolução suficiente', { lampadaRazao: 0.8 }],
+      ['cabeçalho fora do tema noite', { cabecalhoTom: 'dia' }],
+      ['pílula do cabeçalho em mel', { cabecalhoPilulaFundo: MEL }],
+      ['mel fora da ação disponível', { elementosComMel: ['div.pt-abertura'] }],
+      ['h1 menor do que outro texto', { h1Tamanho: m.maiorOutroTamanho }],
+    ]
+    for (const [mensagem, mudanca] of casos) {
+      expect(violacoesDaAbertura('/privacidade', { ...m, ...mudanca }), mensagem).toContain(mensagem)
+    }
+    const exclusao = { ...m, elementosComMel: ['a.cm-botao'] }
+    expect(violacoesDaAbertura('/exclusao-de-conta', exclusao)).toEqual([])
+    expect(violacoesDaAbertura('/exclusao-de-conta', { ...exclusao, elementosComMel: [] })).toEqual(['mel fora da ação disponível'])
   })
 
-  it('F8-1 controle: faixa alta, altura mínima, padding torto, rua fora da borda, do topo ou do pé, rua por baixo do texto, recorte errado, razão menor, cabeçalho de dia, mel e rolagem são apontados', () => {
-    const base = medidaLarga()
-    const mudar = (parcial: Partial<Medida>, caminho = '/privacidade') =>
-      violacoesDaAberturaLarga(`${caminho} a 1440`, caminho, { ...base, ...parcial })
-    expect(mudar({ abertura: { ...base.abertura, height: 171, bottom: 251 } })).toHaveLength(2)
-    const comAcao = { elementosComMel: ['a.cm-botao'] }
-    const alta = (altura: number): Partial<Medida> => ({
-      ...comAcao,
-      abertura: { ...base.abertura, height: altura, bottom: 80 + altura },
-      placa: { ...base.placa, height: altura, bottom: 80 + altura },
-    })
-    expect(mudar(alta(240), '/contato')).toEqual([])
-    expect(mudar(alta(241), '/contato')).toHaveLength(1)
-    expect(mudar({ aberturaMinBloco: '400px' })).toHaveLength(1)
-    expect(mudar({ aberturaPaddingBloco: '32px 0px' })).toHaveLength(1)
-    expect(mudar({ placa: { ...base.placa, x: 1090, right: 1430 } })).toHaveLength(1)
-    expect(mudar({ placa: { ...base.placa, y: 90, bottom: 250 } })).toHaveLength(1)
-    expect(mudar({ placa: { ...base.placa, width: 400, x: 1040 } })).toHaveLength(1)
-    expect(mudar({ cabeca: { ...base.cabeca, right: 1200, width: 1080 } })).toHaveLength(1)
-    expect(mudar({ ruaObjeto: 'fill 50% 50%' })).toHaveLength(1)
-    expect(mudar({ ruaRazao: 0.5 })).toHaveLength(1)
-    expect(mudar({ cabecalhoTom: 'dia' })).toHaveLength(1)
-    expect(mudar({ elementosComMel: ['a.cm-botao'] })).toHaveLength(1)
-    expect(mudar({ elementosComMel: [] }, '/contato')).toHaveLength(1)
-    expect(mudar({ indice: { ...base.indice!, x: 100, right: 420 } })).toHaveLength(1)
-    expect(mudar({ h1: { ...base.h1, colunaEsquerda: 130 } })).toHaveLength(1)
-    expect(mudar({ h1Tamanho: 36 })).toHaveLength(1)
-    expect(mudar({ scrollWidth: 1441 })).toHaveLength(1)
-  })
-
-  it('F8-1 controle: a 390 a rua acima do fim do texto ou fora do pé, a faixa alta, o documento depois de y 422, o índice fora do fluxo e a rolagem horizontal são apontados', () => {
-    const caixa = (x: number, y: number, width: number, height: number): Caixa => ({ x, y, width, height, right: x + width, bottom: y + height })
-    const base: Medida = {
-      ...medidaLarga(),
+  it('F8-1: cada controle de coluna legal e índice detecta sua própria regressão', () => {
+    const larga = medidaLarga()
+    const estreita = {
+      ...larga,
       innerWidth: 390,
-      innerHeight: 844,
-      scrollWidth: 390,
-      h1Tamanho: 34,
-      maiorOutroTamanho: 20,
       abertura: caixa(0, 72, 390, 200),
-      cabeca: caixa(20, 96, 350, 80),
-      placa: caixa(50, 200, 340, 72),
       indice: caixa(20, 320, 350, 48),
       leitura: caixa(20, 400, 350, 1500),
+      primeiroH2: caixa(20, 400, 350, 40),
+      h1: { colunaEsquerda: 20, colunaDireita: 300, linhas: [] },
     }
-    expect(violacoesDaAberturaEstreita('/privacidade a 390', '/privacidade', base)).toEqual([])
-    const mudar = (parcial: Partial<Medida>, caminho = '/privacidade') =>
-      violacoesDaAberturaEstreita(`${caminho} a 390`, caminho, { ...base, ...parcial })
-    expect(mudar({ placa: { ...base.placa, y: 150, bottom: 222 } })).toHaveLength(2)
-    expect(mudar({ placa: { ...base.placa, x: 40, right: 380 } })).toHaveLength(1)
-    expect(mudar({ abertura: { ...base.abertura, height: 241, bottom: 313 } })).toHaveLength(2)
-    // Faixa de 341 px com ação: o limite de 340 é apontado, e a rua e o índice deixam de ficar no pé e depois da faixa.
-    expect(mudar({ abertura: { ...base.abertura, height: 341, bottom: 413 }, elementosComMel: ['a.cm-botao'] }, '/contato')).toHaveLength(3)
-    expect(mudar({ leitura: { ...base.leitura, y: 423, bottom: 1923 }, indice: { ...base.indice!, y: 330, bottom: 378 } })).toHaveLength(1)
-    // Com ação (Contato e Exclusão) o documento pode começar depois de y 422: o limite é só das quatro páginas sem ação.
-    expect(mudar({ leitura: { ...base.leitura, y: 500, bottom: 2000 }, elementosComMel: ['a.cm-botao'] }, '/contato')).toEqual([])
-    expect(mudar({ indice: { ...base.indice!, y: 250, bottom: 298 } })).toHaveLength(1)
-    expect(mudar({ indice: { ...base.indice!, y: 380, bottom: 428 } })).toHaveLength(1)
-    expect(mudar({ ruaRazao: 0.4 })).toHaveLength(1)
-    expect(mudar({ scrollWidth: 391 })).toHaveLength(1)
+    expect(violacoesDaColuna('/privacidade', larga)).toEqual([])
+    expect(violacoesDaColuna('/privacidade', estreita)).toEqual([])
+    const casos: [string, Medida, Partial<Medida>][] = [
+      ['coluna legal maior que 640 px', larga, { leitura: caixa(120, 320, 641, 1500) }],
+      ['títulos desalinhados da coluna legal', larga, { h1: { ...larga.h1, colunaEsquerda: 130 } }],
+      ['títulos desalinhados da coluna legal', larga, { primeiroH2: caixa(130, 320, 640, 40) }],
+      ['índice legal ausente', larga, { indice: null }],
+      ['índice fora da janela', larga, { indice: caixa(1200, 320, 320, 400) }],
+      ['índice lateral sobre a leitura', larga, { indice: caixa(740, 320, 320, 400) }],
+      ['índice dentro da abertura', estreita, { indice: caixa(20, 220, 350, 48) }],
+      ['índice em fluxo sobre a leitura', estreita, { indice: caixa(20, 380, 350, 48) }],
+      ['coluna legal começa depois de y 422', estreita, { leitura: caixa(20, 423, 350, 1500) }],
+    ]
+    for (const [mensagem, base, mudanca] of casos) {
+      expect(violacoesDaColuna('/privacidade', { ...base, ...mudanca })).toEqual([mensagem])
+    }
+    expect(violacoesDaColuna('/sobre', larga)).toEqual(['índice em página sem índice'])
+    expect(violacoesDaColuna('/contato', larga)).toEqual(['índice em página sem índice'])
+  })
+
+  it('F8-1: a rolagem da leitura tem limite próprio e a exceção da casca termina em 376 px', () => {
+    const base = { ...medidaLarga(), innerWidth: 320, scrollWidth: 320, mainScrollWidth: 320 }
+    expect(violacoesDeRolagem(base)).toEqual([])
+    expect(violacoesDeRolagem({ ...base, scrollWidth: 321 })).toEqual(['rolagem horizontal da página (321 > 320)'])
+    expect(violacoesDeRolagem({ ...base, scrollWidth: 376 }, 376)).toEqual([])
+    expect(violacoesDeRolagem({ ...base, scrollWidth: 377 }, 376)).toEqual(['rolagem horizontal da página (377 > 376)'])
+    expect(violacoesDeRolagem({ ...base, mainScrollWidth: 321 }, 376)).toEqual(['rolagem horizontal da leitura (321 > 320)'])
+  })
+
+  it('VIS-4-r4-I-04: os controles detectam caixa, glifo e ação fora da coluna de e-mail', () => {
+    const m = {
+      ...medidaLarga(),
+      email: caixa(120, 110, 640, 120),
+      emailEndereco: caixa(120, 120, 560, 40),
+      emailBotao: caixa(120, 170, 180, 50),
+      enderecoGlifos: {
+        colunaEsquerda: 120, colunaDireita: 680,
+        linhas: [{ texto: 'contato', esquerda: 120, direita: 680 }],
+      },
+    }
+    expect(violacoesDoEndereco(m)).toEqual([])
+    expect(violacoesDoEndereco({ ...m, emailEndereco: null })).toEqual(['bloco de e-mail incompleto'])
+    expect(violacoesDoEndereco({ ...m, email: caixa(119, 110, 641, 120) })).toEqual(['bloco de e-mail fora da coluna ou da janela'])
+    expect(violacoesDoEndereco({ ...m, emailEndereco: caixa(120, 120, 650, 40) })).toEqual(['endereço fora da coluna'])
+    expect(violacoesDoEndereco({
+      ...m, enderecoGlifos: { ...m.enderecoGlifos, linhas: [{ texto: 'contato', esquerda: 120, direita: 682 }] },
+    })).toEqual(['endereço fora da coluna'])
+    expect(violacoesDoEndereco({ ...m, emailBotao: caixa(600, 170, 180, 50) })).toEqual(['ação fora da coluna'])
+    expect(violacoesDoEndereco({ ...m, emailBotao: caixa(120, 155, 180, 50) })).toEqual(['ação não fica abaixo do endereço'])
+  })
+
+  it('PT: o controle de foco distingue elemento ativo, estado de teclado e contorno pintado', () => {
+    const foco = { ativo: true, visivel: true, contorno: 2 }
+    const m = { ...medidaLarga(), foco }
+    expect(violacoesDoFoco(m)).toEqual([])
+    expect(violacoesDoFoco({ ...m, foco: { ...foco, ativo: false } })).toEqual(['título não recebe foco'])
+    expect(violacoesDoFoco({ ...m, foco: { ...foco, visivel: false } })).toEqual(['título sem foco visível'])
+    expect(violacoesDoFoco({ ...m, foco: { ...foco, contorno: 0 } })).toEqual(['título focado sem contorno'])
   })
 
   it('F8-1 controle: o índice grudado fora da linha de âncora, solto, sem limite de altura ou por cima do rodapé é apontado', () => {
@@ -1055,69 +1057,32 @@ describe(descreve, () => {
     expect(violacoesDoIndiceGrudado('/privacidade fim', { ...base, indiceRolado: caixa(840, 700, 320, 400) }, true)).toHaveLength(1)
   })
 
-  // VIS-4-r4-I-04: o cartão de e-mail de /contato fica numa linha só de 1280 em diante, mesmo com um endereço mais longo.
-  const ENDERECO_LONGO = 'contato@appmaternidade.example'
-  const afirmarCartaoEmUmaLinha = (rotulo: string, m: Medida): string[] => {
-    const problemas: string[] = []
-    if (!m.email || !m.emailBotao || !m.emailEndereco || m.enderecoLinhas === null) {
-      return [`${rotulo}: o cartão de e-mail, o botão ou o endereço não foi medido`]
+  roda('Contato: endereço em uma linha, ação abaixo e rodapé na dobra larga', async () => {
+    for (const [largura, altura] of [[390, 844], [1280, 900], [1440, 900]]) {
+      const m = await medirPagina('/contato', largura, altura)
+      expect(violacoesDoEndereco(m)).toEqual([])
+      expect(m.enderecoLinhas, JSON.stringify({ largura, email: m.emailEndereco, cabeca: m.cabeca, rodape: m.rodape })).toBe(1)
+      expect(m.emailBotao!.height).toBeGreaterThanOrEqual(44)
+      if (largura === 1440) expect(Math.abs(m.rodape!.y - altura)).toBeLessThanOrEqual(40)
     }
-    const { email, emailBotao, emailEndereco } = m
-    const sobreposto = emailBotao.y < emailEndereco.bottom && emailEndereco.y < emailBotao.bottom
-    if (!sobreposto) {
-      problemas.push(
-        `${rotulo}: o botão (${emailBotao.y.toFixed(1)}-${emailBotao.bottom.toFixed(1)}) e o endereço (${emailEndereco.y.toFixed(1)}-${emailEndereco.bottom.toFixed(1)}) não se sobrepõem na vertical: o cartão quebrou em duas linhas`,
-      )
-    }
-    if (emailBotao.x < emailEndereco.right) {
-      problemas.push(`${rotulo}: o botão começa em ${emailBotao.x.toFixed(1)}, antes do fim do endereço (${emailEndereco.right.toFixed(1)})`)
-    }
-    if (m.enderecoLinhas !== 1) problemas.push(`${rotulo}: o endereço tem ${m.enderecoLinhas} linhas (esperado 1)`)
-    if (email.right > m.cabeca.right + 0.5) {
-      problemas.push(`${rotulo}: o cartão termina em ${email.right.toFixed(1)}, além da coluna do texto (${m.cabeca.right.toFixed(1)})`)
-    }
-    if (m.cabeca.width > 640) problemas.push(`${rotulo}: a coluna do texto tem ${m.cabeca.width.toFixed(1)} px (máximo 640)`)
-    const fora = linhasForaDaColuna(m.h1)
-    if (fora.length > 0) problemas.push(`${rotulo}: linha(s) do h1 fora da coluna: ${fora.map((l) => `"${l.texto}"`).join('; ')}`)
-    if (m.scrollWidth > m.innerWidth) problemas.push(`${rotulo}: rolagem horizontal (${m.scrollWidth} > ${m.innerWidth})`)
-    return problemas
-  }
+  }, TEMPO_DO_CHROME * 3)
 
-  roda(
-    'VIS-4-r4-I-04 /contato a 1280 e a 1440: o cartão de e-mail é uma linha só, com o endereço de hoje e com um mais longo',
-    async () => {
-      const problemas: string[] = []
-      for (const largura of [1280, 1440]) {
-        problemas.push(...afirmarCartaoEmUmaLinha(`/contato a ${largura}`, await medirPagina('/contato', largura, 900)))
-        problemas.push(
-          ...afirmarCartaoEmUmaLinha(
-            `/contato a ${largura} com ${ENDERECO_LONGO}`,
-            await medirPagina('/contato', largura, 900, false, [EMAIL_CONTATO, ENDERECO_LONGO]),
-          ),
-        )
-      }
-      expect(problemas).toEqual([])
-    },
-    TEMPO_DO_CHROME,
-  )
+  roda('Contato: endereço mais longo cabe a 320, 390, 1100, 1280 e 1440, mesmo quando quebra', async () => {
+    const enderecoLongo = 'contato-de-acessibilidade-e-privacidade@appmaternidade-demonstracao.example'
+    for (const largura of [320, 390, 1100, 1280, 1440]) {
+      const m = await medirPagina('/contato', largura, 900, false, { enderecoLongo })
+      expect(m.enderecoGlifos?.linhas.map(({ texto }) => texto).join(''), `endereço medido a ${largura}`).toBe(enderecoLongo)
+      expect([...violacoesDoEndereco(m), ...violacoesDeRolagem(m)], `a ${largura}`).toEqual([])
+    }
+  }, TEMPO_DO_CHROME * 5)
 
-  roda(
-    'VIS-4-r4-I-04 /contato a 1100: sem rolagem horizontal e o cartão de e-mail dentro da janela (pode quebrar)',
-    async () => {
-      const problemas: string[] = []
-      for (const trocar of [undefined, [EMAIL_CONTATO, ENDERECO_LONGO] as [string, string]]) {
-        const rotulo = trocar ? `/contato a 1100 com ${ENDERECO_LONGO}` : '/contato a 1100'
-        const m = await medirPagina('/contato', 1100, 900, false, trocar)
-        if (m.scrollWidth > m.innerWidth) problemas.push(`${rotulo}: rolagem horizontal (${m.scrollWidth} > ${m.innerWidth})`)
-        if (!m.email) problemas.push(`${rotulo}: o cartão de e-mail não foi medido`)
-        else if (m.email.x < 0 || m.email.right > m.innerWidth) {
-          problemas.push(`${rotulo}: o cartão (${m.email.x.toFixed(1)} a ${m.email.right.toFixed(1)}) sai da janela de ${m.innerWidth} px`)
-        }
-      }
-      expect(problemas).toEqual([])
-    },
-    TEMPO_DO_CHROME,
-  )
+  roda('Sobre: os quatro pilares passam de uma coluna para duas e quatro', async () => {
+    for (const [largura, altura, colunas] of [[390, 844, 1], [720, 900, 2], [1440, 900, 4]]) {
+      const m = await medirPagina('/sobre', largura, altura)
+      expect(m.pilares).toHaveLength(4)
+      expect(new Set(m.pilares!.map(({ x }) => Math.round(x))).size).toBe(colunas)
+    }
+  }, TEMPO_DO_CHROME * 3)
 
   // F8-1, o relatório: a altura da abertura (sem o cabeçalho), o h1, a rua e onde começa o texto do documento, por página
   // e por largura. Só imprime (o que vale está nos testes de aceite abaixo).
@@ -1138,9 +1103,9 @@ describe(descreve, () => {
               `docY=${m.leitura.y.toFixed(1)}`,
               `h2Y=${m.primeiroH2.y.toFixed(1)}`,
               `placa=${m.placa.width.toFixed(0)}x${m.placa.height.toFixed(0)}`,
-              `razao=${m.ruaRazao?.toFixed(3)}`,
-              `rua=${m.ruaArquivo}`,
-              `ruaObj=${m.ruaObjeto}`,
+              `razao=${m.lampadaRazao?.toFixed(3)}`,
+              `rua=${m.lampadaArquivo}`,
+              `ruaObj=${m.lampadaObjeto}`,
               `tom=${m.cabecalhoTom}`,
               `scrollW=${m.scrollWidth}`,
               `mel=${(m.elementosComMel ?? []).join('|')}`,
@@ -1163,7 +1128,7 @@ describe(descreve, () => {
     roda(
       `F8-1 a Privacidade a 1440 x 900, scrollY 1500${reduzido ? ', movimento reduzido' : ''}: índice grudado na linha de âncora, um só link atual com o marcador`,
       async () => {
-        const m = await medirPagina('/privacidade', 1440, 900, false, undefined, {
+        const m = await medirPagina('/privacidade', 1440, 900, false, {
           rolar: 1500,
           marcar: 'auto',
           reduzido,
@@ -1195,7 +1160,7 @@ describe(descreve, () => {
   roda(
     'F8-1 a Privacidade a 1440 x 900 no fim da página: o pé do índice não passa do topo do rodapé',
     async () => {
-      const m = await medirPagina('/privacidade', 1440, 900, false, undefined, { rolar: 'fim', nomeDaFoto: 'privacidade_1440_fim', alturaDaFoto: 900 })
+      const m = await medirPagina('/privacidade', 1440, 900, false, { rolar: 'fim', nomeDaFoto: 'privacidade_1440_fim', alturaDaFoto: 900 })
       expect(violacoesDoIndiceGrudado('/privacidade a 1440 no fim', m, true)).toEqual([])
     },
     TEMPO_DO_CHROME,
@@ -1205,7 +1170,7 @@ describe(descreve, () => {
     'F8-1 a Privacidade a 390 e a 1024 x 768: o índice fica em fluxo (position static), sem rolagem horizontal',
     async () => {
       for (const [largura, altura] of [[390, 844], [1024, 768]] as const) {
-        const m = await medirPagina('/privacidade', largura, altura, false, undefined, { rolar: 1500 })
+        const m = await medirPagina('/privacidade', largura, altura, false, { rolar: 1500 })
         expect(m.indicePosicao, `a ${largura}`).toBe('static')
         expect(m.scrollWidth, `a ${largura}`).toBeLessThanOrEqual(m.innerWidth)
       }
@@ -1236,50 +1201,36 @@ describe(descreve, () => {
   )
 
   for (const caminho of PAGINAS) {
-    // F8-1 a 1440: a abertura do tamanho do texto (170 px, ou 240 com ação), a rua rente à direita e aos dois lados da faixa,
-    // o cabeçalho de noite, o mel só na ação, o índice (três seções ou mais) à direita da coluna, sem rolagem horizontal.
-    roda(
-      `F8-1 ${caminho} a 1440: abertura do tamanho do texto, rua rente à direita e à altura da faixa, cabeçalho de noite, mel só na ação`,
-      async () => {
-        const m = await medirPagina(caminho, 1440, 900, true)
-        expect(violacoesDaAberturaLarga(`${caminho} a 1440`, caminho, m)).toEqual([])
-        // A primeira tela (1440 x 900, densidade 2), a foto que a galeria mostra.
-        await medirPagina(caminho, 1440, 900, false, undefined, { nomeDaFoto: `${caminho.slice(1)}_1440_dobra`, alturaDaFoto: 900 })
-      },
-      TEMPO_DO_CHROME,
-    )
+    for (const [largura, altura] of [[390, 844], [1440, 900]]) {
+      roda(`${caminho} a ${largura}: luminária inteira no piso, abertura legível e índice no lugar`, async () => {
+        const m = await medirPagina(caminho, largura, altura, false, {
+          nomeDaFoto: `${caminho.slice(1)}_${largura}_dobra`, alturaDaFoto: altura, focarTitulo: true,
+        })
+        expect([...violacoesDaAbertura(caminho, m), ...violacoesDoFoco(m)]).toEqual([])
+      }, TEMPO_DO_CHROME)
+    }
 
-    // F8-1 a 390: a abertura (240 px, ou 340 com ação) com a rua numa linha no pé, o índice em fluxo, o documento até y 422.
+    // P-320-200: a casca já mede 376 px a 320 com raiz de 32 px no navegador. A leitura continua contida em 320 px.
     roda(
-      `F8-1 ${caminho} a 390: abertura compacta com a rua numa linha no pé, índice em fluxo, documento até y 422`,
-      async () => {
-        const m = await medirPagina(caminho, 390, 844, true)
-        expect(violacoesDaAberturaEstreita(`${caminho} a 390`, caminho, m)).toEqual([])
-        // A primeira tela (390 x 844, densidade 2), a foto que a galeria mostra.
-        await medirPagina(caminho, 390, 844, false, undefined, { nomeDaFoto: `${caminho.slice(1)}_390_dobra`, alturaDaFoto: 844 })
-      },
-      TEMPO_DO_CHROME,
-    )
-
-    // F8-1, texto ampliado: a 320 e a 390, com a letra da raiz a 16, 20 e 32 px (32 = 200%): o h1 quebra dentro da faixa, o
-    // texto não passa por cima da linha da rua e a página não rola na horizontal. A 320 com 32 px o cabeçalho do site já
-    // passava da janela antes desta unidade (P-320-200, scrollWidth 378): esse caso é só registrado, não barrado.
-    roda(
-      `F8-1 ${caminho} a 320 e 390 com a letra da raiz a 16, 20 e 32 px: h1 na faixa, nada sobre a linha da rua, sem rolagem horizontal`,
+      `F8-1 ${caminho} a 320 e 390 com raiz a 16, 20 e 32 px: título contido e sem regressão de rolagem`,
       async () => {
         const problemas: string[] = []
         const registro: string[] = []
         for (const largura of [320, 390]) {
           for (const raiz of [16, 20, 32]) {
             const rotulo = `${caminho} a ${largura} com raiz ${raiz}`
-            const m = await medirPagina(caminho, largura, 844, false, undefined, { raiz })
+            const m = await medirPagina(caminho, largura, 844, false, { raiz })
             const fora = linhasForaDaColuna(m.h1)
             if (fora.length > 0) problemas.push(`${rotulo}: linha(s) do h1 fora da coluna: ${fora.map((l) => `"${l.texto}"`).join('; ')}`)
-            if (m.placa.y < m.cabeca.bottom - 0.5) problemas.push(`${rotulo}: a rua começa em y ${m.placa.y.toFixed(1)}, antes do fim do texto (${m.cabeca.bottom.toFixed(1)})`)
+            if (caminho === '/contato'
+              ? m.placa.y < (m.emailEndereco?.bottom ?? 0) - 0.5
+              : m.placa.x < m.cabeca.right - 0.5) problemas.push(`${rotulo}: luminária sobre o texto`)
             if (m.h1Caixa && m.h1Caixa.right > m.abertura.right + 0.5) problemas.push(`${rotulo}: o h1 passa da faixa (${m.h1Caixa.right.toFixed(1)} > ${m.abertura.right.toFixed(1)})`)
-            registro.push(`${rotulo}: scrollWidth ${m.scrollWidth}, janela ${m.innerWidth}`)
-            const casoConhecido = largura === 320 && raiz === 32
-            if (m.scrollWidth > m.innerWidth && !casoConhecido) problemas.push(`${rotulo}: rolagem horizontal (${m.scrollWidth} > ${m.innerWidth})`)
+            registro.push(`${rotulo}: página ${m.scrollWidth}, leitura ${m.mainScrollWidth}, janela ${m.innerWidth}`)
+            const tetoDaCasca = largura === 320 && raiz === 32 ? 376 : m.innerWidth
+            const violacoes = violacoesDeRolagem(m, tetoDaCasca)
+            if (caminho === '/contato') violacoes.push(...violacoesDoEndereco(m))
+            problemas.push(...violacoes.map((mensagem) => `${rotulo}: ${mensagem}`))
           }
         }
         escreverMedidas(`texto-ampliado${caminho.replaceAll('/', '_')}.txt`, registro)
@@ -1295,7 +1246,7 @@ describe(descreve, () => {
         const problemas: string[] = []
         for (const [largura, altura] of [[768, 1024], [1024, 768]] as const) {
           const m = await medirPagina(caminho, largura, altura)
-          if (m.scrollWidth > m.innerWidth) problemas.push(`${caminho} a ${largura}: rolagem horizontal (${m.scrollWidth} > ${m.innerWidth})`)
+          problemas.push(...[...violacoesDeRolagem(m), ...violacoesDaColuna(caminho, m)].map((mensagem) => `${caminho} a ${largura}: ${mensagem}`))
           if (m.indicePosicao !== undefined && m.indicePosicao !== 'static') problemas.push(`${caminho} a ${largura}: o índice está "${m.indicePosicao}" (esperado static)`)
         }
         expect(problemas).toEqual([])
@@ -1334,7 +1285,9 @@ describe(descreve, () => {
             )
           }
           if (coluna > 641) problemas.push(`${caminho} em ${largura}: a coluna do h1 tem ${coluna.toFixed(1)} px (máximo 640)`)
-          if (m.scrollWidth > m.innerWidth) problemas.push(`${caminho} em ${largura}: rolagem horizontal (${m.scrollWidth} > ${m.innerWidth})`)
+          const violacoes = violacoesDeRolagem(m)
+          if (caminho === '/contato') violacoes.push(...violacoesDoEndereco(m))
+          problemas.push(...violacoes.map((mensagem) => `${caminho} em ${largura}: ${mensagem}`))
         }
         expect(problemas).toEqual([])
       },
