@@ -1,8 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { bancoConfigurado, obterCliente } from './cliente.ts'
-import { classificarErro, type ModoDados, type Resultado } from './comum.puro.ts'
+import { classificarErro, ehRepetivel, type ModoDados, type Resultado } from './comum.puro.ts'
 
-export { classificarErro, dataNoFuso, ehErroDados, ehRepetivel, fusoValido, lerOrigemDoErro } from './comum.puro.ts'
+export { ehRepetivel }
+export { classificarErro, dataNoFuso, ehErroDados, fusoValido, lerOrigemDoErro } from './comum.puro.ts'
 export type { ClasseErro, ErroDados, ModoDados, Papel, Resultado } from './comum.puro.ts'
 
 export function modoDados(): ModoDados {

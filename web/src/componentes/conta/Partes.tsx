@@ -2,9 +2,10 @@ import type { ReactNode, Ref } from 'react'
 import { CircleAlert, Info } from 'lucide-react'
 import { AVISO_BANCO_DEMONSTRACAO, COMUM, textoDoErro } from '../../conteudo/conta.ts'
 import { modoDados, type ErroDados } from '../../dados/comum.ts'
-import { BOTAO_SECUNDARIO } from './partesClasses.ts'
+import { BOTAO_PRINCIPAL, BOTAO_SECUNDARIO } from './partesClasses.ts'
 
-export { BOTAO_PRINCIPAL, BOTAO_SECUNDARIO, LINK_ALVO } from './partesClasses.ts'
+export { BOTAO_PRINCIPAL, BOTAO_SECUNDARIO }
+export { LINK_ALVO } from './partesClasses.ts'
 
 // Peças pequenas e as classes que as telas da área de conta repetem. O visual sai das classes do
 // "Campo de mel" (`.cm-botao`, `.cm-campo-*`...) e das variáveis `--cor-*` do tema, que trocam na
