@@ -6,6 +6,7 @@ import { Cartao } from '../../componentes/base/layout/Cartao.tsx'
 import { Coluna, Colunas } from '../../componentes/base/layout/Colunas.tsx'
 import { Pilha } from '../../componentes/base/layout/Pilha.tsx'
 import { Faixa } from '../../componentes/comunidade/Faixa.tsx'
+import { LINK_ALVO } from '../../componentes/conta/Partes.tsx'
 import {
   AvisoDeEstado,
   AvisoDeFuso,
@@ -21,7 +22,7 @@ import { TituloDaPagina } from '../../componentes/desenvolvimento/TituloDaPagina
 import { useConteudo } from '../../componentes/desenvolvimento/conteudo.tsx'
 import { fasesDaIdade, idadeEmDias, idadeEscrita } from '../../componentes/desenvolvimento/fase.ts'
 import { ID_MARCOS, ID_TODAS_AS_FASES, ID_TUMMY_TIME, type ItemDeConteudo } from '../../componentes/desenvolvimento/itens.ts'
-import { BlocoTummy } from '../../componentes/desenvolvimento/tummy/BlocoTummy.tsx'
+import { BlocoTummy, ID_TITULO_TUMMY } from '../../componentes/desenvolvimento/tummy/BlocoTummy.tsx'
 import { useContextoDoBebe, type ContextoDoBebe } from '../../componentes/desenvolvimento/useContextoDoBebe.ts'
 import {
   T,
@@ -30,6 +31,7 @@ import {
   linhaDaFase,
   linhaDoBebe,
 } from '../../conteudo/desenvolvimento/textosLogada.ts'
+import { TT } from '../../conteudo/desenvolvimento/textosTummy.ts'
 import { diaDaFamilia, lerAparelho } from '../../dados/rotina.dia.ts'
 import { focoDoEstado } from '../../prototipo/foco.ts'
 import { useTituloDaTela } from '../../prototipo/useTituloDaTela.ts'
@@ -223,6 +225,9 @@ function ConteudoDoBebe({ contexto, aoPerderAcesso }: { contexto: Pronto; aoPerd
             <AvisoDeEstado dado="observador">{T.soVer}</AvisoDeEstado>
           ) : null}
           {aparelho !== familia.fuso ? <AvisoDeFuso>{avisoDeFuso(aparelho, familia.fuso)}</AvisoDeFuso> : null}
+          <a href={`#${ID_TITULO_TUMMY}`} className={`${LINK_ALVO} self-start`}>
+            {TT.titulo}
+          </a>
         </Pilha>
       </Faixa>
 

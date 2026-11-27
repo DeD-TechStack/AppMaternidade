@@ -97,13 +97,14 @@ const faseDaTela = () => document.querySelector('[data-fase]')?.textContent ?? n
 interface OpcoesCustom {
   mundo: Mundo
   caminho: string
+  basename?: string
   itens?: readonly ItemDeConteudo[]
   siteDeProducao?: boolean
   pendente?: boolean
 }
 
 /** A página num roteador próprio, para injetar o conteúdo, o site de produção e a pendência. */
-function renderizarCustom({ mundo, caminho, itens, siteDeProducao, pendente }: OpcoesCustom) {
+function renderizarCustom({ mundo, caminho, basename, itens, siteDeProducao, pendente }: OpcoesCustom) {
   vi.stubGlobal('scrollTo', vi.fn())
   const roteador = createMemoryRouter(
     [
@@ -136,7 +137,7 @@ function renderizarCustom({ mundo, caminho, itens, siteDeProducao, pendente }: O
         ],
       },
     ],
-    { initialEntries: [caminho] },
+    { basename, initialEntries: [caminho] },
   )
   return render(
     <ProvedorDadosConta dados={mundo.conta}>
@@ -146,6 +147,27 @@ function renderizarCustom({ mundo, caminho, itens, siteDeProducao, pendente }: O
 }
 
 describe('/app/desenvolvimento: a página', () => {
+  it.each(['', '/AppMaternidade'])('oferece um link para o título do bloco na mesma página (base %j)', async (base) => {
+    relogioEm()
+    const mundo = await mundoComBebeDe(100)
+    const caminho = `${base}/app/desenvolvimento`
+    if (base) renderizarCustom({ mundo, caminho, basename: base })
+    else renderizarRota(caminho, { mundo })
+    await aguardarCarga()
+
+    const link = screen.getByRole('link', { name: 'Tummy time' })
+    const titulo = screen.getByRole('heading', { level: 2, name: 'Tummy time' })
+    const destino = new URL(link.getAttribute('href')!, `https://exemplo.invalid${caminho}`)
+    expect(link.tagName).toBe('A')
+    expect(destino.pathname).toBe(caminho)
+    expect(destino.hash).toBe('#desenv-tummy-time')
+    expect(document.getElementById(destino.hash.slice(1))).toBe(titulo)
+    expect(titulo.tabIndex).toBe(-1)
+    expect(link.compareDocumentPosition(titulo) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    link.focus()
+    expect(document.activeElement).toBe(link)
+  })
+
   it('DES-13 1: abre com o h1 Desenvolvimento, o título da aba e a linha do bebê', async () => {
     relogioEm()
     const mundo = await mundoComBebeDe(100)
@@ -386,6 +408,8 @@ describe('DES-09: os estados do contexto', () => {
     await aguardarCarga()
     expect(screen.getByText('Você ainda não faz parte de uma família.')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Começar' }).getAttribute('href')).toBe('/app/comecar')
+    expect(screen.queryByRole('link', { name: 'Tummy time' })).toBeNull()
+    expect(document.getElementById('desenv-tummy-time')).toBeNull()
   })
 
   it('a família sem bebê: T-39 e o link para Família', async () => {
@@ -394,6 +418,8 @@ describe('DES-09: os estados do contexto', () => {
     await aguardarCarga()
     expect(screen.getByText('Nenhum bebê cadastrado nesta família.')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Ir para Família' }).getAttribute('href')).toBe('/app/familia')
+    expect(screen.queryByRole('link', { name: 'Tummy time' })).toBeNull()
+    expect(document.getElementById('desenv-tummy-time')).toBeNull()
   })
 
   it('o bebê arquivado: T-40 com o nome, no lugar de T-23', async () => {
