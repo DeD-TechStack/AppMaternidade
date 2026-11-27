@@ -901,7 +901,7 @@ describe('/app/comecar, escolha e criar [37b]', () => {
     await waitFor(() => expect(botao('Salvar bebê').disabled).toBe(false))
   })
 
-  it('objeto novo (criar família): depois de um `rede`, a tela relê a lista, mostra a frase de conexão caída e "Tentar de novo", que cria outra só se tocado', async () => {
+  it('objeto novo (criar família): a resposta perdida mantém o aviso, permite reler a lista e bloqueia outro envio', async () => {
     const dados = novaMemoria()
     simularRespostaPerdida(dados, 'criarFamilia')
     const criar = vi.spyOn(dados, 'criarFamilia')
@@ -913,15 +913,26 @@ describe('/app/comecar, escolha e criar [37b]', () => {
     const alerta = await screen.findByRole('alert')
     expect(alerta.textContent).toContain(COMUM.conexaoCaiu)
     expect(alerta.textContent).not.toContain(TEXTOS_ERRO.rede)
-    // A lista relida mostra que a família nasceu: o link para ela aparece abaixo.
-    expect(await screen.findByRole('link', { name: 'Ir para a família' })).toBeTruthy()
+    // A lista é consultável, mas não confirma a identidade da criação pelo nome.
+    const irParaFamilia = await screen.findByRole('link', { name: 'Ir para a família' })
+    expect(irParaFamilia.getAttribute('href')).toBe('/app/familia')
     expect(criar).toHaveBeenCalledTimes(1)
     const antes = await dados.minhasFamilias()
     expect(antes.ok && antes.valor).toHaveLength(1)
 
-    fireEvent.click(within(alerta).getByRole('button', { name: 'Tentar de novo' }))
-    await screen.findByRole('heading', { level: 2, name: 'Agora, o primeiro bebê' })
-    expect(criar).toHaveBeenCalledTimes(2)
+    const ler = vi.spyOn(dados, 'minhasFamilias')
+    fireEvent.click(botao('Atualizar lista de famílias'))
+    await waitFor(() => expect(ler).toHaveBeenCalledTimes(1))
+    const reenviar = botao('Criar família')
+    expect(reenviar.disabled).toBe(true)
+    expect(within(alerta).queryByRole('button', { name: 'Tentar de novo' })).toBeNull()
+    fireEvent.submit(reenviar.closest('form')!)
+
+    expect(criar).toHaveBeenCalledTimes(1)
+    const depois = await dados.minhasFamilias()
+    expect(depois.ok && depois.valor.map(({ nome }) => nome)).toEqual(['Casa Nova'])
+    expect(screen.getByRole('alert').textContent).toContain(COMUM.conexaoCaiu)
+    expect(screen.queryByRole('heading', { level: 2, name: 'Agora, o primeiro bebê' })).toBeNull()
   })
 })
 
