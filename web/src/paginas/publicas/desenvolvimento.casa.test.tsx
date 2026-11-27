@@ -225,6 +225,14 @@ describe('as seis fases e as fontes (todas a vista)', () => {
     expect([...posMarcos].sort((a, b) => a - b)).toEqual(posMarcos)
   })
 
+  it('no tummy time, o pilar Segurança recebe destaque editorial plano sem alterar a ordem nem o texto clínico', () => {
+    const { container } = renderizarRota(ROTA)
+    const destacados = [...container.querySelectorAll<HTMLElement>('#tummy-time [data-parte-destaque]')]
+    expect(destacados).toHaveLength(1)
+    expect(within(destacados[0]).getByRole('heading', { level: 3, name: TUMMY_TIME.itens[1].titulo })).toBeTruthy()
+    for (const texto of TUMMY_TIME.itens[1].textos) expect(destacados[0].textContent).toContain(texto)
+  })
+
   it('a tabela: caption, th de coluna e de linha, 5 linhas, e a célula da Pathways fica vazia (sem traço)', () => {
     renderizarRota(ROTA)
     const tabela = screen.getByRole('table', { name: QUANTO_TEMPO.titulo })

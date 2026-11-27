@@ -51,7 +51,7 @@ export function Fases() {
       </nav>
       <ul className="dc-fases" data-fases="">
         {FASES.map((fase) => (
-          <li key={fase.id} id={fase.id} data-fase-selecionada={fase.id === faseAtiva ? '' : undefined}>
+          <li key={fase.id} id={fase.id} tabIndex={-1} data-fase-selecionada={fase.id === faseAtiva ? '' : undefined}>
             <div className="dc-fase-cabeca">
               <p className="dc-fase-faixa text-pequeno font-texto">{fase.faixa}</p>
               <h3 className="text-titulo-3 font-titulo cm-sec-titulo">{fase.titulo}</h3>
