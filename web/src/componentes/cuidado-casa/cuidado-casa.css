@@ -192,19 +192,25 @@
   font-weight: 600;
 }
 
-/* ---- Faixa 4: as duas horas (13:00 e 14:40 na parede de dia, sem M05 e sem vaga) ---- */
+/* ---- Faixa 4: as duas horas (13:00 e 14:40 em limiar dia/areia, sem M05 e sem vaga) ---- */
 .cc-sono {
   --foco-faixa: var(--color-cacau);
 
   display: flex;
   flex-direction: column;
   padding-top: var(--espaco-secao);
-  background-color: var(--dia);
+  background-color: color-mix(in srgb, var(--chao-dia) 24%, var(--dia));
   color: var(--tinta-dia);
-  border-top: 1px solid color-mix(in srgb, var(--color-cacau) 16%, transparent);
+  border-top: 2px solid var(--color-mel);
+}
+
+.cc-sono-lado {
+  display: none;
 }
 
 .cc-sono-horas {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -217,7 +223,7 @@
 .cc-sono-hora {
   /* Cada hora inteira cabe entre as margens (cinco caracteres tabulares ocupam cerca de 2,5 em). */
   --texto-cc-fantasma-tamanho: min(
-    clamp(calc(var(--texto-pequeno-tamanho) * 3.4), 15.5cqw, calc(var(--texto-pequeno-tamanho) * 12)),
+    clamp(calc(var(--texto-pequeno-tamanho) * 3.4), 15.5cqw, calc(var(--texto-pequeno-tamanho) * 11)),
     (100cqw - 2 * var(--margem)) / 2.6
   );
 
@@ -228,10 +234,12 @@
   letter-spacing: -0.03em;
   font-variant-numeric: lining-nums tabular-nums;
   white-space: nowrap;
-  color: color-mix(in srgb, var(--chao-dia) 88%, var(--color-texto-2));
+  color: color-mix(in srgb, var(--chao-dia) 72%, var(--color-texto-2));
 }
 
 .cc-sono-texto {
+  position: relative;
+  z-index: 2;
   padding-top: var(--espaco-grupo);
   padding-bottom: var(--espaco-bloco);
 }
@@ -248,17 +256,19 @@
 }
 
 .cc-sono-chao {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: var(--espaco-grupo);
   background-color: var(--chao-dia);
 }
 
-/* ---- Faixa 5: noite entrando pela direita, Histórico em 03:00 por Ícaro (sem M01) ---- */
+/* ---- Faixa 5: noite sempre visível, Histórico em 03:00 por Ícaro (sem M01 e sem recorte de rolagem) ---- */
 .cc-senha {
   --foco-faixa: var(--color-papel);
 
-  background-color: var(--chao-dia);
+  background-color: var(--noite);
 }
 
 .cc-senha-dentro {
@@ -268,6 +278,10 @@
   padding-top: var(--espaco-secao);
   background-color: var(--noite);
   color: var(--tinta-noite);
+}
+
+.cc-fantasma-noite {
+  color: color-mix(in srgb, var(--color-noite-cartao) 78%, var(--noite));
 }
 
 .cc-senha-grade {
@@ -484,14 +498,30 @@
     padding: var(--espaco-grupo) var(--espaco-grupo);
   }
 
-  /* 4: 13:00 e 14:40 lado a lado na parede de dia, texto em pé na linha de chão */
+  /* 4: 13:00 (papel) | limiar mel | 14:40 (areia clara), texto em pé na linha de chão */
   .cc-sono {
     padding-top: var(--espaco-secao);
+    background-color: var(--dia);
+    border-top: 1px solid color-mix(in srgb, var(--color-cacau) 16%, transparent);
+  }
+
+  .cc-sono-lado {
+    position: absolute;
+    inset: 0 0 var(--cc-chao) 50%;
+    z-index: 0;
+    display: block;
+    background-color: color-mix(in srgb, var(--chao-dia) 46%, var(--dia));
+    border-left: 3px solid var(--color-mel);
   }
 
   .cc-sono-horas {
-    justify-content: flex-start;
-    gap: var(--espaco-midia);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--espaco-midia);
+    width: 100%;
+    max-width: var(--quadro-largura);
+    margin-inline: auto;
+    padding: 0 var(--margem);
   }
 
   .cc-sono-texto {
@@ -499,6 +529,9 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: var(--espaco-midia);
     align-items: end;
+    width: 100%;
+    max-width: var(--quadro-largura);
+    margin-inline: auto;
     padding-top: var(--espaco-grupo);
     padding-bottom: var(--espaco-secao);
   }
@@ -511,16 +544,25 @@
     height: var(--cc-chao);
   }
 
-  /* 5: noite pela direita, Histórico em 03:00 por Ícaro à esquerda, texto à direita e legenda no chão de noite */
+  /* 5: noite sempre visível com 03:00 fantasma, Histórico em 03:00 por Ícaro à esquerda, texto à direita */
   .cc-senha-dentro {
-    --cc-fone-senha: min(24cqw, 22rem, (100svh - var(--cm-cabecalho) - var(--cc-chao) - 5.5rem) / 2.15);
+    --cc-fone-senha: min(25cqw, 22rem, (100svh - var(--cm-cabecalho) - var(--cc-chao) - 4.5rem) / 2.15);
 
     display: block;
     padding-top: var(--espaco-bloco);
   }
 
+  .cc-senha-fantasma {
+    top: 0.06em;
+    right: max(var(--margem), (100cqw - var(--quadro-largura)) / 2 + var(--margem));
+    left: auto;
+  }
+
   .cc-senha-grade {
-    grid-template-columns: auto minmax(0, 1fr);
+    max-width: var(--quadro-largura);
+    margin-inline: auto;
+    grid-template-columns: auto minmax(0, 36rem);
+    justify-content: space-between;
     column-gap: var(--espaco-midia);
     align-items: end;
     padding: 0 var(--margem);
@@ -545,10 +587,22 @@
     display: flex;
     align-items: center;
     height: var(--cc-chao);
-    padding: 0 var(--margem) 0 calc(var(--margem) + var(--cc-fone-senha) + var(--espaco-midia));
+    padding: 0;
+  }
+
+  .cc-senha-chao-miolo {
+    display: grid;
+    grid-template-columns: var(--cc-fone-senha) minmax(0, 36rem);
+    justify-content: space-between;
+    column-gap: var(--espaco-midia);
+    width: 100%;
+    max-width: var(--quadro-largura);
+    margin-inline: auto;
+    padding: 0 var(--margem);
   }
 
   .cc-senha-leg {
+    grid-column: 2;
     flex-direction: row;
     align-items: center;
     gap: 14px;
@@ -618,9 +672,20 @@
 }
 
 /* ---- Movimento (1440, view timeline, sem movimento reduzido): fora disso, tudo parado no estado final ---- */
+/* Sem recorte de conteúdo (R25): o celular Histórico da faixa 5 fica sempre visível; a cunha abre a partir de 55%. */
+@keyframes cc-fantasma-entra {
+  from {
+    transform: translateX(18px);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
 @keyframes cc-porta-abre {
   from {
-    clip-path: polygon(0 0, 10% 0, 10% 100%, 0 100%);
+    clip-path: polygon(0 0, 2.25rem 0, 55% 100%, 0 100%);
   }
 
   to {
@@ -630,10 +695,10 @@
 
 @media (min-width: 69em) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    .cc-senha-dentro {
-      animation: co-varre-noite linear both;
+    .cc-senha-fantasma {
+      animation: cc-fantasma-entra linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 50%;
+      animation-range: entry 10% entry 65%;
     }
 
     .cc-porta-cunha {

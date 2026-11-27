@@ -34,6 +34,7 @@ export function CuidadoCompartilhado() {
           <PapeisDaFamilia />
 
           <section className="cc-faixa cc-sono" aria-labelledby="cc-sono">
+            <span className="cc-sono-lado" aria-hidden="true" />
             <div className="cc-sono-horas" aria-hidden="true">
               <span className="cc-sono-hora">13:00</span>
               <span className="cc-sono-hora">14:40</span>
@@ -51,6 +52,9 @@ export function CuidadoCompartilhado() {
 
           <section className="cc-faixa cc-senha" aria-labelledby="cc-senha">
             <div className="cc-senha-dentro">
+              <span className="co-fantasma cc-fantasma-noite cc-senha-fantasma" aria-hidden="true">
+                03:00
+              </span>
               <div className="cc-senha-grade">
                 <Telefone
                   arte={ARTE_CUIDADO}
@@ -67,7 +71,9 @@ export function CuidadoCompartilhado() {
                 </div>
               </div>
               <div className="cc-senha-chao">
-                <Legenda texto={CUIDADO.senha.legenda} className="cc-senha-leg" />
+                <div className="cc-senha-chao-miolo">
+                  <Legenda texto={CUIDADO.senha.legenda} className="cc-senha-leg" />
+                </div>
               </div>
             </div>
           </section>
