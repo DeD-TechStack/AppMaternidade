@@ -79,9 +79,3 @@ export const INI_ROTAS = { criarConta: '/criar-conta', comoFunciona: '/como-func
 
 /** The three hours of the first three scenes (the hour rail and the hour written on the wall): substrings of the captions and of `h2Tela`. */
 export const INI_HORAS = ['16:00', '17:30', '20:30'] as const
-
-/** Reference composition only (fable/home-composicao): the labels of the slots that still wait for art. Not product copy. */
-export const INI_REF = {
-  slotBerco: 'Aguarda arte: A03, o berço',
-  slotPorta: 'Aguarda arte: A06, a porta de corpo inteiro',
-} as const
