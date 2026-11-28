@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FASES, IDEIAS } from '../../conteudo/desenvolvimento/itens.ts'
 import { Fontes } from './Fontes.tsx'
 import './desenvolvimento-casa.css'
@@ -18,11 +18,33 @@ function faseDoHash(): string {
  */
 export function Fases() {
   const [faseAtiva, setFaseAtiva] = useState<string>(faseDoHash)
+  const lista = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
     const sincronizarHash = () => setFaseAtiva(faseDoHash())
+    const navegacao = window.navigation
+
+    function restaurarFoco({ navigationType, from }: NavigationCurrentEntryChangeEvent) {
+      // Uma nova âncora também emite popstate/hashchange. Só trata travessias do histórico.
+      if (navigationType !== 'traverse' || !navegacao.currentEntry?.sameDocument || !from.sameDocument || !from.url) return
+      const anterior = new URL(from.url)
+      const { origin, pathname, search, hash } = window.location
+      if (anterior.origin !== origin || anterior.pathname !== pathname || anterior.search !== search || anterior.hash === hash) return
+
+      const id = hash.slice(1)
+      const alvo = IDS_FASES.has(id) ? document.getElementById(id) : null
+      // Conserva o foco que o navegador já restaurou na fase, sem tocar na rolagem.
+      if (alvo && alvo.parentElement === lista.current && !alvo.contains(document.activeElement)) {
+        alvo.focus({ preventScroll: true })
+      }
+    }
+
     window.addEventListener('hashchange', sincronizarHash)
-    return () => window.removeEventListener('hashchange', sincronizarHash)
+    navegacao?.addEventListener('currententrychange', restaurarFoco)
+    return () => {
+      window.removeEventListener('hashchange', sincronizarHash)
+      navegacao?.removeEventListener('currententrychange', restaurarFoco)
+    }
   }, [])
 
   return (
@@ -49,7 +71,7 @@ export function Fases() {
           })}
         </ul>
       </nav>
-      <ul className="dc-fases" data-fases="">
+      <ul ref={lista} className="dc-fases" data-fases="">
         {FASES.map((fase) => (
           <li key={fase.id} id={fase.id} tabIndex={-1} data-fase-selecionada={fase.id === faseAtiva ? '' : undefined}>
             <div className="dc-fase-cabeca">
