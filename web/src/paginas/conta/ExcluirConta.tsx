@@ -147,7 +147,7 @@ export function ExcluirConta({ children }: { children: (partes: { secao: ReactNo
       >
         <Colunas fracoes="5fr 7fr" vao="bloco" aPartirDe={1024}>
           <Pilha dataH="coluna" vao="pilha" className="wrap-anywhere">
-            <h2 id="excluir-conta" className="cm-h4">
+            <h2 id="excluir-conta" tabIndex={-1} className="cm-h4 alvo-foco">
               {CONTA.excluir.titulo}
             </h2>
             <p className="cm-medida">{CONTA.excluir.explicacao}</p>

@@ -70,13 +70,13 @@ export function PaginaConta() {
   // ---- id ----
   const idRef = useRef<HTMLParagraphElement>(null)
 
-  // `/app/conta#exportar` e `/app/conta#avisos` rolam até a seção e focam o título dela.
+  // Cada âncora do índice leva ao título da seção, inclusive ao abrir um link direto.
   const { hash, key } = location
   useEffect(() => {
-    if (hash !== '#exportar' && hash !== '#avisos') return
+    if (!SECOES_DO_INDICE.some(([id]) => hash === `#${id}`)) return
     const alvo = document.getElementById(hash.slice(1))
     alvo?.scrollIntoView?.()
-    alvo?.focus()
+    alvo?.focus({ preventScroll: true })
   }, [hash, key])
 
   function salvarPerfil(evento: FormEvent<HTMLFormElement>) {
@@ -150,7 +150,7 @@ export function PaginaConta() {
           <section aria-labelledby="perfil" className={SECAO}>
             <Pilha vao="grupo" className={COLUNA_DOS_CONTROLES}>
             <Pilha vao="pilha">
-              <h2 id="perfil" className="cm-h4">
+              <h2 id="perfil" tabIndex={-1} className="cm-h4 alvo-foco">
                 {CONTA.perfil.titulo}
               </h2>
               <p className="cm-medida">{CONTA.perfil.frase}</p>
@@ -208,7 +208,7 @@ export function PaginaConta() {
           <section aria-labelledby="id-conta" className={SECAO}>
             <Pilha vao="grupo" className={COLUNA_DOS_CONTROLES}>
             <Pilha vao="pilha">
-              <h2 id="id-conta" className="cm-h4">
+              <h2 id="id-conta" tabIndex={-1} className="cm-h4 alvo-foco">
                 {CONTA.id.titulo}
               </h2>
               <p className="cm-medida">{CONTA.id.frase}</p>
@@ -240,7 +240,7 @@ export function PaginaConta() {
           <section aria-labelledby="privacidade" className={SECAO}>
             <Pilha vao="grupo" className={COLUNA_DOS_CONTROLES}>
             <Pilha vao="pilha">
-              <h2 id="privacidade" className="cm-h4">
+              <h2 id="privacidade" tabIndex={-1} className="cm-h4 alvo-foco">
                 {CONTA.privacidade.titulo}
               </h2>
             </Pilha>
