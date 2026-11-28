@@ -22,6 +22,11 @@
   transition-duration: var(--mov-fechar);
 }
 
+/* O foco que já seguiu para a página não pode ficar sob o painel durante a saída. */
+.cm-cabecalho:not(:focus-within) .cm-menu-celular[hidden] {
+  transition: none;
+}
+
 @starting-style {
   .cm-menu-celular:not([hidden]) {
     opacity: 0;

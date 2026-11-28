@@ -211,6 +211,16 @@ function urlsDeImagens(raiz: ParentNode): string[] {
 // ---------------------------------------------------------------------------------------------
 
 describe('COMP-01 composition of /: one [data-casa] > .co, three scenes in one strip, four bands, in order', () => {
+  it('reserva os quatro telefones em suas cenas, sem exigir ativação', async () => {
+    await abrir(1440)
+    const telefones = [...principal().querySelectorAll('[data-demo-em-cena]')]
+    expect(telefones.map((fone) => [fone.getAttribute('data-demo-fluxo'), fone.closest('section')?.className])).toEqual([
+      ['historico', 'co-painel co-p2'], ['hoje', 'co-painel co-p3'],
+      ['familia', 'co-faixa co-so'], ['notas', 'co-faixa co-prova'],
+    ])
+    expect(principal().querySelector('button.dt-gatilho')).toBeNull()
+  })
+
   it('COMP-01 /: one main with exactly one [data-casa] that holds one .co', async () => {
     await abrir(1440)
     expect(document.querySelectorAll('main')).toHaveLength(1)
@@ -288,12 +298,11 @@ describe('COMP-01 composition of /: one [data-casa] > .co, three scenes in one s
     expect([...dl.querySelectorAll('dd')].map((e) => norm(e.textContent))).toEqual(INI_PERGUNTAS.map((p) => p.resposta))
   })
 
-  it('COMP-01 /: the two pieces of art that are still missing are labelled slots, never hidden and never product copy', async () => {
+  it('COMP-01 /: the remaining crib has a labelled slot, never hidden and never product copy', async () => {
     await abrir(1440)
     const vagas = [...principal().querySelectorAll('[data-aguarda-arte]')]
-    expect(vagas.map((v) => norm(v.textContent))).toEqual([INI_REF.slotBerco, INI_REF.slotPorta])
+    expect(vagas.map((v) => norm(v.textContent))).toEqual([INI_REF.slotBerco])
     expect(vagas[0].closest('.co-p3')).not.toBeNull()
-    expect(vagas[1].closest('.co-perg')).not.toBeNull()
     for (const texto of Object.values(INI)) expect(texto).not.toContain('Aguarda arte')
   })
 

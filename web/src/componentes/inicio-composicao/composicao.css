@@ -319,7 +319,7 @@
 }
 
 .co-p3-fone {
-  margin: 0 auto calc(var(--fone-w) * -0.72);
+  margin: 0 auto var(--espaco-grupo);
 }
 
 /* ---- Scenes 4 to 7: the bands ---------------------------------------------------------------------------------- */
@@ -391,7 +391,7 @@
 
 .co-prova-fone {
   --fone-w: min(78cqw, 23.4375rem);
-  margin: var(--espaco-secao) auto calc(var(--fone-w) * -0.6);
+  margin: var(--espaco-secao) auto var(--espaco-grupo);
 }
 
 /* 6: the questions, open, and the door. */
@@ -613,6 +613,21 @@
     width: min(38cqw, 36rem);
   }
 
+  .co-p3 {
+    display: grid;
+    align-content: end;
+  }
+
+  .co-p3-cena {
+    display: grid;
+    justify-items: end;
+    padding: 0 var(--margem) var(--chao);
+  }
+
+  .co-p3-cena > .co-p3-fone {
+    position: static;
+  }
+
   .co-p3-vaga {
     position: absolute;
     bottom: var(--chao);
@@ -667,9 +682,10 @@
   }
 
   .co-prova-fone {
-    --fone-w: min(26cqw, 23.4375rem);
+    /* A moldura inteira cabe abaixo do cabeçalho também em janelas baixas. */
+    --fone-w: min(26cqw, 23.4375rem, (100svh - var(--cm-cabecalho) - var(--espaco-grupo)) / 2.1);
     grid-area: 1 / 1;
-    margin: 0 0 calc(var(--fone-w) * -0.45);
+    margin: 0 0 var(--espaco-grupo);
   }
 
   /* 6 */
@@ -793,6 +809,29 @@
       animation-range: entry 0% entry 50%;
     }
 
+    /* Na pilha, a varredura fica na ilustração. Cabeçalhos, texto e telefones
+       entram com a seção, sem o recorte da parede interceptar leitura e toque. */
+    @media (width < 69em) or (aspect-ratio < 1/1) {
+      .co-p2,
+      .co-perg .co-dentro,
+      .co-so .co-dentro {
+        animation: none;
+      }
+
+      .co-m06 > img:not(.co-luz),
+      .co-porta > .co-a06-campo {
+        animation: co-varre-noite linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 50%;
+      }
+
+      .co-m04 > img {
+        animation: co-varre-dia linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 50%;
+      }
+    }
+
     /* The lights come on with the scroll: the lamp of 17:30 and the windows of the street. */
     .co-m06 .co-luz,
     .co-rua .co-luz {
@@ -849,6 +888,15 @@
 
     .co-p2 {
       animation: none;
+    }
+
+    /* Pontos de repouso de co-andar: Tab revela o telefone sem mudar a ordem dos controles. */
+    .co-p2-fone {
+      --co-foco-progresso: 0.51;
+    }
+
+    .co-p3-fone {
+      --co-foco-progresso: 0.96;
     }
 
     .co-m06 .co-luz {
