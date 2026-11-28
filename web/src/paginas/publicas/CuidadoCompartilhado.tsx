@@ -1,6 +1,7 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import '../../componentes/inicio-composicao/composicao.css'
 import { Legenda, Telefone } from '../../componentes/inicio-composicao/pecas.tsx'
+import { urlPublica } from '../../componentes/campo/urlPublica.ts'
 import { AberturaCuidado } from '../../componentes/cuidado-casa/AberturaCuidado.tsx'
 import { HorasNoTexto } from '../../componentes/cuidado-casa/HorasNoTexto.tsx'
 import { PapeisDaFamilia } from '../../componentes/cuidado-casa/PapeisDaFamilia.tsx'
@@ -10,13 +11,24 @@ import { ARTE_CUIDADO, CUIDADO, DESTINO_CRIAR_CONTA } from '../../conteudo/casa/
 import { NOMES_DE_PAGINA } from '../../conteudo/publicas-texto.ts'
 import { useTituloDaPagina } from './useTitulo.ts'
 
+const cc7Movel = [
+  `${urlPublica('composicao/a/a-cc7-mobile-112w.webp')} 112w`,
+  `${urlPublica('composicao/a/a-cc7-mobile-224w.webp')} 224w`,
+  `${urlPublica('composicao/a/a-cc7-mobile-336w.webp')} 336w`,
+].join(', ')
+const cc7Largo = [
+  `${urlPublica('composicao/a/a-cc7-desktop-250w.webp')} 250w`,
+  `${urlPublica('composicao/a/a-cc7-desktop-500w.webp')} 500w`,
+].join(', ')
+
 /**
  * /cuidado-compartilhado: "a porta" (quem entra e o que vê).
  * Página de dia com uma linha de chão contínua; M12 (família + porta) abre na primeira tela junto do título e do
- * celular Família; M01 e M05 saem desta página; as faixas 4 e 7 sustentam-se por tipografia (13:00 / 14:40) e pela
- * fresta de luz de mel na noite, sem espaços reservados para A-CC4 nem A-CC7. Todo texto vem de `CUIDADO`, inalterado.
+ * celular Família. A faixa 4 é tipográfica (13:00 / 14:40); a faixa 7 mostra a chegada, com a porta em CSS
+ * como alternativa enquanto a arte não carrega. Todo texto vem de `CUIDADO`, inalterado.
  */
 export function CuidadoCompartilhado() {
+  const [arteCarregada, definirArteCarregada] = useState(false)
   useTituloDaPagina(NOMES_DE_PAGINA.cuidadoCompartilhado)
 
   useEffect(() => {
@@ -99,12 +111,27 @@ export function CuidadoCompartilhado() {
           </section>
 
           <section className="cc-faixa cc-fecho" aria-labelledby="cc-fecho">
-            <div className="cc-porta-luz" aria-hidden="true">
+            <div className="cc-porta-luz" aria-hidden="true" data-arte-carregada={arteCarregada ? '' : undefined}>
               <span className="cc-porta-batente">
                 <span className="cc-porta-fechadura" />
               </span>
               <span className="cc-porta-fresta" />
               <span className="cc-porta-cunha" />
+              <picture className="cc-porta-arte">
+                <source media="(min-width: 69em) and (min-aspect-ratio: 1/1)" srcSet={cc7Largo} sizes="15.25rem" width={500} height={847} />
+                <img
+                  src={urlPublica('composicao/a/a-cc7-mobile-224w.webp')}
+                  srcSet={cc7Movel}
+                  sizes="6.8125rem"
+                  width={224}
+                  height={411}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  onLoad={() => definirArteCarregada(true)}
+                  onError={() => definirArteCarregada(false)}
+                />
+              </picture>
             </div>
             <div className="co-texto cc-fecho-texto">
               <h2 id="cc-fecho" className="co-h2">

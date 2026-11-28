@@ -465,6 +465,34 @@
   clip-path: polygon(0 0, 1.5rem 0, 100% 100%, 0 100%);
 }
 
+.cc-porta-arte {
+  position: absolute;
+  bottom: 2.5rem;
+  left: calc(var(--margem) + 0.625rem);
+  height: 12.5rem;
+  visibility: hidden;
+  pointer-events: none;
+  /* A soleira está a 95,17% da altura do recorte móvel. */
+  transform: translateY(4.83%);
+}
+
+.cc-porta-arte img {
+  display: block;
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+.cc-porta-luz[data-arte-carregada] > .cc-porta-batente,
+.cc-porta-luz[data-arte-carregada] > .cc-porta-fresta,
+.cc-porta-luz[data-arte-carregada] > .cc-porta-cunha {
+  visibility: hidden;
+}
+
+.cc-porta-luz[data-arte-carregada] > .cc-porta-arte {
+  visibility: visible;
+}
+
 .cc-fecho-texto {
   position: relative;
   z-index: 3;
@@ -768,6 +796,14 @@
     width: 20cqw;
     height: var(--cc-chao);
     clip-path: polygon(0 0, 2.25rem 0, 100% 100%, 0 100%);
+  }
+
+  .cc-porta-arte {
+    bottom: var(--cc-chao);
+    left: var(--cc-porta-x);
+    height: min(25.75rem, calc(100% - var(--cc-chao) + 1.4rem));
+    /* A soleira está a 94,57% da altura do recorte largo. */
+    transform: translateY(5.43%);
   }
 
   .cc-fecho-texto {
