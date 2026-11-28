@@ -44,12 +44,22 @@ const porInicio = (a: Registro, b: Registro) => Date.parse(a.inicio) - Date.pars
 /** `05/11`: o dia e o mês de um `AAAA-MM-DD`. */
 const diaEMes = (dia: string) => `${dia.slice(8, 10)}/${dia.slice(5, 7)}`
 
-function linkAlcancavel(link: HTMLAnchorElement): boolean {
+function alvoNoCentroDoLink(link: HTMLAnchorElement): Element | null {
   const { left, top, width, height } = link.getBoundingClientRect()
   const x = left + width / 2
   const y = top + height / 2
-  if (width <= 0 || height <= 0 || x < 0 || x >= window.innerWidth || y < 0 || y >= window.innerHeight) return false
-  return !document.elementFromPoint || link.contains(document.elementFromPoint(x, y))
+  if (width <= 0 || height <= 0 || x < 0 || x >= window.innerWidth || y < 0 || y >= window.innerHeight) return null
+  return document.elementFromPoint ? document.elementFromPoint(x, y) : link
+}
+
+function focarLinkRestaurado(link: HTMLAnchorElement) {
+  let alvo = alvoNoCentroDoLink(link)
+  // Preserve a rolagem do POP, salvo quando ela põe a linha atrás do cabeçalho fixo.
+  if (alvo?.closest('header[data-cabecalho]')) {
+    link.closest('li')?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
+    alvo = alvoNoCentroDoLink(link)
+  }
+  if (link.contains(alvo)) link.focus({ preventScroll: true })
 }
 
 export function Historico() {
@@ -145,7 +155,7 @@ function HistoricoDoBebe({ ativo }: { ativo: BebeAtivo }) {
         if (document.activeElement !== document.body) return
         const link = principal.current?.querySelector<HTMLAnchorElement>(`[data-registros-do-dia] [data-registro="${retorno.id}"] a`)
         if (!link) focarTitulo()
-        else if (linkAlcancavel(link)) link.focus({ preventScroll: true })
+        else focarLinkRestaurado(link)
       })
     })
     return () => cancelAnimationFrame(quadro)
