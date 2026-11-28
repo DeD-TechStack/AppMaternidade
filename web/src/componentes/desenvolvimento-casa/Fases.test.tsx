@@ -20,7 +20,9 @@ describe('foco no histórico das fases', () => {
     const navegacao = Object.assign(new EventTarget(), { currentEntry: { sameDocument: true } })
     vi.stubGlobal('navigation', navegacao)
     const { container } = render(<Fases />)
-    const alvo = (id: string) => container.querySelector<HTMLElement>(`#${id}`)!
+    function alvo(id: string): HTMLElement {
+      return container.querySelector<HTMLElement>(`#${id}`)!
+    }
     const fonte = (id: string) => within(alvo(id)).getAllByRole('link')[0]
     const mudarEntrada = (id: string, { tipo = 'traverse', mesmaPagina = true, de = window.location.href } = {}) => {
       window.history.replaceState(null, '', `${rota}#${id}`)
