@@ -1,3 +1,5 @@
+import luzM06 from '../../conteudo/casa/m06-luz.MANIFESTO.json'
+import { urlPublica } from '../campo/urlPublica.ts'
 import { Legenda } from '../inicio-composicao/pecas.tsx'
 import { CENA_M06, COMO_FUNCIONA as T } from '../../conteudo/casa/comoFunciona.ts'
 import './como-casa.css'
@@ -31,6 +33,8 @@ export function BandaDepois() {
             <img
               className="co-luz"
               src={CENA_M06.luz}
+              srcSet={luzM06.map(({ arquivo, largura }) => `${urlPublica(arquivo)} ${largura}w`).join(', ')}
+              sizes="auto"
               width={CENA_M06.luzLargura}
               height={CENA_M06.luzAltura}
               alt=""
