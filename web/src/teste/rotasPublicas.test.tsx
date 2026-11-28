@@ -62,7 +62,7 @@ describe('rota inexistente', () => {
   it('tem o h1 da noite e o botão de mel de volta ao início', () => {
     renderizarRota('/nao-existe')
     const h1 = screen.getByRole('heading', { level: 1, name: 'Aqui não mora ninguém.' })
-    expect(h1.classList.contains('cm-h1')).toBe(true)
+    expect(h1.classList.contains('co-h1')).toBe(true)
     const voltar = screen.getByRole('link', { name: 'Voltar ao início' })
     expect(voltar.getAttribute('href')).toBe('/')
     expect(voltar.getAttribute('data-botao')).toBe('mel')
