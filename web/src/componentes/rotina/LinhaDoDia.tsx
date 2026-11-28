@@ -44,7 +44,14 @@ export function LinhaDoDia({ registro, fuso, autor, para, buscaDoHistorico, marc
       <IconeDoTipo tipo={registro.tipo} />
       <div className="min-w-0 flex-1">
         <p className="font-medium wrap-anywhere">
-          <Link to={para} state={estado} className="rotina-link-esticado">
+          <Link
+            to={para}
+            state={estado}
+            className={buscaDoHistorico === undefined
+              ? 'rotina-link-esticado'
+              // O contorno acompanha o alvo esticado sem passar por cima do nome do autor.
+              : 'rotina-link-esticado focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-solid focus-visible:after:outline-(--cor-foco)'}
+          >
             {texto}
           </Link>
         </p>
