@@ -10,8 +10,8 @@ import { criarRotasProntas } from './rotasProntas.ts'
 // LIB-ROUTES: uma visita anônima nova a uma página pública não carrega nada privado (em tempo de execução).
 //  - Modo Supabase, sem sessão guardada e sem link de autenticação na URL: o pacote do Supabase nem é pedido.
 //  - Com uma sessão guardada (`sb-...-auth-token`): o pacote é pedido na hora, como sempre foi.
-//  - Modo memória: o motor da rotina em memória, a fixture de demonstração e os avisos em memória só são
-//    carregados quando alguém usa a rotina ou os avisos (ou exporta/exclui a conta), não ao abrir uma página pública.
+//  - Modo memória: a visita não carrega o motor da rotina, a fixture da demonstração ou os avisos em memória.
+//    Quando um telefone da Início se aproxima da área visível, ele carrega só o motor, com dados próprios.
 // Os módulos do motor são espionados sem trocar o código deles: o espião registra a primeira carga do módulo.
 
 // Contadores simples (não `vi.fn`): o `vi.restoreAllMocks()` do setup, depois de cada teste, apagaria o histórico de um
@@ -36,11 +36,32 @@ vi.mock('../dados/avisos.memoria.ts', async (importarOriginal) => {
 })
 
 let contaFalsa = criarClienteFalso({ usuario: null })
+const observadas = new Map<Element, (visivel: boolean) => void>()
 
 beforeEach(() => {
   window.localStorage.clear()
   window.sessionStorage.clear()
   vi.stubGlobal('scrollTo', vi.fn())
+  // O jsdom não calcula visibilidade; sem observador, os telefones usariam o fallback de carga imediata.
+  observadas.clear()
+  vi.stubGlobal('IntersectionObserver', class {
+    readonly alvos = new Set<Element>()
+    readonly avisar: IntersectionObserverCallback
+    constructor(avisar: IntersectionObserverCallback) { this.avisar = avisar }
+    observe(alvo: Element) {
+      this.alvos.add(alvo)
+      observadas.set(alvo, (isIntersecting) => this.avisar(
+        [{ target: alvo, isIntersecting, intersectionRatio: isIntersecting ? 1 : 0 } as IntersectionObserverEntry],
+        this as unknown as IntersectionObserver,
+      ))
+    }
+    disconnect() {
+      for (const alvo of this.alvos) observadas.delete(alvo)
+      this.alvos.clear()
+    }
+  })
+  // Com o observador presente, a cena do berço também consulta a mídia. O cenário aqui não é o desktop largo.
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
   contaFalsa = criarClienteFalso({ usuario: null })
   espioes.createClient.mockReset()
   espioes.createClient.mockImplementation(() => contaFalsa.cliente)
@@ -101,17 +122,37 @@ describe('modo Supabase: visita anônima a uma página pública', () => {
 })
 
 describe('modo memória: visita anônima a uma página pública', () => {
-  it('/ e /como-funciona não carregam o motor da rotina, a fixture da demonstração nem os avisos em memória', async () => {
-    const primeira = abrir('/')
-    await screen.findByRole('heading', { level: 1 })
-    await assentar()
-    primeira.unmount()
-
-    abrir('/como-funciona')
+  it('/como-funciona e / mantêm as cargas em zero até um telefone da Início se aproximar', async () => {
+    const semCargas = { rotinaMemoria: 0, rotinaDemonstracao: 0, avisosMemoria: 0 }
+    const comoFunciona = abrir('/como-funciona')
     await screen.findByRole('heading', { level: 1, name: 'Deixa que eu anoto.' })
     await assentar()
+    await act(() => vi.dynamicImportSettled())
+    expect(espioes.cargas).toEqual(semCargas)
+    comoFunciona.unmount()
 
-    expect(espioes.cargas).toEqual({ rotinaMemoria: 0, rotinaDemonstracao: 0, avisosMemoria: 0 })
+    abrir('/')
+    await screen.findByRole('heading', { level: 1, name: 'Ela mamou que horas?' })
+    await assentar()
+    await act(() => vi.dynamicImportSettled())
+    expect(espioes.cargas).toEqual(semCargas)
+    expect(espioes.createClient).not.toHaveBeenCalled()
+
+    const telefone = screen.getByRole('region', { name: 'Histórico', exact: true })
+    const notificar = observadas.get(telefone)
+    expect(notificar).toBeTypeOf('function')
+
+    await act(async () => notificar?.(false))
+    await act(() => vi.dynamicImportSettled())
+    expect(espioes.cargas).toEqual(semCargas)
+    expect(screen.queryAllByRole('group', { name: /^Tela interativa / })).toEqual([])
+
+    await act(async () => notificar?.(true))
+    const tela = await screen.findByRole('group', { name: 'Tela interativa do Histórico' })
+    await act(() => vi.dynamicImportSettled())
+    expect(telefone.contains(tela)).toBe(true)
+    expect(screen.getAllByRole('group', { name: /^Tela interativa / })).toEqual([tela])
+    expect(espioes.cargas).toEqual({ ...semCargas, rotinaMemoria: 1 })
     expect(espioes.createClient).not.toHaveBeenCalled()
   })
 
