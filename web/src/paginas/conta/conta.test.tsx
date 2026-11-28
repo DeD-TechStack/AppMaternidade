@@ -108,7 +108,7 @@ describe('estrutura da tela', () => {
       expect(link).toBeDefined()
       const titulo = document.getElementById(id)!
       expect(titulo.tagName).toBe('H2')
-      expect(document.activeElement?.id).toBe(id)
+      await waitFor(() => expect(document.activeElement).toBe(titulo))
       expect(titulo.getAttribute('tabindex')).toBe('-1')
     },
   )
