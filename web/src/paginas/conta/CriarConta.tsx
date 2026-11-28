@@ -107,6 +107,7 @@ export function CriarConta() {
 
   return (
     <MolduraPublica
+      credenciais
       titulo={TITULOS.criarConta}
       manchete={MANCHETES.criarConta}
       frase={CRIAR_CONTA.frase}

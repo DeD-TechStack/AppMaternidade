@@ -73,6 +73,7 @@ export function Entrar() {
 
   return (
     <MolduraPublica
+      credenciais
       titulo={TITULOS.entrar}
       manchete={MANCHETES.entrar}
       frase={ENTRAR.frase}

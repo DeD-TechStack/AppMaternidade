@@ -11,7 +11,9 @@ export function AreaDoLoginSocial({ children }: { children?: ReactNode }) {
   return (
     <div data-area="login-social" className="flex flex-col gap-3">
       {children}
-      <p className="cm-pequeno text-center text-[var(--cor-texto-2)]">{LOGIN_GOOGLE.ou}</p>
+      <p className="cm-pequeno flex items-center gap-3 text-[var(--cor-texto-2)] after:flex-1 after:border-t after:border-(--cor-fio-suave)">
+        {LOGIN_GOOGLE.ou}
+      </p>
     </div>
   )
 }
