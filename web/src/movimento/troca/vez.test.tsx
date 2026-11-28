@@ -427,16 +427,18 @@ describe('U6 the page at 1440 x 900 carries no stage: no marker, overlay, twin r
     const texto = colapsar(principal().textContent ?? '')
     for (const antigo of [INI.acaoTela1, INI.inicialTela1, INI.detalheTela1]) expect(texto).not.toContain(antigo)
     expect(within(principal()).queryAllByRole('button', { name: INI.acaoTela1 })).toHaveLength(0)
-    // Os únicos botões de `<main>` antes da interação são os quatro gatilhos `Experimentar` da demo nos telefones.
-    expect(principal().querySelectorAll('button:not(.dt-gatilho)')).toHaveLength(0)
+    expect([...principal().querySelectorAll('button')].filter((botao) => !botao.closest('[data-demo-painel]'))).toEqual([])
+    expect(within(principal()).queryByRole('button', { name: /^Experimentar / })).toBeNull()
   })
 
-  it('the Histórico capture of scene 2 is a plain picture until activated: only the demo trigger sits in the slot', async () => {
+  it('the Histórico slot has the approved poster and a keyboard stop before the scene enters view, without a launcher', async () => {
     await abrir({ largura: 1440 })
-    const fone = principal().querySelector<HTMLElement>('.co-p2-fone')!
-    expect(fone.querySelector('img')!.getAttribute('alt')).toBe(INI.altTela1)
-    expect(fone.querySelector('button:not(.dt-gatilho), [aria-pressed], [role="button"], [tabindex]')).toBeNull()
-    expect(fone.querySelectorAll('button.dt-gatilho')).toHaveLength(1)
+    const fone = within(principal()).getByRole('region', { name: 'Histórico' })
+    expect(fone.matches('.co-p2-fone[data-demo-fluxo="historico"][data-demo-em-cena]')).toBe(true)
+    const captura = within(fone).getByRole('img', { name: INI.altTela1 })
+    expect(captura.closest('figure.co-fone')).not.toBeNull()
+    expect(fone.tabIndex).toBe(0)
+    expect(fone.querySelector('button, a[href], [aria-pressed], [role="button"], [tabindex]')).toBeNull()
   })
 })
 
@@ -495,12 +497,14 @@ describe('U9 reduced motion: the same still DOM, and nothing in the page writes 
 })
 
 describe('U10 H2: the signed captions have no script behind them, so no observer waits for them', () => {
-  it('no IntersectionObserver of the page watches a caption, a lamp or any node of main but the hero pill', async () => {
+  it('only the hero pill and four inline phone shells are observed, never captions or lights', async () => {
     await abrir({ largura: 1440 })
     const nosDaPagina = ObservadorFalso.todos.flatMap((o) => [...o.alvos]).filter((alvo) => principal().contains(alvo))
     expect(nosDaPagina.filter((alvo) => alvo.matches('p[data-legenda], .co-luz, [data-legenda] *'))).toEqual([])
-    for (const alvo of nosDaPagina) expect(alvo.matches(PILULA_DO_HEROI), alvo.className).toBe(true)
-    expect(nosDaPagina.length).toBeGreaterThanOrEqual(1)
+    const telefones = [...principal().querySelectorAll('[data-demo-em-cena][data-demo-fluxo]')]
+    expect(telefones.map((fone) => fone.getAttribute('data-demo-fluxo'))).toEqual(['historico', 'hoje', 'familia', 'notas'])
+    expect(new Set(nosDaPagina)).toEqual(new Set([...principal().querySelectorAll(PILULA_DO_HEROI), ...telefones]))
+    expect(nosDaPagina.some((alvo) => alvo.matches(PILULA_DO_HEROI))).toBe(true)
   })
 })
 
