@@ -275,6 +275,12 @@ describe('isolamento do grafo de módulos da demo (AST transitivo e build emitid
 
 describe('fronteira sob demanda, ativação nativa de links e isolamento de efeitos globais', () => {
   it('abrir a Início só carrega o motor quando um telefone se aproxima da cena visível', async () => {
+    vi.stubGlobal('matchMedia', (media: string) => ({
+      media,
+      matches: false,
+      addEventListener() {},
+      removeEventListener() {},
+    }))
     const observadas = new Map<Element, () => void>()
     vi.stubGlobal('IntersectionObserver', class {
       readonly avisar: IntersectionObserverCallback
