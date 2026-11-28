@@ -106,9 +106,9 @@
     margin-bottom: var(--espaco-bloco);
   }
 
-  /* Na /sistema o vão até o bloco seguinte é só o da Pilha (token `bloco`): o painel não guarda margem própria. */
-  .cm-sistema .cm-com-flutuante {
-    margin-bottom: 0;
+  /* A Pilha já dá `bloco`; a cena reserva o restante do vão para a sobra do cartão e sua sombra. */
+  .cm-sistema .cm-sistema-cena-estudio {
+    margin-bottom: calc(max(7.5rem, var(--espaco-secao-ampla)) - var(--espaco-bloco));
   }
 
   /* No celular a cena 3:2 fica baixa (244 px em 390) e o cartão cobria quase metade dela. A cena

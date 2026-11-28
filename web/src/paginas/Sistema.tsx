@@ -376,7 +376,7 @@ export function Sistema() {
             altura={1024}
             alt={AMOSTRA_SISTEMA.cena.alt}
             prioritaria
-            className="max-w-[768px]"
+            className="cm-sistema-cena-estudio max-w-[768px]"
           >
             <CartaoFlutuante giro={-2} posicao="baixo-esquerda">
               <p className="cm-cartao-sessao-rotulo">Mamada em andamento</p>
