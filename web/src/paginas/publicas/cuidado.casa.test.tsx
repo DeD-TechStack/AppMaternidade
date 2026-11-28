@@ -197,7 +197,8 @@ describe('/cuidado-compartilhado: imagens, sem M01/M05/moldura-dia e CSS de toke
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(/)
     expect(css).toMatch(/@media \(min-width: 69em\) and \(min-aspect-ratio: 1\/1\) and \(prefers-reduced-motion: no-preference\)/)
     expect(css).toMatch(/@supports \(\(animation-timeline: view\(\)\) and \(animation-range: entry\)\)/)
-    expect(css).not.toMatch(/co-varre-noite/)
+    expect(css.match(/animation:\s*co-varre-noite\b/g)).toHaveLength(1)
+    expect(css).toMatch(/\.cc-senha-dentro::before\s*\{[^{}]*animation:\s*co-varre-noite\b/)
   })
 })
 

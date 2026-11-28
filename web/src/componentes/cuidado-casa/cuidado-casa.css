@@ -785,7 +785,7 @@
 }
 
 /* ---- Movimento (1440, view timeline, sem movimento reduzido): fora disso, tudo parado no estado final ---- */
-/* Sem recorte de conteúdo (R25): o celular Histórico da faixa 5 fica sempre visível; a cunha abre a partir de 55%. */
+/* R25: o recorte fica na parede decorativa; texto e Histórico seguem visíveis. */
 @keyframes cc-fantasma-entra {
   from {
     transform: translateX(18px);
@@ -808,6 +808,23 @@
 
 @media (min-width: 69em) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
   @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .cc-senha-dentro {
+      isolation: isolate;
+      background-color: var(--color-noite-cartao);
+    }
+
+    .cc-senha-dentro::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--noite);
+      animation: co-varre-noite linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+
     .cc-senha-fantasma {
       animation: cc-fantasma-entra linear both;
       animation-timeline: view();

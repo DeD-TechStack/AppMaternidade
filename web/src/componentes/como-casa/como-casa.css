@@ -257,6 +257,7 @@
 
 .cf-fecho-dia {
   display: none;
+  pointer-events: none;
 }
 
 .cf-fecho-texto {
@@ -535,7 +536,7 @@
 }
 
 /* ---- Movimento (1440, view timeline, sem movimento reduzido): fora disso, tudo parado no estado final ---- */
-/* Sem recorte de conteúdo (R25): a cena de 18:00 e o fecho de dia permanecem visíveis em qualquer rolagem. */
+/* R25: recorte só nas paredes decorativas, nunca na cena, no texto ou no link. */
 @keyframes cf-luz-acende {
   from {
     opacity: 0.35;
@@ -564,10 +565,33 @@
       animation-range: entry 15% entry 95%;
     }
 
+    .cf-depois-dentro {
+      isolation: isolate;
+      background-color: var(--color-noite-cartao);
+    }
+
+    .cf-depois-dentro::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-color: var(--noite);
+      animation: co-varre-noite linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 50%;
+    }
+
     .cf-m06 .co-luz {
       animation: cf-luz-acende linear both;
       animation-timeline: view();
       animation-range: entry 20% cover 45%;
+    }
+
+    .cf-fecho-dia {
+      animation: co-varre-dia linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
     }
 
     .cf-fecho-fantasma {

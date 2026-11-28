@@ -250,11 +250,11 @@ describe.each([
     css: BASE_COMO,
     molduras: ['.cf-faixa', '.cf-passos'],
     essenciais: ['.cf-depois h2', '.cf-depois-texto > p', '.cf-m06 img:not(.co-luz)', '.cf-depois-leg', '.cf-fecho h2', '.cf-fecho p', '.cf-fecho a'],
+    fantasma: ['.cf-fecho-fantasma', 'cf-fantasma-entra'],
     legado: /(?:\.cf-colo|\.cf-duas-depois|movimento\/paginas\/como\.css)/,
     tempos: [
       ['.cf-hist-fone img', 'co-rolar', 'entry 15% entry 95%'],
-      // As varreduras da direção assinada só mudam com aprovação do substituto decorativo.
-      ['.cf-depois-dentro', 'co-varre-noite', 'entry 0% entry 50%'],
+      ['.cf-depois-dentro::before', 'co-varre-noite', 'entry 0% entry 50%'],
       ['.cf-m06 .co-luz'],
       ['.cf-fecho-dia', 'co-varre-dia', 'entry 0% entry 55%'],
     ],
@@ -264,13 +264,14 @@ describe.each([
     css: BASE_CUIDADO,
     molduras: ['.cc-faixa', '.cc-m12', '.cc-senha-fone'],
     essenciais: ['.cc-senha h2', '.cc-senha-texto > p', '.cc-senha-fone > img', '.cc-senha-leg', '.cc-fecho h2', '.cc-fecho a'],
+    fantasma: ['.cc-senha-fantasma', 'cc-fantasma-entra'],
     legado: /(?:\.cc-meio|data-cc-cena|movimento\/paginas\/cuidado\.css)/,
     tempos: [
-      ['.cc-senha-dentro', 'co-varre-noite', 'entry 0% entry 50%'],
+      ['.cc-senha-dentro::before', 'co-varre-noite', 'entry 0% entry 50%'],
       ['.cc-porta-cunha', 'cc-porta-abre', 'entry 15% entry 80%'],
     ],
   },
-])('AGY-04 $rota', ({ rota, css, molduras, essenciais, legado, tempos }) => {
+])('AGY-04 $rota', ({ rota, css, molduras, essenciais, fantasma, legado, tempos }) => {
   const largo = css.indexOf(MOVIMENTO_LARGO + ' {')
   const comMovimento = largo < 0 ? '' : corpo(css, largo).dentro
   const suporte = comMovimento.indexOf(SUPORTE + ' {')
@@ -279,8 +280,25 @@ describe.each([
 
   it.each(tempos)('%s existe no DOM e segue a faixa nativa da cena', (seletor, nome, faixa) => {
     const { container } = renderizarRota(rota)
-    expect(container.querySelectorAll(seletor)).toHaveLength(1)
+    const fundo = seletor.endsWith('::before')
+    const dono = seletor.replace(/::before$/, '')
+    expect(container.querySelectorAll(dono)).toHaveLength(1)
     const decl = declDe(nativo, seletor)
+    if (fundo) {
+      expect(decl).toMatch(/content:\s*'';/)
+      for (const regra of ['position: absolute;', 'inset: 0;', 'z-index: -1;', 'pointer-events: none;', 'background-color: var(--noite);']) {
+        expect(decl).toContain(regra)
+      }
+      const parede = declDe(nativo, dono)
+      expect(parede).toContain('isolation: isolate;')
+      expect(parede).toContain('background-color: var(--color-noite-cartao);')
+    }
+    if (seletor === '.cf-fecho-dia') {
+      const parede = container.querySelector(dono)
+      expect(parede?.getAttribute('aria-hidden')).toBe('true')
+      expect(parede?.querySelector('a, button, [tabindex], h1, h2, p, img')).toBeNull()
+      expect(declDe(css, dono)).toContain('pointer-events: none;')
+    }
     if (seletor === '.cf-m06 .co-luz') {
       expect(decl).toMatch(/animation:\s*[\w-]+ linear both;/)
       const limites = /animation-range:\s*entry ([1-9]\d?)% cover ([1-9]\d?)%;/.exec(decl)
@@ -301,8 +319,11 @@ describe.each([
     const movimentoDoInicio = seletores(COMPOSICAO).filter(({ decl }) => MOVIMENTO.test(decl))
     expect(movimentoDoInicio.length).toBeGreaterThan(0)
     for (const { seletor } of movimentoDoInicio) expect(container.querySelector(seletor), seletor).toBeNull()
-    // Verifique o isolamento do Início mesmo enquanto a coreografia local diverge da direção assinada.
-    expect(animados.map(({ seletor }) => seletor)).toEqual(tempos.map(([seletor]) => seletor))
+    const [seletorFantasma, nomeFantasma] = fantasma
+    expect(container.querySelector(seletorFantasma)?.closest('[aria-hidden="true"]')).not.toBeNull()
+    expect(declDe(nativo, seletorFantasma)).toContain(`animation: ${nomeFantasma} linear both;`)
+    expect(declDe(nativo, seletorFantasma)).toMatch(/animation-timeline:\s*view\(\);[\s\S]*animation-range:\s*entry 10% entry 65%;/)
+    expect(animados.map(({ seletor }) => seletor).sort()).toEqual([...tempos.map(([seletor]) => seletor), seletorFantasma].sort())
   })
 
   it('com movimento reduzido ou na quebra estreita, nenhuma regra de movimento fica ativa', () => {

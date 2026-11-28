@@ -216,7 +216,9 @@ describe('/como-funciona: imagens, recortes e celulares em CSS', () => {
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(/)
     expect(css).toMatch(/@media \(min-width: 69em\) and \(min-aspect-ratio: 1\/1\) and \(prefers-reduced-motion: no-preference\)/)
     expect(css).toMatch(/@supports \(\(animation-timeline: view\(\)\) and \(animation-range: entry\)\)/)
-    expect(css).not.toMatch(/co-varre-noite|co-varre-dia/)
+    expect(css.match(/animation:\s*co-varre-(?:noite|dia)\b/g)).toHaveLength(2)
+    expect(css).toMatch(/\.cf-depois-dentro::before\s*\{[^{}]*animation:\s*co-varre-noite\b/)
+    expect(css).toMatch(/\.cf-fecho-dia\s*\{[^{}]*animation:\s*co-varre-dia\b/)
   })
 })
 
