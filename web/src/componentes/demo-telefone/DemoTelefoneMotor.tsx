@@ -10,21 +10,22 @@ import type { FluxoDemoTelefone } from './textosCasca.ts'
 interface Props {
   fluxo: FluxoDemoTelefone
   aoFechar: () => void
+  emCena?: boolean
 }
 
 /**
- * Núcleo carregado sob demanda (React.lazy) quando o visitante toca em "Experimentar".
+ * Núcleo carregado sob demanda quando o telefone entra em cena ou a prévia é aberta.
  * Instancia um motor de memória privado, um roteador isolado e os componentes reais do app.
  */
-export default function DemoTelefoneMotor({ fluxo, aoFechar }: Props) {
+export default function DemoTelefoneMotor({ fluxo, aoFechar, emCena = false }: Props) {
   const [ciclo, setCiclo] = useState(0)
   const [motor, setMotor] = useState<MotorDemo>(() => criarMotorDemo(fluxo))
   const grupoRef = useRef<HTMLDivElement>(null)
   const botaoSairRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    botaoSairRef.current?.focus({ preventScroll: true })
-  }, [])
+    if (!emCena) botaoSairRef.current?.focus({ preventScroll: true })
+  }, [emCena])
 
   useEffect(() => {
     const elemento = grupoRef.current
@@ -48,6 +49,7 @@ export default function DemoTelefoneMotor({ fluxo, aoFechar }: Props) {
 
   const pessoaInicial = fluxo === 'historico' || fluxo === 'hoje' ? 'icaro' : 'juliana'
   const madrugada = fluxo === 'hoje'
+  const sair = emCena ? 'Sair da interação' : DEMO_TEXTOS.voltarImagem
 
   return (
     <div
@@ -72,11 +74,11 @@ export default function DemoTelefoneMotor({ fluxo, aoFechar }: Props) {
           ref={botaoSairRef}
           type="button"
           className="dt-topo-botao alvo-toque"
-          aria-label={`${DEMO_TEXTOS.voltarImagem} (${DEMO_TEXTOS.titulos[fluxo]})`}
+          aria-label={`${sair} (${DEMO_TEXTOS.titulos[fluxo]})`}
           onClick={aoFechar}
         >
           <X className="size-3.5 shrink-0" aria-hidden="true" />
-          <span>{DEMO_TEXTOS.voltarImagem}</span>
+          <span>{sair}</span>
         </button>
       </div>
 

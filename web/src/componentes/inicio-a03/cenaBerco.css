@@ -1,0 +1,94 @@
+.a03-placa {
+  inline-size: min(100%, 585px);
+  aspect-ratio: 3 / 2;
+  margin-inline: auto;
+  margin-block-end: var(--espaco-bloco);
+  pointer-events: none;
+}
+
+.a03-placa img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.co .a03-placa > img {
+  display: none;
+}
+
+.co-p3:has(.a03-placa) .co-h2-hora {
+  max-inline-size: 4.6em;
+  font-size: var(--texto-exibicao-404-tamanho);
+  line-height: var(--texto-exibicao-404-entrelinha);
+  text-wrap: wrap;
+}
+
+.co-p3:has(.a03-placa) .co-p {
+  max-inline-size: 24.25rem;
+}
+
+@media (min-width: 69em) and (min-aspect-ratio: 1/1) {
+  .co-p3:has(.a03-placa) .co-p3-texto {
+    inset-block: var(--espaco-secao) auto;
+  }
+
+  .a03-placa {
+    /* The signed viewport width includes the native scrollbar; cap at the original DPR2 width. */
+    --faixa3-cena: min(62.5vw, 900px, calc(var(--palco-util, var(--palco)) * 1.5));
+    position: absolute;
+    z-index: 1;
+    inset: auto auto 0 0;
+    inline-size: var(--faixa3-cena);
+    margin: 0;
+  }
+
+  /* Manifest box positions; explicit widths plus auto-height retain each original ratio. */
+  .co .a03-placa > img,
+  .a03-berco {
+    position: absolute;
+    display: block;
+    inset: var(--a03-y) auto auto var(--a03-x);
+    inline-size: var(--a03-w);
+  }
+
+  .a03-l0 {
+    --a03-x: 52.722222%;
+    --a03-y: 45.5%;
+    --a03-w: 27.333333%;
+  }
+
+  .a03-janela {
+    --a03-x: 73%;
+    --a03-y: 5%;
+    --a03-w: 25%;
+  }
+
+  .a03-berco {
+    --a03-x: 13%;
+    --a03-y: auto;
+    --a03-w: 58%;
+    inset-block-end: 0;
+  }
+
+  .a03-abajur {
+    --a03-x: 71.888889%;
+    --a03-y: 89.5%;
+    --a03-w: 4.444444%;
+  }
+
+  .a03-l1 {
+    --a03-x: 72.777778%;
+    --a03-y: 95.75%;
+    --a03-w: 2.722222%;
+  }
+}
+
+@media (min-width: 69em) and (min-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) {
+  .a03-placa:not([data-a03-acesa]) .a03-l1 {
+    opacity: 0;
+  }
+
+  .a03-l1 {
+    transition: opacity 240ms var(--curva-expo, cubic-bezier(0.16, 1, 0.3, 1));
+  }
+}

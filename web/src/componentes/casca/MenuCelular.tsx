@@ -43,7 +43,8 @@ interface Props {
  * O menu abaixo de 1100 px: um painel de papel de altura cheia logo abaixo do cabeçalho, com os links em
  * Literata e o espaço da conta (Entrar e "Criar conta" no site público; "Conta" e "Sair" com sessão). É uma
  * divulgação (disclosure): o foco vai ao primeiro item ao abrir, o Tab segue do último item para a página
- * (sem prender o foco), o Esc fecha devolvendo o foco ao botão do menu e o menu fecha sozinho ao passar de 1100.
+ * e fecha o painel sem tirar o foco da página. O Esc fecha devolvendo o foco ao botão do menu, e o menu fecha
+ * sozinho ao passar de 1100.
  */
 export function MenuCelular({ id, aberto, contexto, situacao, saindo, aoSair, aoFechar, botao }: Props) {
   const painel = useRef<HTMLDivElement>(null)
@@ -100,7 +101,18 @@ export function MenuCelular({ id, aberto, contexto, situacao, saindo, aoSair, ao
   }, [aberto, aoFechar, botao])
 
   return (
-    <div id={id} ref={painel} className="cm-menu-celular" data-menu-celular="" hidden={!aberto}>
+    <div
+      id={id}
+      ref={painel}
+      className="cm-menu-celular"
+      data-menu-celular=""
+      hidden={!aberto}
+      onBlur={({ currentTarget, relatedTarget }) => {
+        if (aberto && relatedTarget && relatedTarget !== botao.current && !currentTarget.contains(relatedTarget)) {
+          aoFechar()
+        }
+      }}
+    >
       {aberto || fechando ? (
         <div className="cm-area" inert={!aberto} aria-hidden={aberto ? undefined : true}>
           <ul className="cm-menu-lista">

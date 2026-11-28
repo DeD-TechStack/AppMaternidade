@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { ITENS_DO_CABECALHO } from './componentes/casca/textos.ts'
 import { INI } from './conteudo/inicio.ts'
@@ -161,11 +161,36 @@ const FONES_DO_INICIO = [
   { fluxo: 'notas', titulo: 'Notas', tituloNoPainel: 'Notas', grupo: 'Tela interativa de Notas', arquivo: 'notas', cena: INI.h2Prova, texto: INI.pProva, alt: INI.altNotas },
 ] as const
 
-async function abrirFone(fone: (typeof FONES_DO_INICIO)[number]) {
-  fireEvent.click(screen.getByRole('button', { name: `Experimentar ${fone.titulo}` }))
-  const painel = await screen.findByRole('group', { name: fone.grupo })
+type FoneDoInicio = (typeof FONES_DO_INICIO)[number]
+
+function foneNaCena(fone: FoneDoInicio) {
+  const cena = within(screen.getByRole('region', { name: fone.cena }))
+  const demo = cena.getByRole('region', { name: fone.titulo })
+  expect(demo.getAttribute('data-demo-fluxo')).toBe(fone.fluxo)
+  expect(demo.hasAttribute('data-demo-em-cena')).toBe(true)
+  return demo
+}
+
+async function painelDoFone(fone: FoneDoInicio) {
+  const painel = await within(foneNaCena(fone)).findByRole('group', { name: fone.grupo })
   expect(painel.getAttribute('data-demo-painel')).toBe(fone.fluxo)
   return painel
+}
+
+// Sem interseção, o poster de carregamento ainda é a arte aprovada. Os testes
+// dos controles, ao contrário, usam o fallback real de montagem sem IntersectionObserver do jsdom.
+async function inicioComPoster() {
+  if (typeof window.matchMedia !== 'function') {
+    vi.stubGlobal('matchMedia', (media: string) => ({
+      media, matches: false, addEventListener() {}, removeEventListener() {},
+    }))
+  }
+  vi.stubGlobal('IntersectionObserver', class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  })
+  return renderizarRotaPronta('/', { sessao: null })
 }
 
 describe('MAT-44: composição do Início', () => {
@@ -207,37 +232,34 @@ describe('MAT-44: composição do Início', () => {
     expect(regras.find((r) => r.seletor === '.co-dentro')?.props.background).toBe('var(--fundo)')
   })
 
-  it('há quatro telefones com um gatilho acessível cada; a prova estática não é interativa', async () => {
+  it('há quatro telefones ao vivo, com entrada pelo primeiro controle e sem launcher', async () => {
     await inicio()
-    const principal = within(screen.getByRole('main'))
-    expect(principal.getAllByRole('button', { name: /^Experimentar / })).toHaveLength(4)
+    const principal = screen.getByRole('main')
+    expect([...principal.querySelectorAll('[data-demo-fluxo]')].map((no) => no.getAttribute('data-demo-fluxo')))
+      .toEqual(['historico', 'hoje', 'familia', 'notas'])
+    expect(within(principal).queryByRole('button', { name: /^Experimentar / })).toBeNull()
     for (const fone of FONES_DO_INICIO) {
-      const cena = principal.getByRole('region', { name: fone.cena })
-      const prova = within(cena).getByRole('img', { name: fone.alt }).closest('figure')
-      if (!prova) throw new Error(`Captura sem moldura: ${fone.titulo}`)
-      const gatilho = within(cena).getByRole<HTMLButtonElement>('button', { name: `Experimentar ${fone.titulo}` })
-      expect(prova.querySelector('a[href], button, input, select, textarea, [tabindex], [contenteditable], [role="timer"]')).toBeNull()
-      expect(gatilho.closest('[inert], [aria-hidden="true"]')).toBeNull()
-      expect(gatilho.classList.contains('alvo-toque')).toBe(true)
-      expect(gatilho.tabIndex).toBe(0)
-      expect(gatilho.disabled).toBe(false)
+      const painel = await painelDoFone(fone)
+      const reiniciar = within(painel).getByRole<HTMLButtonElement>('button', { name: `Reiniciar ${fone.tituloNoPainel}` })
+      expect(within(painel).getAllByRole('button')[0]).toBe(reiniciar)
+      expect(reiniciar.closest('[inert], [aria-hidden="true"], [hidden]')).toBeNull()
+      expect(reiniciar.classList.contains('alvo-toque')).toBe(true)
+      expect(reiniciar.tabIndex).toBe(0)
+      expect(reiniciar.disabled).toBe(false)
+      expect(foneNaCena(fone).tabIndex).toBe(-1)
     }
   })
 
-  it('só o telefone acionado troca sua prova estática pelos controles da demo', async () => {
-    const container = await inicio()
-    const [historico, ...outros] = FONES_DO_INICIO
-    expect(container.querySelectorAll('[data-demo-painel]')).toHaveLength(0)
-    const painel = await abrirFone(historico)
-    await within(painel).findByRole('button', { name: 'Registrar fralda de Heloísa' })
-    expect(container.querySelectorAll('[data-demo-painel]')).toHaveLength(1)
-    expect(screen.queryByRole('img', { name: historico.alt })).toBeNull()
-    expect(screen.queryByRole('button', { name: `Experimentar ${historico.titulo}` })).toBeNull()
-    for (const fone of outros) {
-      const cena = within(screen.getByRole('region', { name: fone.cena }))
-      expect(cena.getByRole('img', { name: fone.alt })).toBeTruthy()
-      expect(cena.getByRole('button', { name: `Experimentar ${fone.titulo}` })).toBeTruthy()
-    }
+  it('o detalhe do Histórico não remonta os outros três telefones nem altera o sono de Hoje', async () => {
+    await inicio()
+    const [historico, ...outros] = await Promise.all(FONES_DO_INICIO.map(painelDoFone))
+    const link = (await within(historico).findAllByRole('link', { name: /Fralda, Xixi/i }))[0]
+    const encerrar = within(outros[0]).getByRole('button', { name: 'Encerrar' })
+    fireEvent.click(link)
+    await within(historico).findByText('Detalhe do registro')
+    expect(await Promise.all(FONES_DO_INICIO.slice(1).map(painelDoFone))).toEqual(outros)
+    expect(within(outros[0]).getByRole('button', { name: 'Encerrar' })).toBe(encerrar)
+    for (const outro of outros) expect(within(outro).queryByText('Detalhe do registro')).toBeNull()
   })
 
   it('duas demos na Início não duplicam a casca nem vazam a navegação para a página', async () => {
@@ -246,8 +268,8 @@ describe('MAT-44: composição do Início', () => {
     const urlAntes = window.location.href
     const tituloAntes = document.title
     const temaAntes = document.documentElement.getAttribute('data-tema')
-    const historico = await abrirFone(FONES_DO_INICIO[0])
-    const hoje = await abrirFone(FONES_DO_INICIO[1])
+    const historico = await painelDoFone(FONES_DO_INICIO[0])
+    const hoje = await painelDoFone(FONES_DO_INICIO[1])
     const detalhe = (await within(historico).findAllByRole('link', { name: /Fralda, Xixi/i }))[0]
     await within(hoje).findByRole('button', { name: 'Encerrar' })
     for (const painel of [historico, hoje]) {
@@ -273,16 +295,14 @@ describe('MAT-44: composição do Início', () => {
     expect(document.documentElement.getAttribute('data-tema')).toBe(temaAntes)
   })
 
-  it('a demo Hoje à noite usa madrugada local só enquanto está aberta, sem mudar o html', async () => {
+  it('a demo Hoje à noite restringe a madrugada ao painel, também ao sair da interação', async () => {
     const container = await inicio()
     const antes = document.documentElement.getAttribute('data-tema')
-    expect(container.querySelectorAll('[data-tema-local="madrugada"]')).toHaveLength(0)
-    const painel = await abrirFone(FONES_DO_INICIO[1])
+    const painel = await painelDoFone(FONES_DO_INICIO[1])
     expect([...container.querySelectorAll('[data-tema-local="madrugada"]')]).toEqual([painel])
-    expect(painel.getAttribute('data-demo-painel')).toBe('hoje')
     expect(document.documentElement.getAttribute('data-tema')).toBe(antes)
-    fireEvent.click(within(painel).getByRole('button', { name: /^Voltar à imagem/ }))
-    expect(container.querySelectorAll('[data-tema-local="madrugada"]')).toHaveLength(0)
+    fireEvent.click(within(painel).getByRole('button', { name: 'Sair da interação (Hoje)' }))
+    expect([...container.querySelectorAll('[data-tema-local="madrugada"]')]).toEqual([painel])
     expect(document.documentElement.getAttribute('data-tema')).toBe(antes)
   })
 
@@ -292,7 +312,8 @@ describe('MAT-44: composição do Início', () => {
       const cena = within(screen.getByRole('region', { name: fone.cena }))
       const texto = cena.getByText(fone.texto, { selector: 'p' })
       expect(texto.closest('[hidden], [inert], [aria-hidden="true"], .sr-only')).toBeNull()
-      expect(cena.getByRole('img', { name: fone.alt })).toBeTruthy()
+      const demo = cena.getByRole('region', { name: fone.titulo })
+      expect(demo.contains(await painelDoFone(fone))).toBe(true)
     }
   })
 
@@ -320,7 +341,7 @@ describe('MAT-44: composição do Início', () => {
   it('os quatro fatos aprovados são itens de texto na cena de Notas, sem números de vitrine', async () => {
     await inicio()
     const cena = screen.getByRole('region', { name: INI.h2Prova })
-    const lista = within(cena).getByRole('list')
+    const lista = cena.querySelector<HTMLElement>('ul.co-fatos')!
     expect(within(lista).getAllByRole('listitem').map((item) => item.textContent)).toEqual([INI.li1, INI.li2, INI.li3, INI.li4])
     expect(lista.classList.contains('co-fatos')).toBe(true)
     expect(lista.querySelector('.numero-fato')).toBeNull()
@@ -330,8 +351,8 @@ describe('MAT-44: composição do Início', () => {
     expect(regra?.['--texto-co-fatos-tamanho']).toMatch(/^calc\(var\(--texto-pequeno-tamanho\) \* 1\.1333\)$/)
   })
 
-  it('na Início fechada, o único ícone de interface é decorativo e pertence ao botão Menu', async () => {
-    const container = await inicio()
+  it('na Início antes de avistar os telefones, o único ícone de interface pertence ao Menu', async () => {
+    const { container } = await inicioComPoster()
     const menu = within(screen.getByRole('banner')).getByRole('button', { name: 'Menu' })
     const icones = menu.querySelectorAll('svg.lucide-menu')
     expect(icones).toHaveLength(1)
@@ -813,7 +834,7 @@ describe('MAT-44 r2 A2: dependência de ícones e ações da Sessão', () => {
 describe('MAT-44 r2 B1: vitrine de aparelhos do Início', () => {
   it('o telefone de Notas abre os dois recados e volta à semente ao reiniciar', async () => {
     await renderizarRotaPronta('/', { sessao: null })
-    const painel = await abrirFone(FONES_DO_INICIO[3])
+    const painel = await painelDoFone(FONES_DO_INICIO[3])
     const notas = within(painel)
     await notas.findByText('Pomada só à noite.')
     expect(notas.getByText('Fraldas P no armário de cima.')).toBeTruthy()
@@ -828,8 +849,8 @@ describe('MAT-44 r2 B1: vitrine de aparelhos do Início', () => {
 
   it('Histórico e Hoje à noite mostram telas distintas: a lista datada e o cartão de sono', async () => {
     await renderizarRotaPronta('/', { sessao: null })
-    const historico = await abrirFone(FONES_DO_INICIO[0])
-    const hoje = await abrirFone(FONES_DO_INICIO[1])
+    const historico = await painelDoFone(FONES_DO_INICIO[0])
+    const hoje = await painelDoFone(FONES_DO_INICIO[1])
     await waitFor(() => {
       const itens = historico.querySelectorAll('[data-dt-lista-historico] li')
       expect(itens).toHaveLength(11)
@@ -986,7 +1007,7 @@ describe('MAT-44 r2 B5: campo da madrugada no Início', () => {
   it('a legenda das 17:30 vem depois do telefone Histórico e da arte noturna na mesma cena', async () => {
     await renderizarRotaPronta('/', { sessao: null })
     const cena = screen.getByRole('region', { name: INI.h2Noite })
-    const telefone = within(cena).getByRole('img', { name: INI.altTela1 }).closest('[data-demo-fluxo="historico"]')
+    const telefone = foneNaCena(FONES_DO_INICIO[0])
     const arte = within(cena).getByRole('img', { name: INI.altCena2 }).closest('.co-m06')
     const legenda = cena.querySelector('[data-legenda]')
     expect(legenda?.textContent).toBe('17:30, fralda, anotada por Ícaro')
@@ -997,7 +1018,7 @@ describe('MAT-44 r2 B5: campo da madrugada no Início', () => {
 
   it('o painel ativo de Hoje à noite não herda a escala da captura estática', async () => {
     await renderizarRotaPronta('/', { sessao: null })
-    const painel = await abrirFone(FONES_DO_INICIO[1])
+    const painel = await painelDoFone(FONES_DO_INICIO[1])
     const timer = await within(painel).findByRole('timer', { name: 'Tempo de sono' })
     expect(timer.closest('.dt-tela')).not.toBeNull()
     expect(timer.closest('figure.dt-moldura-ativa')).not.toBeNull()
@@ -1011,7 +1032,7 @@ describe('MAT-44 r2 B5: campo da madrugada no Início', () => {
 
   it('no Hoje à noite o cronômetro e Encerrar têm o alvo maior e Ver sessão continua dentro do telefone', async () => {
     await renderizarRotaPronta('/', { sessao: null })
-    const painel = await abrirFone(FONES_DO_INICIO[1])
+    const painel = await painelDoFone(FONES_DO_INICIO[1])
     const timer = await within(painel).findByRole('timer', { name: 'Tempo de sono' })
     const cartao = timer.closest<HTMLElement>('[data-andamento]')
     if (!cartao) throw new Error('Cronômetro fora do cartão Em andamento')
@@ -1136,7 +1157,7 @@ describe('MAT-44 r3 #2: botões rápidos com o mesmo tratamento em toda largura 
 
 describe('MAT-44 r3 #3: aparelhos sem tela vazia', () => {
   it('as quatro capturas mantêm a proporção aprovada de 390 por 844, sem distorção na moldura', async () => {
-    await renderizarRotaPronta('/', { sessao: null })
+    await inicioComPoster()
     for (const fone of FONES_DO_INICIO) {
       const captura = screen.getByRole('img', { name: fone.alt })
       expect(captura.getAttribute('width')).toBe('390')
@@ -1149,34 +1170,37 @@ describe('MAT-44 r3 #3: aparelhos sem tela vazia', () => {
     expect(regras[0].props.height).toBe('auto')
   })
 
-  it('cada launcher leva o foco a uma saída nomeada; sair e Escape restauram a prova e o foco', async () => {
+  it('cada telefone recebe foco em controles nomeados e Sair e Escape devolvem o foco à moldura viva', async () => {
     const { roteador } = await renderizarRotaPronta('/', { sessao: null })
+    await Promise.all(FONES_DO_INICIO.map(painelDoFone))
+    expect(screen.getByRole('main').contains(document.activeElement)).toBe(false)
     for (const fone of FONES_DO_INICIO) {
-      for (const porEscape of [false, true]) {
-        const painel = await abrirFone(fone)
-        const sair = within(painel).getByRole<HTMLButtonElement>('button', { name: `Voltar à imagem (${fone.tituloNoPainel})` })
-        const reiniciar = within(painel).getByRole<HTMLButtonElement>('button', { name: `Reiniciar ${fone.tituloNoPainel}` })
-        for (const botao of [sair, reiniciar]) {
-          expect(botao.disabled).toBe(false)
-          expect(botao.tabIndex).toBe(0)
-          expect(botao.classList.contains('alvo-toque')).toBe(true)
-        }
-        // O painel pode ser consultado antes de o efeito de foco do motor ter rodado.
-        await waitFor(() => expect(document.activeElement, `abertura: ${fone.titulo}`).toBe(sair))
-        if (porEscape) fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
-        else fireEvent.click(sair)
-        const gatilho = await screen.findByRole('button', { name: `Experimentar ${fone.titulo}` })
-        await waitFor(() => expect(document.activeElement, `retorno: ${fone.titulo}`).toBe(gatilho))
-        expect(screen.queryByRole('group', { name: fone.grupo })).toBeNull()
-        expect(screen.getByRole('img', { name: fone.alt })).toBeTruthy()
-        expect(roteador.state.location.pathname).toBe('/')
+      const painel = await painelDoFone(fone)
+      const moldura = within(foneNaCena(fone)).getByRole('figure', { name: fone.titulo })
+      const sair = within(painel).getByRole<HTMLButtonElement>('button', { name: `Sair da interação (${fone.tituloNoPainel})` })
+      const reiniciar = within(painel).getByRole<HTMLButtonElement>('button', { name: `Reiniciar ${fone.tituloNoPainel}` })
+      expect(moldura.tabIndex).toBe(-1)
+      for (const botao of [reiniciar, sair]) {
+        expect(botao.disabled).toBe(false)
+        expect(botao.tabIndex).toBe(0)
+        expect(botao.classList.contains('alvo-toque')).toBe(true)
       }
+      // jsdom não executa a navegação nativa por Tab: a entrada por Tab no trilho é verificada no Chromium.
+      reiniciar.focus()
+      expect(document.activeElement).toBe(reiniciar)
+      fireEvent.keyDown(reiniciar, { key: 'Escape' })
+      expect(document.activeElement).toBe(moldura)
+      sair.focus()
+      fireEvent.click(sair)
+      expect(document.activeElement).toBe(moldura)
+      expect(await painelDoFone(fone)).toBe(painel)
+      expect(roteador.state.location.pathname).toBe('/')
     }
   })
 
   it('Encerrar funciona no Hoje à noite e Reiniciar restaura a mesma sessão e total', async () => {
     await renderizarRotaPronta('/', { sessao: null })
-    const painel = await abrirFone(FONES_DO_INICIO[1])
+    const painel = await painelDoFone(FONES_DO_INICIO[1])
     const hoje = within(painel)
     expect((await hoje.findByText(/^Início às 20:30,/)).textContent).toBe('Início às 20:30, por Ícaro')
     const total = () => [...painel.querySelectorAll('[data-resumo] li')]
@@ -1191,15 +1215,15 @@ describe('MAT-44 r3 #3: aparelhos sem tela vazia', () => {
     expect(total()).toBe('6 h 35')
   })
 
-  it('provas fechadas não introduzem ids e o botão não fica dentro da prova', async () => {
-    await renderizarRotaPronta('/', { sessao: null })
+  it('as capturas antes da interseção não têm ids nem controles e não exigem launcher', async () => {
+    await inicioComPoster()
     for (const fone of FONES_DO_INICIO) {
-      const cena = within(screen.getByRole('region', { name: fone.cena }))
-      const prova = cena.getByRole('img', { name: fone.alt }).closest('figure')
-      if (!prova) throw new Error(`Captura sem moldura: ${fone.titulo}`)
+      const demo = foneNaCena(fone)
+      const prova = within(demo).getByRole('img', { name: fone.alt }).closest('figure')!
       expect(prova.id).toBe('')
-      expect(prova.querySelector('[id]')).toBeNull()
-      expect(prova.contains(cena.getByRole('button', { name: `Experimentar ${fone.titulo}` }))).toBe(false)
+      expect(prova.querySelector('[id], a[href], button, input, select, textarea, [tabindex], [contenteditable], [role="timer"]')).toBeNull()
+      expect(within(demo).queryByRole('button')).toBeNull()
+      expect(demo.tabIndex).toBe(0)
     }
   })
 })
@@ -1338,9 +1362,9 @@ describe('MAT-44 r4 #2: campo da madrugada recomposto', () => {
     expect(noite.nextElementSibling).toBe(hoje)
     const ordem = [
       within(noite).getByRole('heading', { name: INI.h2Noite }), within(noite).getByText(INI.pNoite),
-      within(noite).getByRole('img', { name: INI.altTela1 }), within(noite).getByRole('img', { name: INI.altCena2 }),
+      foneNaCena(FONES_DO_INICIO[0]), within(noite).getByRole('img', { name: INI.altCena2 }),
       noite.querySelector('[data-legenda]'), within(hoje).getByRole('heading', { name: INI.h2Tela }),
-      within(hoje).getByText(INI.pTela), within(hoje).getByRole('img', { name: INI.altTela2 }),
+      within(hoje).getByText(INI.pTela), foneNaCena(FONES_DO_INICIO[1]),
     ]
     expect(ordem[4]?.textContent).toBe(INI.leg2)
     for (let i = 1; i < ordem.length; i++) {
@@ -1640,7 +1664,8 @@ describe('MAT-44 r5 R2: ícones da casca pública e navegação e registro do ap
 
   for (const caminho of ['/', '/qualquer-coisa', '/outra/rota/que/nao/existe']) {
     it(`${caminho}: só o botão Menu tem Lucide, inclusive quando aberto e fora da árvore principal`, async () => {
-      await renderizarRotaPronta(caminho, { sessao: null })
+      if (caminho === '/') await inicioComPoster()
+      else await renderizarRotaPronta(caminho, { sessao: null })
       const titulo = caminho === '/' ? `${INI.h1Dia} ${INI.h1Noite}` : 'Aqui não mora ninguém.'
       expect(screen.getByRole('heading', { level: 1, name: titulo }).closest('[hidden], [aria-hidden="true"], .sr-only, [inert]')).toBeNull()
       const menu = within(screen.getByRole('banner')).getByRole('button', { name: 'Menu' })
@@ -1650,7 +1675,8 @@ describe('MAT-44 r5 R2: ícones da casca pública e navegação e registro do ap
     })
 
     it(`${caminho}: fora do Menu, SVG só como ilustração decorativa`, async () => {
-      await renderizarRotaPronta(caminho, { sessao: null })
+      if (caminho === '/') await inicioComPoster()
+      else await renderizarRotaPronta(caminho, { sessao: null })
       const menu = within(screen.getByRole('banner')).getByRole('button', { name: 'Menu' })
       expect(svgsNaoIlustrativos(document)).toEqual([iconeDoMenu(menu, false)])
     })
@@ -1669,20 +1695,16 @@ describe('MAT-44 r5 R2: ícones da casca pública e navegação e registro do ap
     expect(svgsNaoIlustrativos(trecho)).toEqual([disfarce, semMarca, acao, exposta])
   })
 
-  it('Início: o telefone estático não monta ações; a demo aberta usa os mesmos quatro rótulos e não vaza ícones para a página', async () => {
+  it('Início: o Hoje interativo usa os quatro rótulos aprovados e os ícones não vazam para a página', async () => {
     await renderizarRotaPronta('/', { sessao: null })
-    const gatilho = screen.getByRole('button', { name: 'Experimentar Hoje à noite' })
-    const grupo = 'Tela interativa de Hoje à noite'
-    expect(screen.queryByRole('group', { name: grupo })).toBeNull()
-    expect(screen.queryByRole('region', { name: 'Registro rápido' })).toBeNull()
-    fireEvent.click(gatilho)
-    const demo = await screen.findByRole('group', { name: grupo })
+    const paineis = await Promise.all(FONES_DO_INICIO.map(painelDoFone))
+    const demo = paineis[1]
     const dentro = within(demo)
-    const voltar = dentro.getByRole('button', { name: 'Voltar à imagem (Hoje)' })
+    const voltar = dentro.getByRole('button', { name: 'Sair da interação (Hoje)' })
     const acoesDaDemo = conferirAcoes(await dentro.findByRole('region', { name: 'Registro rápido' }))
     const controles = [
       [dentro.getByRole('button', { name: 'Reiniciar Hoje' }), 'rotate-ccw', 'Reiniciar'],
-      [voltar, 'x', 'Voltar à imagem'],
+      [voltar, 'x', 'Sair da interação'],
       [dentro.getByRole('button', { name: 'Iniciar mamada' }), 'milk', 'Iniciar mamada'],
     ] as const
     const esperados = controles.map(([controle, classe, rotulo]) => {
@@ -1696,11 +1718,17 @@ describe('MAT-44 r5 R2: ícones da casca pública e navegação e registro do ap
       return svgs[0]
     })
     const menu = within(screen.getByRole('banner')).getByRole('button', { name: 'Menu' })
-    expect(svgsNaoIlustrativos(document)).toEqual([iconeDoMenu(menu, false), ...esperados, ...acoesDaDemo])
+    const iconeMenu = iconeDoMenu(menu, false)
+    const foraDosPaineis = () => svgsNaoIlustrativos(document).filter((svg) => !paineis.some((painel) => painel.contains(svg)))
+    expect(foraDosPaineis()).toEqual([iconeMenu])
+    const cartao = dentro.getByRole('region', { name: 'Em andamento' })
+    const tipoDeSessao = cartao.querySelector('svg.lucide-moon[aria-hidden="true"]')
+    expect(tipoDeSessao).not.toBeNull()
+    expect(svgsNaoIlustrativos(demo)).toEqual([...esperados.slice(0, 2), tipoDeSessao, esperados[2], ...acoesDaDemo])
     fireEvent.click(voltar)
-    expect(demo.isConnected).toBe(false)
-    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Experimentar Hoje à noite' }))
-    expect(svgsNaoIlustrativos(document)).toEqual([iconeDoMenu(menu, false)])
+    expect(await painelDoFone(FONES_DO_INICIO[1])).toBe(demo)
+    expect(document.activeElement).toBe(within(foneNaCena(FONES_DO_INICIO[1])).getByRole('figure', { name: 'Hoje à noite' }))
+    expect(foraDosPaineis()).toEqual([iconeMenu])
   })
 
   const destinos = [
@@ -1771,7 +1799,7 @@ describe('MAT-44 r5 R2: ícones da casca pública e navegação e registro do ap
 
 describe('MAT-44 r5 R3: a vitrine mostra as telas que a legenda anuncia, em toda largura', () => {
   it('cada captura tem o nome da tela e fornece as duas resoluções WebP da prova aprovada', async () => {
-    await renderizarRotaPronta('/', { sessao: null })
+    await inicioComPoster()
     for (const fone of FONES_DO_INICIO) {
       const cena = within(screen.getByRole('region', { name: fone.cena }))
       const captura = cena.getByRole<HTMLImageElement>('img', { name: fone.alt })
@@ -1784,7 +1812,7 @@ describe('MAT-44 r5 R3: a vitrine mostra as telas que a legenda anuncia, em toda
 
   it('a tela Família muda a autoria para Ícaro, grava a fralda e Reiniciar devolve o papel inicial', async () => {
     await renderizarRotaPronta('/', { sessao: null })
-    const painel = await abrirFone(FONES_DO_INICIO[2])
+    const painel = await painelDoFone(FONES_DO_INICIO[2])
     const familia = within(painel)
     await familia.findByText(/Desde o seu último registro, às 16:20/i)
     expect(painel.querySelector('[data-dt-papel-ativo]')?.textContent).toMatch(/responsável/i)
@@ -1799,31 +1827,35 @@ describe('MAT-44 r5 R3: a vitrine mostra as telas que a legenda anuncia, em toda
     expect(familia.queryByText(/Fralda anotada por Ícaro/i)).toBeNull()
   })
 
-  it('nenhum dos quatro gatilhos nem a sua captura é escondido por utilitário responsivo', async () => {
+  it('nenhum telefone ao vivo ou seu primeiro controle é escondido por utilitário responsivo', async () => {
     await renderizarRotaPronta('/', { sessao: null })
     const esconde = /(^|:)(hidden|invisible|sr-only|opacity-0|collapse)$/
     const principal = screen.getByRole('main')
     for (const fone of FONES_DO_INICIO) {
-      const cena = within(within(principal).getByRole('region', { name: fone.cena }))
-      for (const elemento of [cena.getByRole('img', { name: fone.alt }), cena.getByRole('button', { name: `Experimentar ${fone.titulo}` })]) {
-        for (let no: HTMLElement | null = elemento; no && no !== principal.parentElement; no = no.parentElement) {
-          const classes = [...no.classList].filter((classe) => esconde.test(classe))
-          expect(classes, `${no.tagName.toLowerCase()}.${no.className}`).toEqual([])
-          expect(no.hasAttribute('hidden')).toBe(false)
-        }
+      const painel = await painelDoFone(fone)
+      const reiniciar = within(painel).getByRole('button', { name: `Reiniciar ${fone.tituloNoPainel}` })
+      for (let no: HTMLElement | null = reiniciar; no && no !== principal.parentElement; no = no.parentElement) {
+        const classes = [...no.classList].filter((classe) => esconde.test(classe))
+        expect(classes, `${no.tagName.toLowerCase()}.${no.className}`).toEqual([])
+        expect(no.matches('[hidden], [inert], [aria-hidden="true"]')).toBe(false)
       }
     }
   })
 
-  it('os seletores das provas e dos gatilhos não os escondem por CSS em nenhuma faixa', () => {
+  it('o CSS só oculta a moldura viva e o status quando o telefone do trilho está recortado', () => {
     const regras = [
       ...regrasComContexto(lerTexto(CSS_INICIO)),
       ...regrasComContexto(lerTexto('componentes/demo-telefone/demoTelefone.css')),
-    ].filter((r) => /\.(co-fone|dt-envoltoria|dt-gatilho|dt-barra-gatilho|dt-moldura-ativa)\b/.test(r.seletor))
+    ].filter((r) => /\.(co-fone|dt-envoltoria|dt-gatilho|dt-barra-gatilho|dt-moldura-ativa|dt-poster-recorte|dt-prontidao)\b/.test(r.seletor))
     expect(regras.some((r) => r.seletor === '.co-fone')).toBe(true)
     expect(regras.some((r) => r.seletor === '.dt-gatilho')).toBe(true)
-    const escondem = regras.filter((r) => r.props['display'] === 'none' || r.props['visibility'] === 'hidden' || r.props['opacity'] === '0')
-    expect(escondem.map((r) => r.seletor)).toEqual([])
+    expect(regras.filter((r) => r.props.display === 'none' || r.props.opacity === '0')).toEqual([])
+    const escondem = regras.filter((r) => r.props.visibility === 'hidden')
+    expect(escondem.map((r) => [r.seletor, r.condicao, r.props])).toEqual([
+      ['.dt-envoltoria[data-demo-recorte] .dt-moldura-ativa', null, { visibility: 'hidden' }],
+      ['.dt-envoltoria[data-demo-recorte] .dt-prontidao', null, { visibility: 'hidden' }],
+    ])
+    expect(regras.some((r) => r.seletor === '.dt-poster-recorte' && r.props['pointer-events'] === 'none')).toBe(true)
   })
 
   it('as larguras CSS dos quatro telefones em 390 × 844 reservam pelo menos 9 rem', async () => {
@@ -1858,7 +1890,7 @@ describe('MAT-44 r6: recortes e telefones nas cenas atuais', () => {
     await renderizarRotaPronta('/', { sessao: null })
     const cena = screen.getByRole('region', { name: INI.h2Noite })
     const texto = within(cena).getByRole('heading', { name: INI.h2Noite }).parentElement!
-    const telefone = within(cena).getByRole('button', { name: 'Experimentar Histórico' }).closest('[data-demo-fluxo]')!
+    const telefone = foneNaCena(FONES_DO_INICIO[0])
     const arte = within(cena).getByRole('img', { name: INI.altCena2 })
     expect(texto.nextElementSibling).toBe(telefone.parentElement)
     const placa = arte.closest('.co-m06')!
@@ -1903,7 +1935,7 @@ describe('MAT-44 r6: recortes e telefones nas cenas atuais', () => {
     await renderizarRotaPronta('/', { sessao: null })
     const cena = screen.getByRole('region', { name: INI.h2So })
     const texto = within(cena).getByText(INI.pSo).closest('.co-so-texto')!
-    const fone = within(cena).getByRole('button', { name: 'Experimentar Cuidado compartilhado' }).closest('[data-demo-fluxo]')!
+    const fone = foneNaCena(FONES_DO_INICIO[2])
     const arte = within(cena).getByRole('img', { name: INI.altCena3 }).closest('figure')!
     expect([...texto.parentElement!.children]).toEqual([texto, fone, arte])
     const css = regrasComContexto(lerTexto(CSS_INICIO))
@@ -2012,7 +2044,7 @@ describe('MAT-44 r8: a raiz do Início quebra a palavra que não cabe, e só ela
 
     const desfazem = /^(break-normal|wrap-normal|whitespace-nowrap|text-nowrap|whitespace-pre|\[overflow-wrap:normal\]|\[white-space:nowrap\]|\[word-break:keep-all\])$/
     const achados = [...raiz.querySelectorAll<HTMLElement>('[class]')]
-      .filter((e) => e.closest('[inert]') === null)
+      .filter((e) => e.closest('[inert], [data-demo-painel]') === null)
       .flatMap((e) => [...e.classList].filter((t) => desfazem.test(semVariante(t))).map((t) => `${e.tagName.toLowerCase()} ${t}`))
     expect(achados).toEqual([])
   })
@@ -2022,7 +2054,7 @@ describe('MAT-44 r8: a raiz do Início quebra a palavra que não cabe, e só ela
 
     const usadas = new Set(
       [...raiz.querySelectorAll<HTMLElement>('[class]')]
-        .filter((e) => e.closest('[inert]') === null)
+        .filter((e) => e.closest('[inert], [data-demo-painel]') === null)
         .flatMap((e) => [...e.classList]),
     )
     const achados = regrasComContexto(estiloGlobal)

@@ -1,0 +1,78 @@
+/* Keep the Casa field's original footprint when replacing its single plate. */
+.co-a06 {
+  aspect-ratio: 1254 / 1070;
+  pointer-events: none;
+}
+
+.co-a06-campo {
+  /* B: occupied alpha-128 box [142,138,839,1464], lock (737,818).
+     F: occupied width 1515, key tip (1514,427). Leave 12 B source px before the lock.
+     In the stacked layout, keep the sleeve in the left seam. */
+  --a06-b: calc(100cqh / 1326);
+  --a06-f: min(calc(420px / 1515), calc((100cqw - 114 * var(--a06-b)) / 1514));
+  --a06-porta-x: calc(1514 * var(--a06-f) - 725 * var(--a06-b));
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  container-type: size;
+}
+
+.co-a06 .co-a06-porta,
+.co-a06 .co-a06-mao {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+}
+
+.co-a06 .co-a06-porta {
+  top: calc(-138 * var(--a06-b));
+  left: var(--a06-porta-x);
+  width: calc(981 * var(--a06-b));
+}
+
+.co-a06 .co-a06-mao {
+  top: calc(680 * var(--a06-b) - 427 * var(--a06-f));
+  left: 0;
+  width: calc(1672 * var(--a06-f));
+}
+
+/* L: a still slit along the threshold, between the jambs; no spill or new beat. */
+.co-a06-campo::after {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--a06-porta-x) + 166 * var(--a06-b));
+  width: calc(646 * var(--a06-b));
+  height: max(1px, calc(3 * var(--a06-b)));
+  background: var(--color-mel);
+  content: '';
+}
+
+/* The wide Casa layout keeps the sleeve behind a wall return instead of
+   stretching it from the viewport edge. The visible jamb ends at 619px
+   when there is room, plus 6px for the soft edge before clipping. */
+@media (min-width: 69em) and (min-aspect-ratio: 1/1) {
+  .co-a06-campo {
+    --a06-borda: calc(100cqw - 6px);
+    --a06-f: min(calc(420px / 1515), calc((var(--a06-borda) - 114 * var(--a06-b)) / 1514));
+    --a06-porta-x: calc(var(--a06-borda) - 839 * var(--a06-b));
+    --a06-mao-x: max(0px, calc(var(--a06-porta-x) + 725 * var(--a06-b) - 1514 * var(--a06-f)));
+
+    /* Match the FAQ inset in composicao.css, reserving a gap even at the wide breakpoint. */
+    right: auto;
+    width: min(625px, calc(min(40cqw, 43.5625rem) + 5cqw - 12px));
+  }
+
+  .co-a06 .co-a06-mao {
+    left: var(--a06-mao-x);
+  }
+
+  .co-a06-campo::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--a06-mao-x);
+    background: color-mix(in srgb, var(--color-noite) 62%, var(--co-breu));
+    content: '';
+  }
+}
