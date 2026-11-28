@@ -219,6 +219,44 @@ describe('R38-20: a vista do dia', () => {
     expect(screen.getByRole('link', { name: 'Tummy time, 10 min' })).toBeTruthy()
   })
 
+  it('no POP, recupera o foco da linha encoberta pelo cabeçalho após a rolagem do navegador', async () => {
+    const buscaOriginal = '?dia=2026-11-04&tipos=tummy'
+    const { roteador } = await renderizarRotaPronta(`/app/historico${buscaOriginal}`, { diaCompleto: true })
+    const linkDaLinha = () => screen.getByRole('link', { name: 'Tummy time, 8 min' })
+    fireEvent.click(linkDaLinha())
+    await aguardarCarga()
+    expect(document.activeElement).toBe(screen.getByRole('heading', { name: 'Registro', level: 1 }))
+
+    vi.stubGlobal('innerWidth', 1440)
+    vi.stubGlobal('innerHeight', 900)
+    let topo = 28
+    vi.spyOn(HTMLAnchorElement.prototype, 'getBoundingClientRect').mockImplementation(() => new DOMRect(740, topo, 580, 47))
+    const hitOriginal = Object.getOwnPropertyDescriptor(document, 'elementFromPoint')
+    const rolarOriginal = Object.getOwnPropertyDescriptor(HTMLLIElement.prototype, 'scrollIntoView')
+    const rolar = vi.fn(function (this: HTMLLIElement) {
+      if (this.contains(linkDaLinha())) topo = 400
+    })
+    Object.defineProperty(document, 'elementFromPoint', {
+      configurable: true,
+      value: (_x: number, y: number) => y < 88 ? document.querySelector('header[data-cabecalho] a') : linkDaLinha(),
+    })
+    Object.defineProperty(HTMLLIElement.prototype, 'scrollIntoView', { configurable: true, value: rolar })
+    try {
+      await act(async () => { await roteador.navigate(-1) })
+      await aguardarCarga()
+      await act(async () => { await vi.advanceTimersByTimeAsync(48) })
+
+      expect(roteador.state.location).toMatchObject({ pathname: '/app/historico', search: buscaOriginal })
+      expect(document.activeElement).toBe(linkDaLinha())
+      expect(rolar).toHaveBeenCalledTimes(1)
+    } finally {
+      if (hitOriginal) Object.defineProperty(document, 'elementFromPoint', hitOriginal)
+      else Reflect.deleteProperty(document, 'elementFromPoint')
+      if (rolarOriginal) Object.defineProperty(HTMLLIElement.prototype, 'scrollIntoView', rolarOriginal)
+      else Reflect.deleteProperty(HTMLLIElement.prototype, 'scrollIntoView')
+    }
+  })
+
   it('o resumo do dia tem só totais, com a parte do sono que começou ontem', async () => {
     await renderizarRotaPronta('/app/historico', { diaCompleto: true })
 
