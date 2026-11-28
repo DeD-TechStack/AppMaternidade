@@ -31,6 +31,7 @@ export const INI = {
   pTela:
     'Enquanto ela dorme, a tela de hoje mostra o sono em andamento, a hora em que começou e quem anotou. Quem é da família abre o site e vê o mesmo, sem precisar acordar ninguém.',
   altTela2: 'Tela Hoje do site num celular, no modo madrugada: sono em andamento, com início às 20:30, por Ícaro.',
+  altCenaBerco: 'Heloísa dorme de barriga para cima no berço. O quarto está escuro, com a janela e uma luz de presença acesa.',
 
   h2So: 'E quando sou só eu?',
   pSo: 'Um dia anotado por uma pessoa só é um dia inteiro. Quando chegar mais alguém para cuidar, você convida e escolhe o papel dessa pessoa: responsável, cuidador ou observador.',

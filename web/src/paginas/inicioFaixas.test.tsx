@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { INI, INI_FATOS, INI_PERGUNTAS, INI_REF } from '../conteudo/inicio.ts'
+import { INI, INI_FATOS, INI_PERGUNTAS } from '../conteudo/inicio.ts'
 import { aguardarCarga, renderizarRota } from '../teste/renderizarRota.tsx'
 
 // The scenes 3 to 7 of the Início composition (the 20:30 hour, the lone carer, the proof, the questions, the closing),
@@ -164,8 +164,8 @@ describe('SH-1 no floor strip: the page holds no .ic-chao node and no rule names
   })
 })
 
-describe('SH-2 scene 3 (20:30): the hour as type, the Hoje screen, and the cradle that waits for art', () => {
-  it('one h2 with the deck string and no <br>, the sentence under it, then the scene with the slot and the Hoje phone', async () => {
+describe('SH-2 scene 3 (20:30): the hour as type, the Hoje screen, and the crib', () => {
+  it('one h2 with the deck string and no <br>, the sentence under it, then the crib and the inline Hoje phone', async () => {
     await abrir(1440)
     const cena = banda('co-p3')
     const titulo = cena.querySelector('h2')!
@@ -175,13 +175,13 @@ describe('SH-2 scene 3 (20:30): the hour as type, the Hoje screen, and the cradl
     expect(cena.querySelectorAll('h2')).toHaveLength(1)
     const frase = cena.querySelector('.co-p3-texto p')!
     expect(norm(frase.textContent)).toBe(INI.pTela)
-    const vaga = cena.querySelector('[data-aguarda-arte]')!
-    const fone = cena.querySelector<HTMLImageElement>('figure.co-fone img')!
-    expect(norm(vaga.textContent)).toBe(INI_REF.slotBerco)
-    expect(fone.getAttribute('alt')).toBe(INI.altTela2)
-    expect(antes(titulo, frase) && antes(frase, vaga) && antes(vaga, fone)).toBe(true)
-    // No picture of a person is invented for the slot: the scene holds one image, the phone.
-    expect(cena.querySelectorAll('img')).toHaveLength(1)
+    const berco = cena.querySelector('[data-a03]')!
+    const fone = cena.querySelector('[data-demo-fluxo="hoje"][data-demo-em-cena]')!
+    expect(cena.querySelector('[data-aguarda-arte]')).toBeNull()
+    expect(berco.querySelector('picture img')?.getAttribute('alt')).toBe(INI.altCenaBerco)
+    expect(fone.querySelector('figure.co-fone img')?.getAttribute('alt')).toBe(INI.altTela2)
+    expect(antes(titulo, frase) && antes(frase, berco) && antes(berco, fone)).toBe(true)
+    expect(cena.querySelectorAll('img:not([alt=""])')).toHaveLength(2)
   })
 
   it('no animation is declared for the 20:30 scene itself', () => {

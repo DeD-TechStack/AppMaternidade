@@ -180,6 +180,11 @@ async function painelDoFone(fone: FoneDoInicio) {
 // Sem interseção, o poster de carregamento ainda é a arte aprovada. Os testes
 // dos controles, ao contrário, usam o fallback real de montagem sem IntersectionObserver do jsdom.
 async function inicioComPoster() {
+  if (typeof window.matchMedia !== 'function') {
+    vi.stubGlobal('matchMedia', (media: string) => ({
+      media, matches: false, addEventListener() {}, removeEventListener() {},
+    }))
+  }
   vi.stubGlobal('IntersectionObserver', class {
     observe() {}
     unobserve() {}
