@@ -333,6 +333,7 @@ describe('limites do CSS', () => {
     const excecoes: Record<string, string[]> = {
       'paginas/Inicio.tsx': ['cenas/inicio/m05-luz-1672w.png', 'cenas/inicio/m05-luz-390c-1170w.png',
         'cenas/inicio/m06-luz-792w.png', 'cenas/inicio-faixas/a05-rua-luz-1672w.png'],
+      'componentes/nao-encontrada-casa/RuaApagada.tsx': ['cenas/inicio-faixas/a05-rua-luz-1672w.png'],
       'conteudo/casa/comoFunciona.ts': ['cenas/inicio/m06-luz-792w.png'],
       'conteudo/casa/desenvolvimento.ts': ['molduras/moldura-dia.png', 'molduras/moldura-dia-1356w.png'],
     }
