@@ -408,7 +408,8 @@ describe('SDK Supabase instalado, OAuth PKCE sem rede', () => {
       )
       const alerta = await screen.findByRole('alert')
       expect(alerta.textContent).toBe(codigo === 'access_denied' ? TEXTOS_ERRO.login_google_cancelado : TEXTOS_ERRO.login_google)
-      expect(document.activeElement).toBe(alerta)
+      // O alerta pode aparecer antes de o efeito de foco rodar.
+      await waitFor(() => expect(document.activeElement).toBe(alerta))
       expect(roteador.state.location.search).toBe('?volta=/app/conta')
       expect(window.location.search).toBe('?volta=/app/conta')
       expect(roteador.state.location.pathname).toBe(`${base}entrar`)
