@@ -8,13 +8,21 @@ import { criarFixtureDeTeste } from '../../teste/renderizarComDados.tsx'
 import { pressionar, tabular } from '../conta/tabular.ts'
 import { fixtureDeContasDoElenco, renderizarComunidade } from './apoio.tsx'
 
+function pendente() {
+  let resolve!: () => void
+  const promise = new Promise<void>((resolver) => {
+    resolve = resolver
+  })
+  return { promise, resolve }
+}
+
 it('publicação pendente preserva foco e status; o erro oferece uma só ação de envio e a tentativa publica uma vez', async () => {
   const contas = criarDadosContaMemoria(fixtureDeContasDoElenco(criarFixtureDeTeste(Date.UTC(2026, 10, 27, 17))))
   contas.sessaoParaTeste(ELENCO.outro.email)
   const comunidade = criarDadosComunidadeMemoria(criarElenco(), ELENCO.outro.conta)
   const criarOriginal = comunidade.criarTopico.bind(comunidade)
-  const primeira = Promise.withResolvers<void>()
-  const segunda = Promise.withResolvers<void>()
+  const primeira = pendente()
+  const segunda = pendente()
   const criar = vi.spyOn(comunidade, 'criarTopico')
     .mockImplementationOnce(async (...args) => {
       await primeira.promise
