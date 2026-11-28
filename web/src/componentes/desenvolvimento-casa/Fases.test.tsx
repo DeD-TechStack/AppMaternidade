@@ -41,6 +41,8 @@ describe('índice nativo das fases', () => {
     expect(links[2].hasAttribute('data-fase-ativa')).toBe(true)
     const faseAlvo = container.querySelector<HTMLElement>(`#${FASES[2].id}`)!
     expect(faseAlvo.hasAttribute('data-fase-selecionada')).toBe(true)
+    expect(faseAlvo.getAttribute('tabindex')).toBe('-1')
+    expect(container.querySelectorAll('.dc-fases > li[tabindex="-1"]')).toHaveLength(FASES.length)
   })
 
   it('preserva uma lista aberta com janela etária, itens, fontes e datas originais na mesma ordem', () => {

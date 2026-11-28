@@ -457,8 +457,8 @@
 }
 
 .dc-fases-indice > ul {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--espaco-junto);
   margin: var(--espaco-pilha) 0 0;
   padding: 0;
@@ -466,18 +466,20 @@
 }
 
 .dc-fases-indice li {
+  display: flex;
   min-width: 0;
   max-width: 100%;
 }
 
 .dc-fases-indice a {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   box-sizing: border-box;
+  width: 100%;
   min-height: 44px;
   padding: 8px var(--espaco-pilha);
   border: 1.5px solid var(--color-cacau);
-  border-radius: var(--radius-pilula);
+  border-radius: var(--radius-campo);
   background-color: var(--color-papel);
   color: var(--color-cacau);
   font-weight: 500;
@@ -500,6 +502,29 @@
   outline-offset: 3px;
 }
 
+@container (min-width: 21rem) {
+  .dc-fases-indice > ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 56rem) {
+  .dc-fases-indice > ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .dc-fases-indice li {
+    display: block;
+  }
+
+  .dc-fases-indice a {
+    display: inline-flex;
+    width: auto;
+    border-radius: var(--radius-pilula);
+  }
+}
+
 /* As seis fases abertas: uma lista só com fio de 1 px (E3 anima o fio de cima na entrada). */
 .dc-fases {
   min-width: 0;
@@ -513,9 +538,19 @@
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--espaco-pilha);
-  padding-block: var(--espaco-grupo);
+  padding-top: var(--espaco-grupo);
+  padding-bottom: var(--espaco-bloco);
   border-top: 1px solid currentcolor;
   scroll-margin-top: calc(var(--cm-cabecalho) + var(--espaco-junto));
+}
+
+.dc-fases > li:focus-visible {
+  outline: 2px solid var(--foco-faixa, var(--color-cacau));
+  outline-offset: 6px;
+}
+
+.dc-fases > li:focus:not(:focus-visible) {
+  outline: none;
 }
 
 .dc-fases > li:last-child {
@@ -529,6 +564,11 @@
   gap: var(--espaco-junto);
 }
 
+.dc-fases > li[data-fase-selecionada] .dc-fase-cabeca {
+  padding-left: var(--espaco-pilha);
+  border-left: 3px solid var(--color-cacau);
+}
+
 .dc-fase-faixa {
   display: inline-block;
   margin: 0;
@@ -537,6 +577,17 @@
   color: var(--color-cacau);
   font-weight: 500;
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+.dc-fases > li[data-fase-selecionada] .dc-fase-faixa {
+  background-color: var(--color-cacau);
+  color: var(--color-papel);
+}
+
+.dc-fases .dc-fontes {
+  margin-top: var(--espaco-junto);
+  padding-top: var(--espaco-pilha);
+  border-top: 1px solid var(--color-areia);
 }
 
 @container (min-width: 56rem) {
@@ -597,6 +648,13 @@
 .dc-parte-pilar {
   padding-top: var(--espaco-pilha);
   border-top: 1px solid currentcolor;
+}
+
+.dc-parte-pilar[data-parte-destaque] {
+  padding: var(--espaco-grupo);
+  border-top: 0;
+  border-left: 3px solid var(--color-cacau);
+  background-color: var(--color-papel);
 }
 
 .dc-tabela-quadro {

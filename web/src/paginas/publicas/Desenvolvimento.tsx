@@ -107,7 +107,7 @@ export function Desenvolvimento() {
               </div>
 
               <div className="dc-pilares">
-                <Partes partes={TUMMY_PILARES} variante="pilares" />
+                <Partes partes={TUMMY_PILARES} variante="pilares" destaque={1} />
               </div>
 
               <div className="dc-tabela-quadro">
