@@ -1,13 +1,15 @@
 import { Botao } from '../componentes/base/Botao.tsx'
 import { TelefoneDemo } from '../componentes/demo-telefone/TelefoneDemo.tsx'
+import { CenaBerco } from '../componentes/inicio-a03/CenaBerco.tsx'
 import { ID_FAIXA_NOITE, ID_FAIXA_SO, ID_FAIXA_TELA, ID_TITULO } from '../componentes/inicio-casa/ids.ts'
 import { useGanchoDoCabecalho } from '../componentes/inicio-casa/usoDaCasa.ts'
 import { BotaoLargo } from '../componentes/secoes/BotaoLargo.tsx'
 import { PaginaCasa } from '../componentes/secoes/PaginaCasa.tsx'
-import { INI, INI_FATOS, INI_HORAS, INI_PERGUNTAS, INI_REF, INI_ROTAS } from '../conteudo/inicio.ts'
+import { INI, INI_FATOS, INI_HORAS, INI_PERGUNTAS, INI_ROTAS } from '../conteudo/inicio.ts'
 // The display cut of Literata (optical size axis): the large titles and the hours pick it by themselves.
 import '../componentes/inicio-composicao/composicao.css'
 import { Legenda, Telefone } from '../componentes/inicio-composicao/pecas.tsx'
+import { PortaA06 } from '../componentes/inicio-a06/PortaA06.tsx'
 
 /** The wide composition (the room strip): the same query is written literally in composicao.css. */
 const LARGA = '(min-width: 69em) and (min-aspect-ratio: 1/1)'
@@ -16,15 +18,6 @@ const RAIZ = import.meta.env.BASE_URL
 
 /** The folder of the cut-outs (palette A, the only one). */
 const ARTE = `${RAIZ}composicao/a`
-
-/** A slot that still waits for art: a dashed outline with its label, so the gap is seen and not papered over. */
-function Vaga({ rotulo, className }: { rotulo: string; className?: string }) {
-  return (
-    <p className={`co-vaga ${className ?? ''}`} data-aguarda-arte="">
-      {rotulo}
-    </p>
-  )
-}
 
 /**
  * The Início, reference composition "a luz, pela hora" (branch fable/home-composicao). Seven scenes on one floor line:
@@ -88,7 +81,7 @@ export function Inicio() {
                     <p className="co-p">{INI.pNoite}</p>
                   </div>
                   <div className="co-p2-cena">
-                    <TelefoneDemo fluxo="historico" className="co-p2-fone">
+                    <TelefoneDemo fluxo="historico" className="co-p2-fone" emCena>
                       <Telefone arte={arte} nome="historico" alt={INI.altTela1} sizes={`${LARGA} 360px, 64vw`} className="co-p2-fone" />
                     </TelefoneDemo>
                     <div className="co-placa co-m06">
@@ -107,8 +100,8 @@ export function Inicio() {
                     <p className="co-p">{INI.pTela}</p>
                   </div>
                   <div className="co-p3-cena">
-                    <Vaga rotulo={INI_REF.slotBerco} className="co-p3-vaga" />
-                    <TelefoneDemo fluxo="hoje" className="co-p3-fone">
+                    <CenaBerco />
+                    <TelefoneDemo fluxo="hoje" className="co-p3-fone" emCena>
                       <Telefone arte={arte} nome="hoje-n" alt={INI.altTela2} sizes={`${LARGA} 360px, 78vw`} className="co-p3-fone" />
                     </TelefoneDemo>
                   </div>
@@ -130,7 +123,7 @@ export function Inicio() {
                 </h2>
                 <p className="co-p">{INI.pSo}</p>
               </div>
-              <TelefoneDemo fluxo="familia" className="co-so-fone">
+              <TelefoneDemo fluxo="familia" className="co-so-fone" emCena>
                 <Telefone arte={arte} nome="familia" alt={INI.altTela3} sizes={`${LARGA} 290px, 64vw`} className="co-so-fone" />
               </TelefoneDemo>
               <figure className="co-placa co-m04">
@@ -152,7 +145,7 @@ export function Inicio() {
                   ))}
                 </ul>
               </div>
-              <TelefoneDemo fluxo="notas" className="co-prova-fone">
+              <TelefoneDemo fluxo="notas" className="co-prova-fone" emCena>
                 <Telefone arte={arte} nome="notas" alt={INI.altNotas} sizes={`${LARGA} 375px, 78vw`} className="co-prova-fone" />
               </TelefoneDemo>
             </div>
@@ -173,10 +166,7 @@ export function Inicio() {
                   ))}
                 </dl>
               </div>
-              <figure className="co-placa co-porta">
-                <img src={`${arte}/porta.webp`} width={1254} height={1070} alt={INI.altPorta} loading="lazy" decoding="async" />
-                <Vaga rotulo={INI_REF.slotPorta} className="co-porta-vaga" />
-              </figure>
+              <PortaA06 arte={arte} alt={INI.altPorta} />
             </div>
           </section>
 

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ProvedorDadosConta } from '../conta/sessao.tsx'
@@ -467,6 +467,25 @@ describe('o menu de 390 é uma divulgação: o Tab sai do cabeçalho', () => {
     expect(botao.getAttribute('aria-expanded')).toBe('false')
     expect(painel().hidden).toBe(true)
     expect(document.activeElement).toBe(botao)
+  })
+
+  it.each(CENARIOS)('%s: fecha ao seguir para a página sem tirar o foco do próximo controle', async (_nome, quem, caminho) => {
+    await montar(caminho, quem, 390)
+    const botao = screen.getByRole('button', { name: 'Menu' })
+    fireEvent.click(botao)
+    const itens = focaveis(painel())
+    const ultimo = itens[itens.length - 1]
+    const todos = focaveis(document.body)
+    const proximo = todos[todos.indexOf(ultimo) + 1]
+    expect(cabecalho().contains(proximo)).toBe(false)
+
+    act(() => ultimo.focus())
+    expect(botao.getAttribute('aria-expanded')).toBe('true')
+    act(() => proximo.focus())
+
+    expect(document.activeElement).toBe(proximo)
+    expect(botao.getAttribute('aria-expanded')).toBe('false')
+    expect(painel().hidden).toBe(true)
   })
 
   it('o Esc também fecha com o foco no "Sair" do menu', async () => {

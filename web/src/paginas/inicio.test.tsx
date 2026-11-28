@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { act } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { DEMO_CASCA } from '../componentes/demo-telefone/textosCasca.ts'
-import { INI, INI_FATOS, INI_HORAS, INI_PERGUNTAS, INI_REF } from '../conteudo/inicio.ts'
+import { INI, INI_FATOS, INI_HORAS, INI_PERGUNTAS } from '../conteudo/inicio.ts'
 import { INICIO as INICIO_ANTIGO } from '../conteudo/textos.ts'
 import { aguardarCarga, renderizarRota } from '../teste/renderizarRota.tsx'
 
@@ -211,6 +211,16 @@ function urlsDeImagens(raiz: ParentNode): string[] {
 // ---------------------------------------------------------------------------------------------
 
 describe('COMP-01 composition of /: one [data-casa] > .co, three scenes in one strip, four bands, in order', () => {
+  it('reserva os quatro telefones em suas cenas, sem exigir ativação', async () => {
+    await abrir(1440)
+    const telefones = [...principal().querySelectorAll('[data-demo-em-cena]')]
+    expect(telefones.map((fone) => [fone.getAttribute('data-demo-fluxo'), fone.closest('section')?.className])).toEqual([
+      ['historico', 'co-painel co-p2'], ['hoje', 'co-painel co-p3'],
+      ['familia', 'co-faixa co-so'], ['notas', 'co-faixa co-prova'],
+    ])
+    expect(principal().querySelector('button.dt-gatilho')).toBeNull()
+  })
+
   it('COMP-01 /: one main with exactly one [data-casa] that holds one .co', async () => {
     await abrir(1440)
     expect(document.querySelectorAll('main')).toHaveLength(1)
@@ -288,12 +298,11 @@ describe('COMP-01 composition of /: one [data-casa] > .co, three scenes in one s
     expect([...dl.querySelectorAll('dd')].map((e) => norm(e.textContent))).toEqual(INI_PERGUNTAS.map((p) => p.resposta))
   })
 
-  it('COMP-01 /: the two pieces of art that are still missing are labelled slots, never hidden and never product copy', async () => {
+  it('COMP-01 /: both art slots are mounted, and slot labels never become product copy', async () => {
     await abrir(1440)
-    const vagas = [...principal().querySelectorAll('[data-aguarda-arte]')]
-    expect(vagas.map((v) => norm(v.textContent))).toEqual([INI_REF.slotBerco, INI_REF.slotPorta])
-    expect(vagas[0].closest('.co-p3')).not.toBeNull()
-    expect(vagas[1].closest('.co-perg')).not.toBeNull()
+    expect(principal().querySelectorAll('[data-aguarda-arte]')).toHaveLength(0)
+    expect(principal().querySelectorAll('.co-p3 [data-a03]')).toHaveLength(1)
+    expect(principal().querySelectorAll('.co-perg .co-a06-campo')).toHaveLength(1)
     for (const texto of Object.values(INI)) expect(texto).not.toContain('Aguarda arte')
   })
 
@@ -354,10 +363,10 @@ describe('COMP-01 composition of /: one [data-casa] > .co, three scenes in one s
 // ---------------------------------------------------------------------------------------------
 
 describe('COMP-02 images: every picture of content has a real alt from the copy file, decoration is empty, every file exists', () => {
-  it('COMP-02 /: the non-empty alts are the eight COPY alts, in page order (the Família screen has its own)', async () => {
+  it('COMP-02 /: the non-empty alts are the nine COPY alts, in page order (the crib and Família have distinct alts)', async () => {
     await abrir(1440)
     const alts = [...principal().querySelectorAll('img')].map((i) => i.getAttribute('alt')).filter((alt) => alt !== '')
-    expect(alts).toEqual([INI.altCena1, COPY.altTela1, INI.altCena2, COPY.altTela2, COPY.altTela3, INI.altCena3, INI.altNotas, INI.altPorta])
+    expect(alts).toEqual([INI.altCena1, COPY.altTela1, INI.altCena2, INI.altCenaBerco, COPY.altTela2, COPY.altTela3, INI.altCena3, INI.altNotas, INI.altPorta])
     expect(new Set(alts).size).toBe(alts.length)
   })
 
