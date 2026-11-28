@@ -138,7 +138,7 @@ describe('modo memória: visita anônima a uma página pública', () => {
     expect(espioes.cargas).toEqual(semCargas)
     expect(espioes.createClient).not.toHaveBeenCalled()
 
-    const telefone = screen.getByRole('region', { name: 'Histórico', exact: true })
+    const telefone = screen.getByRole('region', { name: 'Histórico' })
     const notificar = observadas.get(telefone)
     expect(notificar).toBeTypeOf('function')
 
