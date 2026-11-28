@@ -241,6 +241,7 @@ const LARGO = '@media (min-width: 69em) and (min-aspect-ratio: 1/1)'
 const MOVIMENTO_LARGO = LARGO + ' and (prefers-reduced-motion: no-preference)'
 const MOVIMENTO = /(?:^|[;\s])(?:animation|transition|view-timeline)(?:-[\w-]+)?\s*:/
 const OCULTO = /(?:display:\s*none|visibility:\s*hidden|opacity:\s*0)\s*;/
+const RECORTE_OU_OCULTO = /(?:^|[;\s])(?:clip-path|mask(?:-image)?):\s*(?!none\s*(?:!important\s*)?;)[^;]+;|(?:^|[;\s])(?:display:\s*none|visibility:\s*(?:hidden|collapse)|content-visibility:\s*hidden|opacity:\s*(?:0(?:\.0+)?%?|\.0+))\s*(?:!important\s*)?;/
 const COMPOSICAO = ler(join(SRC, 'componentes/inicio-composicao/composicao.css'))
 
 describe.each([
@@ -248,11 +249,13 @@ describe.each([
     rota: '/como-funciona',
     css: BASE_COMO,
     molduras: ['.cf-faixa', '.cf-passos'],
+    essenciais: ['.cf-depois h2', '.cf-depois-texto > p', '.cf-m06 img:not(.co-luz)', '.cf-depois-leg', '.cf-fecho h2', '.cf-fecho p', '.cf-fecho a'],
+    fantasma: ['.cf-fecho-fantasma', 'cf-fantasma-entra'],
     legado: /(?:\.cf-colo|\.cf-duas-depois|movimento\/paginas\/como\.css)/,
     tempos: [
       ['.cf-hist-fone img', 'co-rolar', 'entry 15% entry 95%'],
-      ['.cf-depois-dentro', 'co-varre-noite', 'entry 0% entry 50%'],
-      ['.cf-m06 .co-luz', 'co-acende', 'entry 35% cover 45%'],
+      ['.cf-depois-dentro::before', 'co-varre-noite', 'entry 0% entry 50%'],
+      ['.cf-m06 .co-luz'],
       ['.cf-fecho-dia', 'co-varre-dia', 'entry 0% entry 55%'],
     ],
   },
@@ -260,13 +263,15 @@ describe.each([
     rota: '/cuidado-compartilhado',
     css: BASE_CUIDADO,
     molduras: ['.cc-faixa', '.cc-m12', '.cc-senha-fone'],
+    essenciais: ['.cc-senha h2', '.cc-senha-texto > p', '.cc-senha-fone > img', '.cc-senha-leg', '.cc-fecho h2', '.cc-fecho a'],
+    fantasma: ['.cc-senha-fantasma', 'cc-fantasma-entra'],
     legado: /(?:\.cc-meio|data-cc-cena|movimento\/paginas\/cuidado\.css)/,
     tempos: [
-      ['.cc-senha-dentro', 'co-varre-noite', 'entry 0% entry 50%'],
+      ['.cc-senha-dentro::before', 'co-varre-noite', 'entry 0% entry 50%'],
       ['.cc-porta-cunha', 'cc-porta-abre', 'entry 15% entry 80%'],
     ],
   },
-])('AGY-04 $rota', ({ rota, css, molduras, legado, tempos }) => {
+])('AGY-04 $rota', ({ rota, css, molduras, essenciais, fantasma, legado, tempos }) => {
   const largo = css.indexOf(MOVIMENTO_LARGO + ' {')
   const comMovimento = largo < 0 ? '' : corpo(css, largo).dentro
   const suporte = comMovimento.indexOf(SUPORTE + ' {')
@@ -275,22 +280,50 @@ describe.each([
 
   it.each(tempos)('%s existe no DOM e segue a faixa nativa da cena', (seletor, nome, faixa) => {
     const { container } = renderizarRota(rota)
-    expect(container.querySelectorAll(seletor)).toHaveLength(1)
+    const fundo = seletor.endsWith('::before')
+    const dono = seletor.replace(/::before$/, '')
+    expect(container.querySelectorAll(dono)).toHaveLength(1)
     const decl = declDe(nativo, seletor)
-    expect(decl).toContain('animation: ' + nome + ' linear both;')
-    // O shorthand deve vir primeiro para não redefinir a linha do tempo.
-    expect(decl).toMatch(/animation:[^;]+;[\s\S]*animation-timeline:\s*view\(\);/)
-    expect(decl).toContain('animation-range: ' + faixa + ';')
+    if (fundo) {
+      expect(decl).toMatch(/content:\s*'';/)
+      for (const regra of ['position: absolute;', 'inset: 0;', 'z-index: -1;', 'pointer-events: none;', 'background-color: var(--noite);']) {
+        expect(decl).toContain(regra)
+      }
+      const parede = declDe(nativo, dono)
+      expect(parede).toContain('isolation: isolate;')
+      expect(parede).toContain('background-color: var(--color-noite-cartao);')
+    }
+    if (seletor === '.cf-fecho-dia') {
+      const parede = container.querySelector(dono)
+      expect(parede?.getAttribute('aria-hidden')).toBe('true')
+      expect(parede?.querySelector('a, button, [tabindex], h1, h2, p, img')).toBeNull()
+      expect(declDe(css, dono)).toContain('pointer-events: none;')
+    }
+    if (seletor === '.cf-m06 .co-luz') {
+      expect(decl).toMatch(/animation:\s*[\w-]+ linear both;/)
+      const limites = /animation-range:\s*entry ([1-9]\d?)% cover ([1-9]\d?)%;/.exec(decl)
+      expect(limites).not.toBeNull()
+      expect(Number(limites?.[1])).toBeLessThan(Number(limites?.[2]))
+    } else {
+      expect(decl).toContain('animation: ' + nome + ' linear both;')
+      expect(decl).toContain('animation-range: ' + faixa + ';')
+    }
+    // O shorthand deve preceder a linha do tempo e a faixa para não redefini-las.
+    expect(decl).toMatch(/animation:[^;]+;[\s\S]*animation-timeline:\s*view\(\);[\s\S]*animation-range:/)
     expect(decl).not.toMatch(/animation-duration:\s*(?!auto;)\S/)
   })
 
   it('só os elementos previstos da cena animam, sem herdar os tempos do Início', () => {
     const animados = seletores(nativo).filter(({ decl }) => MOVIMENTO.test(decl))
-    expect(animados.map(({ seletor }) => seletor)).toEqual(tempos.map(([seletor]) => seletor))
     const { container } = renderizarRota(rota)
     const movimentoDoInicio = seletores(COMPOSICAO).filter(({ decl }) => MOVIMENTO.test(decl))
     expect(movimentoDoInicio.length).toBeGreaterThan(0)
     for (const { seletor } of movimentoDoInicio) expect(container.querySelector(seletor), seletor).toBeNull()
+    const [seletorFantasma, nomeFantasma] = fantasma
+    expect(container.querySelector(seletorFantasma)?.closest('[aria-hidden="true"]')).not.toBeNull()
+    expect(declDe(nativo, seletorFantasma)).toContain(`animation: ${nomeFantasma} linear both;`)
+    expect(declDe(nativo, seletorFantasma)).toMatch(/animation-timeline:\s*view\(\);[\s\S]*animation-range:\s*entry 10% entry 65%;/)
+    expect(animados.map(({ seletor }) => seletor).sort()).toEqual([...tempos.map(([seletor]) => seletor), seletorFantasma].sort())
   })
 
   it('com movimento reduzido ou na quebra estreita, nenhuma regra de movimento fica ativa', () => {
@@ -304,6 +337,26 @@ describe.each([
     expect(base + foraDoSuporte).not.toMatch(MOVIMENTO)
   })
 
+  it('não recorta nem oculta texto, cenas essenciais ou CTA durante a leitura (R25)', () => {
+    const { container } = renderizarRota(rota)
+    const nos = new Set<Element>()
+    for (const alvo of essenciais) {
+      const achados = container.querySelectorAll(alvo)
+      expect(achados, alvo).toHaveLength(1)
+      expect(achados[0].closest('[hidden], [aria-hidden="true"], [inert]'), alvo).toBeNull()
+      for (let no: Element | null = achados[0]; no && no !== container; no = no.parentElement) nos.add(no)
+    }
+    for (const { seletor, decl } of seletores(css)) {
+      // Pseudoelementos e passos de keyframes não são ancestrais no DOM.
+      if (!seletor || /::|^@|^\d/.test(seletor) || ![...nos].some((no) => no.matches(seletor))) continue
+      expect(decl, seletor).not.toMatch(RECORTE_OU_OCULTO)
+      for (const [, nome] of decl.matchAll(/(?:^|[;\s])animation(?:-name)?:\s*([\w-]+)/g)) {
+        const quadros = blocos(css, '@keyframes ' + nome) + blocos(COMPOSICAO, '@keyframes ' + nome)
+        expect(quadros, `${seletor}: ${nome}`).not.toMatch(RECORTE_OU_OCULTO)
+      }
+    }
+  })
+
   it('mantém as faixas recortadas sem reintroduzir o layout de movimento antigo', () => {
     expect(css).not.toMatch(legado)
     expect(declDe(base, molduras[0])).toMatch(/overflow:\s*clip;/)
@@ -314,6 +367,19 @@ describe.each([
 })
 
 describe('Como funciona', () => {
+  it('a luminária acende sem apagar na entrada e fica acesa no estado estático', () => {
+    const seletor = '.cf-m06 .co-luz'
+    const movimento = blocos(blocos(BASE_COMO, MOVIMENTO_LARGO + ' {'), SUPORTE + ' {')
+    const nome = /animation:\s*([\w-]+)/.exec(declDe(movimento, seletor))?.[1]
+    expect(nome).toBeTruthy()
+    const quadros = blocos(BASE_COMO + COMPOSICAO, '@keyframes ' + nome)
+    const inicio = Number(/opacity:\s*([\d.]+);/.exec(declDe(quadros, 'from'))?.[1])
+    expect(inicio).toBeGreaterThan(0)
+    expect(inicio).toBeLessThan(1)
+    expect(declDe(quadros, 'to')).toMatch(/opacity:\s*1;/)
+    expect(declDe(BASE_COMO, seletor) + declDe(COMPOSICAO, '.co-placa .co-luz')).not.toMatch(/opacity:\s*(?!1\s*;)\S/)
+  })
+
   it('o telefone fica no fim do Histórico e a luminária pertence ao recorte M06', () => {
     const { container } = renderizarRota('/como-funciona')
     expect(container.querySelector('.cf-hist .co-fone.cf-hist-fone > img')?.getAttribute('src')).toMatch(/\/historico-\d+w\.webp$/)
@@ -377,15 +443,23 @@ describe('Cuidado compartilhado', () => {
   it('a fresta e a cunha têm o desenho final no CSS estático', () => {
     const { container } = renderizarRota('/cuidado-compartilhado')
     const porta = container.querySelector('.cc-fecho .cc-porta-luz[aria-hidden="true"]')
-    expect([...(porta?.children ?? [])].map((lado) => lado.className)).toEqual(['cc-porta-fresta', 'cc-porta-cunha'])
-    expect(container.querySelector('.cc-fecho img')).toBeNull()
+    expect(porta).not.toBeNull()
+    expect(porta?.querySelectorAll(':scope > .cc-porta-fresta')).toHaveLength(1)
+    expect(porta?.querySelectorAll(':scope > .cc-porta-cunha')).toHaveLength(1)
+    expect(porta?.textContent?.trim()).toBe('')
+    expect(porta?.querySelector('a, button, input, select, textarea, [role], [tabindex], [contenteditable]')).toBeNull()
+    expect(container.querySelectorAll('.cc-fecho img')).toHaveLength(1)
+    expect(porta?.querySelector('.cc-porta-arte > img[alt=""]')).not.toBeNull()
     expect(declDe(BASE_CUIDADO, '.cc-porta-fresta')).toContain('background-color: var(--color-mel);')
     expect(declDe(BASE_CUIDADO, '.cc-porta-cunha')).toContain('clip-path: polygon(0 0, 1.5rem 0, 100% 100%, 0 100%);')
     const largo = declDe(blocos(BASE_CUIDADO, LARGO + ' {'), '.cc-porta-cunha')
     const final = 'clip-path: polygon(0 0, 2.25rem 0, 100% 100%, 0 100%);'
     expect(largo).toContain(final)
     const abertura = blocos(BASE_CUIDADO, '@keyframes cc-porta-abre')
-    expect(declDe(abertura, 'from')).toContain('clip-path: polygon(0 0, 10% 0, 10% 100%, 0 100%);')
+    const aberturaNoChao = /clip-path: polygon\(0 0, 2\.25rem 0, ([\d.]+)% 100%, 0 100%\);/.exec(declDe(abertura, 'from'))
+    expect(aberturaNoChao, 'a cunha abre no chão sem fechar a fresta da porta').not.toBeNull()
+    expect(Number(aberturaNoChao?.[1])).toBeGreaterThan(0)
+    expect(Number(aberturaNoChao?.[1])).toBeLessThan(100)
     expect(declDe(abertura, 'to')).toContain(final)
   })
 })

@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
@@ -114,10 +115,16 @@ describe('/como-funciona: composição "um dia, pela hora"', () => {
 
     expect(hist.querySelectorAll('figure.co-fone')).toHaveLength(1)
     expect(hist.querySelector('p[data-legenda]')!.textContent).toBe(COMO_FUNCIONA.leg2)
+    const fantasma15 = hist.querySelector('.cf-hist-fantasma')!
+    expect(fantasma15.textContent).toBe('15:00')
+    expect(fantasma15.getAttribute('aria-hidden')).toBe('true')
 
     expect(depois.querySelector('.cf-m06 img[src*="/composicao/a/m06.webp"]')).not.toBeNull()
     expect(depois.querySelector('.cf-m06 img.co-luz[alt=""]')).not.toBeNull()
     expect(depois.querySelector('p[data-legenda]')!.textContent).toBe(COMO_FUNCIONA.leg3)
+    const fantasma18 = depois.querySelector('.cf-depois-fantasma')!
+    expect(fantasma18.textContent).toBe('18:00')
+    expect(fantasma18.getAttribute('aria-hidden')).toBe('true')
 
     expect(nota.querySelectorAll('figure.co-fone')).toHaveLength(1)
 
@@ -204,12 +211,39 @@ describe('/como-funciona: imagens, recortes e celulares em CSS', () => {
     expect(main.querySelector('[data-aguarda-arte], .co-vaga, [data-produto-moldura], [data-cena-heroi]')).toBeNull()
   })
 
+  it('a luz M06 serve só os quatro arquivos registrados, com descritores nativos', () => {
+    const web = process.cwd()
+    const manifesto = join(web, 'src/conteudo/casa/m06-luz.MANIFESTO.json')
+    expect(existsSync(manifesto), 'a faixa 18:00 precisa do manifesto de luz M06').toBe(true)
+    const arquivos = [300, 396, 600, 792].map((largura) => ({
+      arquivo: `cenas/inicio/m06-luz-${largura}w.png`, largura,
+    }))
+    expect(JSON.parse(readFileSync(manifesto, 'utf8'))).toEqual(arquivos)
+    const proveniencia = readFileSync(join(web, 'public/cenas/inicio/PROVENANCE.md'), 'utf8')
+    for (const { arquivo, largura } of arquivos) {
+      const bytes = readFileSync(join(web, 'public', arquivo))
+      const sha256 = createHash('sha256').update(bytes).digest('hex')
+      const nome = arquivo.split('/').at(-1)
+      expect(proveniencia, arquivo).toContain(`| ${nome} | ${sha256} | ${bytes.length} | ${largura}x`)
+    }
+
+    const { container } = renderizarRota('/como-funciona')
+    const luz = principal(container).querySelector<HTMLImageElement>('.cf-m06 .co-luz')!
+    const base = import.meta.env.BASE_URL
+    expect(luz.getAttribute('srcset')).toBe(arquivos.map(({ arquivo, largura }) => `${base}${arquivo} ${largura}w`).join(', '))
+    expect(luz.getAttribute('src')).toBe(`${base}${arquivos[3].arquivo}`)
+    expect([luz.getAttribute('sizes'), luz.getAttribute('loading')]).toEqual(['auto', 'lazy'])
+  })
+
   it('CSS local usa apenas tokens, sem cor crua, sombra, gradiente nem movimento fora das guardas', () => {
     const css = readFileSync(join(process.cwd(), 'src/componentes/como-casa/como-casa.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
     expect(css).not.toMatch(/box-shadow|text-shadow|gradient\(|blur|backdrop-filter|italic|uppercase/)
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(/)
     expect(css).toMatch(/@media \(min-width: 69em\) and \(min-aspect-ratio: 1\/1\) and \(prefers-reduced-motion: no-preference\)/)
     expect(css).toMatch(/@supports \(\(animation-timeline: view\(\)\) and \(animation-range: entry\)\)/)
+    expect(css.match(/animation:\s*co-varre-(?:noite|dia)\b/g)).toHaveLength(2)
+    expect(css).toMatch(/\.cf-depois-dentro::before\s*\{[^{}]*animation:\s*co-varre-noite\b/)
+    expect(css).toMatch(/\.cf-fecho-dia\s*\{[^{}]*animation:\s*co-varre-dia\b/)
   })
 })
 
