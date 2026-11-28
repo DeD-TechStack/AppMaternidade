@@ -31,6 +31,10 @@ export function BandaDepois() {
             <img
               className="co-luz"
               src={CENA_M06.luz}
+              srcSet={[300, 396, 600, 792]
+                .map((w) => `${import.meta.env.BASE_URL}cenas/inicio/m06-luz-${w}w.png ${w}w`)
+                .join(', ')}
+              sizes="auto"
               width={CENA_M06.luzLargura}
               height={CENA_M06.luzAltura}
               alt=""
