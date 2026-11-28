@@ -1,4 +1,5 @@
-import { readFileSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
@@ -208,6 +209,30 @@ describe('/como-funciona: imagens, recortes e celulares em CSS', () => {
     }
 
     expect(main.querySelector('[data-aguarda-arte], .co-vaga, [data-produto-moldura], [data-cena-heroi]')).toBeNull()
+  })
+
+  it('a luz M06 serve só os quatro arquivos registrados, com descritores nativos', () => {
+    const web = process.cwd()
+    const manifesto = join(web, 'src/conteudo/casa/m06-luz.MANIFESTO.json')
+    expect(existsSync(manifesto), 'a faixa 18:00 precisa do manifesto de luz M06').toBe(true)
+    const arquivos = [300, 396, 600, 792].map((largura) => ({
+      arquivo: `cenas/inicio/m06-luz-${largura}w.png`, largura,
+    }))
+    expect(JSON.parse(readFileSync(manifesto, 'utf8'))).toEqual(arquivos)
+    const proveniencia = readFileSync(join(web, 'public/cenas/inicio/PROVENANCE.md'), 'utf8')
+    for (const { arquivo, largura } of arquivos) {
+      const bytes = readFileSync(join(web, 'public', arquivo))
+      const sha256 = createHash('sha256').update(bytes).digest('hex')
+      const nome = arquivo.split('/').at(-1)
+      expect(proveniencia, arquivo).toContain(`| ${nome} | ${sha256} | ${bytes.length} | ${largura}x`)
+    }
+
+    const { container } = renderizarRota('/como-funciona')
+    const luz = principal(container).querySelector<HTMLImageElement>('.cf-m06 .co-luz')!
+    const base = import.meta.env.BASE_URL
+    expect(luz.getAttribute('srcset')).toBe(arquivos.map(({ arquivo, largura }) => `${base}${arquivo} ${largura}w`).join(', '))
+    expect(luz.getAttribute('src')).toBe(`${base}${arquivos[3].arquivo}`)
+    expect([luz.getAttribute('sizes'), luz.getAttribute('loading')]).toEqual(['auto', 'lazy'])
   })
 
   it('CSS local usa apenas tokens, sem cor crua, sombra, gradiente nem movimento fora das guardas', () => {
