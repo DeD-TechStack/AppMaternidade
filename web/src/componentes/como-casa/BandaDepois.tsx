@@ -1,3 +1,5 @@
+import luzM06 from '../../conteudo/casa/m06-luz.MANIFESTO.json'
+import { urlPublica } from '../campo/urlPublica.ts'
 import { Legenda } from '../inicio-composicao/pecas.tsx'
 import { CENA_M06, COMO_FUNCIONA as T } from '../../conteudo/casa/comoFunciona.ts'
 import './como-casa.css'
@@ -12,6 +14,9 @@ export function BandaDepois() {
   return (
     <section className="cf-faixa cf-depois" aria-labelledby={ID}>
       <div className="cf-depois-dentro">
+        <span className="co-fantasma cf-fantasma-noite cf-depois-fantasma" aria-hidden="true">
+          18:00
+        </span>
         <div className="cf-depois-grade">
           <div className="co-texto cf-depois-texto">
             <h2 id={ID} className="co-h2">
@@ -31,6 +36,8 @@ export function BandaDepois() {
             <img
               className="co-luz"
               src={CENA_M06.luz}
+              srcSet={luzM06.map(({ arquivo, largura }) => `${urlPublica(arquivo)} ${largura}w`).join(', ')}
+              sizes="auto"
               width={CENA_M06.luzLargura}
               height={CENA_M06.luzAltura}
               alt=""
@@ -40,7 +47,9 @@ export function BandaDepois() {
           </div>
         </div>
         <div className="cf-depois-chao">
-          <Legenda texto={T.leg3} className="cf-depois-leg" />
+          <div className="cf-depois-chao-miolo">
+            <Legenda texto={T.leg3} className="cf-depois-leg" />
+          </div>
         </div>
       </div>
     </section>

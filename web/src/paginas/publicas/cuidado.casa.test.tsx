@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { screen, within } from '@testing-library/react'
+import { fireEvent, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { CUIDADO } from '../../conteudo/casa/cuidado.ts'
 import { rodarAxe } from '../../teste/axe.ts'
@@ -106,9 +106,10 @@ describe('/cuidado-compartilhado: composição "a porta"', () => {
     expect(verbos).toEqual([['Administra'], ['Registra', 'Edita e exclui'], ['Nada']])
   })
 
-  it('faixa 4 (duas horas): 13:00 e 14:40 fantasmas aria-hidden e horas marcadas via HorasNoTexto; sem M05', () => {
+  it('faixa 4 (duas horas): 13:00 e 14:40 fantasmas aria-hidden, limiar decorativo e horas via HorasNoTexto; sem M05', () => {
     const { container } = renderizarRota(ROTA)
     const sono = faixas(container)[3]
+    expect(sono.querySelector('.cc-sono-lado')!.getAttribute('aria-hidden')).toBe('true')
     const fantasmas = sono.querySelector('.cc-sono-horas')!
     expect(fantasmas.getAttribute('aria-hidden')).toBe('true')
     expect([...fantasmas.querySelectorAll('.cc-sono-hora')].map((el) => el.textContent)).toEqual(['13:00', '14:40'])
@@ -116,9 +117,12 @@ describe('/cuidado-compartilhado: composição "a porta"', () => {
     expect(sono.querySelectorAll('img')).toHaveLength(0)
   })
 
-  it('faixa 5 (noite): celular Histórico com legenda 03:00 por Ícaro; sem M01', () => {
+  it('faixa 5 (noite): celular Histórico com legenda 03:00 por Ícaro e 03:00 fantasma aria-hidden; sem M01', () => {
     const { container } = renderizarRota(ROTA)
     const senha = faixas(container)[4]
+    const fantasma03 = senha.querySelector('.cc-senha-fantasma')!
+    expect(fantasma03.textContent).toBe('03:00')
+    expect(fantasma03.getAttribute('aria-hidden')).toBe('true')
     const fone = senha.querySelector<HTMLImageElement>('figure.co-fone img')!
     expect(fone).not.toBeNull()
     expect(fone.getAttribute('src')).toContain('/composicao/a/historico-')
@@ -129,14 +133,16 @@ describe('/cuidado-compartilhado: composição "a porta"', () => {
     expect(senha.querySelectorAll('img')).toHaveLength(1)
   })
 
-  it('faixas 6 e 7: "Quando alguém para de cuidar." e fecho de noite com fresta de luz de mel aria-hidden', () => {
+  it('faixas 6 e 7: porta fechada em "Quando alguém para de cuidar." e porta entreaberta em mel no fecho', () => {
     const { container } = renderizarRota(ROTA)
     const [, , , , , parar, fecho] = faixas(container)
     expect(parar.querySelector('h2')!.textContent).toBe(CUIDADO.parar.h2)
     expect([...parar.querySelectorAll('p')].map((p) => p.textContent)).toEqual([CUIDADO.parar.p1, CUIDADO.parar.p2])
+    expect(parar.querySelector('.cc-porta-fechada')!.getAttribute('aria-hidden')).toBe('true')
 
     const luz = fecho.querySelector('.cc-porta-luz')!
     expect(luz.getAttribute('aria-hidden')).toBe('true')
+    expect(luz.querySelector('.cc-porta-batente')).not.toBeNull()
     expect(luz.querySelector('.cc-porta-fresta')).not.toBeNull()
     expect(luz.querySelector('.cc-porta-cunha')).not.toBeNull()
     expect(fecho.querySelector('h2')!.textContent).toBe(CUIDADO.fecho.h2)
@@ -149,6 +155,27 @@ describe('/cuidado-compartilhado: composição "a porta"', () => {
     expect(links.map((a) => a.getAttribute('href'))).toEqual(['/criar-conta', '/criar-conta'])
     expect(links[0].getAttribute('data-botao')).toBe('primario')
     expect(links[1].hasAttribute('data-botao-mel')).toBe(true)
+  })
+
+  it('a arte decorativa da faixa 7 usa recortes responsivos e só substitui a porta após carregar', () => {
+    const { container } = renderizarRota(ROTA)
+    const fecho = faixas(container)[6]
+    const cena = fecho.querySelector('.cc-porta-luz[aria-hidden="true"]')!
+    const fonte = cena.querySelector('picture > source')!
+    const arte = cena.querySelector('picture > img')!
+    const base = `${import.meta.env.BASE_URL}composicao/a/a-cc7-`
+    expect(fonte.getAttribute('media')).toBe('(min-width: 69em) and (min-aspect-ratio: 1/1)')
+    expect(fonte.getAttribute('srcset')).toBe(`${base}desktop-250w.webp 250w, ${base}desktop-500w.webp 500w`)
+    expect(arte.getAttribute('srcset')).toBe(`${base}mobile-112w.webp 112w, ${base}mobile-224w.webp 224w, ${base}mobile-336w.webp 336w`)
+    expect(arte.getAttribute('src')).toBe(`${base}mobile-224w.webp`)
+    expect(arte.getAttribute('alt')).toBe('')
+    expect(arte.getAttribute('loading')).toBe('lazy')
+    expect(cena.hasAttribute('data-arte-carregada')).toBe(false)
+    fireEvent.load(arte)
+    expect(cena.hasAttribute('data-arte-carregada')).toBe(true)
+    fireEvent.error(arte)
+    expect(cena.hasAttribute('data-arte-carregada')).toBe(false)
+    expect(cena.querySelector('.cc-porta-cunha')).not.toBeNull()
   })
 })
 
@@ -167,11 +194,11 @@ describe('/cuidado-compartilhado: cópia inalterada do deck', () => {
 })
 
 describe('/cuidado-compartilhado: imagens, sem M01/M05/moldura-dia e CSS de tokens', () => {
-  it('usa apenas M12 + celulares Família e Histórico em CSS; sem M01, sem M05, sem moldura-dia.png e sem vagas', () => {
+  it('usa M12, celulares Família e Histórico e a arte isolada do fecho; sem M01, M05, moldura-dia.png nem vagas', () => {
     const { container } = renderizarRota(ROTA)
     const main = principal(container)
     const imagens = [...main.querySelectorAll<HTMLImageElement>('img')]
-    expect(imagens).toHaveLength(3)
+    expect(imagens).toHaveLength(4)
     expect(main.querySelectorAll('figure.co-fone')).toHaveLength(2)
 
     for (const img of imagens) {
@@ -179,7 +206,8 @@ describe('/cuidado-compartilhado: imagens, sem M01/M05/moldura-dia e CSS de toke
       expect(fontes).not.toMatch(/m01|m05|moldura-dia\.png|cenas\/publicas|ilustracoes/)
       expect(Number(img.getAttribute('width'))).toBeGreaterThan(0)
       expect(Number(img.getAttribute('height'))).toBeGreaterThan(0)
-      expect((img.getAttribute('alt') ?? '').length).toBeGreaterThan(0)
+      if (img.closest('.cc-fecho .cc-porta-luz')) expect(img.getAttribute('alt')).toBe('')
+      else expect((img.getAttribute('alt') ?? '').length).toBeGreaterThan(0)
     }
 
     expect(main.querySelector('[data-aguarda-arte], .co-vaga, [data-produto-moldura], [data-cena-heroi]')).toBeNull()
@@ -191,6 +219,8 @@ describe('/cuidado-compartilhado: imagens, sem M01/M05/moldura-dia e CSS de toke
     expect(css).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(|hsla?\(|oklch\(/)
     expect(css).toMatch(/@media \(min-width: 69em\) and \(min-aspect-ratio: 1\/1\) and \(prefers-reduced-motion: no-preference\)/)
     expect(css).toMatch(/@supports \(\(animation-timeline: view\(\)\) and \(animation-range: entry\)\)/)
+    expect(css.match(/animation:\s*co-varre-noite\b/g)).toHaveLength(1)
+    expect(css).toMatch(/\.cc-senha-dentro::before\s*\{[^{}]*animation:\s*co-varre-noite\b/)
   })
 })
 

@@ -11,6 +11,9 @@ const ID = 'cf-historico'
 export function BandaHistorico() {
   return (
     <section className="cf-faixa cf-hist" aria-labelledby={ID}>
+      <span className="co-fantasma cf-hist-fantasma" aria-hidden="true">
+        15:00
+      </span>
       <div className="cf-hist-grade">
         <div className="co-texto cf-hist-texto">
           <h2 id={ID} className="co-h2">
@@ -27,7 +30,9 @@ export function BandaHistorico() {
         />
       </div>
       <div className="cf-hist-chao">
-        <Legenda texto={T.leg2} className="cf-hist-leg" />
+        <div className="cf-hist-chao-miolo">
+          <Legenda texto={T.leg2} className="cf-hist-leg" />
+        </div>
       </div>
     </section>
   )
