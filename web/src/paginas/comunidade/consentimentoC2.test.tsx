@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, waitFor } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { ENTRAR_NA_COMUNIDADE, TX } from '../../conteudo/comunidade.ts'
 import { ELENCO, criarElenco } from '../../dados/comunidade.elenco.ts'
@@ -48,7 +48,9 @@ it('após marcar e aceitar, o apelido recebe foco e seu rótulo indica que é ob
   pressionar(aceitar, 'Enter')
 
   const apelido = await screen.findByRole('textbox', { name: /^Apelido/u }) as HTMLInputElement
-  expect(document.activeElement === apelido, 'foco no apelido após o aceite').toBe(true)
+  await waitFor(() => {
+    expect(document.activeElement === apelido, 'foco no apelido após o aceite').toBe(true)
+  })
   expect(apelido.labels?.[0]?.textContent?.trim()).toBe('Apelido (obrigatório)')
   expect(apelido.getAttribute('aria-required')).toBe('true')
   expect(apelido.required).toBe(false)
