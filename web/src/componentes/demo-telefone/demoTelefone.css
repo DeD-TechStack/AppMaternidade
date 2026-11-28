@@ -397,6 +397,11 @@
   overflow-wrap: anywhere;
 }
 
+/* Mantém o anel inteiro quando o teclado leva a fileira até a borda da janela. */
+.dt-envoltoria[data-demo-fluxo='historico'] .dt-tela [data-fileira] > button:focus-visible {
+  scroll-margin-block-end: var(--dt-barra-folga-inferior);
+}
+
 .dt-tela [data-fileira] svg {
   flex-shrink: 0;
   width: 18px;
