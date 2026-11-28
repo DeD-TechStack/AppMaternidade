@@ -505,6 +505,7 @@
 @container (min-width: 21rem) {
   .dc-fases-indice > ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
   }
 }
 
@@ -545,8 +546,14 @@
 }
 
 .dc-fases > li:focus-visible {
+  border-top-color: transparent;
   outline: 2px solid var(--foco-faixa, var(--color-cacau));
-  outline-offset: 6px;
+  outline-offset: calc(var(--espaco-junto) + 4px);
+}
+
+/* Com movimento, o mesmo fio de cima é desenhado no pseudo-elemento. */
+.dc-fases > li:focus-visible::before {
+  background-color: transparent;
 }
 
 .dc-fases > li:focus:not(:focus-visible) {
