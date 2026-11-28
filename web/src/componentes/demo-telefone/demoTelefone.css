@@ -294,6 +294,25 @@
   min-width: 0;
 }
 
+/* No Histórico da Início, a dobra encontra uma linha inteira. A sombra
+   indica continuação sem encobrir texto e some com o respiro no fim da lista. */
+.dt-envoltoria[data-demo-em-cena] .dt-rolavel:has([data-dt-lista-historico]) {
+  background:
+    linear-gradient(var(--cor-fundo), var(--cor-fundo)) bottom / 100% 12px no-repeat local,
+    linear-gradient(to top, var(--cor-fio-suave), transparent) bottom / 100% 8px no-repeat scroll;
+}
+
+.dt-envoltoria[data-demo-em-cena] [data-dt-lista-historico] li {
+  padding-block: 8px;
+}
+
+@container demo-fone (max-width: 16rem) {
+  .dt-envoltoria[data-demo-em-cena] [data-dt-lista-historico] li {
+    column-gap: 8px;
+    padding-block: 10px;
+  }
+}
+
 .dt-cabeca-tela,
 .dt-seletor-pessoa {
   display: flex;
@@ -323,6 +342,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+/* Em Família, os vãos de seção do app são grandes para o corpo da demo. */
+.dt-envoltoria[data-demo-em-cena][data-demo-fluxo='familia'] .dt-corpo > [data-h-vao='grupo'] {
+  gap: calc(var(--espaco-pilha) + 0.75 * var(--espaco-junto));
 }
 
 /* Adaptação fluida dos componentes reais do app à largura do telefone (cqi). */
@@ -358,6 +382,38 @@
   --texto-dt-cronometro: clamp(calc(var(--texto-pequeno-tamanho) * 2.1), 15cqi, calc(var(--texto-pequeno-tamanho) * 3.2));
   font-size: var(--texto-dt-cronometro);
   line-height: var(--texto-dt-cronometro);
+}
+
+/* Em Hoje, compacte o ritmo acima dos contadores, não o texto ou as ações. */
+.dt-envoltoria[data-demo-em-cena][data-demo-fluxo='hoje'] {
+  --dt-hoje-vao-curto: 12px;
+}
+
+.dt-envoltoria[data-demo-em-cena][data-demo-fluxo='hoje'] .dt-corpo > [data-h-vao='grupo'] {
+  gap: var(--espaco-pilha);
+}
+
+.dt-envoltoria[data-demo-em-cena][data-demo-fluxo='hoje'] .dt-cabeca-tela {
+  margin-block-end: 0;
+}
+
+.dt-envoltoria[data-demo-em-cena][data-demo-fluxo='hoje'] :is([data-andamento] > [data-h~='pilha'] > :has([role='timer']), [data-resumo]) {
+  gap: var(--dt-hoje-vao-curto);
+}
+
+/* Na faixa lg, os componentes do app usam o ritmo mais alto da página. */
+@media (min-width: 64rem) {
+  .dt-envoltoria[data-demo-em-cena][data-demo-fluxo='hoje'] {
+    --dt-hoje-vao-curto: 8px;
+  }
+
+  .dt-envoltoria[data-demo-em-cena][data-demo-fluxo='hoje'] [data-andamento] {
+    padding-block: 12px;
+  }
+
+  .dt-envoltoria[data-demo-em-cena][data-demo-fluxo='hoje'] [data-andamento] > [data-h~='pilha'] {
+    gap: var(--dt-hoje-vao-curto);
+  }
 }
 
 .dt-tela [data-barra-registrar] {
