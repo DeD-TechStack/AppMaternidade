@@ -49,6 +49,15 @@
   align-items: end;
 }
 
+.cc-abertura-texto .co-h1 {
+  overflow-wrap: normal;
+}
+
+.cc-abertura-texto .co-lede,
+.cc-tres-texto .co-p {
+  max-inline-size: var(--leitura);
+}
+
 .cc-m12 {
   width: var(--cc-w12);
   margin: 0 auto var(--cc-m12-base);
@@ -521,13 +530,18 @@
     padding-top: var(--espaco-bloco);
   }
 
-  .cc-abertura-grade {
+  /* As duas grades dividem a calha limitada para alinhar a reserva do celular sem apertar o texto. */
+  .cc-abertura-grade,
+  .cc-tres-grade {
     max-width: 82rem;
     margin-inline: auto;
+    padding-inline: var(--quadro-calha);
+  }
+
+  .cc-abertura-grade {
     grid-template-columns: var(--cc-w12) minmax(0, 1fr) var(--cc-fone-abertura);
-    column-gap: var(--espaco-bloco);
+    column-gap: var(--espaco-pilha);
     align-items: end;
-    padding: 0 var(--margem);
   }
 
   .cc-m12 {
@@ -553,12 +567,9 @@
   }
 
   .cc-tres-grade {
-    max-width: 82rem;
-    margin-inline: auto;
     grid-template-columns: minmax(0, 1fr) var(--cc-fone-abertura);
     column-gap: var(--espaco-midia);
     align-items: start;
-    padding: 0 var(--margem);
   }
 
   .cc-tres-fone {
