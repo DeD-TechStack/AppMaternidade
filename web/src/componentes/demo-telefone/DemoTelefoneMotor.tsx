@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { RotateCcw, X } from 'lucide-react'
+import { useLocation } from 'react-router'
 import { FluxosDemo, rotaInicialDoFluxo } from './FluxosDemo.tsx'
 import { criarMotorDemo, type MotorDemo } from './motorDemo.ts'
 import { ProvedorDemoRotina } from './ProvedorDemoRotina.tsx'
@@ -11,6 +12,20 @@ interface Props {
   fluxo: FluxoDemoTelefone
   aoFechar: () => void
   emCena?: boolean
+}
+
+function FocoAoVoltarParaHoje({ saida }: { saida: RefObject<HTMLButtonElement | null> }) {
+  const { pathname } = useLocation()
+  const anterior = useRef(pathname)
+
+  useLayoutEffect(() => {
+    const voltouDaSessao = anterior.current === '/app/sessao' && pathname === '/app/hoje'
+    anterior.current = pathname
+    // A saída permanece montada enquanto o conteúdo e o cartão de Hoje são recriados.
+    if (voltouDaSessao) saida.current?.focus({ preventScroll: true })
+  }, [pathname, saida])
+
+  return null
 }
 
 /**
@@ -83,6 +98,7 @@ export default function DemoTelefoneMotor({ fluxo, aoFechar, emCena = false }: P
       </div>
 
       <RoteadorIsolado key={`${fluxo}-${ciclo}`} entradaInicial={rotaInicialDoFluxo(fluxo)}>
+        {fluxo === 'hoje' && <FocoAoVoltarParaHoje saida={botaoSairRef} />}
         <ProvedorDemoRotina key={`${fluxo}-${ciclo}`} motor={motor} pessoaInicial={pessoaInicial}>
           <FluxosDemo fluxo={fluxo} />
         </ProvedorDemoRotina>
