@@ -689,11 +689,20 @@ function FluxoFamilia() {
 
 function focarTituloDasNotas(titulo: HTMLParagraphElement | null) {
   if (!titulo) return
-  const cabecalho = document.querySelector('[data-cabecalho]')?.getBoundingClientRect().bottom ?? 0
+  const cabecalho = document.querySelector('[data-cabecalho]')
   const { top, bottom } = titulo.getBoundingClientRect()
   // Na janela baixa, Tab até Salvar/Cancelar pode ter levado o título de volta para trás do cabeçalho.
-  if (top < cabecalho || bottom > window.innerHeight) titulo.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  if (top < (cabecalho?.getBoundingClientRect().bottom ?? 0) || bottom > window.innerHeight) {
+    titulo.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  }
   titulo.focus({ preventScroll: true })
+  if (!cabecalho) return
+
+  // O scroll-padding da página não acompanha a altura do cabeçalho quando ele quebra linha.
+  const { outlineWidth, outlineOffset } = getComputedStyle(titulo)
+  const contorno = Math.max(0, (Number.parseFloat(outlineWidth) || 0) + (Number.parseFloat(outlineOffset) || 0))
+  const sobreposicao = cabecalho.getBoundingClientRect().bottom + contorno - titulo.getBoundingClientRect().top
+  if (sobreposicao > 0) window.scrollBy({ top: -Math.ceil(sobreposicao), behavior: 'instant' })
 }
 
 function TelaListaNotasDemo() {

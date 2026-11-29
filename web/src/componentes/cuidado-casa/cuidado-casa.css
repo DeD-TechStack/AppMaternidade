@@ -410,26 +410,19 @@
 }
 
 .cc-porta-luz {
+  --cc-porta-x: calc(50% - 4rem);
+
   position: relative;
   z-index: 2;
   width: 100%;
-  height: 11.5rem;
-  margin-bottom: var(--espaco-grupo);
-}
-
-.cc-porta-luz::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 2.5rem;
-  background-color: var(--chao-noite);
+  height: 12.5rem;
 }
 
 .cc-porta-batente {
   position: absolute;
   top: 0;
   bottom: calc(2.5rem - 1px);
-  left: var(--margem);
+  left: var(--cc-porta-x);
   box-sizing: border-box;
   width: 6.5rem;
   border-top: 3px solid var(--color-oliva);
@@ -451,15 +444,15 @@
   position: absolute;
   top: 0;
   bottom: calc(2.5rem - 1px);
-  left: calc(var(--margem) + 6.5rem);
+  left: calc(var(--cc-porta-x) + 6.5rem);
   width: 1.5rem;
   background-color: var(--color-mel);
 }
 
 .cc-porta-cunha {
   position: absolute;
-  inset: auto 0 0 calc(var(--margem) + 6.5rem);
-  width: min(12rem, 54cqw);
+  inset: auto auto 0 calc(var(--cc-porta-x) + 6.5rem);
+  width: min(12rem, calc(50% - 2.5rem - var(--margem)));
   height: 2.5rem;
   background-color: var(--color-mel);
   clip-path: polygon(0 0, 1.5rem 0, 100% 100%, 0 100%);
@@ -468,12 +461,12 @@
 .cc-porta-arte {
   position: absolute;
   bottom: 2.5rem;
-  left: calc(var(--margem) + 0.625rem);
+  left: 50%;
   height: 12.5rem;
   visibility: hidden;
   pointer-events: none;
   /* A soleira está a 95,17% da altura do recorte móvel. */
-  transform: translateY(4.83%);
+  transform: translate(-50%, 4.83%);
 }
 
 .cc-porta-arte img {
@@ -497,8 +490,14 @@
   position: relative;
   z-index: 3;
   padding-bottom: var(--espaco-secao);
+  text-align: center;
 }
 
+.cc-fecho-texto .co-acoes {
+  justify-content: center;
+}
+
+/* O chão fecha a faixa inteira, sem cortar a parede entre a porta e a chamada. */
 .cc-fecho-chao {
   display: block;
   width: 100%;
@@ -765,11 +764,6 @@
     inset: 0 auto 0 0;
     width: 44%;
     height: auto;
-    margin: 0;
-  }
-
-  .cc-porta-luz::before {
-    display: none;
   }
 
   .cc-porta-batente {
@@ -810,6 +804,11 @@
     max-width: 52%;
     margin-left: 44%;
     padding: var(--espaco-secao-ampla) var(--margem) calc(var(--cc-chao) + var(--espaco-secao)) var(--espaco-bloco);
+    text-align: start;
+  }
+
+  .cc-fecho-texto .co-acoes {
+    justify-content: start;
   }
 
   .cc-fecho-chao {

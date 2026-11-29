@@ -85,7 +85,7 @@ export function ConhecerComunidade() {
     <main className="wrap-anywhere">
       <Faixa>
         <Pilha vao="bloco">
-          <Pilha vao="grupo">
+          <Pilha vao="grupo" className="conhecer-comunidade-abertura">
             <Selo />
             {restaurarFoco ? (
               // Neste POP, o título não deve competir pelo foco nem zerar a rolagem.
@@ -96,7 +96,7 @@ export function ConhecerComunidade() {
           </Pilha>
           <Pilha as="section" vao="pilha" aria-labelledby="conhecer-espacos">
             <h2 id="conhecer-espacos" className="cm-h3 text-titulo-3">{TEXTO.espacos}</h2>
-            <ul className="flex flex-wrap gap-x-esp-grupo gap-y-esp-junto">
+            <ul className="conhecer-comunidade-assuntos max-w-leitura">
               {espacos.map((nome) => <li key={nome}>{nome}</li>)}
             </ul>
           </Pilha>

@@ -52,10 +52,20 @@ function alvoNoCentroDoLink(link: HTMLAnchorElement): Element | null {
   return document.elementFromPoint ? document.elementFromPoint(x, y) : link
 }
 
+const seletorDoCabecalho = 'header[data-cabecalho]'
+
+function topoDoLinkSobCabecalho(link: HTMLAnchorElement): boolean {
+  const cabecalho = document.querySelector(seletorDoCabecalho)?.getBoundingClientRect()
+  if (!cabecalho) return false
+  const { left, top, width, height } = link.getBoundingClientRect()
+  const x = left + width / 2
+  return x >= cabecalho.left && x < cabecalho.right && top < cabecalho.bottom && top + height / 2 >= cabecalho.bottom
+}
+
 function focarLinkRestaurado(link: HTMLAnchorElement) {
   let alvo = alvoNoCentroDoLink(link)
-  // Preserve a rolagem do POP, salvo quando ela põe a linha atrás do cabeçalho fixo.
-  if (alvo?.closest('header[data-cabecalho]')) {
+  // Preserve a rolagem do POP, salvo quando o cabeçalho encobre a linha, ainda que só o topo.
+  if (alvo?.closest(seletorDoCabecalho) || (link.contains(alvo) && topoDoLinkSobCabecalho(link))) {
     link.closest('li')?.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
     alvo = alvoNoCentroDoLink(link)
   }

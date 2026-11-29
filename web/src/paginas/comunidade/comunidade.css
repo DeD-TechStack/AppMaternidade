@@ -1,3 +1,17 @@
+.conhecer-comunidade-abertura > .sb-etiqueta {
+  align-self: flex-start;
+}
+
+.conhecer-comunidade-assuntos {
+  columns: 16rem 2;
+  list-style: disc;
+  padding-inline-start: 1.25em;
+}
+
+.conhecer-comunidade-assuntos > li {
+  break-inside: avoid;
+}
+
 /* Os espaços da Comunidade em duas colunas entre 640 e 1023 px: a `Colunas` só sabe empilhar ou abrir tudo de uma vez
    (aqui, três colunas a partir de 1024). Os pontos de 640 e de 1024 são os de hoje (`min-[40rem]` e `lg`). O vão é o
    da primitiva (`bloco`). */

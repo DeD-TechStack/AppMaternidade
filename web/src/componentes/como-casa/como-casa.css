@@ -292,9 +292,13 @@
   }
 
   .cf-heroi-fantasma {
+    --texto-cf-heroi-hora-tamanho: calc(var(--texto-exibicao-tamanho) * 1.5);
+
     top: -0.06em;
     right: var(--margem);
     left: auto;
+    font-size: var(--texto-cf-heroi-hora-tamanho);
+    line-height: var(--texto-cf-heroi-hora-tamanho);
   }
 
   .cf-m01 {
