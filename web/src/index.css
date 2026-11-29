@@ -658,7 +658,8 @@
   padding-bottom: var(--ha-barra-altura);
 }
 
-body:has([data-barra-registrar]) [data-rodape] {
+/* Só o rodapé da casca do Hoje reserva esta folga; a barra dentro de um telefone de demonstração não é irmã dele. */
+[data-barra-registrar] ~ .cm-rodape-compacto {
   margin-top: var(--espaco-secao-ampla);
   padding-bottom: var(--ha-barra-altura);
 }

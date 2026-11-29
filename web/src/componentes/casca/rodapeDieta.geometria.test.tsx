@@ -4,6 +4,7 @@ import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readdirSync, r
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { waitFor } from '@testing-library/react'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { aguardarCarga, renderizarRota } from '../../teste/renderizarRota.tsx'
 import { COLUNAS_DO_RODAPE } from './textos.ts'
@@ -366,10 +367,16 @@ async function medirNoChrome(corpoHtml: string, tema: Tema): Promise<Quadro[]> {
 // O site real, renderizado pelo roteador (visitante, sem sessão), uma vez por página; a mesma árvore serve às duas rodadas.
 async function htmlDaPagina(caminho: string): Promise<string> {
   const { container, unmount } = renderizarRota(caminho, { sessao: null })
-  await aguardarCarga()
-  const html = container.innerHTML
-  unmount()
-  return html
+  try {
+    await aguardarCarga()
+    if (caminho === '/') {
+      // O telefone em cena monta a barra Registrar de forma assíncrona. Meça a página com a demo já montada.
+      await waitFor(() => expect(container.querySelector('[data-demo-fluxo="hoje"] [data-barra-registrar]')).not.toBeNull())
+    }
+    return container.innerHTML
+  } finally {
+    unmount()
+  }
 }
 
 const medidas = new Map<string, Map<number, Quadro>>()
