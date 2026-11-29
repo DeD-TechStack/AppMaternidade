@@ -625,7 +625,9 @@
   }
 
   .co-p3-cena > .co-p3-fone {
-    position: static;
+    /* O telefone fica no grid e ancora a captura que o substitui na borda do trilho. */
+    position: relative;
+    inset: auto;
   }
 
   .co-p3-vaga {
