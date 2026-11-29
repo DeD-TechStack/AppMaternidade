@@ -22,6 +22,25 @@ describe('telefones em cena na Início', () => {
     expect(document.activeElement).toBe(fora)
   })
 
+  it('ao voltar da sessão de Hoje, retoma o foco no controle de saída e Escape volta à moldura', async () => {
+    vi.stubGlobal('IntersectionObserver', undefined)
+    const { container } = render(<TelefoneDemo fluxo="hoje" emCena />)
+    const painel = await screen.findByRole('group', { name: 'Tela interativa de Hoje à noite' })
+    const verSessao = await within(painel).findByRole('link', { name: 'Ver sessão' })
+    const sair = within(painel).getByRole('button', { name: 'Sair da interação (Hoje)' })
+    expect(document.activeElement).toBe(document.body)
+    verSessao.focus()
+    fireEvent.click(verSessao, { detail: 0 })
+    const voltar = await within(painel).findByRole('link', { name: 'Voltar' })
+    voltar.focus()
+    fireEvent.click(voltar, { detail: 0 })
+
+    expect(document.activeElement).toBe(sair)
+    fireEvent.keyDown(sair, { key: 'Escape' })
+    expect(document.activeElement).toBe(container.querySelector('figure'))
+    await within(painel).findByRole('link', { name: 'Ver sessão' })
+  })
+
   it('depois de salvar em Notas, Escape sai dos controles sem apagar a nota', async () => {
     vi.stubGlobal('IntersectionObserver', undefined)
     const { container } = render(<TelefoneDemo fluxo="notas" emCena />)
