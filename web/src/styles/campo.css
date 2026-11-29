@@ -106,9 +106,9 @@
     margin-bottom: var(--espaco-bloco);
   }
 
-  /* A Pilha já dá `bloco`; a cena reserva o restante do vão para a sobra do cartão e sua sombra. */
+  /* A Pilha já dá `bloco`; o piso de seis entrelinhas do sobretítulo mantém a folga da sombra. */
   .cm-sistema .cm-sistema-cena-estudio {
-    margin-bottom: calc(max(7.5rem, var(--espaco-secao-ampla)) - var(--espaco-bloco));
+    margin-bottom: calc(max(6 * var(--texto-sobretitulo-entrelinha), var(--espaco-secao-ampla)) - var(--espaco-bloco));
   }
 
   /* No celular a cena 3:2 fica baixa (244 px em 390) e o cartão cobria quase metade dela. A cena
