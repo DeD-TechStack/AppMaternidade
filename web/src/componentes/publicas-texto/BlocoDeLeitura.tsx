@@ -5,7 +5,8 @@ import { Pilha } from '../base/layout/index.ts'
 
 function destacarNumeros(texto: string, destaques?: readonly string[]): ReactNode {
   if (!destaques?.length) return texto
-  const numeros = new RegExp(`(?<![\\p{L}\\p{N}])(${destaques.join('|')})(?![\\p{L}\\p{N}])`, 'u')
+  const literais = destaques.map((destaque) => destaque.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&'))
+  const numeros = new RegExp(`(?<![\\p{L}\\p{N}])(${literais.join('|')})(?![\\p{L}\\p{N}])`, 'u')
   return texto.split(numeros).map((trecho, indice) =>
     indice % 2 === 0 ? trecho : <strong key={indice} className="co-leg-hora pt-numero">{trecho}</strong>,
   )
