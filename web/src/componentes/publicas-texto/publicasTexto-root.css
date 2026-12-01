@@ -1,0 +1,24 @@
+@layer components {
+  .textos-legais {
+    --leitura: 640px;
+    --fonte-titulo: var(--fonte-exibicao);
+    --cor-link: var(--color-oliva-tinta);
+    --alvo-toque: 44px;
+  }
+
+  .textos-legais .pt-abertura h1 {
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-exibicao-tamanho);
+    font-weight: var(--peso-exibicao);
+    line-height: var(--texto-exibicao-entrelinha);
+  }
+
+  .textos-legais .pt-abertura .cm-lide {
+    font-size: var(--texto-abertura-tamanho);
+    line-height: var(--texto-abertura-entrelinha);
+  }
+
+  .textos-legais .pt-leitura {
+    max-inline-size: var(--leitura);
+  }
+}
