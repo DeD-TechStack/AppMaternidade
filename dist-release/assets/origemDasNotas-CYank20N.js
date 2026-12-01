@@ -1,0 +1,1 @@
+var e=`/app/hoje`;function t(t){return t?.origem===`/app/hoje`?e:`/app/notas`}export{t as n,e as t};

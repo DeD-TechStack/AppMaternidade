@@ -1,0 +1,1 @@
+import{F as e}from"./index-D26yQL9q.js";var t=t=>t.arquivado?e.arquivado:t.papel===`cuidador`?e.cuidador:e.observador;export{t};

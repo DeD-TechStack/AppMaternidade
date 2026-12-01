@@ -1,0 +1,1 @@
+import{m as e,mn as t}from"./index-D26yQL9q.js";import{t as n}from"./jsx-runtime-mbUl7WmH.js";var r=n();function i({children:n,...i}){return(0,r.jsx)(e,{...i,children:(0,r.jsx)(t,{className:`max-w-full text-corpo`,children:n})})}export{i as t};

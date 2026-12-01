@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-mbUl7WmH.js";var t=e();function n({children:e}){return(0,t.jsx)(`span`,{className:`sb-etiqueta t-ui`,children:e})}export{n as t};

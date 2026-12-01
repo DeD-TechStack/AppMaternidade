@@ -1,0 +1,1 @@
+import{A as e}from"./index-D26yQL9q.js";import{t}from"./jsx-runtime-mbUl7WmH.js";var n=t();function r({aparelho:t,familia:r}){return(0,n.jsx)(`p`,{className:`text-pequeno text-(--cor-texto-2)`,"data-fuso-diferente":``,children:e.fusoDiferente(t,r)})}export{r as t};

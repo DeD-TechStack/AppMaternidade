@@ -1,0 +1,1 @@
+function e(e){return e.startsWith(`1`)?`-ml-[0.1em]`:`-ml-[0.045em]`}export{e as t};

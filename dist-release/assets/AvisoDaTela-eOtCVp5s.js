@@ -1,0 +1,1 @@
+import{T as e,mn as t,w as n}from"./index-D26yQL9q.js";import{t as r}from"./jsx-runtime-mbUl7WmH.js";var i=r();function a(){return e()?null:(0,i.jsx)(t,{as:`section`,"aria-label":`Aviso de demonstração`,"data-aviso-tela":``,className:`py-2`,children:(0,i.jsx)(n,{lateral:!0})})}export{a as t};

@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-mbUl7WmH.js";var t=e();function n({texto:e,className:n}){return(0,t.jsx)(`p`,{className:`font-medium ${n??``}`,"data-sem-permissao":``,children:e})}export{n as t};

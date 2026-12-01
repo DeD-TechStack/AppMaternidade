@@ -1,0 +1,1 @@
+import{r as e,t}from"./useLeitura-CXQ2sKMV.js";var n=e=>e.aceiteVigente&&e.perfilId!==null,r=e=>e.papeis.length>0;function i(){let n=e();return t(()=>n.situacaoDaConta(),`situacao`)}export{n,i as r,r as t};

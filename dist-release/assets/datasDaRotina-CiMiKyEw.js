@@ -1,0 +1,1 @@
+import{M as e}from"./index-D26yQL9q.js";import{r as t}from"./formatar-CtQncSDl.js";var n=e=>String(e).padStart(2,`0`);function r(e){let t=new Date(e);return`${n(t.getDate())}/${n(t.getMonth()+1)}`}var i=n=>e.as(r(n),t(n)),a=2592e6,o=(e,t)=>e!==null&&Date.parse(e)+a>t,s=e=>Date.parse(e)+a;export{s as i,r as n,o as r,i as t};

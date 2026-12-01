@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-mbUl7WmH.js";var t=e();function n({mensagem:e,refStatus:n}){return(0,t.jsx)(`div`,{ref:n,role:`status`,tabIndex:-1,"data-status":``,className:e?`alvo-foco max-w-[40rem] rounded-campo bg-[var(--cor-papel-fundo)] px-4 py-3 font-medium wrap-anywhere`:`sr-only`,children:e})}export{n as t};

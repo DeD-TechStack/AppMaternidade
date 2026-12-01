@@ -1,0 +1,1 @@
+import{s as e,x as t}from"./jsx-runtime-mbUl7WmH.js";var n=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;function r(e){return n.test(e.trim())}function i(n){return n.trim()===``?e.escrevaEmail:r(n)?null:t.email_invalido}export{i as t};

@@ -1,0 +1,1 @@
+import{s as e,t,w as n}from"./jsx-runtime-mbUl7WmH.js";import{t as r}from"./ErroDeLeitura-BHdFNLT5.js";var i=t();function a({erro:t,aoTentarDeNovo:a,repetivel:o=!1,refResumo:s,familiaNome:c,texto:l,children:u}){return(0,i.jsx)(r,{refErro:s,texto:l??n(t,c),aoTentarDeNovo:o?a:void 0,rotuloDeNovo:e.tentarDeNovo,children:u})}export{a as t};

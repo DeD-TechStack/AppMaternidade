@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-BWaJ3C7D.js";import{t}from"./react-CaKr0epQ.js";var n=e(t(),1),r=()=>Date.now();function i(e){let[t,i]=(0,n.useState)(r);return(0,n.useEffect)(()=>{let t=setInterval(()=>i(r()),e);return()=>clearInterval(t)},[e]),t}export{i as t};

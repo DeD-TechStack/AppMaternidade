@@ -1,0 +1,1 @@
+import{t as e}from"./PaginaDeLeitura-BsmMQ4Eh.js";import{i as t,t as n}from"./index-D26yQL9q.js";import{t as r}from"./jsx-runtime-mbUl7WmH.js";var i=r();function a(){return n(t.contato.nome),(0,i.jsx)(e,{pagina:t.contato})}export{a as Contato};

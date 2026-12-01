@@ -1,0 +1,1 @@
+import{a as e}from"./rolldown-runtime-BWaJ3C7D.js";import{t}from"./react-CaKr0epQ.js";import{t as n}from"./rotina-797seFdY.js";import{gn as r}from"./index-D26yQL9q.js";import{t as i}from"./jsx-runtime-mbUl7WmH.js";var a=e(t(),1);i();var o=(0,a.createContext)(null);function s(){let e=(0,a.useContext)(o),t=r();return e??n(t)}export{s as t};
