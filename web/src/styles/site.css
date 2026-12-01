@@ -805,17 +805,21 @@
      linhas dentro da caixa de 44 px, e nunca passa da coluna (também com a fonte a 200 %: `fr` com mínimo 0 encolhe
      junto com a janela, sem alargar o rodapé). Os grupos e as listas viram `contents` para os 11 links serem as
      células de uma grade só, em 4 fileiras, e o início de cada coluna é o mesmo em toda fileira.
-     Nenhuma palavra de link se parte (FOOT2-R1-01). A palavra mais larga é "Desenvolvimento" (~115 px a 15 px) e o
-     quadro tem 350 px em 390: três colunas iguais só a comportam se o vão for mínimo. Por isso o vão é fluido, de
-     1 px em 390 (colunas de 116 px) até o `junto` em 768, e não o `junto` fixo (8 px, colunas de 111 px). De 390 a 767
-     são três colunas iguais. Abaixo de 390 (320, 360, 375) três colunas iguais não comportam a palavra (320: ~93 px
-     por coluna): as três colunas passam a dividir a largura na proporção da palavra mais larga de cada uma
-     (Desenvolvimento 114,8 : comunidade 82,1 : Privacidade 79,5 px, medidas a 15 px, mais a mesma folga de ~0,5 px
-     em cada), de modo que as quatro fileiras e o teto de 480 px se mantêm. Duas colunas em seis fileiras passavam do
-     teto (486 px em 389, ~600 em 320, na madrugada). São `fr` com mínimo 0: a 200 % de texto as colunas encolhem
-     junto com a janela, sem alargar o rodapé (e aí a palavra pode quebrar). */
+     Nenhuma palavra de link se parte (FOOT2-R1-01) e o texto de dois links vizinhos nunca se encosta (FOOT2-R2-01).
+     A palavra mais larga é "Desenvolvimento" (~115 px a 15 px). Nenhum vão pequeno resolve os dois: com o quadro de
+     350 px (390 menos 2 x 20 de calha) o vão de 1 px deixava "Tenho um convite" e "Privacidade" a ~2 px, lidos como
+     uma palavra só. Por isso o quadro é que se alarga abaixo de 768: calha de 12 px de cada lado (o fundo de cacau
+     sangra até a borda, então a calha menor não aparece) e o vão é fixo (`--cm-rodape-vao`). De 390 a 767 (quadro de
+     366 px em 390) são três colunas iguais de 115,3 px, que comportam a palavra, e o vão é de 10 px: o texto de dois
+     vizinhos fica a 10 px ou mais. Abaixo de 390 (320, 360, 375) três colunas iguais não comportam a palavra (320:
+     ~93 px por coluna): as três colunas passam a dividir a largura, já sem o vão, na proporção da palavra mais larga
+     de cada uma (Desenvolvimento 114,8 : comunidade 82,1 : Privacidade 79,5 px, medidas a 15 px, mais a mesma folga
+     de ~0,5 px em cada), com o vão de 8 px (320: quadro de 296 px, 280 px de colunas contra 278 px de palavras, e o
+     texto de vizinhos a 8 px ou mais), de modo que as quatro fileiras e o teto de 480 px se mantêm. Duas colunas em
+     seis fileiras passavam do teto (486 px em 389, ~600 em 320, na madrugada). São `fr` com mínimo 0: a 200 % de
+     texto as colunas encolhem junto com a janela, sem alargar o rodapé (e aí a palavra pode quebrar). */
   .cm-rodape-colunas {
-    --cm-rodape-vao: clamp(1px, calc(1px + (100vw - 390px) * 7 / 378), var(--espaco-junto));
+    --cm-rodape-vao: 10px;
 
     position: relative;
     display: grid;
@@ -832,8 +836,16 @@
     }
   }
 
+  @media (max-width: 767.98px) {
+    .cm-rodape-quadro {
+      width: calc(100vw - 24px);
+    }
+  }
+
   @media (max-width: 389.98px) {
     .cm-rodape-colunas {
+      --cm-rodape-vao: 8px;
+
       grid-template-columns: minmax(0, 115.3fr) minmax(0, 82.6fr) minmax(0, 80fr);
     }
   }

@@ -68,6 +68,13 @@ interface Palavra {
   largura: number
   trechos: number
 }
+/** Um trecho de texto desenhado de um link (uma linha dele): só o texto, sem a folga da caixa do link. */
+interface Retangulo {
+  x: number
+  right: number
+  y: number
+  bottom: number
+}
 interface Quadro {
   erro?: string
   nonce: string
@@ -82,7 +89,7 @@ interface Quadro {
   nome: Caixa
   titulos: (Caixa & Texto)[]
   grupos: Caixa[]
-  links: (Caixa & Texto & { linhas: number; palavras: Palavra[] })[]
+  links: (Caixa & Texto & { linhas: number; palavras: Palavra[]; retas: Retangulo[] })[]
   /** Os parágrafos de baixo: o aviso e, por último, a linha do ©. */
   base: (Caixa & Texto)[]
   textos: Texto[]
@@ -179,7 +186,10 @@ const SCRIPT_DE_MEDIDA = (nonce: string) => `
             inicio += palavra.length + 1
           }
         }
-        return { ...comCor(a), linhas, palavras }
+        // FOOT2-R2-01: os retângulos do texto de cada linha do link (não a caixa dele): a distância entre o texto de dois
+        // links vizinhos é medida entre eles.
+        const retas = [...intervalo.getClientRects()].map((r) => ({ x: r.x, right: r.right, y: r.y, bottom: r.bottom }))
+        return { ...comCor(a), linhas, palavras, retas }
       }),
       base: [...rodape.querySelectorAll('.cm-rodape-base > p')].map(comCor),
       textos,
@@ -483,6 +493,35 @@ function violacoesDosAlvos(q: Quadro, tema: Tema): string[] {
   return v
 }
 
+/** FOOT2-R2-01: o mínimo de distância, em px, entre o texto de dois links vizinhos da mesma fileira: 8 de 390 em diante, 4 abaixo. */
+const DISTANCIA_MINIMA_ENTRE_TEXTOS = (largura: number) => (largura >= 390 ? 8 : 4)
+
+/**
+ * FOOT2-R2-01: dois links vizinhos na mesma fileira não se leem como uma palavra só ("Tenho um convitePrivacidade"). Mede a
+ * distância horizontal entre o TEXTO (os retângulos do Range) de cada par de links lado a lado, linha de texto contra
+ * linha de texto na mesma altura, e exige o mínimo da largura.
+ */
+function violacoesDaDistanciaEntreTextos(q: Quadro, minimo: number = DISTANCIA_MINIMA_ENTRE_TEXTOS(q.innerWidth)): string[] {
+  const v: string[] = []
+  let pares = 0
+  for (const a of q.links) {
+    for (const b of q.links) {
+      // Vizinhos da mesma fileira: as caixas se cruzam na vertical e b fica à direita de a.
+      if (a === b || b.x < a.right - 0.5 || Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y) <= 0.5) continue
+      for (const ra of a.retas) {
+        for (const rb of b.retas) {
+          if (Math.min(ra.bottom, rb.bottom) - Math.max(ra.y, rb.y) <= 0.5) continue
+          pares++
+          const distancia = rb.x - ra.right
+          if (distancia < minimo) v.push(`o texto de "${a.texto}" e o de "${b.texto}" ficam a ${distancia.toFixed(1)} px (mínimo ${minimo})`)
+        }
+      }
+    }
+  }
+  if (pares === 0) v.push('nenhum par de links vizinhos medido')
+  return v
+}
+
 /** Item 4: só dois tons de texto, papel (nome e links) e noite-2 (títulos, aviso e ©). */
 function violacoesDosTons(q: Quadro): string[] {
   const v: string[] = []
@@ -650,6 +689,43 @@ describe('a grade do rodapé público no Chrome (FOOTER-2)', () => {
     sobre.links[1].y = sobre.links[0].y
     sobre.links[1].x = sobre.links[0].x
     expect(violacoesDosAlvos(sobre, 'madrugada'), 'controle: dois links no mesmo lugar').not.toEqual([])
+  })
+
+  it('2c distância: o texto de links vizinhos fica a 8 px ou mais (4 px abaixo de 390), nos dois temas (controles: textos a 2 px e uma palavra partida falham)', () => {
+    paraCadaCaso(PAGINAS, LARGURAS, (q, rotulo) => expect(violacoesDaDistanciaEntreTextos(q), rotulo).toEqual([]))
+    // Registrado para citar no relatório: a menor distância entre textos vizinhos de cada largura.
+    const resumo: string[] = []
+    for (const largura of LARGURAS) {
+      const q = quadro(PAGINA_DE_PAPEL, 'claro', largura)
+      let menor = Infinity
+      for (const a of q.links) {
+        for (const b of q.links) {
+          if (a === b || b.x < a.right - 0.5 || Math.min(a.bottom, b.bottom) - Math.max(a.y, b.y) <= 0.5) continue
+          for (const ra of a.retas) for (const rb of b.retas) if (Math.min(ra.bottom, rb.bottom) - Math.max(ra.y, rb.y) > 0.5) menor = Math.min(menor, rb.x - ra.right)
+        }
+      }
+      resumo.push(`${largura} ${menor.toFixed(1)}px`)
+    }
+    process.stdout.write(`DISTANCIA_MENOR_ENTRE_TEXTOS ${resumo.join(' | ')}\n`)
+    for (const largura of [320, 390, 768]) {
+      for (const tema of TEMAS) {
+        const q = quadro(PAGINA_DE_PAPEL, tema, largura)
+        // Controle: o texto do segundo link puxado para a 2 px do texto do primeiro (as duas palavras se leriam como uma).
+        const colado = copiar(q)
+        const primeiro = colado.links[0]
+        const vizinho = colado.links.find((l) => l !== primeiro && l.x >= primeiro.right - 0.5 && Math.min(primeiro.bottom, l.bottom) - Math.max(primeiro.y, l.y) > 0.5)!
+        const desvio = vizinho.retas[0].x - (primeiro.retas[0].right + 2)
+        for (const r of vizinho.retas) {
+          r.x -= desvio
+          r.right -= desvio
+        }
+        expect(violacoesDaDistanciaEntreTextos(colado), `controle: textos a 2 px (${tema}, ${largura})`).not.toEqual([])
+        // Controle: sem nenhum par medido a regra falha fechada.
+        const sozinho = copiar(q)
+        sozinho.links = sozinho.links.slice(0, 1)
+        expect(violacoesDaDistanciaEntreTextos(sozinho), `controle: sem pares (${tema}, ${largura})`).not.toEqual([])
+      }
+    }
   })
 
   it('3 respiro e altura: 64 px em cima e embaixo e até 440 px de 768 em diante, 480 abaixo (controle: 40 px falha)', () => {
