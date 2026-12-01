@@ -99,6 +99,20 @@ describe('estrutura da tela', () => {
     }
   })
 
+  it.each(['perfil', 'avisos', 'id-conta', 'exportar', 'excluir-conta', 'privacidade'])(
+    'abrir a âncora #%s do índice leva o foco ao título sem acrescentar uma parada de Tab',
+    async (id) => {
+      renderizarComDados(`/app/conta#${id}`, { sessao: 'juliana' })
+      const indice = await screen.findByRole('navigation', { name: 'Nesta página' })
+      const link = within(indice).getAllByRole('link').find((item) => item.getAttribute('href') === `#${id}`)
+      expect(link).toBeDefined()
+      const titulo = document.getElementById(id)!
+      expect(titulo.tagName).toBe('H2')
+      expect(document.activeElement?.id).toBe(id)
+      expect(titulo.getAttribute('tabindex')).toBe('-1')
+    },
+  )
+
   it('o índice das seções leva às âncoras, cada link com alvo de 44 px', async () => {
     await abrirConta()
 
