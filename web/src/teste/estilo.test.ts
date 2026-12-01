@@ -312,6 +312,11 @@ describe('rodapé: marca no nível titulo-3 e alvos da casca (MAT-49e, FOOTER-1)
     expect(corpo).not.toMatch(/cqi|transform|scale|white-space/)
   })
 
+  it('permite quebrar o nome do rodapé quando a palavra inteira não cabe no quadro', () => {
+    const corpo = corpoDaRegra(site, '.cm-rodape-nome')
+    expect(corpo).toMatch(/(?:^|;)\s*overflow-wrap:\s*anywhere\s*;/)
+  })
+
   it('nenhuma regra do site.css usa 100cqi, container-type ou o fator da marca (a marca do rodapé não é mais fora da escala)', () => {
     expect(site).not.toMatch(/cqi|container-type|--cm-fator-marca/)
   })
