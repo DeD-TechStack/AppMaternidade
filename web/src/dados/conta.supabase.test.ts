@@ -216,12 +216,26 @@ describe('1. sessão ausente ou vencida', () => {
     expect(falha(await dados.entrar('a@exemplo.invalid', 'senha')).chave).toBe('credenciais')
   })
 
-  it('o JWT vencido numa chamada do banco (PGRST301, bad_jwt ou 401) dá sessao_encerrada', async () => {
+  it('a recusa do JWT numa escrita mantém sessao_encerrada; na leitura não prova que o Auth terminou', async () => {
     for (const erro of [{ code: 'PGRST301', message: 'JWT expired' }, { code: 'bad_jwt', message: 'x' }, { status: 401, message: 'Unauthorized' }]) {
       const { dados } = montar({ rpc: { excluir_conta: resposta(null, erro) }, tabelas: { contas: [resposta(null, erro)] } })
       expect(falha(await dados.excluirConta()).classe).toBe('sessao_encerrada')
-      expect(falha(await dados.minhaConta()).classe).toBe('sessao_encerrada')
+      expect(falha(await dados.minhaConta()).classe).toBe('tente_de_novo')
     }
+  })
+
+  it('uma recusa da leitura seguida de ausência de sessão continua sendo sessao_encerrada', async () => {
+    const { dados, auth } = montar({ tabelas: { contas: [resposta(null, { code: 'PGRST301' })] } })
+    auth.getSession.mockResolvedValueOnce({ data: { session: { user: USUARIO_FALSO } }, error: null })
+    auth.getSession.mockResolvedValueOnce({ data: { session: null }, error: null })
+    expect(falha(await dados.minhaConta()).classe).toBe('sessao_encerrada')
+  })
+
+  it('uma recusa da leitura seguida de falha de rede na confirmação não dá sessao_encerrada', async () => {
+    const { dados, auth } = montar({ tabelas: { vinculos: [resposta(null, { code: 'PGRST301' })] } })
+    auth.getSession.mockResolvedValueOnce({ data: { session: { user: USUARIO_FALSO } }, error: null })
+    auth.getSession.mockRejectedValueOnce(new TypeError('Failed to fetch'))
+    expect(falha(await dados.minhasFamilias()).classe).toBe('rede')
   })
 
   it('o signOut com erro vale como saída feita se a sessão já não existe, e falha se ela continua', async () => {

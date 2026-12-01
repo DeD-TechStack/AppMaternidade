@@ -1,6 +1,9 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { createElement, useState } from 'react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { createBrowserRouter, RouterProvider } from 'react-router'
 import { TEXTOS_ERRO } from '../../conteudo/conta.ts'
-import { erroDoRetornoOAuth, lerParametrosDeRetorno, limparRetornoDaUrl, limparUrlDeRetorno } from './retornoGoogle.ts'
+import { erroDoRetornoOAuth, lerParametrosDeRetorno, limparRetornoDaUrl, limparUrlDeRetorno, useRetornoGoogle } from './retornoGoogle.ts'
 
 // A volta do Google: o que a URL traz (código, tokens, erro), a frase de cada erro e a limpeza do
 // endereço depois que o retorno foi processado. A limpeza só tira os parâmetros de autenticação:
@@ -137,5 +140,82 @@ describe('limparRetornoDaUrl (history.replaceState)', () => {
     const antes = window.location.href
     expect(limparRetornoDaUrl()).toBe(false)
     expect(window.location.href).toBe(antes)
+  })
+})
+
+describe('useRetornoGoogle após recarregar a entrada limpa', () => {
+  const chaveAviso = 'appmaternidade:aviso-retorno-google'
+
+  function Sonda() {
+    const [sessaoVerificada, verificar] = useState(false)
+    const retorno = useRetornoGoogle(true, false, false)
+    return createElement('div', null,
+      createElement('button', { onClick: () => verificar(true) }, 'Repetir leitura da sessão'),
+      createElement('button', { onClick: retorno.dispensarErro }, 'Tentar entrar'),
+      sessaoVerificada && retorno.erro
+        ? createElement('p', { role: 'alert' }, TEXTOS_ERRO[retorno.erro.chave])
+        : null,
+    )
+  }
+
+  it.each([
+    { caso: 'preserva o cancelamento durante a falha transitória da sessão e mostra o aviso após recuperar', navegacao: 'reload', atraso: 1_000, mostraAviso: true },
+    { caso: 'descarta o aviso expirado ao recarregar', navegacao: 'reload', atraso: 120_000, mostraAviso: false },
+    { caso: 'não apresenta o aviso numa navegação comum', navegacao: 'navigate', atraso: 1_000, mostraAviso: false },
+  ])('$caso', async ({ navegacao, atraso, mostraAviso }) => {
+    const inicio = window.location.href
+    const estado = window.history.state
+    const base = import.meta.env.BASE_URL
+    const agora = Date.parse('2026-11-28T12:00:00Z')
+    const relogio = vi.spyOn(Date, 'now').mockReturnValue(agora)
+    const descricao = Object.getOwnPropertyDescriptor(performance, 'getEntriesByType')
+    let tipo = 'navigate'
+    Object.defineProperty(performance, 'getEntriesByType', {
+      configurable: true,
+      value: () => [{ type: tipo, name: window.location.href }],
+    })
+    const rotas = [{ path: 'entrar', Component: Sonda }]
+    const roteadores: ReturnType<typeof createBrowserRouter>[] = []
+    const montar = () => {
+      const roteador = createBrowserRouter(rotas, { basename: base })
+      roteadores.push(roteador)
+      return render(createElement(RouterProvider, { router: roteador }))
+    }
+
+    try {
+      window.history.replaceState(null, '', `${base}entrar?volta=/app/hoje&error=access_denied&error_description=redigido#access_token=redigido`)
+      const entradas = window.history.length
+      const primeira = montar()
+      await waitFor(() => expect(window.location.search).toBe('?volta=/app/hoje'))
+      expect(window.location.hash).toBe('')
+      expect(window.history.length).toBe(entradas)
+      expect(screen.queryByRole('alert')).toBeNull()
+
+      window.dispatchEvent(new Event('pagehide'))
+      expect(sessionStorage.getItem(chaveAviso)).toBe(`login_google_cancelado:${agora + 120_000}`)
+      primeira.unmount()
+      roteadores[0].dispose()
+      tipo = navegacao
+      relogio.mockReturnValue(agora + atraso)
+      montar()
+      expect(screen.queryByRole('alert')).toBeNull()
+      fireEvent.click(screen.getByRole('button', { name: 'Repetir leitura da sessão' }))
+      expect(screen.queryByRole('alert')?.textContent ?? null).toBe(mostraAviso ? TEXTOS_ERRO.login_google_cancelado : null)
+      expect(window.location.search).toBe('?volta=/app/hoje')
+      expect(window.location.hash).toBe('')
+      expect(sessionStorage.getItem(chaveAviso)).toBeNull()
+
+      fireEvent.click(screen.getByRole('button', { name: 'Tentar entrar' }))
+      window.dispatchEvent(new Event('pagehide'))
+      expect(sessionStorage.getItem(chaveAviso)).toBeNull()
+      expect(screen.queryByRole('alert')).toBeNull()
+    } finally {
+      for (const roteador of roteadores) roteador.dispose()
+      relogio.mockRestore()
+      sessionStorage.removeItem(chaveAviso)
+      if (descricao) Object.defineProperty(performance, 'getEntriesByType', descricao)
+      else Reflect.deleteProperty(performance, 'getEntriesByType')
+      window.history.replaceState(estado, '', inicio)
+    }
   })
 })

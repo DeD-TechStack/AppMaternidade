@@ -234,6 +234,10 @@ function SessaoInterna() {
           void carregar()
         } else if (evento === 'usuario_atualizado') {
           void carregar()
+        } else if (evento === 'renovou' && estadoAtual.current.estado === 'erro') {
+          // Uma restauração pode falhar sem terminar a sessão. O Auth pode renová-la ao voltar à aba.
+          // Releia a identidade atual em vez de confiar na do evento, que pode chegar atrasado.
+          void carregar()
         }
       }),
     [dados, carregar, prepararTroca, semSessao],
