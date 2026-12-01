@@ -1,0 +1,41 @@
+{
+  "nome": "hoje_claro_1280.png",
+  "pedido": {
+    "largura": 1280,
+    "altura": 800,
+    "extra": null
+  },
+  "celular": false,
+  "emulacao": {
+    "setDeviceMetricsOverride": {
+      "width": 1280,
+      "height": 800,
+      "deviceScaleFactor": 2,
+      "mobile": false
+    },
+    "setTouchEmulationEnabled": {
+      "enabled": false
+    }
+  },
+  "sonda": {
+    "larguraComMeta980": 1280,
+    "maxTouchPoints": 0,
+    "ponteiroGrosso": false,
+    "semHover": false
+  },
+  "observado": {
+    "w": 1280,
+    "h": 800,
+    "dpr": 2,
+    "scrollWidth": 1280
+  },
+  "pagina": {
+    "caminho": "/app/hoje",
+    "h1": "Hoje"
+  },
+  "png": {
+    "largura": 2560,
+    "altura": 3476
+  },
+  "sha256": "dbf7efce56047bc0731f2a66b5effcbd9a9b3d3a856466919ef3beeaf743d972"
+}

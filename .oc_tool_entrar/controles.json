@@ -1,0 +1,181 @@
+[
+  {
+    "controle": "N1 app/hoje with a wrong password stays on /entrar",
+    "spec": "hoje:claro:1280x800",
+    "env": {
+      "CAPTURA_SENHA": "senha-errada-de-controle"
+    },
+    "exit": 3,
+    "exit_esperado": 3,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_FALHOU assercao: login falhou: continuou em /entrar depois de enviar o formulário (E-mail ou senha não conferem.)"
+  },
+  {
+    "controle": "N2 requested /app/hoje, landed on /entrar",
+    "spec": "ctl_app_no_entrar:claro:1280x800",
+    "env": {},
+    "exit": 3,
+    "exit_esperado": 3,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_FALHOU assercao: ctl_app_no_entrar_claro_1280.png: location.pathname é /entrar, esperado /app/hoje (sem sessão a guarda leva a /entrar)"
+  },
+  {
+    "controle": "N3 public case without manchete showing the login h1",
+    "spec": "ctl_publica_no_login:claro:1280x800",
+    "env": {},
+    "exit": 3,
+    "exit_esperado": 3,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_FALHOU assercao: ctl_publica_no_login_claro_1280.png: o h1 é o da tela de login (\"Volte à rotina da família.\") em /entrar"
+  },
+  {
+    "controle": "N4 auth case on the wrong auth screen (h1 != its manchete)",
+    "spec": "ctl_manchete_errada:claro:1280x800",
+    "env": {},
+    "exit": 3,
+    "exit_esperado": 3,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_FALHOU assercao: ctl_manchete_errada_claro_1280.png: o h1 é \"Divida a rotina com carinho.\" em /criar-conta, esperado o de MANCHETES.entrar (\"Volte à rotina da família.\")"
+  },
+  {
+    "controle": "N5 manchete on a session route is refused",
+    "spec": "ctl_manchete_em_app:claro:1280x800",
+    "env": {},
+    "exit": 3,
+    "exit_esperado": 3,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_FALHOU assercao: ctl_manchete_em_app_claro_1280.png: manchete só vale em rota pública, não em /app/hoje"
+  },
+  {
+    "controle": "N6 unknown MANCHETES key",
+    "spec": "ctl_manchete_inexistente:claro:1280x800",
+    "env": {},
+    "exit": 3,
+    "exit_esperado": 3,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_FALHOU assercao: não achei MANCHETES.naoExiste em web/src/conteudo/conta.ts: não sei reconhecer essa tela"
+  },
+  {
+    "controle": "N7 DSF=1 still refused (2x rule)",
+    "spec": "entrar:claro:1280x800",
+    "env": {
+      "DSF": "1"
+    },
+    "exit": 3,
+    "exit_esperado": 3,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_FALHOU assercao: DSF=1 (< 2); the rule needs a real 2x device (deviceScaleFactor=2). CAPTURA_PERMITIR_1X=1 only for a negative control."
+  },
+  {
+    "controle": "P1 /entrar desktop",
+    "spec": "entrar:claro:1280x800",
+    "env": {},
+    "exit": 0,
+    "exit_esperado": 0,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_OK entrar_claro_1280.png caminho=/entrar png=2560x3172 esperado=2560x3172 escala=1 cortes=2 mobile=false dpr=2 toque=false scrollWidth=1280 sha256=8a5e262eab6d22c9c93cac287a05c11cc2ebeca1c081fc9cba823b6c0120feb2",
+    "png": "2560x3172",
+    "esperado": "2560x3172",
+    "dpr": 2,
+    "arquivo_ihdr": "2560x3172",
+    "h1": "Volte à rotina da família."
+  },
+  {
+    "controle": "P2 /entrar phone",
+    "spec": "entrar:claro:390x844",
+    "env": {},
+    "exit": 0,
+    "exit_esperado": 0,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_OK entrar_claro_390.png caminho=/entrar png=780x3882 esperado=780x3882 escala=1 cortes=3 mobile=true dpr=2 toque=true scrollWidth=390 sha256=0948c40bad8deab8d1435e9aa576220ea0bae000e4a9229be739ee847435e130",
+    "png": "780x3882",
+    "esperado": "780x3882",
+    "dpr": 2,
+    "arquivo_ihdr": "780x3882",
+    "h1": "Volte à rotina da família."
+  },
+  {
+    "controle": "P3 /criar-conta",
+    "spec": "criar_conta:claro:1280x800",
+    "env": {},
+    "exit": 0,
+    "exit_esperado": 0,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_OK criar_conta_claro_1280.png caminho=/criar-conta png=2560x3574 esperado=2560x3574 escala=1 cortes=3 mobile=false dpr=2 toque=false scrollWidth=1280 sha256=94cd98fa2340ac73e508b77507384e7f3811e2c09eeadcad500e3f58c8ba2895",
+    "png": "2560x3574",
+    "esperado": "2560x3574",
+    "dpr": 2,
+    "arquivo_ihdr": "2560x3574",
+    "h1": "Divida a rotina com carinho."
+  },
+  {
+    "controle": "P4 /recuperar-acesso",
+    "spec": "recuperar_acesso:claro:1280x800",
+    "env": {},
+    "exit": 0,
+    "exit_esperado": 0,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_OK recuperar_acesso_claro_1280.png caminho=/recuperar-acesso png=2560x3172 esperado=2560x3172 escala=1 cortes=2 mobile=false dpr=2 toque=false scrollWidth=1280 sha256=45a8458a3d67a1e3a18df016e8531919cfe9af7246cb2bf88f5e40232c1af12c",
+    "png": "2560x3172",
+    "esperado": "2560x3172",
+    "dpr": 2,
+    "arquivo_ihdr": "2560x3172",
+    "h1": "Esqueceu a senha? A gente ajuda."
+  },
+  {
+    "controle": "P5 /convite",
+    "spec": "convite:claro:1280x800",
+    "env": {},
+    "exit": 0,
+    "exit_esperado": 0,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_OK convite_claro_1280.png caminho=/convite png=2560x3172 esperado=2560x3172 escala=1 cortes=2 mobile=false dpr=2 toque=false scrollWidth=1280 sha256=283d8ac7aa42fa9ab0829a3865c6ab54c8d2c4697ba18ca38067d40f2304621a",
+    "png": "2560x3172",
+    "esperado": "2560x3172",
+    "dpr": 2,
+    "arquivo_ihdr": "2560x3172",
+    "h1": "Convite para uma família"
+  },
+  {
+    "controle": "R1 /sobre (public, non-auth)",
+    "spec": "sobre:claro:1280x800",
+    "env": {},
+    "exit": 0,
+    "exit_esperado": 0,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_OK sobre_claro_1280.png caminho=/sobre png=2560x6412 esperado=2560x6412 escala=1 cortes=5 mobile=false dpr=2 toque=false scrollWidth=1280 sha256=4767641880947bb65a159040351b904dad4f441383ab633c7be03033a1365fd6",
+    "png": "2560x6412",
+    "esperado": "2560x6412",
+    "dpr": 2,
+    "arquivo_ihdr": "2560x6412",
+    "h1": "Sobre"
+  },
+  {
+    "controle": "R2 /app/hoje signed in",
+    "spec": "hoje:claro:1280x800",
+    "env": {},
+    "exit": 0,
+    "exit_esperado": 0,
+    "ok": true,
+    "falhas": [],
+    "linha": "CAPTURA_OK hoje_claro_1280.png caminho=/app/hoje png=2560x3476 esperado=2560x3476 escala=1 cortes=3 mobile=false dpr=2 toque=false scrollWidth=1280 sha256=dbf7efce56047bc0731f2a66b5effcbd9a9b3d3a856466919ef3beeaf743d972",
+    "png": "2560x3476",
+    "esperado": "2560x3476",
+    "dpr": 2,
+    "arquivo_ihdr": "2560x3476",
+    "h1": "Hoje"
+  }
+]

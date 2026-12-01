@@ -1,0 +1,42 @@
+{
+  "nome": "entrar_claro_390.png",
+  "pedido": {
+    "largura": 390,
+    "altura": 844,
+    "extra": null
+  },
+  "celular": true,
+  "emulacao": {
+    "setDeviceMetricsOverride": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "mobile": true
+    },
+    "setTouchEmulationEnabled": {
+      "enabled": true,
+      "maxTouchPoints": 5
+    }
+  },
+  "sonda": {
+    "larguraComMeta980": 980,
+    "maxTouchPoints": 5,
+    "ponteiroGrosso": true,
+    "semHover": true
+  },
+  "observado": {
+    "w": 390,
+    "h": 844,
+    "dpr": 2,
+    "scrollWidth": 390
+  },
+  "pagina": {
+    "caminho": "/entrar",
+    "h1": "Volte à rotina da família."
+  },
+  "png": {
+    "largura": 780,
+    "altura": 3882
+  },
+  "sha256": "0948c40bad8deab8d1435e9aa576220ea0bae000e4a9229be739ee847435e130"
+}

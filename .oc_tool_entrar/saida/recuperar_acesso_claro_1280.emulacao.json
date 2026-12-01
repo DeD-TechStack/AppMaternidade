@@ -1,0 +1,41 @@
+{
+  "nome": "recuperar_acesso_claro_1280.png",
+  "pedido": {
+    "largura": 1280,
+    "altura": 800,
+    "extra": null
+  },
+  "celular": false,
+  "emulacao": {
+    "setDeviceMetricsOverride": {
+      "width": 1280,
+      "height": 800,
+      "deviceScaleFactor": 2,
+      "mobile": false
+    },
+    "setTouchEmulationEnabled": {
+      "enabled": false
+    }
+  },
+  "sonda": {
+    "larguraComMeta980": 1280,
+    "maxTouchPoints": 0,
+    "ponteiroGrosso": false,
+    "semHover": false
+  },
+  "observado": {
+    "w": 1280,
+    "h": 800,
+    "dpr": 2,
+    "scrollWidth": 1280
+  },
+  "pagina": {
+    "caminho": "/recuperar-acesso",
+    "h1": "Esqueceu a senha? A gente ajuda."
+  },
+  "png": {
+    "largura": 2560,
+    "altura": 3172
+  },
+  "sha256": "45a8458a3d67a1e3a18df016e8531919cfe9af7246cb2bf88f5e40232c1af12c"
+}

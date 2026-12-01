@@ -1,0 +1,41 @@
+{
+  "nome": "entrar_claro_1280.png",
+  "pedido": {
+    "largura": 1280,
+    "altura": 800,
+    "extra": null
+  },
+  "celular": false,
+  "emulacao": {
+    "setDeviceMetricsOverride": {
+      "width": 1280,
+      "height": 800,
+      "deviceScaleFactor": 2,
+      "mobile": false
+    },
+    "setTouchEmulationEnabled": {
+      "enabled": false
+    }
+  },
+  "sonda": {
+    "larguraComMeta980": 1280,
+    "maxTouchPoints": 0,
+    "ponteiroGrosso": false,
+    "semHover": false
+  },
+  "observado": {
+    "w": 1280,
+    "h": 800,
+    "dpr": 2,
+    "scrollWidth": 1280
+  },
+  "pagina": {
+    "caminho": "/entrar",
+    "h1": "Volte à rotina da família."
+  },
+  "png": {
+    "largura": 2560,
+    "altura": 3172
+  },
+  "sha256": "8a5e262eab6d22c9c93cac287a05c11cc2ebeca1c081fc9cba823b6c0120feb2"
+}
