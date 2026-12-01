@@ -1,0 +1,12 @@
+/regras-da-comunidade@390 dpr=2 faixa=202.3 h1=33.54px lide.y=198.9 docY=378.3 h2Y=522.3 placa=56x186 razao=1.731 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=390 mel=
+/privacidade@390 dpr=2 faixa=202.3 h1=33.54px lide.y=180.7 docY=378.3 h2Y=378.3 placa=56x186 razao=1.731 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=390 mel=
+/termos@390 dpr=2 faixa=202.3 h1=33.54px lide.y=180.7 docY=378.3 h2Y=378.3 placa=56x186 razao=1.731 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=390 mel=
+/exclusao-de-conta@390 dpr=2 faixa=245.5 h1=33.54px lide.y=184.5 docY=421.5 h2Y=421.5 placa=56x186 razao=1.731 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=390 mel=a.cm-botao
+/contato@390 dpr=2 faixa=389.8 h1=49.14px lide.y=162.1 docY=493.8 h2Y=493.8 placa=56x186 razao=1.731 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=390 mel=
+/sobre@390 dpr=2 faixa=370.1 h1=49.14px lide.y=162.1 docY=490.1 h2Y=490.1 placa=56x186 razao=1.731 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=390 mel=
+/regras-da-comunidade@1440 dpr=2 faixa=210.3 h1=51.3px lide.y=211.6 docY=362.3 h2Y=522.3 placa=56x186 razao=1.731 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=1425 mel=
+/privacidade@1440 dpr=2 faixa=210.3 h1=51.3px lide.y=211.6 docY=362.3 h2Y=362.3 placa=56x186 razao=1.731 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=1425 mel=
+/termos@1440 dpr=2 faixa=210.3 h1=51.3px lide.y=211.6 docY=362.3 h2Y=362.3 placa=56x186 razao=1.731 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=1425 mel=
+/exclusao-de-conta@1440 dpr=2 faixa=257.9 h1=51.3px lide.y=199.4 docY=409.9 h2Y=409.9 placa=56x186 razao=1.731 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=1425 mel=a.cm-botao
+/contato@1440 dpr=2 faixa=465.0 h1=76.95px lide.y=292.0 docY=0.0 h2Y=617.0 placa=97x320 razao=1.007 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=1425 mel=
+/sobre@1440 dpr=2 faixa=398.8 h1=76.95px lide.y=274.5 docY=566.8 h2Y=566.8 placa=97x320 razao=1.007 rua=luminaria.webp 195x645 ruaObj=fill 50% 50% tom=noite scrollW=1425 mel=
