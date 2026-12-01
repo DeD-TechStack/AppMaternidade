@@ -8,6 +8,7 @@ import { INI, INI_FATOS, INI_HORAS, INI_PERGUNTAS, INI_REF, INI_ROTAS } from '..
 // The display cut of Literata (optical size axis): the large titles and the hours pick it by themselves.
 import '../componentes/inicio-composicao/composicao.css'
 import { Legenda, Telefone } from '../componentes/inicio-composicao/pecas.tsx'
+import { PortaA06 } from '../componentes/inicio-a06/PortaA06.tsx'
 
 /** The wide composition (the room strip): the same query is written literally in composicao.css. */
 const LARGA = '(min-width: 69em) and (min-aspect-ratio: 1/1)'
@@ -173,10 +174,7 @@ export function Inicio() {
                   ))}
                 </dl>
               </div>
-              <figure className="co-placa co-porta">
-                <img src={`${arte}/porta.webp`} width={1254} height={1070} alt={INI.altPorta} loading="lazy" decoding="async" />
-                <Vaga rotulo={INI_REF.slotPorta} className="co-porta-vaga" />
-              </figure>
+              <PortaA06 arte={arte} alt={INI.altPorta} />
             </div>
           </section>
 

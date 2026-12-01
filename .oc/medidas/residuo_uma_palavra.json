@@ -1,0 +1,96 @@
+[
+  {
+    "caminho": "/desenvolvimento",
+    "largura": 1024,
+    "linha": "rolar?",
+    "linhas": [
+      "Ela já devia ",
+      "rolar?"
+    ]
+  },
+  {
+    "caminho": "/desenvolvimento",
+    "largura": 1440,
+    "linha": "rolar?",
+    "linhas": [
+      "Ela já devia ",
+      "rolar?"
+    ]
+  },
+  {
+    "caminho": "/regras-da-comunidade",
+    "largura": 390,
+    "linha": "Regras",
+    "linhas": [
+      "Regras ",
+      "da comunidade"
+    ]
+  },
+  {
+    "caminho": "/exclusao-de-conta",
+    "largura": 390,
+    "linha": "Exclusão",
+    "linhas": [
+      "Exclusão ",
+      "de conta"
+    ]
+  },
+  {
+    "caminho": "/rota-que-nao-existe",
+    "largura": 390,
+    "linha": "mora",
+    "linhas": [
+      "Aqui não ",
+      "mora ",
+      "ninguém."
+    ]
+  },
+  {
+    "caminho": "/rota-que-nao-existe",
+    "largura": 390,
+    "linha": "ninguém.",
+    "linhas": [
+      "Aqui não ",
+      "mora ",
+      "ninguém."
+    ]
+  },
+  {
+    "caminho": "/rota-que-nao-existe",
+    "largura": 768,
+    "linha": "ninguém.",
+    "linhas": [
+      "Aqui não mora ",
+      "ninguém."
+    ]
+  },
+  {
+    "caminho": "/rota-que-nao-existe",
+    "largura": 1024,
+    "linha": "ninguém.",
+    "linhas": [
+      "Aqui não mora ",
+      "ninguém."
+    ]
+  },
+  {
+    "caminho": "/rota-que-nao-existe",
+    "largura": 1440,
+    "linha": "mora",
+    "linhas": [
+      "Aqui não ",
+      "mora ",
+      "ninguém."
+    ]
+  },
+  {
+    "caminho": "/rota-que-nao-existe",
+    "largura": 1440,
+    "linha": "ninguém.",
+    "linhas": [
+      "Aqui não ",
+      "mora ",
+      "ninguém."
+    ]
+  }
+]

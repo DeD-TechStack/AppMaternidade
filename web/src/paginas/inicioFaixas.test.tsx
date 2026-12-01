@@ -239,15 +239,17 @@ describe('SH-5 scene 6 (the questions): four questions with open answers, and th
     expect(cena.querySelector('[aria-expanded], details, summary, [hidden]')).toBeNull()
   })
 
-  it('the door is one figure after the text block, with the humanizer alt, and its full-body replacement waits as a labelled slot on it', async () => {
+  it('A06 follows the FAQ as two layers with one shared description and no pending slot', async () => {
     await abrir(1440)
     const cena = banda('co-perg')
-    const porta = cena.querySelector<HTMLImageElement>('figure.co-porta img')!
-    expect(porta.getAttribute('alt')).toBe(INI.altPorta)
-    expect(porta.getAttribute('src')).toBe('/composicao/a/porta.webp')
-    expect(antes(cena.querySelector('.co-perg-texto')!, porta)).toBe(true)
-    const vaga = cena.querySelector('figure.co-porta [data-aguarda-arte]')!
-    expect(norm(vaga.textContent)).toBe(INI_REF.slotPorta)
+    const figura = cena.querySelector('figure.co-porta')!
+    expect(antes(cena.querySelector('.co-perg-texto')!, figura)).toBe(true)
+    const camadas = [...figura.querySelectorAll('img')]
+    expect(camadas.map((img) => [img.getAttribute('src'), img.getAttribute('alt')])).toEqual([
+      ['/composicao/a/a06/porta.webp', INI.altPorta],
+      ['/composicao/a/a06/mao-chave.webp', ''],
+    ])
+    expect(figura.querySelector('[data-aguarda-arte], [tabindex], a, button')).toBeNull()
   })
 })
 
