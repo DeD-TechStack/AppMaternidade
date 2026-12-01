@@ -21,16 +21,18 @@ describe('retornoDoGoogle', () => {
 
 describe('BotaoGoogle', () => {
   it('é um botão (type=button) com o rótulo "Entrar com Google" e a marca como desenho decorativo', () => {
-    const { container } = render(<BotaoGoogle aoClicar={() => {}} ocupado={false} />)
+    render(<BotaoGoogle aoClicar={() => {}} ocupado={false} />)
     const botao = screen.getByRole('button', { name: 'Entrar com Google' })
     expect(botao.getAttribute('type')).toBe('button')
     expect(LOGIN_GOOGLE.botao).toBe('Entrar com Google')
-    const marca = container.querySelector('button svg')!
+    const marca = botao.querySelector('img')!
+    expect(marca.getAttribute('src')).toBe(`${import.meta.env.BASE_URL}cenas/acesso/google-g.svg`)
+    expect(marca.getAttribute('alt')).toBe('')
     expect(marca.getAttribute('aria-hidden')).toBe('true')
-    expect(marca.getAttribute('focusable')).toBe('false')
-    expect(marca.getAttribute('width')).toBeTruthy()
-    expect(marca.getAttribute('height')).toBeTruthy()
-    expect(marca.querySelectorAll('path')).toHaveLength(4)
+    expect(marca.tabIndex).toBe(-1)
+    expect(marca.getAttribute('width')).toBe('20')
+    expect(marca.getAttribute('height')).toBe('20')
+    expect(botao.querySelector('svg')).toBeNull()
   })
 
   it('tem peso secundário (contorno), largura cheia e deixa o rótulo quebrar linha', () => {
