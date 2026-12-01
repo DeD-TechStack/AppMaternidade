@@ -1,5 +1,6 @@
 import { Botao } from '../componentes/base/Botao.tsx'
 import { TelefoneDemo } from '../componentes/demo-telefone/TelefoneDemo.tsx'
+import { CenaBerco } from '../componentes/inicio-a03/CenaBerco.tsx'
 import { ID_FAIXA_NOITE, ID_FAIXA_SO, ID_FAIXA_TELA, ID_TITULO } from '../componentes/inicio-casa/ids.ts'
 import { useGanchoDoCabecalho } from '../componentes/inicio-casa/usoDaCasa.ts'
 import { BotaoLargo } from '../componentes/secoes/BotaoLargo.tsx'
@@ -107,7 +108,7 @@ export function Inicio() {
                     <p className="co-p">{INI.pTela}</p>
                   </div>
                   <div className="co-p3-cena">
-                    <Vaga rotulo={INI_REF.slotBerco} className="co-p3-vaga" />
+                    <CenaBerco />
                     <TelefoneDemo fluxo="hoje" className="co-p3-fone">
                       <Telefone arte={arte} nome="hoje-n" alt={INI.altTela2} sizes={`${LARGA} 360px, 78vw`} className="co-p3-fone" />
                     </TelefoneDemo>

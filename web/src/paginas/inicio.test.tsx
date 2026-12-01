@@ -288,12 +288,12 @@ describe('COMP-01 composition of /: one [data-casa] > .co, three scenes in one s
     expect([...dl.querySelectorAll('dd')].map((e) => norm(e.textContent))).toEqual(INI_PERGUNTAS.map((p) => p.resposta))
   })
 
-  it('COMP-01 /: the two pieces of art that are still missing are labelled slots, never hidden and never product copy', async () => {
+  it('COMP-01 /: only the door waits for art; slot labels are never product copy', async () => {
     await abrir(1440)
     const vagas = [...principal().querySelectorAll('[data-aguarda-arte]')]
-    expect(vagas.map((v) => norm(v.textContent))).toEqual([INI_REF.slotBerco, INI_REF.slotPorta])
-    expect(vagas[0].closest('.co-p3')).not.toBeNull()
-    expect(vagas[1].closest('.co-perg')).not.toBeNull()
+    expect(vagas.map((v) => norm(v.textContent))).toEqual([INI_REF.slotPorta])
+    expect(principal().querySelector('.co-p3 [data-aguarda-arte]')).toBeNull()
+    expect(vagas[0].closest('.co-perg')).not.toBeNull()
     for (const texto of Object.values(INI)) expect(texto).not.toContain('Aguarda arte')
   })
 
@@ -354,10 +354,10 @@ describe('COMP-01 composition of /: one [data-casa] > .co, three scenes in one s
 // ---------------------------------------------------------------------------------------------
 
 describe('COMP-02 images: every picture of content has a real alt from the copy file, decoration is empty, every file exists', () => {
-  it('COMP-02 /: the non-empty alts are the eight COPY alts, in page order (the Família screen has its own)', async () => {
+  it('COMP-02 /: the non-empty alts are the nine COPY alts, in page order (the crib and Família have distinct alts)', async () => {
     await abrir(1440)
     const alts = [...principal().querySelectorAll('img')].map((i) => i.getAttribute('alt')).filter((alt) => alt !== '')
-    expect(alts).toEqual([INI.altCena1, COPY.altTela1, INI.altCena2, COPY.altTela2, COPY.altTela3, INI.altCena3, INI.altNotas, INI.altPorta])
+    expect(alts).toEqual([INI.altCena1, COPY.altTela1, INI.altCena2, INI.altCenaBerco, COPY.altTela2, COPY.altTela3, INI.altCena3, INI.altNotas, INI.altPorta])
     expect(new Set(alts).size).toBe(alts.length)
   })
 

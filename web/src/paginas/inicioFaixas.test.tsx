@@ -164,8 +164,8 @@ describe('SH-1 no floor strip: the page holds no .ic-chao node and no rule names
   })
 })
 
-describe('SH-2 scene 3 (20:30): the hour as type, the Hoje screen, and the cradle that waits for art', () => {
-  it('one h2 with the deck string and no <br>, the sentence under it, then the scene with the slot and the Hoje phone', async () => {
+describe('SH-2 scene 3 (20:30): the hour as type, the Hoje screen, and the crib', () => {
+  it('one h2 with the deck string and no <br>, the sentence under it, then the crib and the Hoje phone', async () => {
     await abrir(1440)
     const cena = banda('co-p3')
     const titulo = cena.querySelector('h2')!
@@ -175,13 +175,13 @@ describe('SH-2 scene 3 (20:30): the hour as type, the Hoje screen, and the cradl
     expect(cena.querySelectorAll('h2')).toHaveLength(1)
     const frase = cena.querySelector('.co-p3-texto p')!
     expect(norm(frase.textContent)).toBe(INI.pTela)
-    const vaga = cena.querySelector('[data-aguarda-arte]')!
+    const berco = cena.querySelector('[data-a03]')!
     const fone = cena.querySelector<HTMLImageElement>('figure.co-fone img')!
-    expect(norm(vaga.textContent)).toBe(INI_REF.slotBerco)
+    expect(cena.querySelector('[data-aguarda-arte]')).toBeNull()
+    expect(berco.querySelector('picture img')?.getAttribute('alt')).toBe(INI.altCenaBerco)
     expect(fone.getAttribute('alt')).toBe(INI.altTela2)
-    expect(antes(titulo, frase) && antes(frase, vaga) && antes(vaga, fone)).toBe(true)
-    // No picture of a person is invented for the slot: the scene holds one image, the phone.
-    expect(cena.querySelectorAll('img')).toHaveLength(1)
+    expect(antes(titulo, frase) && antes(frase, berco) && antes(berco, fone)).toBe(true)
+    expect(cena.querySelectorAll('img:not([alt=""])')).toHaveLength(2)
   })
 
   it('no animation is declared for the 20:30 scene itself', () => {
