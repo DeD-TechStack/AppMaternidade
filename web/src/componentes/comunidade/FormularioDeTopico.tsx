@@ -14,6 +14,7 @@ import { CampoComContador, EscolhaDeFaixa } from './Campos.tsx'
 import { useDadosComunidade } from './dados.ts'
 import { useEscrita } from './escrita.ts'
 import { Meta, Texto } from './Itens.tsx'
+import { Status } from './Status.tsx'
 import { useLeitura } from './useLeitura.ts'
 
 interface Props {
@@ -66,6 +67,16 @@ export function FormularioDeTopico({ espaco, perfilId, edicao, aoNaoEditavel, ao
         : FORMULARIO_TOPICO.dicaPrevia.ambos
   const botaoDoErro =
     erro?.acao === 'conferir' ? COMUM_COMUNIDADE.conferir : erro?.acao ? COMUM_COMUNIDADE.tentarDeNovo : undefined
+  const publicando = edicao === null && envio.enviando
+  const botaoPublicar = useRef<HTMLButtonElement>(null)
+
+  // Quando a ação de recuperação some, o foco passa para o controle de publicação, sem focar o status.
+  useLayoutEffect(() => {
+    if (!publicando) return
+    botaoPublicar.current?.focus()
+    // O status logo acima pode empurrar o botão já focado para fora da tela.
+    botaoPublicar.current?.scrollIntoView?.({ block: 'nearest' })
+  }, [publicando])
 
   // O resumo da rotina (RF12): o painel, a marca de que houve inserção (vale até publicar) e o foco.
   const comResumo = edicao === null
@@ -122,7 +133,7 @@ export function FormularioDeTopico({ espaco, perfilId, edicao, aoNaoEditavel, ao
   }
 
   function gravar() {
-    if (!valido) return
+    if (!valido || envio.enviando) return
     if (edicao) {
       void envio.enviar({
         escrever: async () => {
@@ -175,10 +186,20 @@ export function FormularioDeTopico({ espaco, perfilId, edicao, aoNaoEditavel, ao
         {erro ? (
           <ResumoDeErro texto={erro.texto} rotuloDaAcao={botaoDoErro} aoAgir={() => void envio.tentarDeNovo()} refResumo={resumo} />
         ) : null}
+        {edicao === null ? <Status mensagem={publicando ? COMUM_COMUNIDADE.enviando : null} /> : null}
         <div className="flex flex-col gap-3 min-[30rem]:flex-row-reverse min-[30rem]:justify-end">
-          <button type="button" disabled={envio.enviando} className={BOTAO_PRINCIPAL} onClick={gravar}>
-            {envio.enviando ? COMUM_COMUNIDADE.enviando : edicao ? FORMULARIO_TOPICO.salvar : FORMULARIO_TOPICO.publicar}
-          </button>
+          {edicao || !botaoDoErro ? (
+            <button
+              ref={botaoPublicar}
+              type="button"
+              disabled={edicao !== null && envio.enviando}
+              aria-disabled={publicando || undefined}
+              className={BOTAO_PRINCIPAL}
+              onClick={gravar}
+            >
+              {edicao ? (envio.enviando ? COMUM_COMUNIDADE.enviando : FORMULARIO_TOPICO.salvar) : FORMULARIO_TOPICO.publicar}
+            </button>
+          ) : null}
           <button
             type="button"
             disabled={envio.enviando}

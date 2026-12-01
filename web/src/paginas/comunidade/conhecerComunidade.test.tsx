@@ -48,7 +48,7 @@ describe('introdução pública da Comunidade', () => {
     expect(titulo).toBeTruthy()
     expect(container.querySelectorAll('main')).toHaveLength(1)
     expect(container.querySelectorAll('h1')).toHaveLength(1)
-    expect(document.title).toBe('Comunidade | AppMaternidade')
+    await waitFor(() => expect(document.title).toBe('Comunidade | AppMaternidade'))
     expect(roteador.state.location.pathname).toBe(`${base}comunidade`)
     expect(bancoConfigurado()).toBe(true)
     for (const { nome } of fixtureComunidadeDemonstracao.espacos!) expect(main.getByText(nome)).toBeTruthy()

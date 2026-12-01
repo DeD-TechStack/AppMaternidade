@@ -158,6 +158,7 @@ export const ESPACO = {
 } as const
 
 export const TOPICO = {
+  apoiarDemonstracao: 'Apoiar na demonstração',
   respostas: 'Respostas',
   responder: 'Responder',
   editar: 'Editar',

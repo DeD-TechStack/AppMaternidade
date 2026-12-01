@@ -7,7 +7,7 @@ import type { EstadoComunidade } from './comunidade.memoria.ts'
 // exemplo com uma identidade fixa. Ela vira conta habilitada (as políticas de leitura da memória pedem isso),
 // mas não tem perfil, aceite nem papel, e não é o id de nenhuma conta da fixture. A publicação continua pedindo conta.
 
-export const ID_DO_VISITANTE = '47000000-0000-4000-8000-0000000000f0'
+const ID_DO_VISITANTE = '47000000-0000-4000-8000-0000000000f0'
 
 /** As operações do visitante sem conta: só leituras. As demais pedem conta (`sessao_encerrada`). */
 const LEITURAS_DO_VISITANTE: ReadonlySet<OperacaoComunidade> = new Set<OperacaoComunidade>([

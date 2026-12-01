@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { TOPICO } from '../../conteudo/comunidade.ts'
 import { BOTAO_SECUNDARIO } from '../conta/Partes.tsx'
 import { useReacoesDaDemonstracao } from './dados.ts'
 
@@ -25,7 +26,7 @@ function BotaoDeApoio({ apoiado, alternar }: { apoiado: boolean; alternar: () =>
         className={`${BOTAO_SECUNDARIO} max-w-full whitespace-normal wrap-anywhere aria-pressed:underline`}
         onClick={() => setPressionado(alternar())}
       >
-        Apoiar na demonstração
+        {TOPICO.apoiarDemonstracao}
       </button>
     </div>
   )
