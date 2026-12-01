@@ -327,9 +327,12 @@ describe('depois da volta, o endereço fica limpo', () => {
 
       fireEvent.click(repetir)
       await screen.findByRole('button', { name: LOGIN_GOOGLE.botao })
-      await waitFor(() => expect(screen.getByRole('alert').textContent).toBe(TEXTOS_ERRO.login_google_cancelado))
+      await waitFor(() => {
+        const alerta = screen.getByRole('alert')
+        expect(alerta.textContent).toBe(TEXTOS_ERRO.login_google_cancelado)
+        expect(document.activeElement).toBe(alerta)
+      })
       expect(container.querySelector('form')).not.toBeNull()
-      expect(document.activeElement).toBe(screen.getByRole('alert'))
     })
 
     it(`${tela}: ?code= e o fragmento com tokens somem, o volta fica, e o histórico não ganha entrada`, async () => {
