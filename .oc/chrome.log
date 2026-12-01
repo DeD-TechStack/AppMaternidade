@@ -1,0 +1,441 @@
+[125676:115228:1111/113915.209:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path for key Software\Google\Chrome\Extensions\dngcpimnedloihjnnfngkgjoidhnaolf.
+[125676:115228:1111/113915.209:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path for key Software\Google\Chrome\Extensions\fcoeoabgfenejglbffodgkkbkcdhcgfn.
+
+DevTools listening on ws://127.0.0.1:9385/devtools/browser/29b128c1-4ba3-429d-a535-d618475ab2b6
+Created TensorFlow Lite XNNPACK delegate for CPU.
+[125676:121908:1111/120925.909:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120925.909:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:09:25.909] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/120926.190:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120926.492:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/120926.492:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/120926.492:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:09:26.492] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/120932.320:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120932.321:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:09:32.321] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/120932.901:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120933.196:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120933.668:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120936.248:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/120936.248:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/120936.248:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:09:36.249] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/120936.582:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120937.113:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120937.656:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120938.158:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120938.460:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120942.432:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120942.432:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:09:42.433] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/120943.399:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120944.388:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120944.908:ERROR:services\device\usb\usb_descriptors.cc:145] Failed to read length for configuration 0.
+[125676:121908:1111/120944.908:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/120944.908:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:09:44.909] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/120952.018:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120952.018:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:09:52.019] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/120955.629:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120955.629:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:09:55.629] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/120959.431:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/120959.431:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:09:59.431] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121008.901:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121008.901:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:10:08.901] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121029.933:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121029.933:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:10:29.933] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121032.919:ERROR:services\device\usb\usb_descriptors.cc:145] Failed to read length for configuration 0.
+[125676:121908:1111/121032.919:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/121032.919:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:10:32.919] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121034.455:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121109.127:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121109.127:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:11:09.127] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121110.684:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121111.711:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121114.224:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121114.988:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121115.452:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121116.211:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121116.515:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121119.326:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121119.326:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:11:19.326] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121120.110:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121120.427:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121123.056:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121123.056:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:11:23.056] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121127.158:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121127.158:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:11:27.158] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121127.794:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121127.794:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:11:27.794] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121128.151:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121128.429:ERROR:services\device\usb\usb_descriptors.cc:145] Failed to read length for configuration 0.
+[125676:121908:1111/121128.429:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/121128.429:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:11:28.429] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121132.858:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121132.858:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:11:32.858] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121329.805:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:13:29.769] USB: setupdi_utils_win.cc:117 SetupDiGetDeviceProperty({{4340A6C5-93FA-4706-972C-7B648008A5A7}, 9}) failed: A área de dados transferida para uma chamada do sistema é muito pequena. (0x7A)
+[125676:121908:1111/121338.833:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121338.833:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:13:38.834] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121345.891:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121346.623:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/121346.623:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/121346.623:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:13:46.623] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121347.182:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121347.956:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121348.234:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121357.271:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121358.298:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121358.980:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121359.246:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121408.475:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121408.742:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121409.898:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121416.814:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121416.814:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:14:16.814] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121421.017:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121422.650:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121424.842:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121424.842:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:14:24.843] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121524.467:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121524.467:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:15:24.468] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121530.551:ERROR:services\device\usb\usb_descriptors.cc:145] Failed to read length for configuration 0.
+[125676:121908:1111/121530.551:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/121530.551:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:15:30.551] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121538.278:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121544.011:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121544.521:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121544.813:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121545.323:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121545.866:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121553.892:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121606.013:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121606.013:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:16:06.014] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121606.282:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121606.571:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121607.029:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121607.352:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121608.035:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121608.035:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:16:08.035] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121608.344:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121608.872:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121613.335:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121613.335:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:16:13.336] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121628.297:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/121628.297:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/121628.297:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:16:28.297] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121628.604:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121707.450:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/121707.450:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/121707.450:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:17:07.450] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/121708.324:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121709.106:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121711.490:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/121814.569:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/121814.569:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/121814.569:ERROR:components\device_event_log\device_event_log_impl.cc:211] [12:18:14.569] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/122046.054:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132548.140:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132549.112:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132550.077:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132550.949:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132612.055:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132612.055:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:26:12.055] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/132613.349:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132613.349:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:26:13.349] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/132617.283:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132617.283:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:26:17.284] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/132619.740:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132619.740:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:26:19.741] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/132656.869:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132656.869:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:26:56.869] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/132659.992:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132659.992:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:26:59.992] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/132722.779:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132722.779:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:27:22.779] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/132723.087:ERROR:services\device\usb\usb_descriptors.cc:145] Failed to read length for configuration 0.
+[125676:121908:1111/132723.087:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/132723.087:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:27:23.087] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/132723.429:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132734.590:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132734.590:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:27:34.590] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/132931.548:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/132931.548:ERROR:components\device_event_log\device_event_log_impl.cc:211] [13:29:31.548] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/141446.992:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/141446.992:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:14:46.992] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/141447.294:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/141643.085:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/141643.416:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/141649.878:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/141649.878:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/141649.878:ERROR:components\device_event_log\device_event_log_impl.cc:211] [14:16:49.879] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154639.846:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154639.846:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:46:39.846] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154640.788:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154649.037:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154649.037:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:46:49.038] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154649.579:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154650.057:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154656.665:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154656.665:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:46:56.665] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154702.538:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154702.538:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:02.538] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154702.809:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154703.341:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154704.529:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154704.529:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:04.530] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154709.042:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154709.042:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:09.042] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154714.297:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154714.298:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:14.298] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154719.668:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154719.668:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:19.669] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154720.156:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154721.232:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154721.232:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:21.232] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154723.042:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154723.042:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:23.042] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154723.347:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/154723.347:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/154723.347:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:23.348] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154726.726:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154726.726:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:26.726] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154738.200:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154738.200:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:38.200] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154739.306:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154739.306:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:39.306] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154743.659:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154743.660:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:43.660] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154748.321:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154748.321:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:48.321] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154758.779:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154758.779:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:47:58.779] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154811.639:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154812.148:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154816.253:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154816.882:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154821.240:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154821.240:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:48:21.240] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154822.436:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/154822.436:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/154822.436:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:48:22.436] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154823.311:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154825.133:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154825.133:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:48:25.133] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154826.849:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154826.849:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:48:26.849] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154827.518:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154827.518:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:48:27.518] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154829.287:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154829.288:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:48:29.288] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154830.354:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154831.059:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154831.348:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154832.028:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154833.607:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154833.607:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:48:33.607] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154835.689:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154835.689:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:48:35.690] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154836.794:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/154836.794:ERROR:components\device_event_log\device_event_log_impl.cc:211] [15:48:36.794] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/154840.036:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160318.253:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160318.253:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:03:18.253] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160319.150:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160319.150:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:03:19.150] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160320.221:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160320.221:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:03:20.221] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160320.694:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160342.102:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160342.582:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160355.487:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160355.487:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:03:55.487] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160355.785:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160357.701:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160357.701:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:03:57.701] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160358.011:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160358.478:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160400.150:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160402.464:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160410.731:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160410.731:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:10.731] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160411.988:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160414.671:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/160414.671:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/160414.671:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:14.671] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160416.398:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160416.398:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:16.399] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160417.652:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160417.652:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:17.652] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160424.519:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160430.759:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/160430.759:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/160430.759:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:30.760] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160432.696:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160432.696:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:32.696] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160434.496:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/160434.496:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/160434.496:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:34.496] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160438.737:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/160438.737:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/160438.737:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:38.737] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160439.698:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160439.698:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:39.699] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160439.985:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160443.003:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160443.003:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:43.004] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160443.510:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160450.237:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160450.237:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:50.238] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160451.000:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160452.642:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160453.586:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160458.047:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160458.047:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:04:58.048] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160503.764:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160503.764:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:05:03.765] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160504.247:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160506.696:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160506.696:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:05:06.696] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160511.171:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160511.171:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:05:11.172] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160516.917:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160516.917:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:05:16.917] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160519.908:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160519.908:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:05:19.908] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160530.969:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160531.441:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/160531.441:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/160531.441:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:05:31.442] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160540.759:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160540.759:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:05:40.759] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160548.150:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160548.150:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:05:48.151] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160548.466:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160548.750:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160549.015:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160549.652:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160549.652:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:05:49.653] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160552.015:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160621.300:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160621.300:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:06:21.300] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160623.083:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160623.083:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:06:23.084] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160642.234:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160724.085:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160724.085:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:07:24.085] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160727.555:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160727.555:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:07:27.555] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160735.255:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160738.506:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160738.506:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:07:38.506] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160742.128:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160742.128:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:07:42.129] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160743.967:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160743.967:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:07:43.968] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160744.228:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160746.914:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160747.415:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160748.776:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160749.234:ERROR:services\device\usb\usb_descriptors.cc:145] Failed to read length for configuration 0.
+[125676:121908:1111/160749.234:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/160749.234:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:07:49.234] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160758.026:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160758.026:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:07:58.026] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160758.907:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160759.434:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/160759.434:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/160759.434:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:07:59.435] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160800.392:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160813.317:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160813.317:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:08:13.317] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160814.156:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160814.156:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:08:14.157] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160835.086:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160835.086:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:08:35.087] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/160835.696:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/160835.696:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:08:35.696] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162050.275:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/162050.275:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/162050.275:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:20:50.276] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162109.322:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162109.322:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:21:09.322] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162115.474:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162115.994:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162117.896:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162120.218:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162120.218:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:21:20.218] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162120.490:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162120.959:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162121.790:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162122.234:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162123.387:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162123.663:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162127.702:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162128.512:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162128.512:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:21:28.512] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162128.978:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162129.848:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162134.700:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162134.700:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:21:34.700] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162135.835:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/162135.835:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/162135.835:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:21:35.836] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162136.194:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162138.655:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/162138.655:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/162138.655:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:21:38.655] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162141.945:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162141.945:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:21:41.945] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162147.379:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162147.379:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:21:47.379] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162154.863:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162154.863:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:21:54.863] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162155.159:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162155.643:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162157.386:ERROR:services\device\usb\usb_descriptors.cc:145] Failed to read length for configuration 0.
+[125676:121908:1111/162157.386:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/162157.386:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:21:57.386] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162200.193:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162200.193:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:00.193] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162200.504:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162200.833:ERROR:services\device\usb\usb_descriptors.cc:145] Failed to read length for configuration 0.
+[125676:121908:1111/162200.833:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/162200.833:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:00.834] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162201.562:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162202.834:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162202.834:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:02.834] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162203.760:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162205.855:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162206.878:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162206.878:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:06.878] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162208.295:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162208.296:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:08.296] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162210.881:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162210.881:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:10.881] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162217.171:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162217.171:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:17.171] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162218.580:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162218.580:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:18.581] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162219.530:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162219.530:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:19.530] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162220.156:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162221.526:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162222.014:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162226.032:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162226.032:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:26.032] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162226.910:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162227.173:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162232.245:ERROR:services\device\usb\usb_descriptors.cc:121] Failed to read configuration descriptor.
+[125676:121908:1111/162232.245:ERROR:services\device\usb\usb_descriptors.cc:104] Failed to read all configuration descriptors. Expected 1, got 0.
+[125676:121908:1111/162232.245:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:32.246] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162232.585:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162232.912:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162233.221:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162245.880:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162245.880:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:22:45.880] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1d#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162309.736:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162309.736:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:23:09.737] USB: usb_device_win.cc:95 Failed to read descriptors from \\?\usb#vid_1b1c&pid_0c1c#210530a02cc970aa7f968bf51091005f#{a5dcbf10-6530-11d2-901f-00c04fb951ed}.
+[125676:121908:1111/162310.356:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162311.088:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162311.951:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162321.507:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162332.241:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162332.557:ERROR:services\device\usb\usb_descriptors.cc:165] Device descriptor parsing error.
+[125676:121908:1111/162355.790:ERROR:components\device_event_log\device_event_log_impl.cc:211] [16:23:55.790] USB: setupdi_utils_win.cc:117 SetupDiGetDeviceProperty({{4340A6C5-93FA-4706-972C-7B648008A5A7}, 9}) failed: A área de dados transferida para uma chamada do sistema é muito pequena. (0x7A)
+[125676:121908:1111/171307.920:ERROR:content\browser\gpu\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1
+[125676:121908:1111/171308.263:ERROR:content\browser\network_service_instance_impl.cc:652] Network service crashed or was terminated, restarting service.

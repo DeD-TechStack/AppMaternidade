@@ -1,0 +1,3 @@
+[
+  {"titulo": "Corrigir alvos de toque dos links no texto e a grafia Samu", "caminhos": ["web/src/componentes/publicas-texto/publicasTexto.css", "web/src/componentes/publicas-texto/publicasTexto.test.tsx", "web/src/conteudo/publicas-texto.ts"]}
+]

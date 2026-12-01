@@ -1,0 +1,6 @@
+[
+  {"titulo": "Criar o conteúdo das seis páginas de texto", "caminhos": ["web/src/conteudo/publicas-texto.ts"]},
+  {"titulo": "Criar o layout de leitura longa com índice e painel de areia", "caminhos": ["web/src/componentes/publicas-texto/BlocoDeLeitura.tsx", "web/src/componentes/publicas-texto/IndiceDaPagina.tsx", "web/src/componentes/publicas-texto/PaginaDeLeitura.tsx", "web/src/componentes/publicas-texto/SecaoDeTexto.tsx", "web/src/componentes/publicas-texto/TabelaDeLeitura.tsx", "web/src/componentes/publicas-texto/publicasTexto.css"]},
+  {"titulo": "Montar as seis páginas públicas de texto no layout de leitura", "caminhos": ["web/src/paginas/publicas/Contato.tsx", "web/src/paginas/publicas/ExclusaoDeConta.tsx", "web/src/paginas/publicas/Privacidade.tsx", "web/src/paginas/publicas/RegrasDaComunidade.tsx", "web/src/paginas/publicas/Sobre.tsx", "web/src/paginas/publicas/Termos.tsx"]},
+  {"titulo": "Testar as seis páginas de texto", "caminhos": ["web/src/componentes/publicas-texto/publicasTexto.test.tsx"]}
+]
