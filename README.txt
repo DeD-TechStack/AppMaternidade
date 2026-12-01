@@ -1,0 +1,6 @@
+Consolidated recovery archive, 2026-12-01.
+
+Every remote branch tip deleted from origin on 2026-12-01 is an ANCESTOR of this branch (see MANIFEST.tsv).
+Restore one branch:   git fetch origin archive/consolidado-2026-12-01 && git branch <name> <sha-from-MANIFEST.tsv>
+Verify one tip:       git merge-base --is-ancestor <sha> origin/archive/consolidado-2026-12-01
+The tree of every commit here is only MANIFEST.tsv + README.txt; the history is the point.
