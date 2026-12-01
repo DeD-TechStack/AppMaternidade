@@ -211,6 +211,16 @@ function urlsDeImagens(raiz: ParentNode): string[] {
 // ---------------------------------------------------------------------------------------------
 
 describe('COMP-01 composition of /: one [data-casa] > .co, three scenes in one strip, four bands, in order', () => {
+  it('reserva os quatro telefones em suas cenas, sem exigir ativação', async () => {
+    await abrir(1440)
+    const telefones = [...principal().querySelectorAll('[data-demo-em-cena]')]
+    expect(telefones.map((fone) => [fone.getAttribute('data-demo-fluxo'), fone.closest('section')?.className])).toEqual([
+      ['historico', 'co-painel co-p2'], ['hoje', 'co-painel co-p3'],
+      ['familia', 'co-faixa co-so'], ['notas', 'co-faixa co-prova'],
+    ])
+    expect(principal().querySelector('button.dt-gatilho')).toBeNull()
+  })
+
   it('COMP-01 /: one main with exactly one [data-casa] that holds one .co', async () => {
     await abrir(1440)
     expect(document.querySelectorAll('main')).toHaveLength(1)

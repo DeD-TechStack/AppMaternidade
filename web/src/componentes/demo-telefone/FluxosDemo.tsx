@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, Plus } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router'
 import type { DetalheFamilia } from '../../dados/conta.ts'
@@ -54,6 +54,11 @@ function RotaForaDaDemo({ destino }: { destino: string }) {
 function TelaDetalheHistorico({ id }: { id: string }) {
   const { dados, ativo, nomeDoAutor } = useRotina()
   const [item, setItem] = useState<Registro | null>(null)
+  const tituloRef = useRef<HTMLParagraphElement>(null)
+
+  useLayoutEffect(() => {
+    if (ativo) tituloRef.current?.focus({ preventScroll: true })
+  }, [ativo])
 
   useEffect(() => {
     if (!id) return
@@ -69,23 +74,25 @@ function TelaDetalheHistorico({ id }: { id: string }) {
   if (!ativo) return null
 
   return (
-    <div className="dt-corpo">
-      <Pilha vao="pilha">
-        <Link to="/app/historico" className="dt-link-voltar alvo-toque">
-          <ChevronLeft className="size-4 shrink-0" aria-hidden="true" />
-          <span>{DEMO_TEXTOS.voltar}</span>
-        </Link>
-        <p className="font-titulo text-titulo-4 font-semibold">{DEMO_TEXTOS.historico.detalheTitulo}</p>
-        {item ? (
-          <Pilha vao="junto">
-            <p className="font-medium">{ROTULO_TIPO[item.tipo]}</p>
-            <p className="text-pequeno text-(--cor-texto-2)">
-              {DEMO_TEXTOS.historico.detalheAutor(nomeDoAutor(item.criadoPor, item.familiaId), formatarHora(Date.parse(item.inicio)))}
-            </p>
-            {item.nota ? <p className="text-pequeno">{DEMO_TEXTOS.historico.detalheNota(item.nota)}</p> : null}
-          </Pilha>
-        ) : null}
-      </Pilha>
+    <div className="dt-rolavel" data-dt-rolavel="">
+      <div className="dt-corpo">
+        <Pilha vao="pilha">
+          <Link to="/app/historico" state={{ foco: 'titulo' }} className="dt-link-voltar alvo-toque">
+            <ChevronLeft className="size-4 shrink-0" aria-hidden="true" />
+            <span>{DEMO_TEXTOS.voltar}</span>
+          </Link>
+          <p ref={tituloRef} tabIndex={-1} className="font-titulo text-titulo-4 font-semibold alvo-foco">{DEMO_TEXTOS.historico.detalheTitulo}</p>
+          {item ? (
+            <Pilha vao="junto">
+              <p className="font-medium">{ROTULO_TIPO[item.tipo]}</p>
+              <p className="text-pequeno text-(--cor-texto-2)">
+                {DEMO_TEXTOS.historico.detalheAutor(nomeDoAutor(item.criadoPor, item.familiaId), formatarHora(Date.parse(item.inicio)))}
+              </p>
+              {item.nota ? <p className="text-pequeno">{DEMO_TEXTOS.historico.detalheNota(item.nota)}</p> : null}
+            </Pilha>
+          ) : null}
+        </Pilha>
+      </div>
     </div>
   )
 }
@@ -96,6 +103,13 @@ function TelaHistoricoDemo() {
   const [registros, setRegistros] = useState<Registro[]>([])
   const [ocupados, setOcupados] = useState<ReadonlySet<BotaoRapido>>(new Set())
   const listaRef = useRef<HTMLDivElement>(null)
+  const tituloRef = useRef<HTMLParagraphElement>(null)
+  const { state } = useLocation()
+  const deveFocarTitulo = state?.foco === 'titulo'
+
+  useLayoutEffect(() => {
+    if (deveFocarTitulo && ativo) tituloRef.current?.focus({ preventScroll: true })
+  }, [ativo, deveFocarTitulo])
 
   const bebeId = ativo?.bebe.id ?? ''
   const fuso = ativo?.familia.fuso ?? motor.relogio.fuso
@@ -219,7 +233,7 @@ function TelaHistoricoDemo() {
       <div ref={listaRef} className="dt-rolavel" data-dt-rolavel="">
         <div className="dt-corpo">
           <div className="dt-cabeca-tela">
-            <p className="font-titulo text-titulo-4 font-semibold">{DEMO_TEXTOS.titulos.historico}</p>
+            <p ref={tituloRef} tabIndex={-1} className="font-titulo text-titulo-4 font-semibold alvo-foco">{DEMO_TEXTOS.titulos.historico}</p>
             <p className="text-pequeno text-(--cor-texto-2)">{DEMO_TEXTOS.subtitulos.historico}</p>
           </div>
           {registros.length === 0 ? (
@@ -346,7 +360,7 @@ function TelaHojeDemo() {
         texto: CONFIRMACAO.sessaoEncerrada(duracao, false),
         acoes: [{ chave: 'fechar', rotulo: COMUM.fechar, executar: () => undefined }],
       })
-      cartaoRef.current?.focus()
+      cartaoRef.current?.focus({ preventScroll: true })
     })
   }
 
@@ -673,12 +687,28 @@ function FluxoFamilia() {
 // Fluxo 4: Notas (Cena 5, "Ninguém dá nota para o seu dia.", co-prova-fone)
 // ============================================================================================
 
+function focarTituloDasNotas(titulo: HTMLParagraphElement | null) {
+  if (!titulo) return
+  const cabecalho = document.querySelector('[data-cabecalho]')?.getBoundingClientRect().bottom ?? 0
+  const { top, bottom } = titulo.getBoundingClientRect()
+  // Na janela baixa, Tab até Salvar/Cancelar pode ter levado o título de volta para trás do cabeçalho.
+  if (top < cabecalho || bottom > window.innerHeight) titulo.scrollIntoView({ block: 'nearest', behavior: 'instant' })
+  titulo.focus({ preventScroll: true })
+}
+
 function TelaListaNotasDemo() {
   const { dados, ativo, versao, nomeDoAutor, confirmacao, fecharConfirmacao } = useRotina()
   const { motor } = useExtraDemo()
   const [lista, setLista] = useState<Nota[]>([])
   const [avisoExtra, setAvisoExtra] = useState<string | null>(null)
   const navigate = useNavigate()
+  const { state } = useLocation()
+  const tituloRef = useRef<HTMLParagraphElement>(null)
+  const deveFocarTitulo = state?.foco === 'titulo'
+
+  useLayoutEffect(() => {
+    if (deveFocarTitulo && ativo) focarTituloDasNotas(tituloRef.current)
+  }, [deveFocarTitulo, ativo])
 
   const familiaId = ativo?.familia.id ?? motor.familiaId
   const bebeId = ativo?.bebe.id ?? motor.bebeId
@@ -712,7 +742,7 @@ function TelaListaNotasDemo() {
       <div className="dt-corpo">
         <Pilha vao="grupo">
           <div className="dt-cabeca-tela">
-            <p className="font-titulo text-titulo-4 font-semibold">{DEMO_TEXTOS.titulos.notas}</p>
+            <p ref={tituloRef} tabIndex={-1} className="font-titulo text-titulo-4 font-semibold alvo-foco">{DEMO_TEXTOS.titulos.notas}</p>
             <p className="text-pequeno text-(--cor-texto-2)">{DEMO_TEXTOS.subtitulos.notas}</p>
           </div>
 
@@ -785,17 +815,21 @@ function TelaListaNotasDemo() {
 function TelaNovaNotaDemo() {
   const { ativo } = useRotina()
   const { motor } = useExtraDemo()
+  const tituloRef = useRef<HTMLParagraphElement>(null)
+  useLayoutEffect(() => {
+    if (ativo) focarTituloDasNotas(tituloRef.current)
+  }, [ativo])
   if (!ativo) return null
 
   return (
     <div className="dt-rolavel" data-dt-rolavel="">
       <div className="dt-corpo">
         <Pilha vao="grupo">
-          <Link to="/app/notas" className="dt-link-voltar alvo-toque">
+          <Link to="/app/notas" state={{ foco: 'titulo' }} className="dt-link-voltar alvo-toque">
             <ChevronLeft className="size-4 shrink-0" aria-hidden="true" />
             <span>{NOTAS.voltarParaNotas}</span>
           </Link>
-          <p className="font-titulo text-titulo-4 font-semibold">{NOTAS.nova}</p>
+          <p ref={tituloRef} tabIndex={-1} className="font-titulo text-titulo-4 font-semibold alvo-foco">{NOTAS.nova}</p>
           <FormularioNota modo="nova" ativo={ativo} origem="/app/notas" agora={motor.relogio.agora} />
         </Pilha>
       </div>

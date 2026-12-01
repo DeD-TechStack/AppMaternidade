@@ -88,7 +88,7 @@ export function Inicio() {
                     <p className="co-p">{INI.pNoite}</p>
                   </div>
                   <div className="co-p2-cena">
-                    <TelefoneDemo fluxo="historico" className="co-p2-fone">
+                    <TelefoneDemo fluxo="historico" className="co-p2-fone" emCena>
                       <Telefone arte={arte} nome="historico" alt={INI.altTela1} sizes={`${LARGA} 360px, 64vw`} className="co-p2-fone" />
                     </TelefoneDemo>
                     <div className="co-placa co-m06">
@@ -108,7 +108,7 @@ export function Inicio() {
                   </div>
                   <div className="co-p3-cena">
                     <Vaga rotulo={INI_REF.slotBerco} className="co-p3-vaga" />
-                    <TelefoneDemo fluxo="hoje" className="co-p3-fone">
+                    <TelefoneDemo fluxo="hoje" className="co-p3-fone" emCena>
                       <Telefone arte={arte} nome="hoje-n" alt={INI.altTela2} sizes={`${LARGA} 360px, 78vw`} className="co-p3-fone" />
                     </TelefoneDemo>
                   </div>
@@ -130,7 +130,7 @@ export function Inicio() {
                 </h2>
                 <p className="co-p">{INI.pSo}</p>
               </div>
-              <TelefoneDemo fluxo="familia" className="co-so-fone">
+              <TelefoneDemo fluxo="familia" className="co-so-fone" emCena>
                 <Telefone arte={arte} nome="familia" alt={INI.altTela3} sizes={`${LARGA} 290px, 64vw`} className="co-so-fone" />
               </TelefoneDemo>
               <figure className="co-placa co-m04">
@@ -152,7 +152,7 @@ export function Inicio() {
                   ))}
                 </ul>
               </div>
-              <TelefoneDemo fluxo="notas" className="co-prova-fone">
+              <TelefoneDemo fluxo="notas" className="co-prova-fone" emCena>
                 <Telefone arte={arte} nome="notas" alt={INI.altNotas} sizes={`${LARGA} 375px, 78vw`} className="co-prova-fone" />
               </TelefoneDemo>
             </div>
