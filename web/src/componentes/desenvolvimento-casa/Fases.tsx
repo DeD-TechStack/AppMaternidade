@@ -1,14 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { FASES, IDEIAS } from '../../conteudo/desenvolvimento/itens.ts'
 import { Fontes } from './Fontes.tsx'
 import './desenvolvimento-casa.css'
 
 const IDS_FASES: ReadonlySet<string> = new Set(FASES.map((fase) => fase.id))
 
-function faseDoHash(): string {
-  if (typeof window === 'undefined') return FASES[0].id
-  const hash = window.location.hash.replace(/^#/, '')
-  return IDS_FASES.has(hash) ? hash : FASES[0].id
+function faseDoHash(hash: string): string | null {
+  const id = hash.slice(1)
+  return IDS_FASES.has(id) ? id : null
 }
 
 /**
@@ -17,12 +16,39 @@ function faseDoHash(): string {
  * Todas no DOM, na ordem; sem abas nem `details`.
  */
 export function Fases() {
-  const [faseAtiva, setFaseAtiva] = useState<string>(faseDoHash)
+  const [faseAtiva, setFaseAtiva] = useState(() =>
+    (typeof window !== 'undefined' ? faseDoHash(window.location.hash) : null) ?? FASES[0].id,
+  )
+  const lista = useRef<HTMLUListElement>(null)
 
   useEffect(() => {
-    const sincronizarHash = () => setFaseAtiva(faseDoHash())
+    const sincronizarHash = () => setFaseAtiva(faseDoHash(window.location.hash) ?? FASES[0].id)
+    const navegacao = window.navigation
+
+    function focarAoAvancar({ navigationType, from }: NavigationCurrentEntryChangeEvent) {
+      // Cliques em âncoras também emitem popstate/hashchange: só o histórico nativo distingue Avançar.
+      const entrada = navegacao.currentEntry
+      if (navigationType !== 'traverse' || !entrada?.sameDocument || !from.sameDocument
+        || from.index >= entrada.index || !from.url) return
+
+      const anterior = new URL(from.url)
+      const { origin, pathname, search, hash } = window.location
+      if (anterior.origin !== origin || anterior.pathname !== pathname || anterior.search !== search || anterior.hash === hash) return
+
+      const id = faseDoHash(hash)
+      const alvo = id && document.getElementById(id)
+      // Reposiciona só o foco; a rolagem restaurada continua a cargo do navegador.
+      if (alvo && alvo.parentElement === lista.current && alvo !== document.activeElement) {
+        alvo.focus({ preventScroll: true })
+      }
+    }
+
     window.addEventListener('hashchange', sincronizarHash)
-    return () => window.removeEventListener('hashchange', sincronizarHash)
+    navegacao?.addEventListener('currententrychange', focarAoAvancar)
+    return () => {
+      window.removeEventListener('hashchange', sincronizarHash)
+      navegacao?.removeEventListener('currententrychange', focarAoAvancar)
+    }
   }, [])
 
   return (
@@ -49,7 +75,7 @@ export function Fases() {
           })}
         </ul>
       </nav>
-      <ul className="dc-fases" data-fases="">
+      <ul ref={lista} className="dc-fases" data-fases="">
         {FASES.map((fase) => (
           <li key={fase.id} id={fase.id} tabIndex={-1} data-fase-selecionada={fase.id === faseAtiva ? '' : undefined}>
             <div className="dc-fase-cabeca">

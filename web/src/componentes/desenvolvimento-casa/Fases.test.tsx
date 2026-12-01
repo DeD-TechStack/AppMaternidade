@@ -1,10 +1,71 @@
 // @vitest-environment jsdom
 import { fireEvent, render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { FASES, IDEIAS } from '../../conteudo/desenvolvimento/itens.ts'
 import { ROTULOS_FONTES } from '../../conteudo/desenvolvimento/pagina.ts'
 import { Fases } from './Fases.tsx'
 import '../../teste/setup.ts'
+
+describe('foco no histórico das fases', () => {
+  const origem = FASES[1].id
+  const destino = FASES[4].id
+  const rota = '/desenvolvimento/'
+  const urlInicial = window.location.href
+  const estadoInicial: unknown = window.history.state
+
+  afterEach(() => window.history.replaceState(estadoInicial, '', urlInicial))
+
+  function preparar() {
+    window.history.replaceState(null, '', `${rota}#${origem}`)
+    const urlAnterior = window.location.href
+    const navegacao = Object.assign(new EventTarget(), {
+      currentEntry: { index: 2, sameDocument: true },
+    })
+    vi.stubGlobal('navigation', navegacao)
+    render(<Fases />)
+    const faseAnterior = document.getElementById(origem)!
+    faseAnterior.focus()
+
+    const navegar = (
+      hash: string,
+      { tipo = 'traverse', indiceAnterior = 1, de = urlAnterior, mesmaPagina = true } = {},
+    ) => {
+      window.history.replaceState(null, '', `${rota}#${hash}`)
+      navegacao.currentEntry.sameDocument = mesmaPagina
+      navegacao.dispatchEvent(Object.assign(new Event('currententrychange'), {
+        navigationType: tipo,
+        from: { url: de, index: indiceAnterior, sameDocument: true },
+      }))
+      fireEvent(window, new HashChangeEvent('hashchange'))
+    }
+
+    return { faseAnterior, navegar }
+  }
+
+  it('ao avançar no mesmo documento, põe o foco na fase restaurada', () => {
+    const { navegar } = preparar()
+    navegar(destino)
+
+    expect(document.activeElement?.id).toBe(destino)
+    const indice = screen.getByRole('navigation', { name: IDEIAS.rotuloSeletor })
+    expect(within(indice).getByRole('link', { current: 'location' }).getAttribute('href')).toBe(`#${destino}`)
+  })
+
+  it.each([
+    ['um link direto', destino, { tipo: 'push' }],
+    ['Voltar', destino, { indiceAnterior: 3 }],
+    ['outra rota', destino, { de: new URL(`/app/desenvolvimento#${origem}`, urlInicial).href }],
+    ['outro documento', destino, { mesmaPagina: false }],
+    ['uma fase inexistente', 'desenv-ideias-inexistente', {}],
+    ['uma âncora que não é de fase', 'tummy-time', {}],
+    ['um hash vazio', '', {}],
+  ] as const)('não toma o foco para %s', (_caso, hash, opcoes) => {
+    const { faseAnterior, navegar } = preparar()
+    navegar(hash, opcoes)
+
+    expect(document.activeElement).toBe(faseAnterior)
+  })
+})
 
 describe('índice nativo das fases', () => {
   it('oferece um link visível por fase, na ordem, para cada ID existente e único', () => {
