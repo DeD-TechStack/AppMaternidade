@@ -1,0 +1,1 @@
+{"version":1,"projects":{"":{"files":{"src/teste/session-family-intersection.test.tsx":{"failed":true,"duration":7.374900000000707,"lastRun":1795788690732,"failedTests":["keeps one committed family write when its reply is lost and the first-access session renews during reconciliation"]}}}}}
