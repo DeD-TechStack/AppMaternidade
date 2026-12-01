@@ -1,4 +1,4 @@
-import { dataNoFuso, fusoValido } from './comum.ts'
+import { dataNoFuso, fusoValido } from './comum.puro.ts'
 
 // O dia da família: a data do `inicio` no fuso da família (`familias.fuso`), a mesma regra de
 // `registros_do_dia`. A janela do dia vai de 00:00 a 24:00 desse dia no fuso da família, em instantes

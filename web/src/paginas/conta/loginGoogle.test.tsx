@@ -1,10 +1,15 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
+import { createBrowserRouter, createMemoryRouter, RouterProvider } from 'react-router'
+import { ProvedorDadosConta } from '../../componentes/conta/sessao.tsx'
 import { LOGIN_GOOGLE, TEXTOS_ERRO } from '../../conteudo/conta.ts'
 import type { Resultado } from '../../dados/comum.ts'
+import { SENHA_DEMONSTRACAO } from '../../dados/conta.demonstracao.ts'
 import { erroDaChave } from '../../dados/conta.erros.ts'
 import { criarDadosContaMemoria } from '../../dados/conta.memoria.ts'
-import { criarFixtureDeTeste, renderizarComDados } from '../../teste/renderizarComDados.tsx'
+import { criarDadosContaSupabase } from '../../dados/conta.supabase.ts'
+import { criarClienteFalso, criarFixtureDeTeste, renderizarComDados, USUARIO_FALSO } from '../../teste/renderizarComDados.tsx'
+import { criarRotasProntas } from '../../teste/rotasProntas.ts'
 
 // "Entrar com Google" em /entrar e /criar-conta (OAuth do Supabase, PKCE): o botão só existe com
 // banco; o clique pede o login ao banco uma vez, com o retorno sob a base do site; e o erro que o
@@ -15,6 +20,9 @@ const BASE = `${window.location.origin}${import.meta.env.BASE_URL}`
 const TELAS = ['/entrar', '/criar-conta'] as const
 const ERRO_DA_URL =
   'error=access_denied&error_code=bad_oauth_callback&error_description=Texto+cru+do+provedor'
+
+const criarCliente = vi.hoisted(() => vi.fn())
+vi.mock('@supabase/supabase-js', () => ({ createClient: criarCliente }))
 
 beforeEach(() => {
   sessionStorage.clear()
@@ -162,30 +170,65 @@ describe('modo demonstração (sem banco): o botão não existe', () => {
     it(`${tela}: um erro de OAuth na URL não mostra a frase do Google quando não há banco`, async () => {
       renderizarComDados(`${tela}?${ERRO_DA_URL}`)
       await screen.findByRole('heading', { level: 1 })
-      expect(textoDaPagina()).not.toContain(LOGIN_GOOGLE.erroDoRetorno)
+      expect(textoDaPagina()).not.toContain(TEXTOS_ERRO.login_google)
+      expect(textoDaPagina()).not.toContain(TEXTOS_ERRO.login_google_cancelado)
       expect(textoDaPagina()).not.toContain('Texto cru')
     })
   }
+
+  // "Explorar a demonstração" (cartão t_e4c70309) não existe nesta base: o que vale aqui é o que existe.
+  // Sem as variáveis do banco o site fica em memória: sem botão do Google, e o formulário de demonstração segue igual.
+  it('/entrar sem as variáveis do banco: sem Google, e o login de demonstração (memória) funciona como sempre', async () => {
+    vi.stubEnv('VITE_SUPABASE_URL', '')
+    vi.stubEnv('VITE_SUPABASE_ANON_KEY', '')
+    const { roteador } = renderizarComDados('/entrar')
+    fireEvent.change(await screen.findByLabelText(/^E-mail/, { selector: 'input' }), { target: { value: 'juliana@exemplo.invalid' } })
+    fireEvent.change(screen.getByLabelText(/^Senha/, { selector: 'input' }), { target: { value: SENHA_DEMONSTRACAO } })
+    expect(botaoGoogle()).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
+    await waitFor(() => expect(roteador.state.location.pathname).toBe('/app/familia'), { timeout: 3000 })
+  })
+
+  it('com as variáveis do banco o botão aparece nas duas telas (e só então)', async () => {
+    comBanco()
+    for (const tela of TELAS) {
+      const { unmount } = renderizarComDados(tela)
+      expect(await screen.findByRole('button', { name: 'Entrar com Google' })).toBeTruthy()
+      unmount()
+    }
+    vi.unstubAllEnvs()
+    for (const tela of TELAS) {
+      const { unmount } = renderizarComDados(tela)
+      await screen.findByRole('heading', { level: 1 })
+      expect(botaoGoogle()).toBeNull()
+      unmount()
+    }
+  })
 })
 
 describe('com banco: o erro que o Supabase põe na URL ao voltar', () => {
-  const FORMAS: Array<[string, (tela: string) => string]> = [
-    ['na busca', (tela) => `${tela}?${ERRO_DA_URL}`],
-    ['no fragmento', (tela) => `${tela}#${ERRO_DA_URL}`],
-    ['na busca, junto do volta', (tela) => `${tela}?volta=%2Fapp%2Fhoje&${ERRO_DA_URL}`],
-    ['só o erro, sem descrição', (tela) => `${tela}?error=server_error`],
+  const CANCELADO = TEXTOS_ERRO.login_google_cancelado
+  const GERAL = TEXTOS_ERRO.login_google
+  const FORMAS: Array<[string, (tela: string) => string, string]> = [
+    ['access_denied na busca', (tela) => `${tela}?${ERRO_DA_URL}`, CANCELADO],
+    ['access_denied no fragmento', (tela) => `${tela}#${ERRO_DA_URL}`, CANCELADO],
+    ['access_denied na busca, junto do volta', (tela) => `${tela}?volta=%2Fapp%2Fhoje&${ERRO_DA_URL}`, CANCELADO],
+    ['erro desconhecido na busca', (tela) => `${tela}?error=server_error&error_description=boom`, GERAL],
+    ['erro desconhecido no fragmento', (tela) => `${tela}#error=server_error&error_description=boom`, GERAL],
+    ['só o código do erro', (tela) => `${tela}?error_code=unexpected_failure`, GERAL],
+    ['só o erro, sem descrição', (tela) => `${tela}?error=server_error`, GERAL],
   ]
 
   for (const tela of TELAS) {
-    for (const [forma, caminho] of FORMAS) {
+    for (const [forma, caminho, frase] of FORMAS) {
       it(`${tela}, ${forma}: mostra a frase do catálogo, com o foco nela, e nunca o texto cru`, async () => {
         comBanco()
         const { dados } = memoriaComEspiao()
         renderizarComDados(caminho(tela), { dados })
         const alerta = await screen.findByRole('alert')
-        expect(alerta.textContent).toBe(LOGIN_GOOGLE.erroDoRetorno)
+        expect(alerta.textContent).toBe(frase)
         await waitFor(() => expect(document.activeElement).toBe(alerta))
-        for (const cru of ['Texto cru', 'access_denied', 'bad_oauth_callback', 'server_error', 'error_description']) {
+        for (const cru of ['Texto cru', 'boom', 'access_denied', 'bad_oauth_callback', 'server_error', 'unexpected_failure', 'error_description']) {
           expect(textoDaPagina(), cru).not.toContain(cru)
         }
         // O botão continua ali, para tentar de novo.
@@ -202,8 +245,9 @@ describe('com banco: o erro que o Supabase põe na URL ao voltar', () => {
     })
   }
 
-  it('a frase é a do pedido: tente de novo ou use e-mail e senha', () => {
-    expect(LOGIN_GOOGLE.erroDoRetorno).toBe('Não foi possível entrar com o Google. Tente de novo ou use e-mail e senha.')
+  it('as duas frases são as do pedido, e cada uma tem a sua linha no catálogo', () => {
+    expect(TEXTOS_ERRO.login_google).toBe('Não foi possível entrar com o Google. Tente de novo ou use e-mail e senha.')
+    expect(TEXTOS_ERRO.login_google_cancelado).toBe('Você cancelou a entrada com o Google. Se quiser, tente de novo ou use e-mail e senha.')
   })
 
   it('o clique no botão depois do erro segue o fluxo normal e pede o login de novo', async () => {
@@ -212,5 +256,185 @@ describe('com banco: o erro que o Supabase põe na URL ao voltar', () => {
     renderizarComDados(`/entrar?${ERRO_DA_URL}`, { dados })
     fireEvent.click(await screen.findByRole('button', { name: 'Entrar com Google' }))
     await waitFor(() => expect(espiao).toHaveBeenCalledTimes(1))
+  })
+})
+
+describe('depois da volta, o endereço fica limpo', () => {
+  const BASE = import.meta.env.BASE_URL
+  const inicio = window.location.href
+
+  afterEach(() => {
+    window.history.replaceState(null, '', inicio)
+  })
+
+  // A URL real do navegador (o roteador em memória não mexe nela); o caminho do roteador é o mesmo.
+  const abrir = (tela: string, resto: string) => {
+    window.history.replaceState(null, '', `${BASE}${tela.slice(1)}${resto}`)
+    return renderizarComDados(`${tela}${resto}`, { dados: memoriaComEspiao().dados })
+  }
+
+  for (const tela of TELAS) {
+    it(`${tela}: ?code= e o fragmento com tokens somem, o volta fica, e o histórico não ganha entrada`, async () => {
+      comBanco()
+      const antes = window.history.length
+      abrir(tela, '?code=x&volta=/app/hoje#access_token=a&refresh_token=b&token_type=bearer')
+      await screen.findByRole('button', { name: 'Entrar com Google' })
+
+      await waitFor(() => expect(window.location.hash).toBe(''))
+      expect(window.location.pathname).toBe(`${BASE}${tela.slice(1)}`)
+      expect(window.location.search).toBe('?volta=/app/hoje')
+      expect(window.location.href).not.toMatch(/code=|access_token|refresh_token|token_type/)
+      expect(window.history.length).toBe(antes)
+    })
+
+    it(`${tela}: o erro da volta é mostrado e, em seguida, sai da barra de endereço (sem o texto cru)`, async () => {
+      comBanco()
+      const antes = window.history.length
+      abrir(tela, '?volta=/app/hoje&error=server_error&error_code=unexpected_failure&error_description=boom')
+
+      // O erro é lido da URL antes da limpeza: a frase continua na tela depois dela.
+      const alerta = await screen.findByRole('alert')
+      await waitFor(() => expect(window.location.search).toBe('?volta=/app/hoje'))
+      expect(alerta.textContent).toBe(TEXTOS_ERRO.login_google)
+      expect(screen.getByRole('alert').textContent).toBe(TEXTOS_ERRO.login_google)
+      expect(window.location.href).not.toMatch(/error|boom/)
+      expect(window.history.length).toBe(antes)
+    })
+
+    it(`${tela}: um erro no fragmento também é lido e limpo`, async () => {
+      comBanco()
+      abrir(tela, '#error=access_denied&error_code=bad_oauth_callback&error_description=boom')
+
+      expect((await screen.findByRole('alert')).textContent).toBe(TEXTOS_ERRO.login_google_cancelado)
+      await waitFor(() => expect(window.location.hash).toBe(''))
+    })
+  }
+})
+
+describe('a sessão que o Google deixa é reconhecida pelo site', () => {
+  const BASE = import.meta.env.BASE_URL
+  const LARGURA = window.innerWidth
+  const inicio = window.location.href
+  const LINHA_CONTA = { id: USUARIO_FALSO.id, nome_privado: 'Juliana', fuso: 'America/Sao_Paulo', criada_em: '2026-10-01T10:00:00+00:00' }
+  const contaPronta = { contas: [{ data: LINHA_CONTA, error: null }] }
+
+  afterEach(() => {
+    Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: LARGURA })
+    window.history.replaceState(null, '', inicio)
+  })
+
+  /** O site inteiro com o adaptador do banco (cliente falso, sem rede): o que o `detectSessionInUrl` entrega é a sessão do cliente. */
+  function abrirSite(caminho: string, falso: ReturnType<typeof criarClienteFalso>, largura = 1440) {
+    Object.defineProperty(window, 'innerWidth', { configurable: true, writable: true, value: largura })
+    vi.stubGlobal('scrollTo', vi.fn())
+    const roteador = createMemoryRouter(criarRotasProntas(), { initialEntries: [caminho] })
+    render(
+      <ProvedorDadosConta dados={criarDadosContaSupabase(falso.cliente)}>
+        <RouterProvider router={roteador} />
+      </ProvedorDadosConta>,
+    )
+    return roteador
+  }
+
+  const cabecalho = () => within(document.querySelector<HTMLElement>('header[data-cabecalho]')!)
+  const SEM_SESSAO = { entrar: true, criarConta: true, conta: false, sair: false }
+  const COM_SESSAO = { entrar: false, criarConta: false, conta: true, sair: true }
+  const itens = (escopo: ReturnType<typeof within>) => ({
+    entrar: escopo.queryByRole('link', { name: 'Entrar' }) !== null,
+    criarConta: escopo.queryByRole('link', { name: 'Criar conta' }) !== null,
+    conta: escopo.queryByRole('link', { name: 'Conta' }) !== null,
+    sair: escopo.queryByRole('button', { name: 'Sair' }) !== null,
+  })
+
+  for (const tela of TELAS) {
+    it(`${tela}?code=: o cliente já trocou o código (sessão pronta na primeira leitura): a tela vai ao destino e o cabeçalho mostra Conta e Sair`, async () => {
+      const falso = criarClienteFalso({ tabelas: contaPronta })
+      const roteador = abrirSite(`${tela}?code=abc&volta=%2Fapp%2Fconta`, falso)
+
+      await waitFor(() => expect(roteador.state.location.pathname).toBe('/app/conta'), { timeout: 5000 })
+      await waitFor(() => expect(itens(cabecalho())).toEqual(COM_SESSAO))
+    })
+
+    it(`${tela}: sem volta, o destino é o do RF-10 (conta completa: a Família, que sem família leva ao Começar)`, async () => {
+      const falso = criarClienteFalso({ tabelas: contaPronta })
+      const roteador = abrirSite(`${tela}?code=abc`, falso)
+
+      await waitFor(() => expect(roteador.state.location.pathname).toMatch(/^\/app\/(familia|comecar)$/), { timeout: 5000 })
+      await waitFor(() => expect(itens(cabecalho())).toEqual(COM_SESSAO))
+    })
+  }
+
+  it('a sessão que chega depois de montar (evento SIGNED_IN do cliente) troca o cabeçalho e leva ao destino', async () => {
+    const falso = criarClienteFalso({ usuario: null, tabelas: contaPronta })
+    const roteador = abrirSite('/entrar?volta=%2Fapp%2Fconta', falso)
+    await waitFor(() => expect(itens(cabecalho())).toEqual(SEM_SESSAO))
+    expect(roteador.state.location.pathname).toBe('/entrar')
+
+    falso.auth.getSession.mockResolvedValue({ data: { session: { user: USUARIO_FALSO } }, error: null })
+    act(() => falso.emitirAuth('SIGNED_IN', { user: USUARIO_FALSO }))
+
+    await waitFor(() => expect(roteador.state.location.pathname).toBe('/app/conta'), { timeout: 5000 })
+    await waitFor(() => expect(itens(cabecalho())).toEqual(COM_SESSAO))
+  })
+
+  it('no menu do celular (390) também: Conta e Sair, sem Entrar nem Criar conta', async () => {
+    const falso = criarClienteFalso({ usuario: null, tabelas: contaPronta })
+    const roteador = abrirSite('/entrar?volta=%2Fapp%2Fconta', falso, 390)
+    await screen.findByRole('button', { name: 'Menu' })
+
+    falso.auth.getSession.mockResolvedValue({ data: { session: { user: USUARIO_FALSO } }, error: null })
+    act(() => falso.emitirAuth('SIGNED_IN', { user: USUARIO_FALSO }))
+    await waitFor(() => expect(roteador.state.location.pathname).toBe('/app/conta'), { timeout: 5000 })
+
+    fireEvent.click(screen.getByRole('button', { name: 'Menu' }))
+    const painel = within(document.querySelector<HTMLElement>('[data-menu-celular]')!)
+    await waitFor(() => expect(itens(painel)).toEqual(COM_SESSAO))
+  })
+
+  it('a volta com erro não cria sessão: continua visitante, na tela de entrar', async () => {
+    const falso = criarClienteFalso({ usuario: null })
+    window.history.replaceState(null, '', `${BASE}entrar?error=access_denied`)
+    const roteador = abrirSite('/entrar?error=access_denied', falso)
+
+    await waitFor(() => expect(itens(cabecalho())).toEqual(SEM_SESSAO))
+    expect(roteador.state.location.pathname).toBe('/entrar')
+    await waitFor(() => expect(window.location.search).toBe(''))
+  })
+
+  it('no roteador do navegador, o cliente sob demanda lê o retorno antes da limpeza e a sessão segue o volta', async () => {
+    comBanco()
+    vi.stubGlobal('scrollTo', vi.fn())
+    const falso = criarClienteFalso({ usuario: null, tabelas: contaPronta })
+    const busca = '?%63ode=codigo-falso&sb_flow_id=fluxo-falso&volta=/app/conta'
+    let concluirInicializacao!: () => void
+    const inicializacao = new Promise<void>((resolver) => { concluirInicializacao = resolver })
+    criarCliente.mockImplementationOnce(() => {
+      expect(window.location.search).toBe(busca)
+      return falso.cliente
+    })
+    falso.auth.getSession.mockImplementation(async () => {
+      await inicializacao
+      return { data: { session: { user: USUARIO_FALSO } }, error: null }
+    })
+    window.history.replaceState(null, '', `${BASE}entrar${busca}#exportar`)
+    const antes = window.history.length
+    const roteador = createBrowserRouter(criarRotasProntas(), { basename: BASE })
+    const substituir = vi.spyOn(window.history, 'replaceState')
+    try {
+      render(<RouterProvider router={roteador} />)
+      await waitFor(() => expect(falso.auth.getSession).toHaveBeenCalled())
+      expect(window.location.search).toBe(busca)
+      expect(botaoGoogle()).toBeNull()
+
+      await act(async () => concluirInicializacao())
+      await waitFor(() => expect(window.location.pathname).toBe(`${BASE}app/conta`))
+      expect(substituir.mock.calls[0]?.[2]).toBe(`${BASE}entrar?volta=/app/conta#exportar`)
+      expect(window.location.search).toBe('')
+      expect(window.history.length).toBe(antes)
+      expect(itens(cabecalho())).toEqual(COM_SESSAO)
+    } finally {
+      concluirInicializacao()
+      roteador.dispose()
+    }
   })
 })

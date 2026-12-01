@@ -1,4 +1,4 @@
-import { dataNoFuso, fusoValido, type ErroDados, type Resultado } from './comum.ts'
+import { dataNoFuso, fusoValido, type ErroDados, type Resultado } from './comum.puro.ts'
 import type { DadosConta } from './conta.ts'
 import { registrarFonteDeExportacao } from './fontes.ts'
 import { lerAparelho, type Aparelho } from './rotina.dia.ts'
