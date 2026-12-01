@@ -233,19 +233,41 @@ describe('limites do CSS', () => {
     )
   })
 
-  it('importa o Tailwind, os tokens, o tema e só o subconjunto latin das fontes', () => {
-    const importados = [...estiloGlobal.matchAll(/@import\s+'([^']+)'/g)].map((m) => m[1])
-    expect(importados).toEqual([
-      'tailwindcss',
-      './styles/tokens.css',
-      './styles/tema.css',
-      '@fontsource/fraunces/latin-600.css',
-      '@fontsource/fraunces/latin-800.css',
-      '@fontsource/fraunces/latin-400-italic.css',
-      '@fontsource/instrument-sans/latin-400.css',
-      '@fontsource/instrument-sans/latin-500.css',
-      '@fontsource/instrument-sans/latin-600.css',
-    ])
+  const tokensDaRotina = './styles/rotina-conta-tokens.css'
+  const importsDoCss = (css: string) =>
+    [...css.replace(/\/\*[\s\S]*?\*\//g, ' ').matchAll(/@import\b\s*([^;]+)(?:;|$)/gi)].map((m) => m[1].trim())
+  const importsEsperados = (comRotina: boolean) => [
+    "'tailwindcss'",
+    "'./styles/tokens.css'",
+    "'./styles/tema.css'",
+    ...(comRotina ? [`'${tokensDaRotina}'`] : []),
+    "'@fontsource/fraunces/latin-600.css'",
+    "'@fontsource/fraunces/latin-800.css'",
+    "'@fontsource/fraunces/latin-400-italic.css'",
+    "'@fontsource/instrument-sans/latin-400.css'",
+    "'@fontsource/instrument-sans/latin-500.css'",
+    "'@fontsource/instrument-sans/latin-600.css'",
+  ]
+
+  it('importa, em ordem, Tailwind, tokens, tema e só o subconjunto latin das fontes', () => {
+    const comRotina = arquivosCss.some((f) => f.nome === 'componentes/conta/rotina-conta.css')
+    if (comRotina) expect(arquivosCss.some((f) => `./${f.nome}` === tokensDaRotina)).toBe(true)
+    expect(importsDoCss(estiloGlobal)).toEqual(importsEsperados(comRotina))
+  })
+
+  it('detecta CSS extra, tokens da Rotina deslocados ou ausentes e fonte não latina', () => {
+    const esperado = importsEsperados(true)
+    const css = esperado.map((alvo) => `@import ${alvo};`).join('\n')
+    expect(importsDoCss(css)).toEqual(esperado)
+    for (const alterado of [
+      `${css}\n@import url("./extra.css");`,
+      `${css}\n@import './extra.css'`,
+      `@import '${tokensDaRotina}';\n${css.replace(`@import '${tokensDaRotina}';`, '')}`,
+      css.replace(`@import '${tokensDaRotina}';`, ''),
+      css.replace('latin-600.css', 'latin-ext-600.css'),
+    ]) {
+      expect(importsDoCss(alterado)).not.toEqual(esperado)
+    }
   })
 
   it('há de 3 a 6 ilustrações distintas (data-ilustracao), todas decorativas', () => {

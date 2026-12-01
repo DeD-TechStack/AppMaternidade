@@ -421,6 +421,12 @@ function emPx(medida: string): number | null {
   return numero
 }
 
+const transformaEstadoCss = (corpo: string) =>
+  /\b(scale|scale3d|scaleX|scaleY|scaleZ|rotate|rotate3d|rotateX|rotateY|rotateZ|skew|skewX|skewY)\(/.test(corpo) ||
+  /(^|[;\s])(scale|rotate)\s*:/.test(corpo)
+const transformaEstadoUtilitario = (texto: string) =>
+  /(?:hover|active|focus[\w-]*|group-hover):-?(?:scale|rotate|skew)/.test(texto)
+
 describe('MAT-44 r2 A1: resposta a hover, active e foco sem escala, giro ou inclinação', () => {
   const arquivosCss = listarFontes(pastaSrc).filter((f) => f.nome.endsWith('.css'))
   const comEstado = arquivosCss.flatMap(({ nome, texto }) =>
@@ -436,11 +442,7 @@ describe('MAT-44 r2 A1: resposta a hover, active e foco sem escala, giro ou incl
 
   it('nenhuma delas usa scale(, rotate( ou skew(, nem as propriedades scale e rotate', () => {
     const achados = comEstado
-      .filter(
-        (r) =>
-          /\b(scale|scale3d|scaleX|scaleY|scaleZ|rotate|rotate3d|rotateX|rotateY|rotateZ|skew|skewX|skewY)\(/.test(r.corpo) ||
-          /(^|[;\s])(scale|rotate)\s*:/.test(r.corpo),
-      )
+      .filter((r) => transformaEstadoCss(r.corpo))
       .map((r) => `${r.nome}: ${r.seletor}`)
     expect(achados).toEqual([])
   })
@@ -461,15 +463,25 @@ describe('MAT-44 r2 A1: resposta a hover, active e foco sem escala, giro ou incl
   it('nenhuma classe de utilitário em .tsx usa hover:, active: ou focus*: com scale, rotate ou skew', () => {
     const achados = listarFontes(pastaSrc)
       .filter((f) => f.nome.endsWith('.tsx'))
-      .filter((f) => /(?:hover|active|focus[\w-]*|group-hover):-?(?:scale|rotate|skew)/.test(f.texto))
+      .filter((f) => transformaEstadoUtilitario(f.texto))
       .map((f) => f.nome)
     expect(achados).toEqual([])
   })
 
-  it('o detector enxerga uma regra :active com scale', () => {
-    const achada = regrasDe('.a:active:not(:disabled) { transform: scale(0.96); }').filter((r) => /:active/.test(r.seletor))
-    expect(achada).toHaveLength(1)
-    expect(/\bscale\(/.test(achada[0].corpo)).toBe(true)
+  it('os detectores de estado distinguem escala, giro e inclinação de realce sem transformação', () => {
+    const regras = regrasDe(`
+      .a:active:not(:disabled) { transform: scale(0.96); }
+      .b:active { scale: 0.96; }
+      .c:hover { transform: rotate(1deg); }
+      .d:focus-visible { transform: skewX(1deg); }
+      .e:hover { color: var(--cor-texto); }
+    `)
+    expect(regras.filter(({ corpo }) => transformaEstadoCss(corpo)).map(({ seletor }) => seletor))
+      .toEqual(['.a:active:not(:disabled)', '.b:active', '.c:hover', '.d:focus-visible'])
+    for (const classe of ['active:scale-[0.96]', 'hover:-rotate-1', 'focus-visible:skew-x-1', 'group-hover:scale-95']) {
+      expect(transformaEstadoUtilitario(classe), classe).toBe(true)
+    }
+    expect(transformaEstadoUtilitario('hover:bg-papel focus-visible:outline active:text-cacau')).toBe(false)
   })
 })
 
