@@ -208,6 +208,10 @@
   min-height: 0;
 }
 
+.dt-envoltoria[data-demo-fluxo='historico'] .dt-fluxo-coluna {
+  container-type: size;
+}
+
 .dt-topo {
   display: flex;
   flex-wrap: wrap;
@@ -357,9 +361,17 @@
 }
 
 .dt-tela [data-barra-registrar] {
+  --dt-barra-folga-inferior: 8px;
   z-index: 5;
   flex-shrink: 0;
-  padding: 6px 4px 8px;
+  padding: 6px 4px var(--dt-barra-folga-inferior);
+}
+
+/* O painel flutua acima da fileira, mas rola antes de cobrir o topo do telefone. */
+.dt-envoltoria[data-demo-fluxo='historico'] .dt-tela [data-painel][data-aberto] {
+  display: flex;
+  flex-direction: column;
+  max-block-size: calc(100cqb - 100% - var(--dt-barra-folga-inferior));
 }
 
 .dt-tela [data-fileira] {
@@ -413,6 +425,13 @@
 
 .dt-tela [data-painel] [data-largos] {
   grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 479px) {
+  /* Ao abrir Mais pelo teclado, o foco nativo ganha folga conforme a fonte cresce e o cabeçalho do site quebra. */
+  .dt-envoltoria[data-demo-fluxo='historico'] .dt-tela [data-painel] [data-largos] > button:first-child:focus-visible {
+    scroll-margin-block-start: 1rem;
+  }
 }
 
 .dt-tela [data-painel] .cm-botao {
