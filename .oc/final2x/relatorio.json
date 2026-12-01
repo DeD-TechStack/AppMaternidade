@@ -1,0 +1,244 @@
+{
+ "overflow": [
+  {
+   "largura": 390,
+   "zoom200": false,
+   "iw": 390,
+   "scrollW": 390,
+   "clientW": 390,
+   "sobra": 0,
+   "semOverflow": true
+  },
+  {
+   "largura": 768,
+   "zoom200": false,
+   "iw": 768,
+   "scrollW": 768,
+   "clientW": 768,
+   "sobra": 0,
+   "semOverflow": true
+  },
+  {
+   "largura": 1024,
+   "zoom200": false,
+   "iw": 1024,
+   "scrollW": 1024,
+   "clientW": 1024,
+   "sobra": 0,
+   "semOverflow": true
+  },
+  {
+   "largura": 1440,
+   "zoom200": false,
+   "iw": 1440,
+   "scrollW": 1440,
+   "clientW": 1440,
+   "sobra": 0,
+   "semOverflow": true
+  },
+  {
+   "largura": 1440,
+   "zoom200": true,
+   "iw": 720,
+   "scrollW": 720,
+   "clientW": 720,
+   "sobra": 0,
+   "semOverflow": true
+  },
+  {
+   "largura": 390,
+   "zoom200": true,
+   "iw": 195,
+   "scrollW": 282,
+   "clientW": 195,
+   "sobra": 87,
+   "semOverflow": false
+  }
+ ],
+ "motion": {
+  "normal": {
+   "topo": [
+    {
+     "cls": "cm-cena-midia",
+     "top": 144,
+     "scale": 1
+    },
+    {
+     "cls": "in-revela",
+     "top": 1196,
+     "scale": 0.9
+    },
+    {
+     "cls": "in-revela",
+     "top": 2530,
+     "scale": 0.9
+    }
+   ],
+   "passos": [
+    {
+     "sel": ".in-turno-arte [data-revela]",
+     "existe": true,
+     "pontos": [
+      {
+       "top": 872,
+       "scale": 0.913
+      },
+      {
+       "top": 714,
+       "scale": 0.953
+      },
+      {
+       "top": 444,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "sel": ".in-tabela-foto [data-revela]",
+     "existe": true,
+     "pontos": [
+      {
+       "top": 853,
+       "scale": 0.921
+      },
+      {
+       "top": 707,
+       "scale": 0.958
+      },
+      {
+       "top": 435,
+       "scale": 1
+      }
+     ]
+    }
+   ]
+  },
+  "reduzido": {
+   "topo": [
+    {
+     "cls": "cm-cena-midia",
+     "top": 144,
+     "scale": 1
+    },
+    {
+     "cls": "in-revela",
+     "top": 1127,
+     "scale": 1
+    },
+    {
+     "cls": "in-revela",
+     "top": 2439,
+     "scale": 1
+    }
+   ],
+   "passos": [
+    {
+     "sel": ".in-turno-arte [data-revela]",
+     "existe": true,
+     "pontos": [
+      {
+       "top": 860,
+       "scale": 1
+      },
+      {
+       "top": 720,
+       "scale": 1
+      },
+      {
+       "top": 450,
+       "scale": 1
+      }
+     ]
+    },
+    {
+     "sel": ".in-tabela-foto [data-revela]",
+     "existe": true,
+     "pontos": [
+      {
+       "top": 860,
+       "scale": 1
+      },
+      {
+       "top": 720,
+       "scale": 1
+      },
+      {
+       "top": 450,
+       "scale": 1
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "capturas": [
+  {
+   "nome": "inicio_1440",
+   "larg": 1440,
+   "alt": 5800
+  },
+  {
+   "nome": "inicio_390",
+   "larg": 390,
+   "alt": 6823
+  }
+ ],
+ "medidas1440": {
+  "h1Font": "84px",
+  "h1Line": "88px",
+  "h1Linhas": 3,
+  "botoes": [
+   {
+    "txt": "Começar grátis",
+    "h": 56,
+    "texto": false
+   },
+   {
+    "txt": "Ver como funciona",
+    "h": 44,
+    "texto": true
+   },
+   {
+    "txt": "Pausar selos",
+    "h": 0,
+    "texto": true
+   },
+   {
+    "txt": "Ver o modo madrugada",
+    "h": 56,
+    "texto": false
+   },
+   {
+    "txt": "Começar grátis",
+    "h": 56,
+    "texto": false
+   }
+  ],
+  "botaoHeroBottom": 664
+ },
+ "medidas390": {
+  "botoes": [
+   {
+    "txt": "Começar grátis",
+    "h": 56
+   },
+   {
+    "txt": "Ver como funciona",
+    "h": 44
+   },
+   {
+    "txt": "Pausar selos",
+    "h": 0
+   },
+   {
+    "txt": "Ver o modo madrugada",
+    "h": 56
+   },
+   {
+    "txt": "Começar grátis",
+    "h": 56
+   }
+  ],
+  "botaoHeroBottom": 407
+ }
+}

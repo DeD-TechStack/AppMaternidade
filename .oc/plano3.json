@@ -1,0 +1,3 @@
+[
+  {"titulo": "Corrigir escala do h1, botões de 56 px e movimento M3 do Início", "caminhos": ["web/src/componentes/inicio", "web/src/paginas/Inicio.tsx", "web/src/inicio.test.tsx"]}
+]

@@ -1,0 +1,7 @@
+[
+  {"titulo": "Apagar os componentes antigos da vitrine do Início", "caminhos": ["web/src/componentes/vitrine"]},
+  {"titulo": "Escrever os textos da nova página Início", "caminhos": ["web/src/conteudo/textos.ts"]},
+  {"titulo": "Montar as seções do Início com os painéis de campo", "caminhos": ["web/src/componentes/inicio", "web/src/paginas/Inicio.tsx", "web/PROVENANCE.md"]},
+  {"titulo": "Compor as cenas de estúdio do Início com telas reais", "caminhos": ["web/public/cenas/inicio"]},
+  {"titulo": "Atualizar os testes para o novo Início", "caminhos": ["web/src/inicio.test.tsx", "web/src/rotas.test.tsx", "web/src/teste/rotasPublicas.test.tsx", "web/src/prototipo.test.tsx", "web/src/layout.test.tsx"]}
+]

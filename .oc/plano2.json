@@ -1,0 +1,4 @@
+[
+  {"titulo": "Corrigir imagens, títulos, tabela e faixa de cacau do Início", "caminhos": ["web/src/componentes/inicio", "web/src/paginas/Inicio.tsx", "web/src/inicio.test.tsx"]},
+  {"titulo": "Recompor as cenas do Início com capturas da página final", "caminhos": ["web/public/cenas/inicio"]}
+]

@@ -1,0 +1,76 @@
+{
+  "caso": "inicio",
+  "tema": "claro",
+  "largura": 390,
+  "altura": 844,
+  "rota": "",
+  "medido_em": "2026-11-11T15:18:51.258Z",
+  "medidas": {
+    "largura": 390,
+    "clientWidth": 390,
+    "tokens": {
+      "sombraFlutuante": "0 2px 4px rgb(43 35 32 / .08), 0 18px 40px rgb(43 35 32 / .16)",
+      "sombraCartao": "0 1px 2px rgb(43 35 32 / .06), 0 8px 24px rgb(43 35 32 / .06)",
+      "luzEstudio": "radial-gradient(120% 90% at 15% 10%, #F7D684 0%, #F2C14E 60%)",
+      "brilhoMel": "radial-gradient(closest-side, rgb(242 193 78 / .22), transparent)"
+    },
+    "h1": {
+      "x": 19.984375,
+      "y": 92,
+      "w": 350.015625,
+      "h": 138
+    },
+    "nos": 366
+  },
+  "resultados": [
+    {
+      "regra": "G1",
+      "ok": true,
+      "motivo": "scrollWidth 390 = clientWidth 390",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "G11",
+      "ok": true,
+      "motivo": "19 alvos ≥ 44 px; menor contraste 4.68:1",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "G12",
+      "ok": true,
+      "motivo": "14 blocos com opacidade 1 e escala 1 (nos dois eixos)",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "FONTES",
+      "ok": true,
+      "motivo": "105 nós de texto, só Literata e Outfit",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "CAIXA",
+      "ok": true,
+      "motivo": "105 nós de texto, sem caixa alta (siglas: RN, SBP, LGPD, OMS)",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "SOMBRA",
+      "ok": true,
+      "motivo": "366 nós: sombras e gradientes só dos tokens, sem filter (4 de 4 tokens lidos da página)",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "3D",
+      "ok": true,
+      "motivo": "366 nós sem perspective, preserve-3d, transform 3D nem rotate em X ou Y",
+      "nos_com_falha": [],
+      "bloqueia": true
+    }
+  ]
+}
