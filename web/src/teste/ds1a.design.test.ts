@@ -270,11 +270,15 @@ describe('DS1-I-21 exibicao-404 (fora da escala)', () => {
     expect(corpos).toMatch(/font-weight:\s*var\(--peso-exibicao\)/)
   })
 
-  it('DS1-I-21 só a página inexistente usa `cm-exibicao-404` (REP-T4)', () => {
-    const usos = listarFontes(pastaSrc)
+  it('DS1-I-21 nenhum arquivo de produto usa `cm-exibicao-404` (REP-T4)', () => {
+    const fontes = listarFontes(pastaSrc)
+    const usos = (arquivos: typeof fontes) => arquivos
       .filter((f) => /\.tsx?$/.test(f.nome))
       .filter((f) => f.texto.includes('cm-exibicao-404'))
       .map((f) => f.nome)
-    expect(usos).toEqual(['paginas/NaoEncontrada.tsx'])
+
+    expect(usos(fontes)).toEqual([])
+    const usoIndevido = { nome: 'paginas/Exemplo.tsx', texto: '<h1 className="cm-exibicao-404">404</h1>' }
+    expect(usos([...fontes, usoIndevido])).toEqual([usoIndevido.nome])
   })
 })

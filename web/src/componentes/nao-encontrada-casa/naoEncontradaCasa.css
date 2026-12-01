@@ -1,89 +1,127 @@
-/* A página inexistente (REP-T4): uma noite de cacau do cabeçalho ao rodapé. O chão é desta página (a FaixaInteira
-   guarda o respiro de baixo, e a janela tem de ficar rente ao pé da dobra). Estático: nenhuma animação. */
-@layer components {
-  .cm-nf-chao {
+/* A página inexistente (REP-T4), na composição do Início (composicao.css, a raiz `.co`): uma parede de noite, o 404
+   escrito nela, o h1, a frase, o botão de mel e a rua em pé sobre a linha do chão (`--co-breu`) no pé da primeira dobra.
+   O rodapé segue a linha. Aqui só mora o que é desta página: a dobra de uma tela, a cor do número, o recorte da luz e a
+   âncora da rua; o tipo (`.co-h1`, `.co-lede`, `.co-fantasma`), a placa (`.co-placa`, `.co-rua`, `.co-luz`) e o espaço
+   vêm da composição e dos tokens.
+   Sem camada, como a composição: uma regra com `@layer` perderia para ela em toda propriedade em comum. */
+
+/* ---- A dobra: uma tela, parede de noite, a linha do chão no pé --------------------------------------------------- */
+.nf .nf-cena {
+  /* A rua: 560 em 390 (o recorte da esquerda sai da janela), cresce com a janela e para em 920 (a placa tem 1672 px:
+     1672 / (920 x 2) = 0,91). O chão da placa são os 33 últimos px dela, e a linha de ponta a ponta tem a mesma altura. */
+  --nf-rua: clamp(35rem, 64cqw, 57.5rem);
+  --nf-chao: calc(var(--nf-rua) * 33 / 1672);
+  /* Do canto direito da janela até a rua: a placa é mais larga que a tela em 390 e sai pela esquerda. */
+  --nf-recuo: calc(100cqw - var(--nf-rua));
+  --texto-nf-numero: min(30cqw, 13.5rem);
+  --cor-foco: var(--color-papel);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: max(100svh - var(--cm-cabecalho), 38rem);
+  padding-top: var(--espaco-secao);
+  background: var(--noite);
+  color: var(--tinta-noite);
+}
+
+/* A linha do chão, de ponta a ponta. A placa fica por cima e traz a mesma linha no pé dela. */
+.nf .nf-cena::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--nf-chao);
+  background: var(--co-breu);
+}
+
+/* ---- O texto: h1, frase, botão. Em 390 vem primeiro e o botão enche o quadro (BotaoLargo). -------------------------- */
+.nf .nf-texto {
+  order: 1;
+  overflow-wrap: anywhere;
+}
+
+.nf .nf-texto [data-botao-largo] {
+  white-space: normal;
+}
+
+.nf .nf-linha {
+  max-width: 22rem;
+}
+
+/* ---- O 404 na parede ----------------------------------------------------------------------------------------------- */
+/* Em 390 o número fica entre o botão e a rua, no meio do vão que sobra; a cor é a da parede, um passo mais clara. */
+.nf .nf-fantasma {
+  /* A composição larga põe o número solto (`position: absolute`); aqui ele fica no fluxo, acima do texto, e a dobra
+     cresce se a janela for baixa ou o texto for ampliado, sem nunca sobrepor. */
+  position: static;
+  display: block;
+  order: 2;
+  margin: auto 0 auto calc(var(--margem) - 0.05em);
+  padding-block: var(--espaco-grupo);
+  font-family: var(--font-titulo);
+  font-size: var(--texto-nf-numero);
+  font-weight: 800;
+  line-height: calc(var(--texto-nf-numero) * 1);
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: color-mix(in srgb, var(--chao-noite) 30%, var(--noite));
+  user-select: none;
+}
+
+/* ---- A rua ---------------------------------------------------------------------------------------------------------- */
+.nf .nf-rua {
+  --wr: var(--nf-rua);
+  order: 3;
+  margin: 0 0 0 var(--nf-recuo);
+}
+
+/* Uma janela só: a janela de cima e da esquerda do prédio pequeno e distante (1454 a 1490 de 1672, 336 a 379 de 642 na
+   placa), com 2 px de folga; o resto da camada de luz fica de fora. */
+.nf .nf-luz {
+  clip-path: inset(52% 10.7% 40.5% 86.8%);
+}
+
+/* ---- Ampla: o 404 no alto da parede, o texto no pé, a rua rente à direita ------------------------------------------ */
+/* Começa em 56em (a composição começa em 69em): num tablet deitado a dobra ainda cabe numa tela. O `.co-h1` troca de
+   escala em 69em, como no Início, e o tamanho do título não depende desta consulta. */
+@media (min-width: 56em) and (min-aspect-ratio: 1/1) {
+  .nf .nf-cena {
+    --texto-nf-numero: clamp(8rem, 13.5cqw, 13.5rem);
+    /* O texto vai até o pé do primeiro prédio, a 5% da placa (84 de 1672) da borda esquerda dela. */
+    --nf-texto-largura: calc(100cqw - var(--nf-rua) * 0.95);
+    padding-top: 0;
+  }
+
+  .nf .nf-fantasma {
+    order: 0;
+    margin: 0.06em 0 var(--espaco-grupo) calc(var(--margem) - 0.05em);
+    padding-block: 0;
+  }
+
+  /* O texto ocupa o que a rua deixa livre à esquerda e desce até o pé, acima da linha do chão. */
+  .nf .nf-texto {
     box-sizing: border-box;
-    min-height: calc(100svh - var(--cm-cabecalho));
-    padding-top: var(--espaco-secao);
-    /* O rodapé (cacau) encosta no chão: cancela a margem de respiro que ele traz por cima. */
-    margin-bottom: calc(-1 * var(--cm-entre-secoes));
-    background-color: var(--color-cacau);
-    overflow-x: clip;
+    width: var(--nf-texto-largura);
+    margin-top: auto;
+    padding: 0 0 calc(var(--nf-chao) + var(--espaco-secao)) var(--margem);
   }
 
-  /* A janela é absoluta em toda a largura: abaixo de 768 o quadro reserva embaixo a altura dela (340 x 264), para o
-     texto nunca passar por cima. */
-  .cm-nf-quadro {
-    --nf-corte: 0.917;
-    position: relative;
-    box-sizing: border-box;
-    min-height: calc(100svh - var(--cm-cabecalho) - var(--espaco-secao));
-  }
-
-  .cm-nf-quadro::after {
-    display: block;
-    height: calc(264px * var(--nf-corte));
-    content: '';
-  }
-
-  /* O h1 fora da escala (112/112 em 1440, 56/58 em 390): vence o `.cm-h1.cm-exibicao` das páginas de conteúdo. Uma
-     borda esquerda só: h1, frase e botão são filhos da mesma pilha, no x do quadro. */
-  h1.cm-exibicao-404.cm-nf-titulo {
-    max-width: var(--leitura);
-    font-size: var(--texto-exibicao-404-tamanho);
-    line-height: var(--texto-exibicao-404-entrelinha);
-    font-weight: var(--peso-exibicao);
-    color: var(--color-papel);
-  }
-
-  .cm-nf-linha {
-    max-width: 350px;
-    color: var(--color-papel);
-  }
-
-  /* O recorte de M11 (servido pela ASSET-2) já vem na cor da parede de cacau, sem retângulo. A janela só corta a faixa
-     escura de baixo (--nf-corte é a fração da altura que fica, do prédio para cima). */
-  .cm-nf-janela {
+  /* A placa é absoluta, rente à direita e ao pé: nenhum recuo à esquerda. */
+  .nf .nf-rua {
     position: absolute;
-    right: calc(-1 * var(--quadro-calha));
+    right: 0;
     bottom: 0;
-    overflow: hidden;
-    height: calc(264px * var(--nf-corte));
+    margin: 0;
   }
+}
 
-  /* A `<picture>` (AVIF + WebP) não tem caixa: a `<img>` segue como filha da janela. */
-  .cm-nf-janela > picture {
-    display: contents;
-  }
-
-  .cm-nf-janela img {
-    display: block;
-    width: 340px;
-    height: 264px;
-    max-width: none;
-  }
-
-  @media (min-width: 768px) {
-    .cm-nf-quadro::after {
-      display: none;
-    }
-
-    .cm-nf-pilha {
-      align-items: flex-start;
-    }
-
-    .cm-nf-linha {
-      max-width: 520px;
-    }
-
-    .cm-nf-janela {
-      right: 0;
-      height: calc(280px * var(--nf-corte));
-    }
-
-    .cm-nf-janela img {
-      width: 361px;
-      height: 280px;
-    }
+/* ---- Movimento: a janela acende uma vez ao carregar, em 600 ms, e mais nada se mexe ------------------------------- */
+/* Com movimento reduzido não há animação: a janela já nasce acesa. A composição acende a luz da rua pela rolagem; aqui o
+   tempo manda, e a regra mais específica desliga a linha do tempo. */
+@media (prefers-reduced-motion: no-preference) {
+  .nf .co-rua .co-luz {
+    animation: co-acende 600ms ease-out 200ms both;
+    animation-timeline: auto;
+    animation-range: normal;
   }
 }

@@ -137,9 +137,20 @@ describe('TYPE-1: a escala de tipo (arquivos-fonte)', () => {
     expect(umCorpo(inicio, '.in-pagina .cm-segunda-linha')).not.toMatch(/italic/)
 
     const h1Com = /<h1\b[^>]*className="[^"]*(?<![\w-])cm-exibicao(?![\w-])/
-    for (const arquivo of ['src/paginas/NaoEncontrada.tsx']) {
-      expect(lerTexto(arquivo), `${arquivo}: o h1 sem cm-exibicao`).toMatch(h1Com)
+    const exigirEscalaNf = (tsx: string) => {
+      const classesDosH1 = [...tsx.matchAll(/<h1\b[^>]*>/g)].map(([tag]) =>
+        /\sclassName="([^"]+)"/.exec(tag)?.[1].trim().split(/\s+/),
+      )
+      expect(classesDosH1).toEqual([['co-h1']])
     }
+    exigirEscalaNf(lerTexto('src/paginas/NaoEncontrada.tsx'))
+    for (const classeLegada of ['cm-exibicao', 'cm-exibicao-404']) {
+      expect(() => exigirEscalaNf(`<h1 className="co-h1 ${classeLegada}">404</h1>`)).toThrow()
+    }
+    expect(() => exigirEscalaNf('<h1>404</h1>')).toThrow()
+    const escalaNf = umCorpo(lerTexto('src/componentes/inicio-composicao/composicao.css'), '.co-h1')
+    expect(escalaNf).toMatch(/font-size:\s*var\(--texto-co-h1-tamanho\)/)
+    expect(escalaNf).toMatch(/line-height:\s*calc\(var\(--texto-co-h1-tamanho\) \* 1\.02\)/)
     // F8-1 (troca a S-21): o h1 das seis páginas de leitura é o de `titulo-1` (`cm-h1` sem `cm-exibicao`), numa abertura compacta.
     const leitura = lerTexto('src/componentes/publicas-texto/PaginaDeLeitura.tsx')
     expect(leitura, 'PaginaDeLeitura: o h1 é cm-h1').toMatch(/<h1 className="cm-h1">/)
