@@ -3,6 +3,8 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { criarRotas } from '../rotas.tsx'
 import type { EstadoPrototipo } from '../prototipo/estado.ts'
 
+export { aguardarCarga, renderizarRotaPronta } from './renderizarRotina.tsx'
+
 interface Opcoes {
   /** Estado inicial do protótipo; sem ele, vale o estado inicial do site. */
   estadoInicial?: EstadoPrototipo

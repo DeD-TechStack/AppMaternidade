@@ -138,3 +138,11 @@ export function reduzir(estado: EstadoPrototipo, acao: Acao): EstadoPrototipo {
       return estado.madrugada === acao.valor ? estado : { ...estado, madrugada: acao.valor }
   }
 }
+
+/** Uma sessão já encerrada, para a lista de anteriores da Sessão. */
+export interface SessaoAnterior {
+  inicio: number
+  fim: number
+  pessoa: string
+  detalhe: string
+}

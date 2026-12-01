@@ -50,3 +50,25 @@ Os componentes do site são próprios, feitos com Tailwind. Os de movimento fica
 A licença do Magic UI é o `LICENSE.md` da raiz do repositório no mesmo commit, sem alteração (sha256 `0147b84235ed916b8b4e89c1f80655351c5afe7d211b629be61f553a227b34ba`). Desvio do `shadcn add`: os dois arquivos foram baixados de `raw.githubusercontent.com` no commit examinado e adaptados à mão, sem `shadcn init` nem `shadcn add`, então não há `components.json`, alias `@/` nem dependência nova além do `motion`.
 
 Histórico (MAT-44, antes desta frente): a lista aprovada (shadcn/ui em `shadcn-ui/ui@ba1503c644` e Magic UI em `magicuidesign/magicui@efe76fc575`) (commit completo `efe76fc5755eca1142dd4f74c1d6f0ace2887e3c`, lido em `apps/www/registry/magicui/`) foi examinada para o salto visual, e nenhum item entrou. Motivo, item a item do que serviria às telas: o `blur-fade` anima `filter: blur(...)` com 400 ms por padrão, acima do limite de movimento do projeto (só opacidade e até 16 px, até 300 ms) e contra a proibição de desfoque; o `marquee` é movimento contínuo (40 s em laço) e o `number-ticker` é um contador animado; as molduras `iphone`, `safari` e `android` mostram a tela por uma imagem (`<img>` ou `<image href>`), e aqui a moldura leva as miniaturas vivas dos componentes de Hoje e Sessão, sem imagem raster, então ela é desenhada à mão em CSS; as primitivas do shadcn/ui (dialog, select, tabs) não têm uso nestas três telas. Por isso não houve download de arquivo-fonte, nem `motion`, nem cópia de licença dessas bibliotecas. Se um cartão futuro adotar um item, o caminho é a cópia do arquivo no commit examinado (sem `shadcn init` nem `shadcn add`, para não criar `components.json` nem alias fora do escopo), com a adaptação registrada aqui.
+
+
+## Ilustracoes WebP da Rotina e dos Avisos
+
+Origem dos arquivos: commit `0f5b7f4e8b7845b130730371359b2ff0e3315ba2`, conforme `web/public/ilustracoes/PROVENANCE.md` no mesmo commit.
+Geracao original em Codex CLI 0.167.0 com image_gen integrado, sem imagem de referencia. Branco removido para alfa, traco recolorido em cacau, recorte e exportacao WebP 1x/2x.
+
+| Arquivos | Fonte original | Modelo | Data | Prompt |
+|---|---|---|---|---|
+| pai-colo@1x.webp, @2x.webp | brutos/I_traco_2.png sha256 3ee19caa577d4c0ba2005615a261aab1fe2e6ef2d02b602194835bbc6473d2fa | Codex image_gen (ChatGPT plan) | 2026-11-11 09:15 | I_traco subject 2 |
+| mae-noite@1x.webp, @2x.webp | brutos/I_traco_6.png sha256 b6cd0024affa120cf13c66c5b24aa5aa2b7740d3e444c3902cf772a7c4f8136e | Codex image_gen (ChatGPT plan) | 2026-11-11 09:15 | I_traco subject 6 |
+| maos-celular@1x.webp, @2x.webp | brutos/I_traco_4.png sha256 96849560d68709413d46e31a17940ffa7f61cca36569284acdfb5a6b55aa3778 | Codex image_gen (ChatGPT plan) | 2026-11-11 09:15 | I_traco subject 4 |
+| tummy-time@1x.webp, @2x.webp | brutos/I_traco_3.png sha256 bbae339d46cb3c8ea117fda477c22706d983704ca4b41e2cda58a15271c0e398 | Codex image_gen (ChatGPT plan) | 2026-11-11 09:15 | I_traco subject 3 |
+
+Reexportacao @1x em 17/11/2026 (IMG-A, t_0614af41): fonte @2x original e preservada; Pillow LANCZOS sobre RGBA, proporcao preservada, WebP com perdas, quality 80, method 6 e alpha_quality 90.
+
+| Arquivo | Largura x altura | Bytes | SHA-256 |
+|---|---|---|---|
+| pai-colo@1x.webp | 120x375 | 17504 | de667898b092f5ed2c041afe24646c3b9be895d714a240a5dfdd5c369ccd17cd |
+| mae-noite@1x.webp | 288x313 | 34122 | daf54de7ca36c9e53c0c37344a50bc0bdf889a193c3145691504a159bbc67fc7 |
+| maos-celular@1x.webp | 456x247 | 21742 | c1a7904ce368657161536178aeda497fd92a1461bdb1de6de43a1863ced60018 |
+| tummy-time@1x.webp | 480x318 | 28084 | 22e5abd99ca85efdf3f65c4966d530abe266988f9cf4a140c15c613bfe945b74 |
