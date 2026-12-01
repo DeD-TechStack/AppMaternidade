@@ -13,8 +13,41 @@
   margin: 0;
 }
 
-.dt-envoltoria[data-demo-ativa] {
+.dt-envoltoria[data-demo-ativa]:not([data-demo-em-cena]) {
   margin-bottom: var(--espaco-grupo);
+}
+
+.dt-poster {
+  display: grid;
+}
+
+.dt-poster > * {
+  grid-area: 1 / 1;
+}
+
+.dt-poster > .co-fone {
+  width: 100%;
+  position: relative;
+  inset: auto;
+  margin: 0;
+}
+
+.dt-prontidao {
+  z-index: 3;
+  align-self: center;
+  margin: var(--espaco-junto);
+  padding: var(--espaco-junto);
+  border-radius: var(--radius-campo);
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.dt-prontidao .dt-gatilho {
+  max-width: 100%;
+  margin-top: var(--espaco-junto);
+  white-space: normal;
 }
 
 .dt-barra-gatilho {
@@ -181,7 +214,7 @@
   font-size: var(--texto-dt-acao);
   font-weight: 500;
   line-height: calc(var(--texto-dt-acao) * 1.2);
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   transition: scale 120ms ease-out;
 }
 

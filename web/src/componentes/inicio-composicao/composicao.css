@@ -319,7 +319,7 @@
 }
 
 .co-p3-fone {
-  margin: 0 auto calc(var(--fone-w) * -0.72);
+  margin: 0 auto var(--espaco-grupo);
 }
 
 /* ---- Scenes 4 to 7: the bands ---------------------------------------------------------------------------------- */
@@ -391,7 +391,7 @@
 
 .co-prova-fone {
   --fone-w: min(78cqw, 23.4375rem);
-  margin: var(--espaco-secao) auto calc(var(--fone-w) * -0.6);
+  margin: var(--espaco-secao) auto var(--espaco-grupo);
 }
 
 /* 6: the questions, open, and the door. */
@@ -613,6 +613,21 @@
     width: min(38cqw, 36rem);
   }
 
+  .co-p3 {
+    display: grid;
+    align-content: end;
+  }
+
+  .co-p3-cena {
+    display: grid;
+    justify-items: end;
+    padding: 0 var(--margem) var(--chao);
+  }
+
+  .co-p3-cena > .co-p3-fone {
+    position: static;
+  }
+
   .co-p3-vaga {
     position: absolute;
     bottom: var(--chao);
@@ -669,7 +684,7 @@
   .co-prova-fone {
     --fone-w: min(26cqw, 23.4375rem);
     grid-area: 1 / 1;
-    margin: 0 0 calc(var(--fone-w) * -0.45);
+    margin: 0 0 var(--espaco-grupo);
   }
 
   /* 6 */

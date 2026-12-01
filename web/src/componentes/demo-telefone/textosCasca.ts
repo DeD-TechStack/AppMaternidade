@@ -7,6 +7,7 @@ export const DEMO_CASCA = {
   experimentar: 'Experimentar',
   carregando: 'Abrindo…',
   erroCarga: 'Não foi possível abrir a prévia.',
+  tentarDeNovo: 'Tentar de novo',
   nomes: {
     historico: 'Histórico',
     hoje: 'Hoje à noite',

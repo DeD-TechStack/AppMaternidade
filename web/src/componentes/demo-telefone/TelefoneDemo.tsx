@@ -8,6 +8,7 @@ export type { FluxoDemoTelefone }
 interface PropsMotorDemo {
   fluxo: FluxoDemoTelefone
   aoFechar: () => void
+  emCena?: boolean
 }
 
 type CarregadorMotor = () => Promise<{ default: ComponentType<PropsMotorDemo> }>
@@ -16,6 +17,7 @@ interface TelefoneDemoProps {
   fluxo: FluxoDemoTelefone
   className?: string
   children?: ReactNode
+  emCena?: boolean
   carregarMotor?: CarregadorMotor
 }
 
@@ -50,11 +52,12 @@ class ContencaoErroDemo extends Component<{ aoFalhar: () => void; children: Reac
   }
 }
 
-export function TelefoneDemo({ fluxo, className, children, carregarMotor = carregarMotorPadrao }: TelefoneDemoProps) {
+export function TelefoneDemo({ fluxo, className, children, emCena = false, carregarMotor = carregarMotorPadrao }: TelefoneDemoProps) {
   const [fase, setFase] = useState<'ociosa' | 'carregando' | 'pronta' | 'erro'>('ociosa')
   const [Motor, setMotor] = useState<ComponentType<PropsMotorDemo> | null>(null)
   const envoltoriaRef = useRef<HTMLDivElement>(null)
   const gatilhoRef = useRef<HTMLButtonElement>(null)
+  const molduraRef = useRef<HTMLElement>(null)
   const montadoRef = useRef(true)
   const devolverFocoRef = useRef(false)
 
@@ -69,17 +72,21 @@ export function TelefoneDemo({ fluxo, className, children, carregarMotor = carre
   }, [])
 
   const fechar = useCallback(() => {
+    if (emCena) {
+      molduraRef.current?.focus({ preventScroll: true })
+      return
+    }
     devolverFocoRef.current = true
     setFase('ociosa')
-  }, [])
+  }, [emCena])
 
   const aoFalharRender = useCallback(() => {
-    devolverFocoRef.current = true
+    devolverFocoRef.current = !emCena || !!molduraRef.current?.contains(document.activeElement)
     setMotor(null)
     setFase('erro')
-  }, [])
+  }, [emCena])
 
-  function abrir() {
+  const abrir = useCallback(() => {
     if (fase === 'carregando') return
     if (Motor) return setFase('pronta')
     setFase('carregando')
@@ -92,14 +99,34 @@ export function TelefoneDemo({ fluxo, className, children, carregarMotor = carre
       .catch(() => {
         if (montadoRef.current) setFase('erro')
       })
-  }
+  }, [Motor, carregarMotor, fase])
 
   useEffect(() => {
-    if (!ativa && devolverFocoRef.current) {
-      devolverFocoRef.current = false
-      gatilhoRef.current?.focus({ preventScroll: true })
+    if (!emCena || fase !== 'ociosa') return
+    const alvo = envoltoriaRef.current
+    if (!alvo) return
+    if (typeof IntersectionObserver === 'undefined') {
+      let cancelada = false
+      queueMicrotask(() => { if (!cancelada) abrir() })
+      return () => { cancelada = true }
     }
-  }, [ativa])
+    const observador = new IntersectionObserver((entradas) => {
+      if (!entradas.some((entrada) => entrada.isIntersecting)) return
+      observador.disconnect()
+      abrir()
+    }, { rootMargin: '35% 25%' })
+    observador.observe(alvo)
+    return () => observador.disconnect()
+  }, [abrir, emCena, fase])
+
+  useEffect(() => {
+    if (!devolverFocoRef.current || fase === 'carregando') return
+    if (!ativa || emCena) {
+      devolverFocoRef.current = false
+      const alvo = ativa ? molduraRef.current : gatilhoRef.current
+      alvo?.focus({ preventScroll: true })
+    }
+  }, [ativa, emCena, fase])
 
   const carregando = fase === 'carregando'
 
@@ -108,16 +135,40 @@ export function TelefoneDemo({ fluxo, className, children, carregarMotor = carre
       ref={envoltoriaRef}
       className={`dt-envoltoria ${className ?? ''}`}
       data-demo-fluxo={fluxo}
+      data-demo-em-cena={emCena ? '' : undefined}
       data-demo-ativa={ativa ? '' : undefined}
     >
       {ativa && Motor ? (
-        <figure className="co-fone dt-moldura-ativa" inert={foraDaTela || undefined}>
+        <figure
+          ref={molduraRef}
+          className="co-fone dt-moldura-ativa"
+          aria-label={emCena ? DEMO_CASCA.nomes[fluxo] : undefined}
+          tabIndex={emCena ? -1 : undefined}
+          inert={foraDaTela || undefined}
+        >
           <div className="dt-tela-caixa">
             <ContencaoErroDemo aoFalhar={aoFalharRender}>
-              <Motor fluxo={fluxo} aoFechar={fechar} />
+              <Motor fluxo={fluxo} aoFechar={fechar} emCena={emCena} />
             </ContencaoErroDemo>
           </div>
         </figure>
+      ) : emCena ? (
+        <div className="dt-poster" inert={foraDaTela || undefined}>
+          {children ?? <CapturaPadrao fluxo={fluxo} />}
+          {fase === 'erro' ? (
+            <div className="dt-prontidao">
+              <p role="status">{DEMO_CASCA.erroCarga}</p>
+              <button ref={gatilhoRef} type="button" className="dt-gatilho alvo-toque" onClick={() => {
+                devolverFocoRef.current = true
+                abrir()
+              }}>
+                {DEMO_CASCA.tentarDeNovo}
+              </button>
+            </div>
+          ) : carregando ? (
+            <p role="status" className="dt-prontidao">{DEMO_CASCA.abrindoFluxo(fluxo)}</p>
+          ) : null}
+        </div>
       ) : (
         <>
           <div className="dt-barra-gatilho" inert={foraDaTela || undefined}>

@@ -7,6 +7,53 @@ import { rodarAxe } from '../../teste/axe.ts'
 import { aguardarCarga, renderizarRota } from '../../teste/renderizarRota.tsx'
 import { TelefoneDemo, type FluxoDemoTelefone } from './TelefoneDemo.tsx'
 
+describe('telefones em cena na Início', () => {
+  it.each([
+    ['historico', 'Histórico'], ['hoje', 'Hoje à noite'],
+    ['familia', 'Cuidado compartilhado'], ['notas', 'Notas'],
+  ] as const)('monta %s sem ativação nem foco automático', async (fluxo, nome) => {
+    vi.stubGlobal('IntersectionObserver', undefined)
+    const { container } = render(<><button type="button">Fora do telefone</button><TelefoneDemo fluxo={fluxo} emCena /></>)
+    const fora = screen.getByRole('button', { name: 'Fora do telefone' })
+    fora.focus()
+    const painel = await screen.findByRole('group', { name: new RegExp(nome) })
+    expect(container.querySelector('figure')?.contains(painel)).toBe(true)
+    expect(screen.queryByRole('button', { name: /^Experimentar/ })).toBeNull()
+    expect(document.activeElement).toBe(fora)
+  })
+
+  it('depois de salvar em Notas, Escape sai dos controles sem apagar a nota', async () => {
+    vi.stubGlobal('IntersectionObserver', undefined)
+    const { container } = render(<TelefoneDemo fluxo="notas" emCena />)
+    const painel = await screen.findByRole('group', { name: 'Tela interativa de Notas' })
+    fireEvent.click(await within(painel).findByRole('button', { name: /Nova nota/i }))
+    fireEvent.change(await within(painel).findByRole('textbox'), { target: { value: 'Nota fictícia da prévia.' } })
+    const salvar = within(painel).getByRole('button', { name: 'Salvar' })
+    salvar.focus()
+    fireEvent.click(salvar)
+    await within(painel).findByText('Nota salva.')
+    const titulo = within(painel).getByText('Notas', { exact: true })
+    expect(document.activeElement).toBe(titulo)
+    fireEvent.keyDown(titulo, { key: 'Escape' })
+    expect(document.activeElement).toBe(container.querySelector('figure'))
+    expect(await within(painel).findByText('Nota fictícia da prévia.', { selector: '[data-nota] p' })).toBeTruthy()
+  })
+
+  it('mantém duas instâncias do mesmo Histórico independentes, inclusive ao reiniciar', async () => {
+    vi.stubGlobal('IntersectionObserver', undefined)
+    render(<><TelefoneDemo fluxo="historico" emCena /><TelefoneDemo fluxo="historico" emCena /></>)
+    const [primeiro, segundo] = await screen.findAllByRole('group', { name: 'Tela interativa do Histórico' })
+    await waitFor(() => expect(segundo.querySelectorAll('[data-dt-lista-historico] li')).toHaveLength(11))
+    fireEvent.click(await within(primeiro).findByRole('button', { name: /Registrar fralda de Heloísa/i }))
+    fireEvent.click(within(primeiro).getByRole('button', { name: 'Cocô' }))
+    await waitFor(() => expect(primeiro.querySelectorAll('[data-dt-lista-historico] li')).toHaveLength(12))
+    expect(segundo.querySelectorAll('[data-dt-lista-historico] li')).toHaveLength(11)
+    fireEvent.click(within(primeiro).getByRole('button', { name: 'Reiniciar Histórico' }))
+    await waitFor(() => expect(primeiro.querySelectorAll('[data-dt-lista-historico] li')).toHaveLength(11))
+    expect(segundo.querySelectorAll('[data-dt-lista-historico] li')).toHaveLength(11)
+  })
+})
+
 // Testes de comportamento, teclado, `inert` (incluindo recorte parcial), carga/falha, determinismo e acessibilidade.
 
 const MATCHMEDIA_ORIGINAL = window.matchMedia
@@ -348,10 +395,10 @@ describe('teclado, carga/erro, inert em recorte parcial, movimento reduzido e ac
   })
 
   it('dentro da Início, abrir uma demo não cria segundo <main> nem segundo <h1> e passa no axe-core', async () => {
+    vi.stubGlobal('IntersectionObserver', undefined)
     renderizarRota('/', { sessao: null })
     await aguardarCarga()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Experimentar Histórico' }))
     const painel = await screen.findByRole('group', { name: 'Tela interativa do Histórico' })
     await waitFor(() => expect(painel.querySelectorAll('[data-dt-lista-historico] li').length).toBeGreaterThan(0))
 

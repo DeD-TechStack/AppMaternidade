@@ -274,7 +274,17 @@ describe('isolamento do grafo de módulos da demo (AST transitivo e build emitid
 })
 
 describe('fronteira sob demanda, ativação nativa de links e isolamento de efeitos globais', () => {
-  it('abrir a Início não carrega o motor da demo até o visitante tocar em Experimentar', async () => {
+  it('abrir a Início só carrega o motor quando um telefone se aproxima da cena visível', async () => {
+    const observadas = new Map<Element, () => void>()
+    vi.stubGlobal('IntersectionObserver', class {
+      readonly avisar: IntersectionObserverCallback
+      constructor(avisar: IntersectionObserverCallback) { this.avisar = avisar }
+      observe(alvo: Element) {
+        observadas.set(alvo, () => this.avisar([{ target: alvo, isIntersecting: true } as IntersectionObserverEntry], this as unknown as IntersectionObserver))
+      }
+      disconnect() {}
+      unobserve() {}
+    })
     const antes = espioes.motorCarregado
     const roteador = createMemoryRouter(criarRotasProntas(), { initialEntries: ['/'] })
     render(<RouterProvider router={roteador} />)
@@ -283,7 +293,15 @@ describe('fronteira sob demanda, ativação nativa de links e isolamento de efei
       await new Promise((r) => setTimeout(r, 0))
     })
     expect(espioes.motorCarregado).toBe(antes)
-    expect(screen.getAllByRole('button', { name: /^Experimentar/ })).toHaveLength(4)
+    expect(screen.queryByRole('button', { name: /^Experimentar/ })).toBeNull()
+    const telefones = [...document.querySelectorAll('[data-demo-em-cena]')]
+    expect(telefones).toHaveLength(4)
+    const perto = observadas.get(telefones[0])
+    expect(perto).toBeTypeOf('function')
+    await act(async () => perto?.())
+    await screen.findByRole('group', { name: 'Tela interativa do Histórico' })
+    expect(espioes.motorCarregado).toBe(antes + 1)
+    expect(screen.queryByRole('group', { name: 'Tela interativa de Notas' })).toBeNull()
   })
 
   it.each([
