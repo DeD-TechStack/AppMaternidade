@@ -2,8 +2,8 @@ import { imagemPublica } from '../campo/urlPublica.ts'
 import type { CSSProperties } from 'react'
 import { placa } from '../campo/imagens.ts'
 import type { Imagem } from '../secoes/contrato.ts'
-import m04Recorte from '../../assets/cenas/inicio/m04-recorte-1200w.webp?w=350;600;700;1200&format=avif;webp&as=picture'
-import m05Sol from '../../assets/cenas/inicio/m05-sol-1672w.webp?w=900;1672&format=avif;webp&as=picture'
+import m04Recorte from '../../assets/cenas/inicio/m04-recorte-1200w.webp?w=350;600;700;1200&format=avif;webp&quality=90&as=picture'
+import m05Sol from '../../assets/cenas/inicio/m05-sol-1672w.webp?w=900;1672&format=avif;webp&quality=75&as=picture'
 import m05Sol390 from '../../assets/cenas/inicio/m05-sol-390c-780w.webp?w=390;780&format=avif;webp&as=picture'
 import m06Apagada from '../../assets/cenas/inicio/m06-apagada-792w.webp?w=300;396;600;792&format=avif;webp&as=picture'
 import m11Janela from '../../assets/cenas/nao-encontrada/m11-janela-542w.webp?w=340;361;542&format=avif;webp&as=picture'
@@ -32,10 +32,22 @@ export const M05_LARGURA = 900
 
 /**
  * The light layer of a plate: ONE file (cone and pool merged) in the plate's own box, opacity only, lit at rest. The
- * layers over 12,000 bytes (`m05-luz-1672w`, `m05-luz-390c-780w`, `m06-luz-600w`, `m06-luz-792w`) are not served.
+ * M05 includes the delivered 2x tiers. Only M06's 600w/792w layers exceed 12,000 bytes and remain unserved.
  */
-export const LUZ_M05: Imagem = imagemPublica({ src: '/cenas/inicio/m05-luz-900w.png', largura: 900, altura: 507 })
-export const LUZ_M05_390: Imagem = imagemPublica({ src: '/cenas/inicio/m05-luz-390c-390w.png', largura: 390, altura: 306 })
+export const LUZ_M05: Imagem = imagemPublica({
+  src: '/cenas/inicio/m05-luz-900w.png',
+  srcSet: '/cenas/inicio/m05-luz-900w.png 900w, /cenas/inicio/m05-luz-1672w.png 1672w',
+  sizes: '(min-width: 1440px) 900px, 62.5vw',
+  largura: 900,
+  altura: 507,
+})
+export const LUZ_M05_390: Imagem = imagemPublica({
+  src: '/cenas/inicio/m05-luz-390c-390w.png',
+  srcSet: '/cenas/inicio/m05-luz-390c-390w.png 390w, /cenas/inicio/m05-luz-390c-780w.png 780w',
+  sizes: '100vw',
+  largura: 390,
+  altura: 306,
+})
 export const LUZ_M06: Imagem = imagemPublica({
   src: '/cenas/inicio/m06-luz-396w.png',
   srcSet: '/cenas/inicio/m06-luz-300w.png 300w, /cenas/inicio/m06-luz-396w.png 396w',
