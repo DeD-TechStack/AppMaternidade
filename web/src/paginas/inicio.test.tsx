@@ -288,12 +288,11 @@ describe('COMP-01 composition of /: one [data-casa] > .co, three scenes in one s
     expect([...dl.querySelectorAll('dd')].map((e) => norm(e.textContent))).toEqual(INI_PERGUNTAS.map((p) => p.resposta))
   })
 
-  it('COMP-01 /: the two pieces of art that are still missing are labelled slots, never hidden and never product copy', async () => {
+  it('COMP-01 /: the remaining crib has a labelled slot, never hidden and never product copy', async () => {
     await abrir(1440)
     const vagas = [...principal().querySelectorAll('[data-aguarda-arte]')]
-    expect(vagas.map((v) => norm(v.textContent))).toEqual([INI_REF.slotBerco, INI_REF.slotPorta])
+    expect(vagas.map((v) => norm(v.textContent))).toEqual([INI_REF.slotBerco])
     expect(vagas[0].closest('.co-p3')).not.toBeNull()
-    expect(vagas[1].closest('.co-perg')).not.toBeNull()
     for (const texto of Object.values(INI)) expect(texto).not.toContain('Aguarda arte')
   })
 

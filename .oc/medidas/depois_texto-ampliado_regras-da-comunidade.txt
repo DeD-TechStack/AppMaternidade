@@ -1,0 +1,6 @@
+/regras-da-comunidade a 320 com raiz 16: página 320, leitura 320, janela 320
+/regras-da-comunidade a 320 com raiz 20: página 320, leitura 320, janela 320
+/regras-da-comunidade a 320 com raiz 32: página 320, leitura 320, janela 320
+/regras-da-comunidade a 390 com raiz 16: página 390, leitura 390, janela 390
+/regras-da-comunidade a 390 com raiz 20: página 390, leitura 390, janela 390
+/regras-da-comunidade a 390 com raiz 32: página 390, leitura 390, janela 390

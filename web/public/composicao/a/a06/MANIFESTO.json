@@ -1,0 +1,60 @@
+{
+  "asset": "A06",
+  "layers": [
+    {
+      "layer": "B",
+      "file": "porta.webp",
+      "format": "webp-lossless-rgba",
+      "sha256": "63575edba0c601f39cf020f39cf7a09a5dff4feb93e710d7e4e2d98115c6956f",
+      "bytes": 418810,
+      "width": 981,
+      "height": 1602,
+      "scale": 1,
+      "source": {
+        "file": "A06_porta_nativa.png",
+        "sha256": "d2d7d5f7b2c02f0e831c1f63fc098262ee95dbda7a3da1e32f6ca87064445a4f",
+        "bytes": 855647
+      },
+      "alpha_bbox": [
+        0,
+        105,
+        955,
+        1602
+      ],
+      "alpha_128_bbox": [
+        142,
+        138,
+        839,
+        1464
+      ]
+    },
+    {
+      "layer": "F",
+      "file": "mao-chave.webp",
+      "format": "webp-lossless-rgba",
+      "sha256": "31fb3bf7140631f1c2b64b32c5d6b5f4a0431a816389d704c2066c7013b18b08",
+      "bytes": 267432,
+      "width": 1672,
+      "height": 941,
+      "scale": 1,
+      "source": {
+        "file": "A06_mao_chave_nativa.png",
+        "sha256": "505906dfe196a9e48d722171f0ce2592045e68d62aa84d2a6fd76cf74f00e8a9",
+        "bytes": 494156
+      },
+      "alpha_bbox": [
+        0,
+        38,
+        1626,
+        852
+      ],
+      "alpha_128_bbox": [
+        0,
+        267,
+        1515,
+        686
+      ]
+    }
+  ],
+  "light": "CSS still slit, no raster or new motion"
+}
