@@ -1,0 +1,50 @@
+{
+  "started_utc": "2026-11-27T14:10:32.514536+00:00",
+  "repo": "C:\\Projetos\\AppMaternidade",
+  "base": "66450ce3e735d5a948850b8816d1509ea466628a",
+  "base_tree": "4d2bf54b734f9ab8f88a41ac6dcddbb2a7862863",
+  "patch": "C:\\OrchestrationLab\\projetos\\_staging\\appmaternidade\\INTQ\\PRODUCT-GO-20261127\\SESSION_RESTORE_66450CE3\\session-restore.patch",
+  "patch_sha256": "00a064df680c8a9218578204e296649c02d0d87104bf69f08d5cc04b3ed3e39d",
+  "patched_tree": "915f6cedad58ad96749a59d7c97814ac0c2051d9",
+  "overlay_paths": [
+    "web/src/componentes/conta/restauracao.test.tsx",
+    "web/src/componentes/conta/sessao.tsx",
+    "web/src/dados/conta.supabase.test.ts",
+    "web/src/dados/conta.supabase.ts"
+  ],
+  "exported_base_files": 716,
+  "verified_patched_source_files": 717,
+  "fixture_sha256": "9bc524fe69dcf85a7e14107aaedaaac62ff4caa7fc19594820a29a84a31e9a4f",
+  "config_sha256": "51342888301f6f04fd20ffc97509861407250d4475a384f0191ed837b2491acf",
+  "donor": "C:\\OrchestrationLab\\projetos\\_staging\\appmaternidade\\INTQ\\PRODUCT-GO-20261127\\acceptance-66450ce3-connected\\snapshot\\web",
+  "lock_sha256": "cea1009ca2de37b9879b47bf0e6eb10486232b4589fb4af7a9149389d19d15f0",
+  "package_versions": {
+    "vitest": "5.1.0",
+    "vite": "8.3.5",
+    "jsdom": "30.1.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "7.18.5",
+    "@testing-library/react": "16.3.3",
+    "@supabase/supabase-js": "2.119.0",
+    "@supabase/postgrest-js": "2.119.0"
+  },
+  "node_version": "v26.13.1",
+  "argv": [
+    "C:\\Program Files\\nodejs\\node.EXE",
+    "--permission",
+    "--allow-fs-read=*",
+    "--allow-fs-write=C:\\OrchestrationLab\\projetos\\_staging\\appmaternidade\\INTQ\\PRODUCT-GO-20261127\\SESSION_FAMILY_INTERSECTION_66450CE3\\run-lgcrfe6o",
+    "--allow-worker",
+    "--allow-addons",
+    "node_modules/vitest/vitest.mjs",
+    "run",
+    "--config",
+    "fixture.vitest.config.mts",
+    "--reporter=verbose"
+  ],
+  "cwd": "C:\\OrchestrationLab\\projetos\\_staging\\appmaternidade\\INTQ\\PRODUCT-GO-20261127\\SESSION_FAMILY_INTERSECTION_66450CE3\\run-lgcrfe6o\\web",
+  "vitest_exit": 1,
+  "log_sha256": "225b83731a60fea507b404bd3374a92d8a27dcbeecbab28455fe187c4a4719d1",
+  "original_head_and_status_unchanged": true
+}
