@@ -1,0 +1,4 @@
+RESUMO registro_observacao_claro_390.json G1 ok G11 ok G12 ok FONTES ok CAIXA ok SOMBRA ok 3D ok
+RESUMO registro_sono_claro_1440.json G1 ok G11 ok G12 ok FONTES ok CAIXA ok SOMBRA ok 3D ok
+
+--- stderr ---

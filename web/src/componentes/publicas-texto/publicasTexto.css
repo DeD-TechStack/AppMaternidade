@@ -1,0 +1,371 @@
+/* Páginas públicas de leitura longa (Regras, Privacidade, Termos, Exclusão, Contato, Sobre).
+   Só valores dos tokens: cores, raios e as duas famílias vêm de tema.css e tokens.css; espaço e tipo, das variáveis
+   do tema gerado (`--espaco-*`, `--texto-*`). Classes `pt-*`.
+   Ordem da página: abertura (título, segunda linha, botão e painel de mel), índice, leitura.
+   O espaço vem das primitivas de layout (H-3a): a página é uma pilha de `Secao`; a abertura é um `Colunas` de vão
+   midia (o título e o painel de mel; empilhados até 1099 px), com a cabeça (título e abertura) no limite de leitura
+   (`max-w-leitura`, alinhada à borda do quadro); a leitura é um `QuadroLayout` de 640 px, alinhado à
+   esquerda do quadro, com o índice e as seções numa só `Pilha` de vão bloco; o mesmo fio abre cada bloco. */
+@layer components {
+  /* Palavra curta colada à seguinte (ver `ligarPalavrasCurtas`): a linha não quebra entre as duas. */
+  .pt-junto {
+    white-space: nowrap;
+  }
+
+  /* Segunda linha do título: o degrau de título 2 em itálico. A escala de h1 é só do nome. */
+  .pt-segunda-linha {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-titulo-2-tamanho);
+    line-height: var(--texto-titulo-2-entrelinha);
+    font-style: italic;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+
+  /* Figura da abertura: o painel de mel e, logo abaixo dele, a frase de apoio (uma `Pilha`, vão pilha). */
+
+  /* Painel de mel: só o desenho. No celular o painel ocupa a largura do quadro, na borda esquerda dele, como o
+     texto (um desenho estreito, como o de Privacidade, não fica solto no meio); o desenho fica centrado dentro dele.
+     Em tela larga o painel abraça a figura (fit-content): largura da figura mais o respiro (vão grupo) de cada
+     lado, no máximo a da coluna, centrado nela (a da direita da abertura). Sem largura mínima, sem respiro a mais.
+     A figura tem a altura fixa (220 no celular, 300 em tela larga) e a largura que o traço pedir (se não couber,
+     encolhe dentro da caixa, sem recorte). No celular o painel tem uns 268 px de altura, abaixo de 40% da janela de
+     844 px. A figura é filha de uma pilha (flex em coluna): o centro é `align-self`. */
+  .pt-figura > .cm-painel.pt-painel {
+    box-sizing: border-box;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    align-self: center;
+    padding: var(--espaco-grupo);
+  }
+
+  /* A frase de apoio, no degrau de título 4, embaixo do painel. */
+  .pt-apoio {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: var(--texto-titulo-4-tamanho);
+    line-height: var(--texto-titulo-4-entrelinha);
+    font-style: italic;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  /* O desenho é um traço preto sobre o mel: inteiro dentro da caixa, centrado, sem recorte. */
+  .pt-ilustracao {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: 220px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  @media (min-width: 1100px) {
+    /* A figura preenche a coluna da direita da abertura; a frase de apoio fica à direita, embaixo do painel. */
+    .pt-apoio {
+      text-align: end;
+    }
+
+    .pt-figura > .cm-painel.pt-painel {
+      box-sizing: border-box;
+      inline-size: fit-content;
+      max-inline-size: 100%;
+      align-self: center;
+      padding: var(--espaco-grupo);
+    }
+
+    .pt-ilustracao {
+      height: 300px;
+    }
+  }
+
+  /* A coluna de leitura (`QuadroLayout` de 640, alinhado à esquerda do quadro) guarda o índice e a leitura numa só
+     pilha. O mesmo fio abre o índice, o parágrafo de abertura e cada seção: nenhum fio por bloco a mais, nenhum a
+     menos. */
+  .pt-leitura > .pt-indice,
+  .pt-leitura > .cm-lide,
+  .pt-leitura > .pt-secao {
+    border-top: 1px solid var(--cor-fio-suave);
+    padding-top: var(--espaco-grupo);
+  }
+
+  /* Índice "Nesta página": corpo pequeno, uma lista vertical só nas seis páginas. */
+  .pt-indice-rotulo {
+    margin: 0;
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-pequeno-tamanho);
+    line-height: var(--texto-pequeno-entrelinha);
+    font-weight: 600;
+  }
+
+  .pt-indice-lista {
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Em tela estreita o índice é um <details> fechado: o resumo é uma linha de 48 px com a seta, sem fundo.
+     O fio de cima é o do próprio índice. Fechado, o índice é só essa linha entre o fio dele e o fio do bloco
+     seguinte, que vem depois do vão bloco da pilha: para o rótulo ficar no meio, com o mesmo espaço em cima e
+     embaixo, o índice recebe em cima o mesmo vão bloco que a pilha põe embaixo (sem margem negativa: o vão entre
+     os dois blocos continua o da pilha). */
+  .pt-indice:has(> .pt-indice-detalhes) {
+    padding-top: var(--espaco-bloco);
+  }
+
+  .pt-indice-resumo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-junto);
+    box-sizing: border-box;
+    min-height: 48px;
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-pequeno-tamanho);
+    line-height: var(--texto-pequeno-entrelinha);
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .pt-indice-resumo::-webkit-details-marker {
+    display: none;
+  }
+
+  .pt-indice-detalhes[open] .pt-indice-seta {
+    transform: rotate(180deg);
+  }
+
+  .pt-indice-link {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding-block: 6px;
+    color: inherit;
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-pequeno-tamanho);
+    line-height: var(--texto-pequeno-entrelinha);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+
+  .pt-indice-link:hover {
+    text-decoration-thickness: 3px;
+  }
+
+  /* Leitura: Outfit no corpo (18/28 em 1440) numa coluna de 640 px (uns 70 letras por linha). As seções se separam
+     pelo vão bloco da pilha e pelo fio de cima (acima). */
+  .pt-leitura {
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-corpo-tamanho);
+    line-height: var(--texto-corpo-entrelinha);
+  }
+
+  /* Cartão de e-mail (Contato): o rótulo, o endereço e o botão, e mais nada. É um `Cartao` (padding do painel e raio
+     do cartão); daqui vêm o fundo, a borda e a cor. Texto e botão lado a lado quando cabem; senão, um sobre o outro. */
+  .pt-email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-pilha) var(--espaco-grupo);
+    border: 1px solid var(--cor-fio-suave);
+    background-color: var(--cor-cartao);
+    color: var(--color-cacau);
+  }
+
+  .pt-email-dados {
+    min-width: 0;
+  }
+
+  .pt-email-rotulo {
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-pequeno-tamanho);
+    line-height: var(--texto-pequeno-entrelinha);
+    font-weight: 600;
+  }
+
+  .pt-email-endereco {
+    margin: 2px 0 0;
+    font-family: var(--fonte-texto);
+    font-style: normal;
+    font-size: var(--texto-corpo-tamanho);
+    line-height: var(--texto-corpo-entrelinha);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  /* h2 em Literata no degrau de título 2 (36/42 em 1440; o h2 de 56 é de página de venda) e h3 no de título 4. O vão
+     até o texto é o da pilha. */
+  .pt-h2,
+  .pt-h3 {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  .pt-h2 {
+    font-size: var(--texto-titulo-2-tamanho);
+    line-height: var(--texto-titulo-2-entrelinha);
+    letter-spacing: -0.01em;
+  }
+
+  .pt-h3 {
+    font-size: var(--texto-titulo-4-tamanho);
+    line-height: var(--texto-titulo-4-entrelinha);
+  }
+
+  /* Texto: Outfit no corpo. */
+  .pt-texto {
+    font-family: var(--fonte-texto);
+    font-size: var(--texto-corpo-tamanho);
+    line-height: var(--texto-corpo-entrelinha);
+  }
+
+  .pt-texto > * {
+    margin: 0;
+  }
+
+  /* Sem `text-wrap: pretty`: ele encurta as linhas para não deixar palavra sozinha no fim, e na coluna de 640 isso
+     leva a mediana para abaixo de 60 letras por linha. As linhas enchem a coluna. */
+  .pt-texto p {
+    overflow-wrap: break-word;
+  }
+
+  /* Link no meio do texto: alvo de 44 x 44 no mínimo. A caixa cresce 8 px para cima e para baixo (28 de linha
+     + 16 = 44) e a margem negativa devolve os 8 px, para a altura da linha não mudar. */
+  .pt-texto a:not(.cm-botao) {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 44px;
+    max-width: 100%;
+    min-height: 44px;
+    padding-block: 8px;
+    margin-block: -8px;
+    color: var(--cor-link);
+    line-height: var(--texto-corpo-entrelinha);
+    overflow-wrap: anywhere;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  .pt-texto a:not(.cm-botao):hover {
+    text-decoration-thickness: 3px;
+  }
+
+  /* O reset do Tailwind tira os marcadores: aqui voltam (números nas listas ordenadas, bolinhas nas outras),
+     na cor do texto (AA) e com recuo para o marcador ficar à vista. */
+  .pt-texto > .pt-lista {
+    padding-inline-start: var(--espaco-grupo);
+  }
+
+  ol.pt-lista {
+    list-style: decimal outside;
+  }
+
+  ul.pt-lista {
+    list-style: disc outside;
+  }
+
+  .pt-lista > li::marker {
+    color: var(--color-cacau);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pt-lista > li {
+    padding-inline-start: 4px;
+  }
+
+  .pt-lista > li + li {
+    margin-top: var(--espaco-junto);
+  }
+
+  /* Lista de 4 itens ou mais e só de itens curtos: corre em duas colunas dentro da coluna de leitura (a ordem
+     segue de cima para baixo e as colunas se equilibram). Lista de itens longos fica numa coluna só. */
+  @media (min-width: 640px) {
+    .pt-lista.pt-lista-colunas {
+      columns: 2;
+      column-gap: var(--espaco-grupo);
+    }
+
+    .pt-lista-colunas > li {
+      break-inside: avoid;
+    }
+
+    .pt-lista-colunas > li + li {
+      margin-top: 0;
+    }
+
+    .pt-lista-colunas > li:not(:last-child) {
+      margin-bottom: var(--espaco-junto);
+    }
+  }
+
+  .pt-titulados p {
+    margin: 0;
+  }
+
+  /* Tabela: legenda, cabeçalhos e linhas; rola dentro da própria região em tela estreita. */
+  .pt-tabela {
+    max-width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--cor-fio-suave);
+    border-radius: var(--radius-cartao);
+    background-color: var(--cor-cartao);
+  }
+
+  .pt-tabela table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--texto-pequeno-tamanho);
+    line-height: var(--texto-pequeno-entrelinha);
+  }
+
+  .pt-tabela caption {
+    padding: var(--espaco-pilha) var(--espaco-pilha) var(--espaco-junto);
+    font-size: var(--texto-corpo-tamanho);
+    line-height: var(--texto-corpo-entrelinha);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .pt-tabela th,
+  .pt-tabela td {
+    padding: var(--espaco-junto) var(--espaco-pilha);
+    border-top: 1px solid var(--cor-fio-suave);
+    text-align: left;
+    vertical-align: top;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pt-tabela thead th {
+    border-top: 1.5px solid var(--cor-texto);
+    font-weight: 600;
+  }
+
+  .pt-tabela tbody th {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .pt-tabela tbody td:nth-child(2) {
+    white-space: nowrap;
+  }
+
+  @media (max-width: 767px) {
+    .pt-tabela caption {
+      padding-inline: var(--espaco-junto);
+    }
+
+    .pt-tabela th,
+    .pt-tabela td {
+      padding: var(--espaco-junto);
+    }
+  }
+}

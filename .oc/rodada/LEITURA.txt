@@ -1,0 +1,9 @@
+# Capturas finais de 2b371dbc758f (rodada 2026-11-17T22:01:27-03:00).
+# Passo seguinte do condutor: uma chamada curta, só leitura, do OpenCode na mesma sessão, lendo TODOS estes arquivos;
+# depois VISTO reescrito para este SHA, este JSON literal no HANDOFF e no comentário. Não recapture depois disto.
+.oc/rodada/olhar/cortes/registro_observacao_claro_390_01.png  sha256=65dc8423ab522901c8fa8e7e9eecb96bcca04cb33351da2c34aef704d8ea3eec
+.oc/rodada/olhar/cortes/registro_observacao_claro_390_02.png  sha256=9463ab4ba630135e2b39bc5cd8b2a888697fad74c257f544929b8969bbb80f0d
+.oc/rodada/olhar/cortes/registro_sono_claro_1440_01.png  sha256=c2514b6ea2ce8216a610292ff0c3cc81c8f31621958eae22e8f6cca3afecc179
+.oc/rodada/olhar/cortes/registro_sono_claro_1440_02.png  sha256=42c5c7e3fbfa0dbe5198754166fd8945b603234446072f3308fd26afe4cdd3fa
+.oc/rodada/olhar/registro_observacao_claro_390.png  sha256=886883a618a48206968a2730661b63bafa890a7662f61a193ebcbce89a396d16
+.oc/rodada/olhar/registro_sono_claro_1440.png  sha256=e6d3ed0ed8cd11d5b6e58b5c5abe11f632b152d85ff3851dda966caf74863dd7

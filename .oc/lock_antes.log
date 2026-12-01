@@ -1,0 +1,13 @@
+
+> appmaternidade-web@0.0.0 test
+> vitest run src/paginas/rotina/registro.test.tsx src/paginas/rotina/registroFoco.test.tsx src/paginas/rotina/falhas.test.tsx src/paginas/rotina/duplicado.test.tsx
+
+
+ RUN  v5.1.0 C:/Projetos/AppMaternidade/.worktrees/t_18041816/web
+
+
+ Test Files  4 passed (4)
+      Tests  89 passed (89)
+   Start at  21:19:41
+   Duration  20.93s (transform 34%, tests 24%, environment 20%, import 15%, setup 7%)
+

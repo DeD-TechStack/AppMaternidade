@@ -1,0 +1,57 @@
+
+> appmaternidade-web@0.0.0 dev
+> vite --host 127.0.0.1 --port 5483 --strictPort
+
+
+  [32m[1mVITE[22m v8.3.5[39m  [2mready in [0m[1m3391[22m[2m[0m ms[22m
+
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m5483[22m/[39m
+[2m5:07:09 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [optimizer] scanning dependencies...
+[2m5:07:11 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [optimizer] bundling dependencies...
+[2m5:09:58 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m
+[2m5:10:29 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled rejection] [1mError[22m: falha injetada pela captura Q-8
+[39m > gravarRegistro src/dados/rotina.memoria.ts:315:88
+    313 |    // ---- escritas de registro ---------------------------------------------------------------------
+    314 |  
+    315 |    const gravarRegistro = async (entrada: NovoRegistro): Promise<Resultado<Registro>> => {
+        |                                                                                          ^
+    316 |      const dispositivo = aparelho()
+    317 |      if (obrigatorio(entrada.id, entrada.bebeId, entrada.tipo, entrada.inicio, dispositivo.fuso, dispositivo.deslocame...
+ > Object.gravarRegistro src/dados/rotina.memoria.ts:545:30
+ > copia.<computed> [as gravarRegistro] src/componentes/rotina/ProvedorRotina.tsx:39:39
+ > gravar src/componentes/rotina/FormularioRegistro.tsx:272:22
+ > avancar src/componentes/rotina/FormularioRegistro.tsx:334:10
+ > aoEnviar src/componentes/rotina/FormularioRegistro.tsx:339:35
+ > executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:20804:8
+ > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:20854:18
+ > node_modules/react-dom/cjs/react-dom-client.development.js:21423:8
+
+[2m5:10:35 AM[22m [31m[1m[vite][22m[39m [31m[2m(client)[22m[39m [31m[Unhandled rejection] [1mError[22m: falha injetada pela captura Q-8
+[39m > gravarRegistro src/dados/rotina.memoria.ts:315:88
+    313 |    // ---- escritas de registro ---------------------------------------------------------------------
+    314 |  
+    315 |    const gravarRegistro = async (entrada: NovoRegistro): Promise<Resultado<Registro>> => {
+        |                                                                                          ^
+    316 |      const dispositivo = aparelho()
+    317 |      if (obrigatorio(entrada.id, entrada.bebeId, entrada.tipo, entrada.inicio, dispositivo.fuso, dispositivo.deslocame...
+ > Object.gravarRegistro src/dados/rotina.memoria.ts:545:30
+ > copia.<computed> [as gravarRegistro] src/componentes/rotina/ProvedorRotina.tsx:39:39
+ > gravar src/componentes/rotina/FormularioRegistro.tsx:272:22
+ > avancar src/componentes/rotina/FormularioRegistro.tsx:334:10
+ > aoEnviar src/componentes/rotina/FormularioRegistro.tsx:339:35
+ > executeDispatch node_modules/react-dom/cjs/react-dom-client.development.js:20804:8
+ > runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1045:29
+ > processDispatchQueue node_modules/react-dom/cjs/react-dom-client.development.js:20854:18
+ > node_modules/react-dom/cjs/react-dom-client.development.js:21423:8
+
+[2m5:10:39 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m
+[2m5:12:17 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m
+[2m5:12:39 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m
+[2m5:12:40 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m
+[2m5:13:06 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m
+[2m5:13:07 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m
+[2m5:13:07 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m
+[2m5:14:52 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m
+[2m5:14:57 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m
+[2m5:14:57 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mhmr update [39m[2m/src/componentes/rotina/FormularioRegistro.tsx, /src/index.css[22m

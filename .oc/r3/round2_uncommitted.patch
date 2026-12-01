@@ -1,0 +1,117 @@
+diff --git a/web/src/componentes/rotina/FormularioRegistro.tsx b/web/src/componentes/rotina/FormularioRegistro.tsx
+index 64c77a2..33f9363 100644
+--- a/web/src/componentes/rotina/FormularioRegistro.tsx
++++ b/web/src/componentes/rotina/FormularioRegistro.tsx
+@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from 'react-router'
+ import { ChevronDown, CircleAlert } from 'lucide-react'
+ import { COMUM, CONFIRMACAO, FORMULARIO, LIMITES_DE_DURACAO_MIN, ROTULO_TIPO } from '../../conteudo/rotina.ts'
+ import type { ErroDados } from '../../dados/comum.ts'
+-import { classificarErroRotina } from '../../dados/rotina.erros.ts'
+ import {
+   TIPOS_REGISTRO,
+   ehTipoDeSessao,
+@@ -14,6 +13,7 @@ import {
+   type TipoRegistro,
+   type TipoSessao,
+ } from '../../dados/rotina.tipos.ts'
++import { classificarErroRotina } from '../../dados/rotina.erros.ts'
+ import { uuidV7 } from '../../dados/rotina.uuid.ts'
+ import { formatarDuracao, formatarHora } from '../../prototipo/formatar.ts'
+ import { ALVO_APP } from '../app/alvo.ts'
+@@ -66,18 +66,13 @@ const mesmosValores = (a: Chamada, b: Chamada) =>
+   a.entrada.nota === b.entrada.nota &&
+   JSON.stringify(a.entrada.detalhes) === JSON.stringify(b.entrada.detalhes)
+ 
+-/**
+- * O envio num só estado (nunca duas flags ao mesmo tempo): parado, em andamento (a conferência prévia ou a
+- * gravação), ou terminado em erro, o da leitura da conferência ou o da escrita.
+- */
++/** O envio em uma só fase: ocioso, enviando ou terminado num erro (de leitura na conferência, de escrita na gravação). */
+ type EstadoDoEnvio =
+   | { fase: 'ocioso' }
+   | { fase: 'enviando' }
+   | { fase: 'erro-leitura'; erro: ErroDados }
+   | { fase: 'erro-envio'; erro: ErroDados }
+ 
+-const OCIOSO: EstadoDoEnvio = { fase: 'ocioso' }
+-
+ interface PropsDoControle {
+   id: string
+   'aria-invalid'?: true
+@@ -192,7 +187,7 @@ export function FormularioRegistro({ modo, ativo, tipoInicial, registro }: Props
+   const [tentativas, setTentativas] = useState(0)
+   const [passo, setPasso] = useState<'editando' | 'confirmando'>('editando')
+   const [avisos, setAvisos] = useState<string[]>([])
+-  const [envio, setEnvio] = useState<EstadoDoEnvio>(OCIOSO)
++  const [envio, setEnvio] = useState<EstadoDoEnvio>({ fase: 'ocioso' })
+   const enviando = envio.fase === 'enviando'
+   const erroDeLeitura = envio.fase === 'erro-leitura' ? envio.erro : null
+   const erroDeEnvio = envio.fase === 'erro-envio' ? envio.erro : null
+@@ -280,12 +275,8 @@ export function FormularioRegistro({ modo, ativo, tipoInicial, registro }: Props
+     const { entrada } = chamada
+     chamadaPendente.current = chamada
+     setEnvio({ fase: 'enviando' })
+-    const falhar = (erro: ErroDados) => {
+-      setPasso('editando')
+-      setEnvio({ fase: 'erro-envio', erro })
+-      acoes.aposErro(erro)
+-    }
+-    let resultado
++    // Uma promessa rejeitada (não um `{ ok: false }`) termina no mesmo erro de escrita, classificado (ERR-2).
++    let resultado: Awaited<ReturnType<typeof dados.gravarRegistro>>
+     try {
+       resultado =
+         modo === 'novo'
+@@ -301,15 +292,15 @@ export function FormularioRegistro({ modo, ativo, tipoInicial, registro }: Props
+             })
+           : await dados.editarRegistro(chamada.id, { inicio: entrada.inicio, fim: entrada.fim, detalhes: entrada.detalhes, nota: entrada.nota })
+     } catch (rejeicao) {
+-      // Uma promessa rejeitada termina no mesmo erro de escrita de um `{ ok: false }`, e o formulário volta a servir.
+-      falhar(classificarErroRotina(rejeicao))
+-      return
++      resultado = { ok: false, erro: classificarErroRotina(rejeicao) }
+     }
+     if (!resultado.ok) {
+-      falhar(resultado.erro)
++      setPasso('editando')
++      setEnvio({ fase: 'erro-envio', erro: resultado.erro })
++      acoes.aposErro(resultado.erro)
+       return
+     }
+-    setEnvio(OCIOSO)
++    setEnvio({ fase: 'ocioso' })
+     atualizar()
+     const fechar = { chave: 'fechar', rotulo: COMUM.fechar, executar: () => undefined } as const
+     mostrarConfirmacao({
+@@ -334,11 +325,11 @@ export function FormularioRegistro({ modo, ativo, tipoInicial, registro }: Props
+     }
+     if (tipo === '') return
+     setErros({})
+-    setEnvio(OCIOSO)
++    setEnvio({ fase: 'ocioso' })
+     const chamada = prepararChamada(entrada, tipo)
+     if (!forcar && ehTipoDeSessao(tipo)) {
+       setEnvio({ fase: 'enviando' })
+-      let conferencia: Awaited<ReturnType<typeof conferir>>
++      let conferencia: { avisos: string[]; erro?: ErroDados }
+       try {
+         conferencia = await conferir(entrada, tipo)
+       } catch (rejeicao) {
+@@ -350,7 +341,7 @@ export function FormularioRegistro({ modo, ativo, tipoInicial, registro }: Props
+         setEnvio({ fase: 'erro-leitura', erro: conferencia.erro })
+         return
+       }
+-      setEnvio(OCIOSO)
++      setEnvio({ fase: 'ocioso' })
+       if (conferencia.avisos.length > 0) {
+         chamadaPendente.current = chamada
+         setAvisos(conferencia.avisos)
+@@ -506,7 +497,7 @@ export function FormularioRegistro({ modo, ativo, tipoInicial, registro }: Props
+           erro={erroDeLeitura}
+           papel={ativo.papel}
+           aoTentarDeNovo={() => {
+-            setEnvio(OCIOSO)
++            setEnvio({ fase: 'ocioso' })
+             void avancar(false)
+           }}
+         />

@@ -1,0 +1,41 @@
+{
+  "nome": "registro_editar_madrugada_1440.png",
+  "pedido": {
+    "largura": 1440,
+    "altura": 900,
+    "extra": null
+  },
+  "celular": false,
+  "emulacao": {
+    "setDeviceMetricsOverride": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 2,
+      "mobile": false
+    },
+    "setTouchEmulationEnabled": {
+      "enabled": false
+    }
+  },
+  "sonda": {
+    "larguraComMeta980": 1440,
+    "maxTouchPoints": 0,
+    "ponteiroGrosso": false,
+    "semHover": false
+  },
+  "observado": {
+    "w": 1440,
+    "h": 900,
+    "dpr": 2,
+    "scrollWidth": 1440
+  },
+  "pagina": {
+    "caminho": "/app/registro/46000002-0000-7000-8000-000000000000/editar",
+    "h1": "Editar registro"
+  },
+  "png": {
+    "largura": 2880,
+    "altura": 2650
+  },
+  "sha256": "ec97b9d3ecdc0c23813c64f184329b2b79d1a8a4deaba0f22fff4744cbb41f6e"
+}

@@ -1,0 +1,7 @@
+[38996:29268:1118/050712.209:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path for key Software\Google\Chrome\Extensions\dngcpimnedloihjnnfngkgjoidhnaolf.
+[38996:29268:1118/050712.209:ERROR:chrome\browser\extensions\external_registry_loader_win.cc:147] Missing value path for key Software\Google\Chrome\Extensions\fcoeoabgfenejglbffodgkkbkcdhcgfn.
+
+DevTools listening on ws://127.0.0.1:9483/devtools/browser/9485ca14-cc9a-44f2-aa81-ad97c4991896
+Created TensorFlow Lite XNNPACK delegate for CPU.
+[38996:5564:1118/080501.723:ERROR:content\browser\network_service_instance_impl.cc:652] Network service crashed or was terminated, restarting service.
+[38996:5564:1118/080507.295:ERROR:content\browser\gpu\gpu_process_host.cc:1042] GPU process exited unexpectedly: exit_code=-1

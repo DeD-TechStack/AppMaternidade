@@ -1,0 +1,42 @@
+{
+  "nome": "registro_observacao_claro_390.png",
+  "pedido": {
+    "largura": 390,
+    "altura": 844,
+    "extra": null
+  },
+  "celular": true,
+  "emulacao": {
+    "setDeviceMetricsOverride": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "mobile": true
+    },
+    "setTouchEmulationEnabled": {
+      "enabled": true,
+      "maxTouchPoints": 5
+    }
+  },
+  "sonda": {
+    "larguraComMeta980": 980,
+    "maxTouchPoints": 5,
+    "ponteiroGrosso": true,
+    "semHover": true
+  },
+  "observado": {
+    "w": 390,
+    "h": 844,
+    "dpr": 2,
+    "scrollWidth": 390
+  },
+  "pagina": {
+    "caminho": "/app/registro/novo",
+    "h1": "Novo registro"
+  },
+  "png": {
+    "largura": 780,
+    "altura": 2238
+  },
+  "sha256": "886883a618a48206968a2730661b63bafa890a7662f61a193ebcbce89a396d16"
+}

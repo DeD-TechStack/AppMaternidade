@@ -1,0 +1,70 @@
+pre_revisao 2026-11-17T22:07:07-0300
+
+$ npm --prefix web ci
+(exit 0)
+
+added 497 packages, and audited 504 packages in 44s
+
+235 packages are looking for funding
+  run `npm fund` for details
+
+13 high severity vulnerabilities
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+
+$ node --test scripts/verificar-commits.test.mjs
+(exit 0)
+✔ 1. commit válido passa (1668.7381ms)
+✔ 2. e-mail certo e nome errado reprova em autor (1380.0732ms)
+✔ 3. nome certo e e-mail errado reprova em autor (1728.9161ms)
+✔ 4. committer diferente com autor certo passa (1657.6961ms)
+✔ 5. commit vazio reprova em vazio (1547.2412ms)
+✔ 6. mudança só de permissão passa (2196.9468ms)
+✔ 7. título vazio reprova só em título vazio (1746.7726ms)
+✔ 8. título minúsculo reprova em maiúscula (1500.866ms)
+✔ 9. título começando por número reprova em maiúscula (1616.9697ms)
+✔ 10. título começando por É passa (1518.026ms)
+✔ 11. título de 72 pontos de código com acentos passa (1739.7337ms)
+✔ 12. título de 73 pontos de código reprova em título longo (1651.4222ms)
+✔ 13. merge reprova em merge (3755.2877ms)
+✔ 13a. merge com 2 pais e título "Traz o int/refazer para o ramo do cartão" passa (3525.7248ms)
+✔ 13a. merge com 2 pais e título "Integra o int/refazer no ramo" passa (3261.5229ms)
+✔ 13b. merge aceito com título acima de 72 pontos de código passa (2920.0442ms)
+✔ 13c. merge com outro título reprova em merge (3111.4008ms)
+✔ 13d. octopus de 3 pais com título aceito reprova em merge (8131.6238ms)
+✔ 13e. merge aceito com autor errado reprova em autor (2401.4363ms)
+✔ 13f. merge aceito com committer errado reprova em autor (2613.7705ms)
+✔ 13g. merge com prefixo aceito em minúscula reprova em merge e maiúscula (2783.3426ms)
+✔ 19. merge com SHA da allowlist passa (2604.5045ms)
+✔ 20. outro SHA com o mesmo título reprova em merge (2202.2186ms)
+✔ 21. merge da allowlist com autor errado reprova em autor (2178.5492ms)
+✔ 14. intervalo sem commits passa com 0 commits (659.4412ms)
+✔ 15. sem argumento sai com 2 (407.7147ms)
+✔ 16. argumento sem .. sai com 2 (670.0057ms)
+✔ 17. referência inexistente sai com 2 (594.9238ms)
+✔ 18. cada linha de reprovação tem hash de 12, regra e título (1223.7122ms)
+✔ extra: mais de um argumento sai com 2 (524.5674ms)
+✔ extra: pasta fora de repositório git sai com 2 (611.3267ms)
+✔ extra: commits são conferidos do mais antigo ao mais novo (1883.5042ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 66314.241
+
+
+
+$ node scripts/verificar-commits.mjs 27bcc68a9ffd2eeb1cdd949fed39055edb3c9f68..HEAD
+(exit 0)
+OK: 1 commits verificados em 27bcc68a9ffd2eeb1cdd949fed39055edb3c9f68..HEAD
+
+

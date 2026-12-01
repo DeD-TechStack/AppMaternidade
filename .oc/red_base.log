@@ -1,0 +1,163 @@
+
+> appmaternidade-web@0.0.0 test
+> vitest run src/componentes/rotina/formularioRegistro.falha.test.tsx
+
+
+ RUN  v5.1.0 C:/Projetos/AppMaternidade/.worktrees/t_18041816/web
+
+ ❯ src/componentes/rotina/formularioRegistro.falha.test.tsx (4 tests | 3 failed) 883ms
+   ❯ o formulário de registro quando a chamada rejeita (4)
+     × gravarRegistro rejeita: termina no erro de escrita desconhecido e o Salvar tenta de novo 103ms
+     × editarRegistro rejeita: termina no erro de escrita desconhecido e o formulário segue usável 229ms
+     × a conferência prévia rejeita: mostra o erro desconhecido, nada é gravado e o Salvar volta 130ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/componentes/rotina/formularioRegistro.falha.test.tsx > o formulário de registro quando a chamada rejeita > gravarRegistro rejeita: termina no erro de escrita desconhecido e o Salvar tenta de novo
+AssertionError: expected <button type="submit" …(4)></button> to be null
+
+- Expected:
+null
+
++ Received:
+<button
+  aria-disabled="true"
+  class="cm-botao cm-botao-primario alvo-toque min-w-[8.5rem] min-h-[max(48px,var(--alvo-toque))]"
+  data-botao="primario"
+  data-tamanho="app"
+  type="submit"
+>
+  Salvando…
+</button>
+
+ ❯ esperarFormularioUsavel src/componentes/rotina/formularioRegistro.falha.test.tsx:28:63
+     26|
+     27| function esperarFormularioUsavel() {
+     28|   expect(screen.queryByRole('button', { name: 'Salvando…' })).toBeNull…
+       |                                                               ^
+     29|   expect(screen.getByRole('alert').getAttribute('data-erro-rotina')).t…
+     30|   expect(botao('Salvar').getAttribute('aria-disabled')).not.toBe('true…
+ ❯ src/componentes/rotina/formularioRegistro.falha.test.tsx:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/componentes/rotina/formularioRegistro.falha.test.tsx > o formulário de registro quando a chamada rejeita > editarRegistro rejeita: termina no erro de escrita desconhecido e o formulário segue usável
+AssertionError: expected <button type="submit" …(4)></button> to be null
+
+- Expected:
+null
+
++ Received:
+<button
+  aria-disabled="true"
+  class="cm-botao cm-botao-primario alvo-toque min-w-[8.5rem] min-h-[max(48px,var(--alvo-toque))]"
+  data-botao="primario"
+  data-tamanho="app"
+  type="submit"
+>
+  Salvando…
+</button>
+
+ ❯ esperarFormularioUsavel src/componentes/rotina/formularioRegistro.falha.test.tsx:28:63
+     26|
+     27| function esperarFormularioUsavel() {
+     28|   expect(screen.queryByRole('button', { name: 'Salvando…' })).toBeNull…
+       |                                                               ^
+     29|   expect(screen.getByRole('alert').getAttribute('data-erro-rotina')).t…
+     30|   expect(botao('Salvar').getAttribute('aria-disabled')).not.toBe('true…
+ ❯ src/componentes/rotina/formularioRegistro.falha.test.tsx:74:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/componentes/rotina/formularioRegistro.falha.test.tsx > o formulário de registro quando a chamada rejeita > a conferência prévia rejeita: mostra o erro desconhecido, nada é gravado e o Salvar volta
+AssertionError: expected <button type="submit" …(4)></button> to be null
+
+- Expected:
+null
+
++ Received:
+<button
+  aria-disabled="true"
+  class="cm-botao cm-botao-primario alvo-toque min-w-[8.5rem] min-h-[max(48px,var(--alvo-toque))]"
+  data-botao="primario"
+  data-tamanho="app"
+  type="submit"
+>
+  Salvando…
+</button>
+
+ ❯ esperarFormularioUsavel src/componentes/rotina/formularioRegistro.falha.test.tsx:28:63
+     26|
+     27| function esperarFormularioUsavel() {
+     28|   expect(screen.queryByRole('button', { name: 'Salvando…' })).toBeNull…
+       |                                                               ^
+     29|   expect(screen.getByRole('alert').getAttribute('data-erro-rotina')).t…
+     30|   expect(botao('Salvar').getAttribute('aria-disabled')).not.toBe('true…
+ ❯ src/componentes/rotina/formularioRegistro.falha.test.tsx:90:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 3 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: falha inesperada
+ ❯ FALHA src/componentes/rotina/formularioRegistro.falha.test.tsx:21:21
+     19|
+     20| // Um `Error` comum: um `TypeError` seria classificado como falha de r…
+     21| const FALHA = () => new Error('falha inesperada')
+       |                     ^
+     22|
+     23| const campo = (rotulo: string) => screen.getByLabelText(rotulo) as HTM…
+ ❯ src/componentes/rotina/formularioRegistro.falha.test.tsx:49:73
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20
+
+This error originated in "src/componentes/rotina/formularioRegistro.falha.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "gravarRegistro rejeita: termina no erro de escrita desconhecido e o Salvar tenta de novo". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: falha inesperada
+ ❯ FALHA src/componentes/rotina/formularioRegistro.falha.test.tsx:21:21
+     19|
+     20| // Um `Error` comum: um `TypeError` seria classificado como falha de r…
+     21| const FALHA = () => new Error('falha inesperada')
+       |                     ^
+     22|
+     23| const campo = (rotulo: string) => screen.getByLabelText(rotulo) as HTM…
+ ❯ src/componentes/rotina/formularioRegistro.falha.test.tsx:68:79
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20
+
+This error originated in "src/componentes/rotina/formularioRegistro.falha.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "editarRegistro rejeita: termina no erro de escrita desconhecido e o formulário segue usável". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: falha inesperada
+ ❯ FALHA src/componentes/rotina/formularioRegistro.falha.test.tsx:21:21
+     19|
+     20| // Um `Error` comum: um `TypeError` seria classificado como falha de r…
+     21| const FALHA = () => new Error('falha inesperada')
+       |                     ^
+     22|
+     23| const campo = (rotulo: string) => screen.getByLabelText(rotulo) as HTM…
+ ❯ src/componentes/rotina/formularioRegistro.falha.test.tsx:83:59
+ ❯ node_modules/vitest/dist/chunks/run.CjdgFZiW.js:2801:20
+
+This error originated in "src/componentes/rotina/formularioRegistro.falha.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "a conferência prévia rejeita: mostra o erro desconhecido, nada é gravado e o Salvar volta". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+     Errors  3 errors
+   Start at  21:45:53
+   Duration  12.53s (environment 42%, import 24%, transform 16%, setup 10%, tests 7%)
+

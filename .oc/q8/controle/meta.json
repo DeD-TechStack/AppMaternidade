@@ -1,0 +1,24 @@
+[
+ {
+  "arquivo": ".oc/q8/controle/registro_observacao_claro_390.png",
+  "revisao": "MUTANTE-className",
+  "base_url": "http://127.0.0.1:5483/",
+  "caso": "registro_observacao",
+  "viewport": "390x844",
+  "url": "http://127.0.0.1:5483/app/registro/novo?tipo=observacao",
+  "pathname": "/app/registro/novo",
+  "h1": "Novo registro",
+  "alerta": null,
+  "botoes": [
+   "Salvar"
+  ],
+  "tema": null,
+  "relogio": "2026-11-17T15:00:00.000Z",
+  "iw": 390,
+  "dpr": 2,
+  "png": {
+   "largura": 780,
+   "altura": 2358
+  }
+ }
+]

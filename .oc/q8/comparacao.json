@@ -1,0 +1,50 @@
+[
+ {
+  "png": "erro_observacao_claro_1440.png",
+  "antes": "63ca0835a4b32284",
+  "depois": "e7c13c038ff55d93",
+  "identico": false
+ },
+ {
+  "png": "erro_observacao_claro_390.png",
+  "antes": "8debef815049c465",
+  "depois": "ceec8d0becc9d337",
+  "identico": false
+ },
+ {
+  "png": "registro_editar_claro_390.png",
+  "antes": "2f1cd72889979817",
+  "depois": "2f1cd72889979817",
+  "identico": true
+ },
+ {
+  "png": "registro_editar_madrugada_1440.png",
+  "antes": "cd9c0ef647258dd1",
+  "depois": "cd9c0ef647258dd1",
+  "identico": true
+ },
+ {
+  "png": "registro_observacao_claro_1440.png",
+  "antes": "b55ed96142462edd",
+  "depois": "b55ed96142462edd",
+  "identico": true
+ },
+ {
+  "png": "registro_observacao_claro_390.png",
+  "antes": "9e273fa897098710",
+  "depois": "9e273fa897098710",
+  "identico": true
+ },
+ {
+  "png": "registro_sono_claro_1440.png",
+  "antes": "7ede21d1ec168492",
+  "depois": "7ede21d1ec168492",
+  "identico": true
+ },
+ {
+  "png": "registro_sono_claro_390.png",
+  "antes": "a2d2c211e399e967",
+  "depois": "a2d2c211e399e967",
+  "identico": true
+ }
+]

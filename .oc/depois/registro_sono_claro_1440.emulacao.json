@@ -1,0 +1,41 @@
+{
+  "nome": "registro_sono_claro_1440.png",
+  "pedido": {
+    "largura": 1440,
+    "altura": 900,
+    "extra": null
+  },
+  "celular": false,
+  "emulacao": {
+    "setDeviceMetricsOverride": {
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 2,
+      "mobile": false
+    },
+    "setTouchEmulationEnabled": {
+      "enabled": false
+    }
+  },
+  "sonda": {
+    "larguraComMeta980": 1440,
+    "maxTouchPoints": 0,
+    "ponteiroGrosso": false,
+    "semHover": false
+  },
+  "observado": {
+    "w": 1440,
+    "h": 900,
+    "dpr": 2,
+    "scrollWidth": 1440
+  },
+  "pagina": {
+    "caminho": "/app/registro/novo",
+    "h1": "Novo registro"
+  },
+  "png": {
+    "largura": 2880,
+    "altura": 2478
+  },
+  "sha256": "aacf7aa316444b7a74f84023cbbdf8cfbcd3af817984b8b4fd0655328c58cfdb"
+}

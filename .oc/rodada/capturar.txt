@@ -1,0 +1,9 @@
+CAPTURA_EMULACAO registro_observacao_claro_390.png {"celular":true,"setDeviceMetricsOverride":{"width":390,"height":844,"deviceScaleFactor":2,"mobile":true},"setTouchEmulationEnabled":{"enabled":true,"maxTouchPoints":5},"sonda":{"larguraComMeta980":980,"maxTouchPoints":5,"ponteiroGrosso":true,"semHover":true}}
+CAPTURA_IMAGENS registro_observacao_claro_390.png img=0 decodificadas=0 fontes=ok ms=0
+CAPTURA_OK registro_observacao_claro_390.png caminho=/app/registro/novo png=780x2238 esperado=780x2238 escala=1 cortes=2 mobile=true dpr=2 toque=true scrollWidth=390 sha256=886883a618a48206968a2730661b63bafa890a7662f61a193ebcbce89a396d16
+CAPTURA_EMULACAO registro_sono_claro_1440.png {"celular":false,"setDeviceMetricsOverride":{"width":1440,"height":900,"deviceScaleFactor":2,"mobile":false},"setTouchEmulationEnabled":{"enabled":false},"sonda":{"larguraComMeta980":1440,"maxTouchPoints":0,"ponteiroGrosso":false,"semHover":false}}
+CAPTURA_IMAGENS registro_sono_claro_1440.png img=0 decodificadas=0 fontes=ok ms=0
+CAPTURA_OK registro_sono_claro_1440.png caminho=/app/registro/novo png=2880x2478 esperado=2880x2478 escala=1 cortes=2 mobile=false dpr=2 toque=false scrollWidth=1440 sha256=e6d3ed0ed8cd11d5b6e58b5c5abe11f632b152d85ff3851dda966caf74863dd7
+CAPTURA_FIM ok=2/2
+
+--- stderr ---

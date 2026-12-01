@@ -1,0 +1,79 @@
+{
+  "caso": "registro_observacao",
+  "tema": "claro",
+  "largura": 390,
+  "altura": 844,
+  "rota": "app/registro/novo?tipo=observacao",
+  "medido_em": "2026-11-18T01:00:20.243Z",
+  "medidas": {
+    "largura": 390,
+    "clientWidth": 390,
+    "tokens": {
+      "sombraFlutuante": "0 2px 4px rgb(43 35 32 / .08), 0 18px 40px rgb(43 35 32 / .16)",
+      "sombraCartao": "0 1px 2px rgb(43 35 32 / .06), 0 8px 24px rgb(43 35 32 / .06)",
+      "luzEstudio": "radial-gradient(120% 90% at 15% 10%, #F7D684 0%, #F2C14E 60%)",
+      "brilhoMel": "radial-gradient(closest-side, rgb(242 193 78 / .22), transparent)"
+    },
+    "h1": {
+      "x": 20,
+      "y": 196,
+      "w": 229.734375,
+      "h": 40
+    },
+    "nos": 67,
+    "caminho": "/app/registro/novo",
+    "h1_texto": "Novo registro"
+  },
+  "resultados": [
+    {
+      "regra": "G1",
+      "ok": true,
+      "motivo": "scrollWidth 390 = clientWidth 390",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "G11",
+      "ok": true,
+      "motivo": "17 alvos ≥ 44 px; menor contraste 5.25:1",
+      "nos_com_falha": [],
+      "alvos_por_rotulo": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "G12",
+      "ok": true,
+      "motivo": "1 blocos com opacidade 1 e escala 1 (nos dois eixos)",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "FONTES",
+      "ok": true,
+      "motivo": "19 nós de texto, só Outfit e Literata",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "CAIXA",
+      "ok": true,
+      "motivo": "19 nós de texto, sem caixa alta (siglas: RN, SBP, LGPD, OMS, SAMU, JSON)",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "SOMBRA",
+      "ok": true,
+      "motivo": "67 nós: sombras e gradientes só dos tokens, sem filter (4 de 4 tokens lidos da página)",
+      "nos_com_falha": [],
+      "bloqueia": true
+    },
+    {
+      "regra": "3D",
+      "ok": true,
+      "motivo": "67 nós sem perspective, preserve-3d, transform 3D nem rotate em X ou Y",
+      "nos_com_falha": [],
+      "bloqueia": true
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+=== MUTANTE I01_catch_sem_transicao (teste src/componentes/rotina/formularioRegistro.falha.test.tsx) ===
+diff --git a/web/src/componentes/rotina/FormularioRegistro.tsx b/web/src/componentes/rotina/FormularioRegistro.tsx
+index 64c77a2..375726d 100644
+--- a/web/src/componentes/rotina/FormularioRegistro.tsx
++++ b/web/src/componentes/rotina/FormularioRegistro.tsx
+@@ -304,3 +304,2 @@ export function FormularioRegistro({ modo, ativo, tipoInicial, registro }: Props
+       // Uma promessa rejeitada termina no mesmo erro de escrita de um `{ ok: false }`, e o formulário volta a servir.
+-      falhar(classificarErroRotina(rejeicao))
+       return
+
+EXIT=1
+
+ ❯ esperarFormularioUsavel src/componentes/rotina/formularioRegistro.falha.test.tsx:28:63
+     26|
+     27| function esperarFormularioUsavel() {
+     28|   expect(screen.queryByRole('button', { name: 'Salvando…' })).toBeNull…
+       |                                                               ^
+     29|   expect(screen.getByRole('alert').getAttribute('data-erro-rotina')).t…
+     30|   expect(botao('Salvar').getAttribute('aria-disabled')).not.toBe('true…
+ ❯ src/componentes/rotina/formularioRegistro.falha.test.tsx:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/componentes/rotina/formularioRegistro.falha.test.tsx > o formulário de registro quando a chamada rejeita > editarRegistro rejeita: termina no erro de escrita desconhecido e o formulário segue usável
+AssertionError: expected <button type="submit" …(4)></button> to be null
+
+- Expected:
+null
+
++ Received:
+<button
+  aria-disabled="true"
+  class="cm-botao cm-botao-primario alvo-toque min-w-[8.5rem] min-h-[max(48px,var(--alvo-toque))]"
+  data-botao="primario"
+  data-tamanho="app"
+  type="submit"
+>
+  Salvando…
+</button>
+
+ ❯ esperarFormularioUsavel src/componentes/rotina/formularioRegistro.falha.test.tsx:28:63
+     26|
+     27| function esperarFormularioUsavel() {
+     28|   expect(screen.queryByRole('button', { name: 'Salvando…' })).toBeNull…
+       |                                                               ^
+     29|   expect(screen.getByRole('alert').getAttribute('data-erro-rotina')).t…
+     30|   expect(botao('Salvar').getAttribute('aria-disabled')).not.toBe('true…
+ ❯ src/componentes/rotina/formularioRegistro.falha.test.tsx:74:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+restaurado: (vazio = limpo)
+=== MUTANTE I02_sem_guarda_de_envio (teste src/paginas/rotina/registro.test.tsx) ===
+diff --git a/web/src/componentes/rotina/FormularioRegistro.tsx b/web/src/componentes/rotina/FormularioRegistro.tsx
+index 64c77a2..d8d875e 100644
+--- a/web/src/componentes/rotina/FormularioRegistro.tsx
++++ b/web/src/componentes/rotina/FormularioRegistro.tsx
+@@ -327,3 +327,2 @@ export function FormularioRegistro({ modo, ativo, tipoInicial, registro }: Props
+   async function avancar(forcar: boolean) {
+-    if (enviando) return
+     const { erros: encontrados, entrada } = validarRegistro(campos, { modo, emAndamento, agora: Date.now() })
+
+EXIT=1
+
+> appmaternidade-web@0.0.0 test
+> vitest run src/paginas/rotina/registro.test.tsx
+
+
+ RUN  v5.1.0 C:/Projetos/AppMaternidade/.worktrees/t_18041816/web
+
+ ❯ src/paginas/rotina/registro.test.tsx (32 tests | 1 failed) 8796ms
+   ❯ gravar um registro novo (4)
+     × enquanto envia: "Salvando…" com aria-disabled, campos somente leitura, e um segundo toque não envia 91ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 passed (32)
+   Start at  05:12:46
+   Duration  20.20s (tests 46%, environment 22%, import 14%, transform 13%, setup 5%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/paginas/rotina/registro.test.tsx > gravar um registro novo > enquanto envia: "Salvando…" com aria-disabled, campos somente leitura, e um segundo toque não envia
+AssertionError: expected "Mock" to be called 1 times, but got 2 times
+ ❯ src/paginas/rotina/registro.test.tsx:263:20
+    261|     await aguardarCarga()
+    262|
+    263|     expect(gravar).toHaveBeenCalledTimes(1)
+       |                    ^
+    264|     liberar()
+    265|     await aguardarCarga()
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+restaurado: (vazio = limpo)
+=== CANDIDATO INALTERADO ===
+EXIT=0
+> appmaternidade-web@0.0.0 test
+> vitest run src/componentes/rotina/formularioRegistro.falha.test.tsx src/paginas/rotina/registro.test.tsx
+
+
+ RUN  v5.1.0 C:/Projetos/AppMaternidade/.worktrees/t_18041816/web
+
+
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+   Start at  05:13:13
+   Duration  26.25s (environment 43%, tests 26%, import 16%, transform 9%, setup 6%)
+
+git status: (vazio = limpo)

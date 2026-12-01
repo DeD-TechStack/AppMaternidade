@@ -1,0 +1,42 @@
+{
+  "nome": "registro_editar_claro_390.png",
+  "pedido": {
+    "largura": 390,
+    "altura": 844,
+    "extra": null
+  },
+  "celular": true,
+  "emulacao": {
+    "setDeviceMetricsOverride": {
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 2,
+      "mobile": true
+    },
+    "setTouchEmulationEnabled": {
+      "enabled": true,
+      "maxTouchPoints": 5
+    }
+  },
+  "sonda": {
+    "larguraComMeta980": 980,
+    "maxTouchPoints": 5,
+    "ponteiroGrosso": true,
+    "semHover": true
+  },
+  "observado": {
+    "w": 390,
+    "h": 844,
+    "dpr": 2,
+    "scrollWidth": 390
+  },
+  "pagina": {
+    "caminho": "/app/registro/46000002-0000-7000-8000-000000000000/editar",
+    "h1": "Editar registro"
+  },
+  "png": {
+    "largura": 780,
+    "altura": 2782
+  },
+  "sha256": "b35b0c2c1b2bd4d3a21fe27828c022cceba41edf42bc53bdf5602fe5666d0b87"
+}
