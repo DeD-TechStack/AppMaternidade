@@ -169,6 +169,51 @@ describe('/app/desenvolvimento: a página', () => {
     expect(focarAtalho).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
   })
 
+  it.each(['atalho', 'próximo link fora da janela', 'outro foco visível'])(
+    'DEV-NAV-Forward: avança para o bloco com %s',
+    async (foco) => {
+      relogioEm()
+      renderizarRota('/app/desenvolvimento')
+      await aguardarCarga()
+
+      const atalho = screen.getByRole('link', { name: 'Tummy time' })
+      const titulo = screen.getByRole('heading', { level: 2, name: 'Tummy time' })
+      const ideias = screen.getByRole('link', { name: 'Ver ideias para brincar' })
+      const origem = window.location.href
+      const destino = new URL(atalho.getAttribute('href')!, origem).href
+      const mudarFragmento = (oldURL: string, newURL: string) =>
+        window.dispatchEvent(new HashChangeEvent('hashchange', { oldURL, newURL }))
+
+      // A rolagem nativa não é simulada pelo jsdom. Medimos onde ficou o foco após avançar.
+      const focarTitulo = vi.spyOn(titulo, 'focus')
+      document.addEventListener('click', (evento) => evento.preventDefault(), { once: true })
+      atalho.focus()
+      fireEvent.click(atalho)
+      mudarFragmento(origem, destino)
+      expect(focarTitulo).not.toHaveBeenCalled()
+
+      titulo.focus()
+      mudarFragmento(destino, origem)
+      expect(document.activeElement).toBe(atalho)
+      const anterior = foco === 'atalho' ? atalho : ideias
+      anterior.focus()
+      vi.spyOn(anterior, 'getBoundingClientRect').mockReturnValue(new DOMRect(
+        0, foco === 'outro foco visível' ? 200 : -913, 140, 30,
+      ))
+      vi.spyOn(titulo, 'getBoundingClientRect').mockReturnValue(new DOMRect(0, 104, 140, 28))
+      focarTitulo.mockClear()
+
+      mudarFragmento(origem, destino)
+      if (foco === 'outro foco visível') {
+        expect(document.activeElement).toBe(anterior)
+        expect(focarTitulo).not.toHaveBeenCalled()
+      } else {
+        expect(document.activeElement).toBe(titulo)
+        expect(focarTitulo).toHaveBeenCalledExactlyOnceWith({ preventScroll: true })
+      }
+    },
+  )
+
   it.each([false, true])('DEV-NAV-2: resolve o fragmento quando o bebê chega (entrada da pessoa: %s)', async (interagiu) => {
     relogioEm()
     const mundo = criarMundoDeTeste({ fusoDaFamilia: FUSO })

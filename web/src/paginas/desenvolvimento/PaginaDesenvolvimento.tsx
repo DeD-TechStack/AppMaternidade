@@ -39,6 +39,11 @@ import { ProvedorDaPendencia, usePendencia } from './pendencia.tsx'
 
 const HASH_TUMMY = `#${ID_TITULO_TUMMY}`
 
+function naJanela(elemento: Element): boolean {
+  const { top, bottom } = elemento.getBoundingClientRect()
+  return bottom > 0 && top < window.innerHeight
+}
+
 /**
  * `/app/desenvolvimento` (MAT-39a): o bebê da tela, a fase dele, as ideias para brincar e os artigos. O bloco
  * de tummy time (MAT-39b) entra no lugar marcado abaixo e liga a pendência da página (`definirPendente`).
@@ -178,16 +183,31 @@ function ConteudoDoBebe({ contexto, aoPerderAcesso }: { contexto: Pronto; aoPerd
   const { familia, bebe, bebes, papel, agora } = contexto
   const identidade = `${familia.id}:${bebe.id}`
   const atalhoTummy = useRef<HTMLAnchorElement>(null)
-  const origemDoSalto = useRef<string | null>(null)
+  const saltoTummy = useRef<{ origem: string; voltou: boolean } | null>(null)
 
   useEffect(() => {
     function aoMudarFragmento(evento: HashChangeEvent) {
       const link = atalhoTummy.current
-      if (!link || evento.newURL !== origemDoSalto.current || evento.oldURL !== link.href) return
+      const salto = saltoTummy.current
+      if (!link || !salto) return
       const foco = document.activeElement
-      if (foco !== document.body && !foco?.closest('[data-tummy]')) return
-      // A volta nativa já restaura a rolagem. Retomamos só a posição na ordem do teclado.
-      link.focus({ preventScroll: true })
+      if (evento.newURL === salto.origem && evento.oldURL === link.href) {
+        salto.voltou = true
+        // A volta nativa já restaura a rolagem. Retomamos só a posição na ordem do teclado.
+        if (foco === document.body || foco?.closest('[data-tummy]')) link.focus({ preventScroll: true })
+        return
+      }
+      if (evento.oldURL !== salto.origem || evento.newURL !== link.href) {
+        salto.voltou = false
+        return
+      }
+      if (!salto.voltou) return
+      salto.voltou = false
+
+      // Avançar restaura a rolagem do fragmento, mas pode deixar o foco fora da janela.
+      if (foco && foco !== document.body && naJanela(foco)) return
+      const alvo = document.getElementById(ID_TITULO_TUMMY)
+      if (alvo && naJanela(alvo)) alvo.focus({ preventScroll: true })
     }
     window.addEventListener('hashchange', aoMudarFragmento)
     return () => window.removeEventListener('hashchange', aoMudarFragmento)
@@ -273,7 +293,7 @@ function ConteudoDoBebe({ contexto, aoPerderAcesso }: { contexto: Pronto; aoPerd
             className={`${LINK_ALVO} self-start`}
             onClick={(evento) => {
               if (evento.defaultPrevented || evento.button !== 0 || evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return
-              if (window.location.hash !== HASH_TUMMY) origemDoSalto.current = window.location.href
+              if (window.location.hash !== HASH_TUMMY) saltoTummy.current = { origem: window.location.href, voltou: false }
             }}
           >
             {TT.titulo}
