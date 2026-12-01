@@ -1010,6 +1010,149 @@ describe('HOME-FINAL F5 short desktop windows pin the stage; the stage is bounde
   })
 })
 
+// ---------------------------------------------------------------------------------------------
+// HOME-SEAMS: every floor, plate edge and divider meets its neighbour without a step, a box or a cut
+// ---------------------------------------------------------------------------------------------
+
+const MIDIA_DA_CASA = join(PASTA_SRC, 'componentes', 'inicio-casa', 'midia.ts')
+const cssDaCasa = () => norm(readFileSync(CSS_DA_CASA, 'utf8'))
+
+describe('HOME-SEAMS S6: display variant C holds the 16:00 caption left of the seam', () => {
+  it('the caption is a p.ic-legenda inside .ic-leg1, and variant C alone caps .ic-leg1 at the seam less one block', async () => {
+    await abrir(1440)
+    expect(principal().querySelector('.ic-leg1 p.ic-legenda[data-legenda]')).not.toBeNull()
+    const css = cssDaCasa()
+    expect(css).toContain(
+      "html[data-exibicao='c'] [data-casa] .ic-leg1 { max-inline-size: calc(var(--heroi-costura-x) - var(--heroi-esq) - var(--espaco-bloco)); }",
+    )
+    // A and B keep the shipped width: no rule of theirs on the caption.
+    expect(css).not.toMatch(/data-exibicao='(a|b)'\] \[data-casa\] \.ic-leg1/)
+  })
+
+  it('the cap sits in the room composition, where .ic-leg1 is absolute', () => {
+    const css = cssDaCasa()
+    const sala = css.indexOf('@media (min-width: 1180px) and (min-aspect-ratio: 1/1) { /* The hero')
+    const regra = css.indexOf("html[data-exibicao='c'] [data-casa] .ic-leg1 {")
+    const fim = css.indexOf('/* ---- 1024 and more: the bands after the stage')
+    expect(sala).toBeGreaterThan(-1)
+    expect(regra).toBeGreaterThan(sala)
+    expect(regra).toBeLessThan(fim)
+  })
+})
+
+describe('HOME-SEAMS S2: band 4 stands the scene on a day floor that runs to the band edge', () => {
+  it('.ic-so ends in an aria-hidden .ic-chao.ic-chao-dia, after the scene', async () => {
+    await abrir(1440)
+    const so = principal().querySelector('.ic-so')!
+    const chao = so.lastElementChild!
+    expect(chao.classList.contains('ic-chao')).toBe(true)
+    expect(chao.classList.contains('ic-chao-dia')).toBe(true)
+    expect(chao.getAttribute('aria-hidden')).toBe('true')
+    expect(so.querySelector('.ic-so-cena')!.compareDocumentPosition(chao) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('the stylesheet gives the floor the areia token, the band no bottom padding, and crops the scene at the rug', () => {
+    const css = cssDaCasa()
+    expect(css).toMatch(/\[data-casa\] \.ic-chao-dia::before \{ background-color: var\(--color-areia\); \}/)
+    expect(css).toMatch(/\[data-faixa\]:has\(\.ic-so\)[^{]*\{ padding-bottom: 0; \}/)
+    expect(css).toMatch(/\[data-casa\] \.ic-so-cena \{[^}]*aspect-ratio: 1200 \/ 800;[^}]*overflow: hidden;/)
+  })
+})
+
+describe('HOME-SEAMS S1: below 1180 the M06 floor runs on to both edges at the plate\'s own floor line', () => {
+  it('a floor layer behind the plate, in token texto-2, from the floor line down, 300 vw wide, in the stacked block only', () => {
+    const css = cssDaCasa()
+    const regra = /\[data-casa\] \.ic-m06::before \{([^}]*)\}/.exec(css)
+    expect(regra, '.ic-m06::before rule').not.toBeNull()
+    expect(regra![1]).toContain('top: calc(var(--m06-chao-fracao) * 100%);')
+    expect(regra![1]).toContain('bottom: 0;')
+    expect(regra![1]).toContain('left: -100vw;')
+    expect(regra![1]).toContain('width: 300vw;')
+    expect(regra![1]).toContain('background-color: var(--color-texto-2);')
+    expect(regra![1]).toContain('z-index: -1;')
+    expect(css).toContain('--m06-chao-fracao: 0.8599;')
+    const empilhada = css.indexOf('@media not all and (min-width: 1180px) and (min-aspect-ratio: 1/1) {')
+    const curta = css.indexOf('/* Short landscape windows')
+    const posicao = css.indexOf('[data-casa] .ic-m06::before {')
+    expect(posicao).toBeGreaterThan(empilhada)
+    expect(posicao).toBeLessThan(curta)
+    // The plate opens its own stacking context, so the layer at z -1 stays above the band's wall.
+    const estreita = /\[data-casa\] \.ic-m06 \{([^}]*)\}/.exec(css)!
+    expect(estreita[1]).toContain('isolation: isolate;')
+  })
+})
+
+describe('HOME-SEAMS S4: the hero floors end on the hero foot, not 65 px under the plate', () => {
+  it('bottom = 100% less the hero foot measured from the plate top, in the room block, and no --heroi-chao-extra left', () => {
+    const css = cssDaCasa()
+    expect(css).toContain(
+      "[data-casa] [aria-labelledby='ic-titulo'] [data-camada='chao-esquerda'], [data-casa] [aria-labelledby='ic-titulo'] [data-camada='chao-direita'] { bottom: calc(100% - (var(--heroi-alto) - var(--heroi-placa-topo))); }",
+    )
+    expect(css).not.toContain('--heroi-chao-extra')
+    // At 1440 (k = 1): the plate is 506.5 tall, so the layer ends 64.5 px under it, at the hero's 723 (not at 723.5).
+    expect(152 + 506.5 + (506.5 - (723 - 152)) * -1).toBeCloseTo(723, 5)
+    const sala = css.indexOf('@media (min-width: 1180px) and (min-aspect-ratio: 1/1) { /* The hero')
+    const regra = css.indexOf("[data-camada='chao-direita'] { bottom: calc(100% -")
+    expect(regra).toBeGreaterThan(sala)
+  })
+})
+
+describe('HOME-SEAMS S3 / S2: page-local delivery preserves geometry and selects the measured format', () => {
+  it('M05 desktop and phone omit AVIF without losing the WebP ladder, fallback or intrinsic size', async () => {
+    const { M05, M05_390, M04, M06 } = await import('../componentes/inicio-casa/midia.ts')
+    const { placa } = await import('../componentes/campo/imagens.ts')
+    const desktop = await import('../assets/cenas/inicio/m05-sol-1672w.webp?w=900;1672&format=avif;webp&quality=75&as=picture')
+    const phone = await import('../assets/cenas/inicio/m05-sol-390c-780w.webp?w=390;780&format=avif;webp&as=picture')
+    for (const [actual, generated, sizes, width] of [
+      [M05, desktop.default, '(min-width: 1440px) 900px, 62.5vw', 900],
+      [M05_390, phone.default, '100vw', 390],
+    ] as const) {
+      const original = placa(generated, sizes, width)
+      expect(actual).not.toHaveProperty('avif')
+      expect(actual).toEqual({
+        src: original.src, srcSet: original.srcSet, sizes: original.sizes,
+        largura: original.largura, altura: original.altura,
+      })
+      // Negative control: the shared helper still exposes the rejected AVIF alternative.
+      expect(original.avif).toBeTruthy()
+      expect(original.avif).not.toBe(original.srcSet)
+    }
+    // M04 retains the measured AVIF ground; do not change the other page slots globally.
+    expect(M04.avif).toBeTruthy()
+    expect(M06.avif).toBeTruthy()
+    expect(readFileSync(MIDIA_DA_CASA, 'utf8')).not.toContain('lossless=true')
+  })
+
+  it('renders no AVIF source for either hero crop, while M04 retains its own format choice', async () => {
+    await abrir(1440)
+    const hero = principal().querySelector('.cm-cena-placa > picture')!
+    expect(hero.querySelector('source[type="image/avif"]')).toBeNull()
+    expect(hero.querySelector('source[media="(max-width: 767px)"]')?.getAttribute('srcset')).toBeTruthy()
+    expect(hero.querySelector('img')?.getAttribute('srcset')).toBeTruthy()
+    expect(principal().querySelector('.ic-so-cena source[type="image/avif"]')).not.toBeNull()
+  })
+})
+
+describe('HOME-SEAMS S7: every lamp-light file named in midia.ts exists in web/public', () => {
+  it('M05 serves both delivered 2x tiers; M06 keeps its approved capped ladder', async () => {
+    const { LUZ_M05, LUZ_M05_390, LUZ_M06 } = await import('../componentes/inicio-casa/midia.ts')
+    expect(LUZ_M05.srcSet).toBe('/cenas/inicio/m05-luz-900w.png 900w, /cenas/inicio/m05-luz-1672w.png 1672w')
+    expect(LUZ_M05.sizes).toBe('(min-width: 1440px) 900px, 62.5vw')
+    expect(LUZ_M05_390.srcSet).toBe('/cenas/inicio/m05-luz-390c-390w.png 390w, /cenas/inicio/m05-luz-390c-780w.png 780w')
+    expect(LUZ_M05_390.sizes).toBe('100vw')
+    expect(LUZ_M06.srcSet).toBe('/cenas/inicio/m06-luz-300w.png 300w, /cenas/inicio/m06-luz-396w.png 396w')
+  })
+
+  it('LUZ_M05, LUZ_M05_390 and LUZ_M06 point at existing files', async () => {
+    const { LUZ_M05, LUZ_M05_390, LUZ_M06 } = await import('../componentes/inicio-casa/midia.ts')
+    for (const luz of [LUZ_M05, LUZ_M05_390, LUZ_M06]) {
+      const urls = [luz.src, ...(luz.srcSet ?? '').split(',').map((item) => item.trim().split(' ')[0])].filter((url) => url !== '')
+      expect(urls.length).toBeGreaterThan(0)
+      for (const url of urls) expect(existsSync(join(PASTA_WEB, 'public', url.replace(/^\//, ''))), url).toBe(true)
+    }
+  })
+})
+
 describe('HOME-RHYTHM the room scales with the quadro by one unitless number, and the preview label leaves the picture', () => {
   it('the scale --heroi-k is 1 at 1440 (the quadro is 1200 px), clamped to [1, 1.34], and follows the window height too', () => {
     const css = norm(readFileSync(CSS_DA_CASA, 'utf8'))
@@ -1028,7 +1171,6 @@ describe('HOME-RHYTHM the room scales with the quadro by one unitless number, an
       ['--heroi-placa-topo', '152px'],
       ['--heroi-lede-topo', '258px'],
       ['--heroi-leg-topo', '666.5px'],
-      ['--heroi-chao-extra', '65px'],
       ['--palco-chao', '108px'],
       ['--palco-m06-largura', '395.5px'],
       ['--palco-m06-chao', '555.2px'],

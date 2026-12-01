@@ -43,9 +43,9 @@ const ATIVOS = {
   tetoCamada: 12000,
   // Lamp layers that `/` loads together, per viewport and DPR.
   somaCamadas: {
-    'DPR 2 on 1440': ['m05-luz-1672w', 'm06-luz-792w'],
+    'DPR 2 on 1440': ['m05-luz-1672w', 'm06-luz-396w'],
     'DPR 1 on 1440': ['m05-luz-900w', 'm06-luz-396w'],
-    'DPR 2 on 390': ['m05-luz-390c-780w', 'm06-luz-600w'],
+    'DPR 2 on 390': ['m05-luz-390c-780w', 'm06-luz-396w'],
     'DPR 1 on 390': ['m05-luz-390c-390w', 'm06-luz-300w'],
   },
   tetoSomaCamadas: 25000,
@@ -554,7 +554,7 @@ function checarTudo(pastas) {
   }
   const total =
     t(pastas.placas, 'm05-sol-1672w.webp') + bytesDaCamada(pastas.cenas, 'm05-luz-1672w', ausentes) +
-    t(pastas.placas, 'm06-apagada-792w.webp') + bytesDaCamada(pastas.cenas, 'm06-luz-792w', ausentes) +
+    t(pastas.placas, 'm06-apagada-792w.webp') + bytesDaCamada(pastas.cenas, 'm06-luz-396w', ausentes) +
     t(pastas.placas, 'm04-recorte-1200w.webp') +
     Math.max(t(pastas.telas, 'historico-y-640w.webp'), t(pastas.telas, 'historico-y-alta-640w.webp')) +
     t(pastas.telas, 'hoje-n-640w.webp') +
