@@ -54,10 +54,10 @@ No Baby Buddy code was copied into AppMaternidade.
 | Branch | `master` | [EXEC] `git rev-parse --abbrev-ref HEAD` ([log 01](../../09_Evidencias/Execucao_Referencias/Baby_Buddy/01_setup.log)) |
 | SHA | `09629cf633cf3a2059a21ade4cea7ea4d846422f` | [EXEC] `git rev-parse HEAD` |
 | Commit date | 2026-10-12 11:42:30 -0700 ("fix(dashboard): apply the hide-data-age setting to the notes card") | [EXEC] `git log -1` |
-| Comparison with the package snapshot | Same SHA as `03_REPOSITORIOS_REFERENCIA.md` in the task package (`tasks/hermes/APP-001-design-docs/`, outside the vault); no new commits in `master` up to the clone on 22/10/2026 02:56 | [EXEC] |
+| Comparison with the package snapshot | Same SHA as `03_REPOSITORIOS_REFERENCIA.md` in the initial research package; no new commits in `master` up to the clone on 22/10/2026 02:56 | [EXEC] |
 | History size | 2013 commits in `master` | [EXEC] `git log --oneline` |
 | Root license | BSD-2-Clause, "Copyright (c) 2017 - 2022, Baby Buddy's Contributors" | [CÓDIGO] [LICENSE L1-L25](https://github.com/babybuddy/babybuddy/blob/09629cf633cf3a2059a21ade4cea7ea4d846422f/LICENSE#L1-L25) |
-| Local clone | `C:/Projetos/AppMaternidade/_referencias/babybuddy` (outside the product's Git repository) | [EXEC] |
+| Local clone | `<workspace>/_referencias/babybuddy` (outside the product's Git repository) | [EXEC] |
 | Review date | 22/10/2026, America/Sao_Paulo | — |
 
 ## Confirmed stack

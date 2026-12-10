@@ -6,8 +6,6 @@ revisado_em: 2026-10-22
 tarefa: MAT-8
 adr: ADR-005
 fontes_principais:
-  - tasks/hermes/APP-001-design-docs/01_TASK_HERMES.md (sections 2 and D5)
-  - tasks/hermes/APP-001-design-docs/05_DESIGN_DOCS_E_ADRS.md
   - 08_Referencias/Repositorios/ (fact sheets for the four repositories)
 ---
 

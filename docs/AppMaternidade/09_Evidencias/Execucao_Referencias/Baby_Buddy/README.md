@@ -12,7 +12,7 @@ Raw logs from the local Baby Buddy run performed on 22/10/2026 (America/Sao_Paul
 
 ## Ambiente
 
-- Windows 11, Hermes's git-bash shell, Python 3.12.10 in a venv created inside the clone (`C:/Projetos/AppMaternidade/_referencias/babybuddy/.venv`).
+- Windows 11, Hermes's git-bash shell, Python 3.12.10 in a venv created inside the clone (`<workspace>/_referencias/babybuddy/.venv`).
 - Clone on branch `master`, commit `09629cf633cf3a2059a21ade4cea7ea4d846422f` (12/10/2026), the same as in the task package snapshot.
 - A protective `.env` was created in the clone, containing only fictitious values. It prevents the project's `find_dotenv()` from traversing parent directories in search of another `.env`.
 - Django commands were run with `env -u DATABASE_URL -u DB_* -u SECRET_KEY ...` because Hermes's shell is shared with another subagent that exported `DATABASE_URL` (see 02).

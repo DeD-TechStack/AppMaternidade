@@ -119,5 +119,5 @@ Rationale:
 
 ## Referências
 
-- Tasks: MAT-11, MAT-15 and MAT-18 at http://localhost:3001/oficina/MAT
+- Tasks: MAT-11, MAT-15 and MAT-18
 - [Development and content](../04_Comunidade_Conteudo/Desenvolvimento_e_Conteudo.md) · [Community and content research](../08_Referencias/Pesquisa_Comunidade_e_Conteudo.md) · [Privacy and security](../05_Privacidade_Operacao/Privacidade_e_Seguranca.md) · [Competitors and differentiators](../01_Produto/Concorrentes_e_Diferenciais.md) · [Decisions for Daniel](../07_Roadmap/Decisoes_para_Daniel.md) · [ADR-006](ADR-006_Comunidade_e_Moderacao.md)

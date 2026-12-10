@@ -3,7 +3,7 @@ tipo: adr
 id: ADR-009
 status: Accepted
 data: 2026-11-03
-autor: lider-appmaternidade
+autor: the project lead
 aprovador: Daniel (direction decided; stack delegated as recorded in MAT-28)
 tarefas: MAT-27, MAT-28, MAT-32
 ---

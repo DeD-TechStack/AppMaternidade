@@ -6,7 +6,6 @@ revisado_em: 2026-10-22
 tarefa: MAT-14
 adr: ADR-008
 fontes_principais:
-  - tasks/hermes/APP-001-design-docs/06_CRITERIOS_DE_ACEITE.md (scenarios Q-01 to Q-12)
   - https://support.google.com/googleplay/android-developer/answer/14151465 (accessed 22/10/2026)
   - https://developer.apple.com/testflight/ (accessed 22/10/2026)
   - https://developer.apple.com/design/human-interface-guidelines/accessibility (accessed 22/10/2026)

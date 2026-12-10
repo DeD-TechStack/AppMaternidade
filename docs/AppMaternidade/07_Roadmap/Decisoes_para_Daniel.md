@@ -14,7 +14,7 @@ fontes_principais:
 
 Only decisions that significantly change the product, cost, or maintenance. Each includes options, Hermes's recommendation, the impact, what remains reversible, and when it needs to be made. D8 through D11 were made on 03/11/2026; D1 was deferred until the port; the others remain open.
 
-To respond, just give the number and option (for example, "D1: A; D2: A; D3: A"), here in the conversation or in a comment on the corresponding task in itsaplan (column "Esperando Daniel", http://localhost:3001/oficina/MAT). Each answer is added to the corresponding ADR with a date, and the task changes status. Decisions D1, D2, and D3 block the technical proof of concept, MAT-17 (during the port); D4 blocks the foundation (MAT-18); D5 blocks the community slice (MAT-19); D6 does not block anything now; D7 was decided on 05/11/2026 (A), and pushing the repository, which is public, is authorized.
+To respond, just give the number and option (for example, "D1: A; D2: A; D3: A"), here in the conversation or in a comment on the corresponding task in itsaplan (column "Esperando Daniel"). Each answer is added to the corresponding ADR with a date, and the task changes status. Decisions D1, D2, and D3 block the technical proof of concept, MAT-17 (during the port); D4 blocks the foundation (MAT-18); D5 blocks the community slice (MAT-19); D6 does not block anything now; D7 was decided on 05/11/2026 (A), and pushing the repository, which is public, is authorized.
 
 ## Resumo
 
@@ -137,7 +137,7 @@ Decided on 03/11/2026: option A, reduced and declared clean room.
 - REA runs through the CLI (`rea-agents@6.8.0`).
 - The analyst is the lead, with network access only for the reference.
 - The reconstructor receives only the filtered specification.
-- The verifier (revisor-appmaternidade) only reports.
+- The verifier (the independent reviewer) only reports.
 - **Limitation:** same Windows account; isolation relies on instructions and permissions.
 - **Alternatives evaluated:** B, isolated account or container; C, no REA.
 

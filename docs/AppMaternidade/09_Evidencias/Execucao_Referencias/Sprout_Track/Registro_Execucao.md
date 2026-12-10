@@ -18,7 +18,7 @@ Corresponding assessment: [Sprout_Track.md](../../../08_Referencias/Repositorios
 | Date | 22/10/2026, 02:55–03:33 (America/Sao_Paulo) |
 | Machine | Windows 11 Pro 10.0.26300, Git Bash shell |
 | Node / npm | v24.20.0 / 11.19.0 (README requires Node 22+; no version error occurred) |
-| Clone | `C:/Projetos/AppMaternidade/_referencias/sprout-track/` (folder ignored by the product's Git) |
+| Clone | `<workspace>/_referencias/sprout-track/` (folder ignored by the product's Git) |
 | Branch / SHA | `main` / `eb26949461bd0455cb8d6137dc5bc417a02adcf9` (same as the package snapshot), commit from 2026-10-12 13:53:59 -0500 |
 | Database | SQLite in Hermes's temporary directory (outside the clone), discarded at the end |
 | Server | `next dev -H 127.0.0.1 -p 38317` (Next.js 16.3.3, Turbopack) |

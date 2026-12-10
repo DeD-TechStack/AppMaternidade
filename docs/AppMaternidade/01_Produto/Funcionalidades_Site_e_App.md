@@ -2,12 +2,11 @@
 tipo: produto
 status: proposta
 revisado_em: 2026-11-17
-responsavel: lider-appmaternidade
+responsavel: project lead
 base_conferida: ramo de integração do site (int/refazer), commit 56c21213, 17/11/2026
 fontes_principais:
   - 01_Produto/Visao_e_Escopo.md
   - 06_ADRs/ADR-009_Site_Completo_Primeiro.md
-  - 00_Inicio/PENDENCIAS.md
   - 07_Roadmap/Decisoes_para_Daniel.md
 ---
 
@@ -196,7 +195,7 @@ Esta tabela é para o dono do site acrescentar o que ele quer que o produto tenh
 
 ## 5. Decisões em aberto
 
-Só as que já estão registradas como pendentes de Daniel, em [Pendências](../00_Inicio/PENDENCIAS.md) e em [Decisões para Daniel](../07_Roadmap/Decisoes_para_Daniel.md).
+Só as que já estão registradas como pendentes de Daniel, em [Decisões para Daniel](../07_Roadmap/Decisoes_para_Daniel.md).
 
 **Antes de publicar o site (respondido por Daniel em 17/11/2026):**
 

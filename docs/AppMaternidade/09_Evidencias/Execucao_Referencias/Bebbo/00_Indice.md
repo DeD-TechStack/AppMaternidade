@@ -9,7 +9,7 @@ revisado_em: 2026-10-22
 
 Raw logs from the analysis of the [UNICEFECAR/parenting-app-bebbo-mobile](https://github.com/UNICEFECAR/parenting-app-bebbo-mobile) repository at commit `5ec8c89198368638c8111b80c6159cfb12f5e9ad`. Corresponding profile: [Bebbo](../../../08_Referencias/Repositorios/Bebbo.md).
 
-Environment: Windows 11, Git Bash, Node 24.20.0, npm 11.19.0, Python 3.14 (`-I`), gh 2.103.0, OpenJDK 21. Times in America/Sao_Paulo (UTC−03:00), 22/10/2026. Clone at `C:/Projetos/AppMaternidade/_referencias/bebbo/` (outside the product's Git repository). No family data, accounts, or credentials were used. Docker was not used. The logs contain no secrets: the repository contains no `env/` or `google-services.json` files, and no `.env` was read.
+Environment: Windows 11, Git Bash, Node 24.20.0, npm 11.19.0, Python 3.14 (`-I`), gh 2.103.0, OpenJDK 21. Times in America/Sao_Paulo (UTC−03:00), 22/10/2026. Clone at `<workspace>/_referencias/bebbo/` (outside the product's Git repository). No family data, accounts, or credentials were used. Docker was not used. The logs contain no secrets: the repository contains no `env/` or `google-services.json` files, and no `.env` was read.
 
 | File | Contents | Time |
 | --- | --- | --- |

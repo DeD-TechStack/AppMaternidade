@@ -45,7 +45,6 @@ The four commits are the same as those in the task package snapshot (`03_REPOSIT
 3. **Rule adopted afterward:** no requests that test authorization. Family isolation was then described only through code reading, as an audit question.
 4. **Existing records.** The records of those tests remain on disk, outside Git, until decision D7 ([Decisions for Daniel](../07_Roadmap/Decisoes_para_Daniel.md)).
 
-Details in [Progress](../00_Inicio/Progresso.md).
 
 ## 3. Comparison by topic
 

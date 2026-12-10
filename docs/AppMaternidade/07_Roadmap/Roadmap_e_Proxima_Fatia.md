@@ -1,14 +1,12 @@
 ---
 tipo: roadmap
 status: proposal
-responsavel: lider-appmaternidade
+responsavel: project lead
 revisado_em: 2026-11-03
 tarefas: MAT-27, MAT-32 to MAT-43; previous direction MAT-15, MAT-17, MAT-18, MAT-19
 fontes_principais:
   - 06_ADRs/ADR-009_Site_Completo_Primeiro.md
   - 02_Experiencia/Direcao_Visual.md (gates G1 to G12)
-  - tasks/hermes/APP-001-design-docs/05_DESIGN_DOCS_E_ADRS.md (section "Próxima fatia executável")
-  - tasks/hermes/APP-001-design-docs/06_CRITERIOS_DE_ACEITE.md
   - 05_Privacidade_Operacao/Qualidade_e_Validacao.md
 ---
 

@@ -1,5 +1,5 @@
 # npm ci (clone do Bebbo, scripts de instalação desativados)
-Diretório: C:/Projetos/AppMaternidade/_referencias/bebbo
+Diretório: <workspace>/_referencias/bebbo
 Comando: npm ci --ignore-scripts --legacy-peer-deps --no-audit --no-fund --loglevel=warn
 Node v24.20.0 (node -v no shell interativo) / npm 11.19.0
 Observação: --ignore-scripts impede o postinstall (patch-package) e scripts de dependências; os patches de patches/ NÃO foram aplicados.

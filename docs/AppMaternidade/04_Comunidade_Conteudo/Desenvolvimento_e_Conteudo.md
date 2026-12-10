@@ -293,7 +293,7 @@ Bebbo shows the mechanism working: content bundled per language, incremental syn
 
 - There is no clinical judgment. The numbers were reported as the sources present them, and some Brazilian sources were not accessed (the Caderneta da Criança and the Physical Activity Guide PDF).
 - Nothing was tested with users.
-- Document written by the coordinator, after two subagent attempts stopped without writing: `deleg_a7e0449c` at 04:54 and `deleg_c292f0ff`, interrupted at 05:25.
+- Document written by the coordinator, after two delegated attempts stopped without writing.
 
 ## Relationship to other documents
 

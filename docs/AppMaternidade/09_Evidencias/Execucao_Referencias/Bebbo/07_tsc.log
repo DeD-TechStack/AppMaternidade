@@ -178,7 +178,7 @@ app/screens/ChildSetup.tsx(582,45): error TS2345: Argument of type '["AddChildSe
   Type '["AddChildSetup", { birthDate: Date; relationship: string; relationshipname: string; userRelationToParent: undefined; parentName: string; }]' is not assignable to type '[screen: "AddChildSetup", params: undefined]'.
     Type at position 1 in source is not compatible with type at position 1 in target.
       Type '{ birthDate: Date; relationship: string; relationshipname: string; userRelationToParent: undefined; parentName: string; }' is not assignable to type 'undefined'.
-app/screens/ChildSetup.tsx(735,46): error TS2339: Property 'isCancel' does not exist on type 'typeof import("C:/Projetos/AppMaternidade/_referencias/bebbo/node_modules/@react-native-documents/picker/lib/typescript/index")'.
+app/screens/ChildSetup.tsx(735,46): error TS2339: Property 'isCancel' does not exist on type 'typeof import("<workspace>/_referencias/bebbo/node_modules/@react-native-documents/picker/lib/typescript/index")'.
 app/screens/CustomDrawerContent.tsx(59,31): error TS6137: Cannot import type declaration files. Consider importing 'types' instead of '@types/types'.
 app/screens/CustomDrawerContent.tsx(255,21): error TS2362: The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
 app/screens/CustomDrawerContent.tsx(255,52): error TS2363: The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.
@@ -241,7 +241,7 @@ app/screens/home/Notifications.tsx(629,26): error TS2345: Argument of type '["no
         Type '{ count: string; }' is not assignable to type 'TOptionsBase'.
           Types of property 'count' are incompatible.
             Type 'string' is not assignable to type 'number'.
-app/screens/home/SettingScreen.tsx(1530,48): error TS2339: Property 'isCancel' does not exist on type 'typeof import("C:/Projetos/AppMaternidade/_referencias/bebbo/node_modules/@react-native-documents/picker/lib/typescript/index")'.
+app/screens/home/SettingScreen.tsx(1530,48): error TS2339: Property 'isCancel' does not exist on type 'typeof import("<workspace>/_referencias/bebbo/node_modules/@react-native-documents/picker/lib/typescript/index")'.
 app/screens/home/SupportChat.tsx(95,16): error TS2339: Property 'closeDrawer' does not exist on type 'SupportChatNavigationProp'.
 app/screens/home/Vaccination.tsx(71,30): error TS18048: 'themeContext' is possibly 'undefined'.
 app/screens/localization/CountrySelection.tsx(201,17): error TS2769: No overload matches this call.

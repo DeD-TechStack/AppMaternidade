@@ -49,7 +49,7 @@ Profile written by reading the code at commit `eb26949` and the [execution recor
 | Size | 1.600 tracked files; 133 items in `tests/` | [EXEC] |
 | Version | 1.6.8 (`package.json`) | [CÓDIGO] |
 | License | "Sprout Track License", Copyright © 2026 John Overton and Oak and Sprout; SHA-256 `d512a5ac…09af6de2` | [CÓDIGO] [LICENSE.md](https://github.com/Oak-and-Sprout/sprout-track/blob/eb26949461bd0455cb8d6137dc5bc417a02adcf9/LICENSE.md) |
-| Local clone | `C:/Projetos/AppMaternidade/_referencias/sprout-track`, read-only, clean `git status` | [EXEC] |
+| Local clone | `<workspace>/_referencias/sprout-track`, read-only, clean `git status` | [EXEC] |
 
 ## Confirmed stack
 
@@ -277,4 +277,4 @@ None of the code, images, or text, as long as AppMaternidade may have any revenu
 
 ## Voltar
 
-[Home](../../00_Inicio/Home.md) · [Progress](../../00_Inicio/Progresso.md) · [Finnberry](Finnberry.md) · [Baby Buddy](Baby_Buddy.md)
+[Home](../../00_Inicio/Home.md) · [Finnberry](Finnberry.md) · [Baby Buddy](Baby_Buddy.md)

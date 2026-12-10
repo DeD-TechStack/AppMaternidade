@@ -50,7 +50,6 @@ tarefas: MAT-4, MAT-6, MAT-15
 
 ## Evidências
 
-- Package requirements and criteria: `tasks/hermes/APP-001-design-docs/01_TASK_HERMES.md` and `06_CRITERIOS_DE_ACEITE.md`.
 - App store guidelines (accessed 22/10/2026): links in the context above; summary in [Privacy, legal and app stores](../08_Referencias/Pesquisa_Privacidade_Legal_e_Lojas.md), sections 5 and 6.
 - Competitors: most products analyzed are mobile, and some have a complementary web offering (profiles in `08_Referencias/Concorrentes/` and matrix in [Competitors and differentiators](../01_Produto/Concorrentes_e_Diferenciais.md)).
 

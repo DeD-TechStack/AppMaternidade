@@ -9,7 +9,6 @@ fontes_principais:
   - 08_Referencias/Tecnologias/Mobile_e_Plataformas.md (103 sources, consulted 22/10/2026)
   - 08_Referencias/Tecnologias/Dados_Sincronizacao_e_Backend.md (consulted 22/10/2026)
   - 08_Referencias/Tecnologias/Precos_Datados.md (snapshot from 22/10/2026)
-  - tasks/hermes/APP-001-design-docs/02_PESQUISA_TECNOLOGIAS.md (tie-breaking criteria)
   - https://supabase.com/docs/guides/platform/regions (consulted 22/10/2026)
   - https://docs.powersync.com/integrations/supabase/guide (consulted 22/10/2026)
   - https://docs.powersync.com/resources/feature-status (consulted 22/10/2026)

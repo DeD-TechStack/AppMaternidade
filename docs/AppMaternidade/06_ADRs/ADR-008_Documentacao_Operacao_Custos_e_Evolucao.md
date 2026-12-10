@@ -46,8 +46,8 @@ tarefas: MAT-12, MAT-13, MAT-14, MAT-15, MAT-17, MAT-18
 - The Supabase and PowerSync Free plans pause or deactivate after 1 week without use. Supabase Pro starts at US$ 25/month and PowerSync Pro starts at US$ 49/month (https://supabase.com/pricing and https://www.powersync.com/pricing, accessed on 22/10/2026; [Dated pricing](../08_Referencias/Tecnologias/Precos_Datados.md)).
 - Supabase Pro has daily backups with 7 days of access; 7-day PITR costs US$ 100/month; backups do not include Storage objects (same source).
 - PowerSync Open Edition can be self-hosted under FSL-1.1-ALv2, and each version becomes Apache-2.0 after two years (https://docs.powersync.com/intro/self-hosting; [Data, synchronization, and backend](../08_Referencias/Tecnologias/Dados_Sincronizacao_e_Backend.md)).
-- The project's itsaplan (http://localhost:3001/oficina/MAT) stores tasks, links, and a status document. Canonical texts remain in the vault ([Organization record](../00_Inicio/Registro_Organizacao.md)).
-- At this stage, the Finnberry profile and four documents (including this ADR) had to be written by the coordinator after subagent failures ([Progress](../00_Inicio/Progresso.md)). This was only possible because the evidence was on disk, rather than only in the conversation history.
+- The project's itsaplan (local planner) stores tasks, links, and a status document. Canonical texts remain in the vault.
+- At this stage, the Finnberry profile and four documents (including this ADR) had to be written by the coordinator after subagent failures. This was only possible because the evidence was on disk, rather than only in the conversation history.
 
 ## Recomendação
 
@@ -115,5 +115,5 @@ Rationale:
 
 ## Referências
 
-- Tasks: MAT-12, MAT-13, MAT-14, MAT-15, MAT-17, and MAT-18 in http://localhost:3001/oficina/MAT
+- Tasks: MAT-12, MAT-13, MAT-14, MAT-15, MAT-17, and MAT-18
 - [Costs and operations](../05_Privacidade_Operacao/Custos_e_Operacao.md) · [Privacy and security](../05_Privacidade_Operacao/Privacidade_e_Seguranca.md) · [Quality and validation](../05_Privacidade_Operacao/Qualidade_e_Validacao.md) · [Roadmap and next slice](../07_Roadmap/Roadmap_e_Proxima_Fatia.md) · [Decisions for Daniel](../07_Roadmap/Decisoes_para_Daniel.md) · [ADR-002](ADR-002_Framework_Mobile.md) · [ADR-003](ADR-003_Backend_Persistencia_Autenticacao.md)

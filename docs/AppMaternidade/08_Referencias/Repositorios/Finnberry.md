@@ -42,7 +42,7 @@ In this document, `B` abbreviates `https://github.com/bckenstler/finnberry/blob/
 | History | 104 commits; first on 25/01/2026; authors: Brad Kenstler (89), "Claude" (8), "Ubuntu" (7) | [EXEC] log 06 |
 | Size | 218 tracked files; no tracked images, fonts, SQL, migrations or RLS policies | [EXEC] log 06 |
 | Root license | MIT, "Copyright (c) 2026 bckenstler"; SHA-256 `2aa2c07d…8aa5de` | [CÓDIGO] [LICENSE](https://github.com/bckenstler/finnberry/blob/5e17b1a71e10735f0b6aaa22996ce37349d9402c/LICENSE); log 06 |
-| Local clone | `C:/Projetos/AppMaternidade/_referencias/finnberry`, read-only, no changes to tracked files | [EXEC] log 06 |
+| Local clone | `<workspace>/_referencias/finnberry`, read-only, no changes to tracked files | [EXEC] log 06 |
 
 ## Confirmed stack
 
@@ -260,4 +260,4 @@ Each copied snippet carries the MIT notice and a reference to the commit. No ima
 
 ## Voltar
 
-[Home](../../00_Inicio/Home.md) · [Progress](../../00_Inicio/Progresso.md) · [Baby Buddy](Baby_Buddy.md)
+[Home](../../00_Inicio/Home.md) · [Baby Buddy](Baby_Buddy.md)

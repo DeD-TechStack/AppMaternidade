@@ -56,7 +56,7 @@ Profile written by reading the code at commit `5ec8c89` and the [execution evide
 | Size | 274 MB without `.git`; `app/instances` occupies 237 MB across 4.303 files (content and images by country) | [EXEC] logs 02 and 12 |
 | License | GPL-3.0 (file `LICENSE`; SPDX `GPL-3.0` on GitHub) | [CÓDIGO] [EXEC] log 05 |
 | CMS | `UNICEFECAR/parenting-app-bebbo-CMS`: PHP (Drupal), GPL-3.0, commit `5060246f` from 13/10/2026; tree read, code not analyzed | [EXEC] logs 05 and 12 |
-| Local clone | `C:/Projetos/AppMaternidade/_referencias/bebbo`, read-only, clean `git status`. **Deleted on 24/10/2026, between 19:32 and 19:34, during disk cleanup** (receipt `C:/OrchestrationLab/exports/Limpeza_20261024/recibos/recibo_projetos_20261024.json`). Links in this profile point to GitHub; to reread the code locally, clone again and check out commit `5ec8c89198368638c8111b80c6159cfb12f5e9ad`. | [EXEC] log 02 |
+| Local clone | `<workspace>/_referencias/bebbo`, read-only, clean `git status`. **Deleted on 24/10/2026, between 19:32 and 19:34, during disk cleanup**. Links in this profile point to GitHub; to reread the code locally, clone again and check out commit `5ec8c89198368638c8111b80c6159cfb12f5e9ad`. | [EXEC] log 02 |
 
 ## Confirmed stack
 
@@ -296,4 +296,4 @@ None of the code (GPL-3.0) or content (proprietary and noncommercial).
 
 ## Voltar
 
-[Home](../../00_Inicio/Home.md) · [Progress](../../00_Inicio/Progresso.md) · [Finnberry](Finnberry.md) · [Baby Buddy](Baby_Buddy.md) · [Sprout Track](Sprout_Track.md)
+[Home](../../00_Inicio/Home.md) · [Finnberry](Finnberry.md) · [Baby Buddy](Baby_Buddy.md) · [Sprout Track](Sprout_Track.md)

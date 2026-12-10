@@ -1,6 +1,6 @@
 inicio 2026-10-22 03:59:58 -0300
 ambiente: Windows 11 Pro 10.0.26300, Git Bash, git version 2.53.0.windows.3, Node v24.20.0, Docker version 29.9.2, build a82e528
-clone: C:/Projetos/AppMaternidade/_referencias/finnberry (somente leitura; nada alterado nos arquivos versionados)
+clone: <workspace>/_referencias/finnberry (somente leitura; nada alterado nos arquivos versionados)
 $ git rev-parse HEAD
 5e17b1a71e10735f0b6aaa22996ce37349d9402c
 $ git branch --show-current

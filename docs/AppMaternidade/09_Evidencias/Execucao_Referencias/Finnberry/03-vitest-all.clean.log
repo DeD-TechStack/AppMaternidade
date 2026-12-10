@@ -1,7 +1,7 @@
 inicio 2026-10-22 03:10:39 -0300
 $ pnpm exec vitest run (workspace: utils, schemas, api, web, mcp-server)
 
- RUN  v2.1.9 C:/Projetos/AppMaternidade/_referencias/finnberry
+ RUN  v2.1.9 <workspace>/_referencias/finnberry
 
  ✓ |@finnberry/api| src/routers/medicine.test.ts (13 tests) 42ms
  ✓ |@finnberry/api| src/routers/household.test.ts (22 tests) 44ms

@@ -6,8 +6,6 @@ revisado_em: 2026-10-22
 tarefa: MAT-9
 adr: ADR-004
 fontes_principais:
-  - tasks/hermes/APP-001-design-docs/01_TASK_HERMES.md (section D5)
-  - tasks/hermes/APP-001-design-docs/06_CRITERIOS_DE_ACEITE.md (Q-01 to Q-12)
   - https://developer.android.com/topic/architecture/data-layer/offline-first (query 22/10/2026)
   - 08_Referencias/Tecnologias/ and 08_Referencias/Repositorios/
 ---

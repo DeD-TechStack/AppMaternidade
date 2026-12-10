@@ -229,7 +229,7 @@ Excerpt of the full checklist (section 9 of the research) for the foundation and
 
 ## 15. Process deviation record
 
-The privacy research summarizes arts. 33, 37, 38, 41, 46, 48 and 49 of the LGPD. These articles were read from a saved local file after the approval system blocked the extraction with the instruction not to reach the same result by another route ([Progress](../00_Inicio/Progresso.md), 04:05). This document cites these articles by number only, with the official text at [Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm), where they must be checked. Daniel decides whether the summaries remain in the research note.
+The privacy research summarizes arts. 33, 37, 38, 41, 46, 48 and 49 of the LGPD. These articles were read from a saved local file after the approval system blocked the extraction with the instruction not to reach the same result by another route. This document cites these articles by number only, with the official text at [Planalto](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm), where they must be checked. Daniel decides whether the summaries remain in the research note.
 
 ## Limits of this analysis
 

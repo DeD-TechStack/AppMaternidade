@@ -595,7 +595,7 @@ Suggested tie-breaking criteria [HIP]:
 
 ## Fontes
 
-All accessed on 22/10/2026. IDs B01–B10 and M11 follow `tasks/hermes/APP-001-design-docs/08_FONTES_E_EVIDENCIAS.md`.
+All accessed on 22/10/2026. IDs B01–B10 and M11 follow the initial sources list.
 
 | ID | Source | Use |
 | --- | --- | --- |

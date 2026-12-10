@@ -10,8 +10,8 @@ prebuild-install http 200 https://github.com/WiseLibs/better-sqlite3/releases/do
 prebuild-install info downloading to @ C:\Users\<usuario>\AppData\Roaming\npm-cache\_prebuilds\4d2ad7-better-sqlite3-v12.11.1-node-v137-win32-x64.tar.gz.2404-58640ad4f0a738.tmp
 prebuild-install info renaming to @ C:\Users\<usuario>\AppData\Roaming\npm-cache\_prebuilds\4d2ad7-better-sqlite3-v12.11.1-node-v137-win32-x64.tar.gz
 prebuild-install info unpacking @ C:\Users\<usuario>\AppData\Roaming\npm-cache\_prebuilds\4d2ad7-better-sqlite3-v12.11.1-node-v137-win32-x64.tar.gz
-prebuild-install info unpack resolved to C:\Projetos\AppMaternidade\_referencias\sprout-track\node_modules\@prisma\adapter-better-sqlite3\node_modules\better-sqlite3\build\Release\better_sqlite3.node
-prebuild-install info unpack required C:\Projetos\AppMaternidade\_referencias\sprout-track\node_modules\@prisma\adapter-better-sqlite3\node_modules\better-sqlite3\build\Release\better_sqlite3.node successfully
+prebuild-install info unpack resolved to <workspace>\_referencias\sprout-track\node_modules\@prisma\adapter-better-sqlite3\node_modules\better-sqlite3\build\Release\better_sqlite3.node
+prebuild-install info unpack required <workspace>\_referencias\sprout-track\node_modules\@prisma\adapter-better-sqlite3\node_modules\better-sqlite3\build\Release\better_sqlite3.node successfully
 prebuild-install info install Successfully installed prebuilt binary!
 exit=0
 better_sqlite3.node

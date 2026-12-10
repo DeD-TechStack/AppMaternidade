@@ -2,7 +2,7 @@ inicio 2026-10-22 04:00:23 -0300
 ambiente: Windows 11 Pro, Git Bash, Python Python 3.14.7 (-I), Node v24.20.0
 fonte: pnpm-lock.yaml do commit 5e17b1a e node_modules instalado em 22/10/2026 03:07-03:09 (log 01); somente leitura
 observacao: o campo license do package.json e autodeclarado; nao substitui a leitura do arquivo LICENSE de cada pacote
-$ python -I roteiros/dep_licenses.py C:/Projetos/AppMaternidade/_referencias/finnberry 07-licencas-dependencias.json
+$ python -I roteiros/dep_licenses.py <workspace>/_referencias/finnberry 07-licencas-dependencias.json
 {
  "producao": {
   "pacotes_unicos": 434,

@@ -1,6 +1,5 @@
 # AppMaternidade — exclusões locais
-# Criado pelo Hermes na task APP-001 (22/10/2026). Não havia .gitignore antes.
-# Nenhum commit/push foi feito nesta task; estas regras evitam versionar por engano
+# Estas regras evitam versionar por engano
 # material local, privado ou de terceiros.
 
 # Clones e execuções das referências de terceiros (estudo local, fora do produto)
@@ -10,15 +9,14 @@
 /docs/AppMaternidade/.obsidian/
 /docs/AppMaternidade/.trash/
 
-# Capturas de tela de evidência (mostram o ambiente local de Daniel)
+# Capturas de tela de evidência (mostram o ambiente local)
 /docs/AppMaternidade/09_Evidencias/capturas/
 
-# Insumos privados: contexto original fornecido por Daniel e pacotes de entrega
-/tasks/hermes/*/contexto/
+# Insumos privados e pacotes de entrega
 /entregas/
 
 # Registros de testes de acesso feitos em execução local (dados fictícios, 127.0.0.1)
-# contra projetos de terceiros. Ficam fora do Git até Daniel decidir sobre divulgação
+# contra projetos de terceiros. Ficam fora do Git até o mantenedor decidir sobre divulgação
 # responsável aos mantenedores (decisão D7 em docs/AppMaternidade/07_Roadmap/Decisoes_para_Daniel.md).
 /docs/AppMaternidade/09_Evidencias/Execucao_Referencias/Sprout_Track/07_api_probe.json
 /docs/AppMaternidade/09_Evidencias/Execucao_Referencias/Sprout_Track/08_api_probe2.json

@@ -21,14 +21,11 @@ Task APP-001, from 22/10/2026, covers research, design docs and organization. Th
 
 ## Where to start
 
-1. [Final report of APP-001](Relatorio_Final_APP-001.md): what was delivered, the recommendation and what is still missing.
-2. [Decisions for Daniel](../07_Roadmap/Decisoes_para_Daniel.md): from D1 to D11.
-3. [Vision and scope](../01_Produto/Visao_e_Escopo.md) and [Proposed architecture](../03_Arquitetura/Arquitetura_Proposta.md).
+1. [Decisions for Daniel](../07_Roadmap/Decisoes_para_Daniel.md): from D1 to D11.
+2. [Vision and scope](../01_Produto/Visao_e_Escopo.md) and [Proposed architecture](../03_Arquitetura/Arquitetura_Proposta.md).
 
 Support:
 
-- [Progress and checkpoints](Progresso.md)
-- [Organization log (itsaplan and vault)](Registro_Organizacao.md)
 - [Vault conventions](Convencoes.md)
 
 ## Document map
@@ -123,6 +120,6 @@ The access test logs from the first round are kept outside Git (decision D7).
 
 ## Vault configuration
 
-- **Canonical location of the Markdown files:** `C:/Projetos/AppMaternidade/docs/AppMaternidade`. There is no editable copy anywhere else.
-- **Obsidian:** the vault lives in regular Obsidian (default profile at `%APPDATA%/obsidian`), not in Obsidian Oficina. Daniel registered it on 22/10/2026, at 07:00:46. Navigation through the Home page, a design doc and an ADR was checked at 07:12 ([Organization log](Registro_Organizacao.md)).
+- **Location of the Markdown files:** `docs/AppMaternidade` in this repository.
+- **Obsidian:** the folder can be opened as an Obsidian vault; no editor configuration is versioned.
 - **Links:** relative Markdown links, also readable outside Obsidian and on GitHub.

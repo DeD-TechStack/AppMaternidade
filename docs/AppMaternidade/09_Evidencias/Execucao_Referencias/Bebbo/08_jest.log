@@ -21,9 +21,9 @@ jest-haste-map: Haste module naming collision: @images
 ## jest --ci
 No tests found, exiting with code 1
 Run with `--passWithNoTests` to exit with code 0
-In C:\Projetos\AppMaternidade\_referencias\bebbo
+In <workspace>\_referencias\bebbo
   613 files checked.
-  testMatch: C:/Projetos/AppMaternidade/_referencias/bebbo/src/**\?(*.)+(spec|test).[jt]s?(x) - 0 matches
+  testMatch: <workspace>/_referencias/bebbo/src/**\?(*.)+(spec|test).[jt]s?(x) - 0 matches
   testPathIgnorePatterns: \\node_modules\\ - 613 matches
   testRegex:  - 0 matches
 Pattern:  - 0 matches

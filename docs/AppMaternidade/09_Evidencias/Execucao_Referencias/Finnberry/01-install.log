@@ -31,7 +31,7 @@ Progress: resolved 812, reused 0, downloaded 811, added 811
 Progress: resolved 812, reused 0, downloaded 812, added 811
 Progress: resolved 812, reused 0, downloaded 812, added 812
 Progress: resolved 812, reused 0, downloaded 812, added 812, done
- WARN  Failed to create bin at C:\Projetos\AppMaternidade\_referencias\finnberry\apps\web\node_modules\.bin\finnberry-mcp. ENOENT: no such file or directory, stat 'C:\Projetos\AppMaternidade\_referencias\finnberry\apps\mcp-server\dist\index.js.EXE'
+ WARN  Failed to create bin at <workspace>\_referencias\finnberry\apps\web\node_modules\.bin\finnberry-mcp. ENOENT: no such file or directory, stat '<workspace>\_referencias\finnberry\apps\mcp-server\dist\index.js.EXE'
 
 devDependencies:
 + @vitest/coverage-v8 2.1.9

@@ -104,5 +104,5 @@ Rationale: this format fits late-night use and can be moderated within deadlines
 
 ## Referências
 
-- Tasks: MAT-10, MAT-15, MAT-18 and MAT-19 at http://localhost:3001/oficina/MAT
+- Tasks: MAT-10, MAT-15, MAT-18 and MAT-19
 - [Community and moderation](../04_Comunidade_Conteudo/Comunidade_e_Moderacao.md) · [Community and content research](../08_Referencias/Pesquisa_Comunidade_e_Conteudo.md) · [Privacy, legal and app store research](../08_Referencias/Pesquisa_Privacidade_Legal_e_Lojas.md) · [ADR-005](ADR-005_Isolamento_e_Fronteira_Comunidade.md) · [Costs and operations](../05_Privacidade_Operacao/Custos_e_Operacao.md) · [Decisions for Daniel](../07_Roadmap/Decisoes_para_Daniel.md)

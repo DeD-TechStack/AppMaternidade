@@ -1,7 +1,7 @@
 ---
 tipo: design-doc
 status: under review
-responsavel: lider-appmaternidade
+responsavel: project lead
 revisado_em: 2026-11-03
 tarefa: MAT-32
 adr: ADR-009

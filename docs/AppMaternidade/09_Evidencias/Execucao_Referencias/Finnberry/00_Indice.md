@@ -19,7 +19,7 @@ Raw logs from the analysis of the [bckenstler/finnberry](https://github.com/bcke
 - Docker 29.9.2 (build a82e528).
 - Python 3.14.7, with `-I`, used only for the license inventory (log 07).
 - Times in America/Sao_Paulo (UTC−03:00), 22/10/2026.
-- Clone at `C:/Projetos/AppMaternidade/_referencias/finnberry`, outside the product's Git repository and treated as read-only. `git status` shows no changes to tracked files (log 06). The `node_modules` folder was created by the installation in log 01.
+- Clone at `<workspace>/_referencias/finnberry`, outside the product's Git repository and treated as read-only. `git status` shows no changes to tracked files (log 06). The `node_modules` folder was created by the installation in log 01.
 
 ## Origem dos arquivos
 

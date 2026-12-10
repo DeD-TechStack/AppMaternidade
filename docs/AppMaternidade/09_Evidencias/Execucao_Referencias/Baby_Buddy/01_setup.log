@@ -1,5 +1,5 @@
 # 01 setup - 22/10/2026 03:01:39 -0300
-host: Windows 11; shell: git-bash; clone: C:/Projetos/AppMaternidade/_referencias/babybuddy
+host: Windows 11; shell: git-bash; clone: <workspace>/_referencias/babybuddy
 branch: master  sha: 09629cf633cf3a2059a21ade4cea7ea4d846422f  data_commit: 2026-10-12 11:42:30 -0700
 guarda .env criado no clone (valores ficticios; impede find_dotenv de subir diretorios): DJANGO_SETTINGS_MODULE=babybuddy.settings.development, SECRET_KEY=<ficticia>, ALLOWED_HOSTS=127.0.0.1,localhost, DEBUG=True
 $ py -3.12 -m venv .venv

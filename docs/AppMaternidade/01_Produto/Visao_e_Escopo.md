@@ -6,8 +6,6 @@ revisado_em: 2026-10-22
 tarefa: MAT-4
 adr: ADR-001
 fontes_principais:
-  - tasks/hermes/APP-001-design-docs/contexto/Contexto_AppMaternidade_Consultor_Hermes.md
-  - tasks/hermes/APP-001-design-docs/01_TASK_HERMES.md
   - 01_Produto/Concorrentes_e_Diferenciais.md
 ---
 

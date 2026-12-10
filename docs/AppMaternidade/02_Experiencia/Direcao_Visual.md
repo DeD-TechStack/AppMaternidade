@@ -1,7 +1,7 @@
 ---
 tipo: design-doc
 status: under review
-responsavel: lider-appmaternidade
+responsavel: project lead
 revisado_em: 2026-11-03
 tarefa: MAT-32
 adr: ADR-009
@@ -33,7 +33,7 @@ The decision is D11 (MAT-31), made on 03/11/2026, with a reduced and explicitly 
 - REA runs through the CLI (`rea-agents@6.8.0`);
 - the analyst is the leader, with network access only to the reference;
 - the reconstructor receives only the filtered specification;
-- the verifier (revisor-appmaternidade) only reports;
+- the verifier (the independent reviewer) only reports;
 - the limitation is disclosed: it is the same Windows account, and isolation is through instructions and permissions.
 
 **REA** is the reverse-engineering tool the analyst uses in MAT-33. This note does not give the reference's name or address. The reviewer checks its absence against the MAT-33 specification's prohibited list.
@@ -68,7 +68,7 @@ These apply to every task that changes the site (MAT-27). The roadmap and tasks 
   - empty, formatting-only or artificially split commits are prohibited;
   - ceiling of 800 per day, a consequence of work and never a target;
   - checked by the policy script over the base..HEAD range.
-- **G11 Review:** APPROVED verdict from `revisor-appmaternidade` (another family) on the exact SHA; integration only with `git merge --ff-only` of that SHA.
+- **G11 Review:** APPROVED verdict from the independent reviewer (another family) on the exact SHA; integration only with `git merge --ff-only` of that SHA.
 - **G12 Data:** only fictional test data; no real family data.
 
 Minimum award-bar score (G6): 8,0 weighted total, per screen, from MAT-44 onward (prototypes, slices and final gate). MAT-34 used 7,0.
