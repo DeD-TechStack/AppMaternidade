@@ -24,6 +24,11 @@ const TITULOS_HISTORICOS_LONGOS = new Set([
   '7274aa93d348e637e6f04ded587950baccf264d9',
 ])
 
+// Exceção de 18/12: o squash da PR #1 (README) saiu com o e-mail noreply do
+// GitHub. Só este commit já publicado, só o e-mail; o nome continua exigido.
+const AUTOR_EMAIL_NOREPLY = '164789807+Daniel-Macedo-dev@users.noreply.github.com'
+const EMAIL_NOREPLY_HISTORICO = new Set(['fbe3f02242f5fc3f165c56a26a86db0456182aff'])
+
 function erro(mensagem) {
   process.stderr.write(`erro: ${mensagem}\n`)
   process.exit(2)
@@ -89,7 +94,8 @@ for (const sha of commits) {
   const titulo = (mensagem[0] ?? '').trim()
   const regras = []
 
-  if (nome !== AUTOR_NOME || email !== AUTOR_EMAIL) regras.push('autor')
+  const emailHistorico = EMAIL_NOREPLY_HISTORICO.has(sha) && email === AUTOR_EMAIL_NOREPLY
+  if (nome !== AUTOR_NOME || (email !== AUTOR_EMAIL && !emailHistorico)) regras.push('autor')
 
   const merge = pais.trim().split(/\s+/).filter(Boolean).length > 1
   if (merge) {
