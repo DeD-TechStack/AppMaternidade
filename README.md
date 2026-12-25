@@ -4,6 +4,13 @@ Site de rotina do bebê e cuidado compartilhado para famílias. Cada adulto auto
 
 Demonstração publicada: <https://ded-techstack.github.io/AppMaternidade/>
 
+Sem conta, dá para conhecer a página inicial e as páginas Como funciona, Cuidado compartilhado, Desenvolvimento e Comunidade, esta com exemplos fictícios. Os registros da rotina pedem uma conta. A demonstração usa um banco de teste: informe só nomes e datas inventados.
+
+<p>
+  <img src="docs/AppMaternidade/imagens/inicio-computador.png" alt="Página inicial no computador: a pergunta “Ela mamou que horas?” e um adulto passando o bebê para outro" width="70%">
+  <img src="docs/AppMaternidade/imagens/inicio-celular.png" alt="Página inicial no celular, com o botão Criar conta" width="25%">
+</p>
+
 ## O que o site faz
 
 - **Rotina:** sete tipos de registro (sono, amamentação, mamadeira, alimentação sólida, fralda, tummy time e observação), sessões com cronômetro, histórico por dia e semana, notas de passagem e lixeira com restauração.
